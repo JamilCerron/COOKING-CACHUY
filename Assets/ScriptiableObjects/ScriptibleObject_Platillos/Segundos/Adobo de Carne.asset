@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95f0e4750aa81284ca48cb4234a2faba, type: 3}
+  m_Name: Adobo de Carne
+  m_EditorClassIdentifier: 
+  nombre: Adobo de Carne
+  precio: 15
+  listaIngredientesNecesarios:
+  - tipoIngredienteRequerido: 4
+  - tipoIngredienteRequerido: 0
+  - tipoIngredienteRequerido: 1
+  - tipoIngredienteRequerido: 9
+  prefabPlatilloVisual: {fileID: 2454896349461687074, guid: 906b1489c31002c4cae1ea1ae9c2a1f4, type: 3}

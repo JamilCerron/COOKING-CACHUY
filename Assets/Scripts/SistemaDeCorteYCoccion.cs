@@ -1,0 +1,276 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+public class SistemaDeCorteYCoccion : MonoBehaviour
+{
+    public static SistemaDeCorteYCoccion Instancia;
+    private void Awake()
+    {
+        if (Instancia == null)
+        {
+            Instancia = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+    public enum EstadoPreparacionBandeja
+    {
+        SinPreparar,
+        Cortando,
+    }
+
+    public enum EstadoPreparacionOlla
+    {
+        SinPreparar,
+        Cociendo,
+    }
+
+    public enum EstadoPreparacionSarten
+    {
+        SinPreparar,
+        Friendo,
+    }
+
+    public EstadoPreparacionBandeja estadoPreparacionBandejaActual = EstadoPreparacionBandeja.SinPreparar;
+    public EstadoPreparacionOlla estadoPreparacionOllaActual = EstadoPreparacionOlla.SinPreparar;
+    public EstadoPreparacionSarten estadoPreparacionSartenActual = EstadoPreparacionSarten.SinPreparar;
+
+    [SerializeField] DetectorClickSistemaCorteCoccion detectorClickBandeja;
+    [SerializeField] DetectorClickSistemaCorteCoccion detectorClickOlla;
+    [SerializeField] DetectorClickSistemaCorteCoccion detectorClickSarten;
+
+    public GameObject ingredienteACortar;
+    public GameObject ingredienteACocinarOlla;
+    public GameObject ingredienteACocinarSarten;
+
+    [SerializeField] private float tiempoCoccionSarten = 3f;
+
+    [SerializeField] private float tiempoCoccionOlla = 6f;
+
+    [SerializeField] private float tiempoQuemado = 3f;
+
+    private Coroutine temporizadorOlla;
+    private Coroutine temporizadorSarten;
+
+    private void OnEnable()
+    {
+        detectorClickBandeja.seHaPresionadoBandeja += CortarIngrediente_MoverARejilla;
+        detectorClickOlla.seHaPresionadoOlla += CocinarEnOlla_MoverAMezclador;
+        detectorClickSarten.seHaPresionadoSarten += CocinarEnSarten_MoverMezclador;
+    }
+
+    private void OnDisable()
+    {
+        detectorClickBandeja.seHaPresionadoBandeja -= CortarIngrediente_MoverARejilla;
+        detectorClickOlla.seHaPresionadoOlla -= CocinarEnOlla_MoverAMezclador;
+        detectorClickSarten.seHaPresionadoSarten -= CocinarEnSarten_MoverMezclador;
+    }
+
+    public void CortarIngrediente_MoverARejilla()
+    {
+        if(estadoPreparacionBandejaActual==EstadoPreparacionBandeja.Cortando)
+        {
+            estadoPreparacionBandejaActual = EstadoPreparacionBandeja.SinPreparar;    
+            ingredienteACortar.GetComponent<Ingrediente>().CambiarEstadoCorte(Ingrediente.EstadoCorte.Cortado);
+            ingredienteACortar.GetComponent<ArrastrarYSoltar>().CambiarEstadoDeBloqueo(ArrastrarYSoltar.EstadoBloqueado.SinBloqueo);
+            Debug.Log($"Ingrediente {ingredienteACortar.name} cortado");
+        }
+
+        //CONDICIÓN PARA TRASLADAR EL INGREDIENTE CORTADO A LA REJILLA
+        else if (ingredienteACortar.GetComponent<Ingrediente>().estadoCorteActual == Ingrediente.EstadoCorte.Cortado)
+        {
+            GestorInventarios.Instancia.AñadirIngredienteARejilla(ingredienteACortar);
+            Debug.Log($"Ingrediente {ingredienteACortar.name} movido a la rejilla");
+        }
+    }
+
+    public void CocinarEnOlla_MoverAMezclador()
+    {
+        //CONDICIÓN PARA TRASLADAR EL INGREDIENTE COCINADO AL MEZCLADOR
+        if (ingredienteACocinarOlla.GetComponent<Ingrediente>().estadoCoccionActual == Ingrediente.EstadoCoccion.Cocido_Frito)
+        {
+            GameObject ingrediente = ingredienteACocinarOlla;
+            FinalizarCoccionOlla();
+
+            ingrediente.GetComponent<SpriteRenderer>().enabled = true;
+            ingrediente.GetComponent<BoxCollider2D>().enabled = true;
+            SistemaColocarIngredientes.Instancia.ColocarIngredienteEnMezclador(ingrediente.transform);
+
+            // NUEVA LÍNEA: Registramos el ingrediente en la memoria de la licuadora
+            GestorDePlatillos.Instancia.listaIngredientesEnMezclador.Add(ingrediente.GetComponent<Ingrediente>());
+
+            Debug.Log($"Ingrediente {ingrediente.name} movido al mezclador");
+        }
+
+        else if (ingredienteACocinarOlla.GetComponent<Ingrediente>().estadoCoccionActual == Ingrediente.EstadoCoccion.Quemado)
+        {
+            GameObject ingrediente = ingredienteACocinarOlla;
+
+            FinalizarCoccionOlla();
+
+            ingrediente.GetComponent<SpriteRenderer>().enabled = true;
+            SistemaColocarIngredientes.Instancia.ColocarIngredienteEnBasura(ingrediente.transform);
+
+            Debug.Log($"Ingrediente {ingrediente.name} movido a la basura");
+        }
+
+        else if (estadoPreparacionOllaActual == EstadoPreparacionOlla.Cociendo)
+        {
+            EjecutarTemporizadorOlla();
+        }
+    }
+
+    public void CocinarEnSarten_MoverMezclador()
+    {
+
+        //CONDICIÓN PARA TRASLADAR EL INGREDIENTE CORTADO AL MEZCLADOR
+        if (ingredienteACocinarSarten.GetComponent<Ingrediente>().estadoCoccionActual == Ingrediente.EstadoCoccion.Cocido_Frito)
+        {
+            GameObject ingrediente = ingredienteACocinarSarten;
+            FinalizarCoccionSarten();
+
+            ingrediente.GetComponent<BoxCollider2D>().enabled = true;
+            ingrediente.GetComponent<SpriteRenderer>().enabled = true;
+            SistemaColocarIngredientes.Instancia.ColocarIngredienteEnMezclador(ingrediente.transform);
+
+            GestorDePlatillos.Instancia.listaIngredientesEnMezclador.Add(ingrediente.GetComponent<Ingrediente>());
+
+            Debug.Log($"Ingrediente {ingrediente.name} movido al mezclador");
+        }
+
+        else if (ingredienteACocinarSarten.GetComponent<Ingrediente>().estadoCoccionActual == Ingrediente.EstadoCoccion.Quemado)
+        {
+            GameObject ingrediente = ingredienteACocinarSarten;
+
+            FinalizarCoccionSarten();
+
+            ingrediente.GetComponent<SpriteRenderer>().enabled = true;
+            SistemaColocarIngredientes.Instancia.ColocarIngredienteEnBasura(ingrediente.transform);
+
+            Debug.Log($"Ingrediente {ingrediente.name} movido a la basura");
+        }
+
+        else if (estadoPreparacionSartenActual == EstadoPreparacionSarten.Friendo)
+        {
+            EjecutarTemporizadorSarten();
+        }
+    }
+
+    public void FinalizarCoccionOlla()
+    {
+        DetenerTemporizadorOlla();
+
+        estadoPreparacionOllaActual = EstadoPreparacionOlla.SinPreparar;
+
+        ingredienteACocinarOlla = null;
+
+        SistemaTaparYDestapar.Instancia.DestaparOlla();
+
+        Debug.Log("La olla está nuevamente SinPreparar");
+    }
+
+    public void FinalizarCoccionSarten()
+    {
+        DetenerTemporizadorSarten();
+
+        estadoPreparacionSartenActual = EstadoPreparacionSarten.SinPreparar;
+
+        ingredienteACocinarSarten = null;
+
+        SistemaTaparYDestapar.Instancia.DestaparSarten();
+
+        Debug.Log("La sartén está nuevamente SinPreparar");
+    }
+
+    void EjecutarTemporizadorOlla()
+    {
+        if (temporizadorOlla != null) return;
+        SistemaTaparYDestapar.Instancia.TaparOlla();
+        temporizadorOlla = StartCoroutine(IniciarTemporizador(ingredienteACocinarOlla, tiempoCoccionOlla));
+    }
+
+    void EjecutarTemporizadorSarten()
+    {
+        if (temporizadorSarten != null) return;
+        SistemaTaparYDestapar.Instancia.TaparSarten();
+        temporizadorSarten = StartCoroutine(IniciarTemporizador(ingredienteACocinarSarten, tiempoCoccionSarten));
+    }
+
+    public void DetenerTemporizadorOlla()
+    {
+        if (temporizadorOlla != null)
+        {
+            StopCoroutine(temporizadorOlla);
+            temporizadorOlla = null;
+        }
+    }
+
+    public void DetenerTemporizadorSarten()
+    {
+        if (temporizadorSarten != null)
+        {
+            StopCoroutine(temporizadorSarten);
+            temporizadorSarten = null;
+        }
+    }
+    IEnumerator IniciarTemporizador(GameObject ingrediente, float tiempoCoccion)
+    {
+        Debug.Log($"Cocinando {ingrediente.name}...");
+
+        yield return new WaitForSeconds(tiempoCoccion);
+
+        ingrediente.GetComponent<Ingrediente>().estadoCoccionActual = Ingrediente.EstadoCoccion.Cocido_Frito;
+        ingrediente.GetComponent<ArrastrarYSoltar>().CambiarEstadoDeBloqueo(ArrastrarYSoltar.EstadoBloqueado.SinBloqueo);
+
+        Debug.Log($"{ingrediente.name} se ha cocido/frito");
+
+        yield return new WaitForSeconds(tiempoQuemado);
+
+        ingrediente.GetComponent<Ingrediente>().estadoCoccionActual = Ingrediente.EstadoCoccion.Quemado;
+       
+        Debug.Log($"{ingrediente.name} se ha quemado");
+
+        if (ingrediente == ingredienteACocinarOlla)
+        {
+            temporizadorOlla = null;
+        }
+        else if (ingrediente == ingredienteACocinarSarten)
+        {
+            temporizadorSarten = null;
+        }
+    }
+
+    public void CambiarEstadoPreparacionBandeja(EstadoPreparacionBandeja nuevoEstado)
+    {
+        estadoPreparacionBandejaActual = nuevoEstado;
+    }
+    public void CambiarEstadoPreparacionOlla(EstadoPreparacionOlla nuevoEstado)
+    {
+        estadoPreparacionOllaActual = nuevoEstado;
+    }
+    public void CambiarEstadoPreparacionSarten(EstadoPreparacionSarten nuevoEstado)
+    {
+        estadoPreparacionSartenActual = nuevoEstado;
+    }
+
+
+    public EstadoPreparacionBandeja ObtenerEstadoDePreparacionBandeja()
+    {
+        return estadoPreparacionBandejaActual;
+    }
+
+    public EstadoPreparacionOlla ObtenerEstadoDePreparacionOlla()
+    {
+        return estadoPreparacionOllaActual;
+    }
+
+    public EstadoPreparacionSarten ObtenerEstadoDePreparacionSarten()
+    {
+        return estadoPreparacionSartenActual;
+    }
+}
+
+

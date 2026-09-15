@@ -1,0 +1,116 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+public class ArrastrarYSoltar : MonoBehaviour, 
+    IBeginDragHandler,
+    IDragHandler,
+    IEndDragHandler
+{
+    public enum EstadoBloqueado
+    {
+        SinBloqueo,
+        Bloqueado,
+    }
+    [SerializeField] public EstadoBloqueado estadoBloqueoActual = EstadoBloqueado.SinBloqueo;
+
+    public Vector3 posicionInicial;
+    Ingrediente ingrediente;
+
+    public void CambiarEstadoDeBloqueo(EstadoBloqueado nuevoEstado)
+    {
+        estadoBloqueoActual = nuevoEstado;
+    }
+
+    public EstadoBloqueado ObtenerEstadoBloqueado()
+    {
+        return estadoBloqueoActual;
+    }
+    public void OnBeginDrag(PointerEventData eventData)
+    {
+        if (estadoBloqueoActual == EstadoBloqueado.Bloqueado) return;
+        posicionInicial = transform.position;
+    }
+
+    public void OnDrag(PointerEventData eventData)
+    {
+        if (estadoBloqueoActual == EstadoBloqueado.Bloqueado) return;
+        Vector3 posicion = Camera.main.ScreenToWorldPoint(eventData.position);
+        posicion.z = transform.position.z;
+        transform.position = posicion;
+    }
+
+    public void OnEndDrag(PointerEventData eventData)
+    {
+        if (estadoBloqueoActual == EstadoBloqueado.Bloqueado) return;
+        
+        Collider2D[] objetos = Physics2D.OverlapPointAll(transform.position);
+
+        foreach (Collider2D objeto in objetos)
+        {
+            if (objeto.CompareTag("BandejaDeCortar"))
+            {
+                
+                    SistemaColocarIngredientes.Instancia.ColocarIngredienteEnBandeja(transform);
+                    CambiarEstadoDeBloqueo(EstadoBloqueado.Bloqueado);
+                    SistemaDeCorteYCoccion.Instancia.ingredienteACortar = gameObject;
+                    SistemaDeCorteYCoccion.Instancia.CambiarEstadoPreparacionBandeja(SistemaDeCorteYCoccion.EstadoPreparacionBandeja.Cortando);
+
+
+
+                return;
+            }
+
+            else if (objeto.CompareTag("AguaOlla"))
+            {
+                gameObject.GetComponent<SpriteRenderer>().enabled = false;
+                gameObject.GetComponent<BoxCollider2D>().enabled = false;
+
+                CambiarEstadoDeBloqueo(EstadoBloqueado.Bloqueado);
+                
+                SistemaDeCorteYCoccion.Instancia.ingredienteACocinarOlla = gameObject;
+
+                SistemaDeCorteYCoccion.Instancia.CambiarEstadoPreparacionOlla(SistemaDeCorteYCoccion.EstadoPreparacionOlla.Cociendo);
+
+                return;
+
+            }
+
+            else if (objeto.CompareTag("FondoSarten"))
+            {
+                gameObject.GetComponent<SpriteRenderer>().enabled = false;
+                gameObject.GetComponent<BoxCollider2D>().enabled = false;
+
+                CambiarEstadoDeBloqueo(EstadoBloqueado.Bloqueado);
+
+                SistemaDeCorteYCoccion.Instancia.CambiarEstadoPreparacionSarten(SistemaDeCorteYCoccion.EstadoPreparacionSarten.Friendo);
+                SistemaDeCorteYCoccion.Instancia.ingredienteACocinarSarten = gameObject;
+
+                return;
+            }
+
+            else if (objeto.CompareTag("FondoPlato"))
+            {
+                // Solo permitimos poner la entrada si ya hay un plato principal esperando
+                if (GestorDePlatillos.Instancia.platilloEnEmplatado != null)
+                {
+                    GestorDePlatillos.Instancia.AñadirEntradaAEmplatado(gameObject);
+
+                    // Lo ocultamos y bloqueamos porque ya forma parte del plato final
+                    gameObject.GetComponent<SpriteRenderer>().enabled = false;
+                    gameObject.GetComponent<BoxCollider2D>().enabled = false;
+                    CambiarEstadoDeBloqueo(EstadoBloqueado.Bloqueado);
+
+                    return;
+                }
+                else
+                {
+                    Debug.Log("Primero debes poner el plato principal desde el mezclador.");
+                }
+            }
+        }
+
+        transform.position = posicionInicial;
+    }
+
+   
+}
