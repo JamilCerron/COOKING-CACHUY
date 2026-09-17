@@ -15,7 +15,6 @@ MonoBehaviour:
   nombre: "Filete de H\xEDgado"
   precio: 15
   listaIngredientesNecesarios:
-  - tipoIngredienteRequerido: 5
   - tipoIngredienteRequerido: 6
   - tipoIngredienteRequerido: 0
   - tipoIngredienteRequerido: 9

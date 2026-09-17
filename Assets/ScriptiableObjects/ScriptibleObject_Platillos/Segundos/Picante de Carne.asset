@@ -18,5 +18,5 @@ MonoBehaviour:
   - tipoIngredienteRequerido: 4
   - tipoIngredienteRequerido: 0
   - tipoIngredienteRequerido: 9
-  - tipoIngredienteRequerido: 7
+  - tipoIngredienteRequerido: 8
   prefabPlatilloVisual: {fileID: 2454896349461687074, guid: 88a8b46483274ce4198dc984c5808f5f, type: 3}

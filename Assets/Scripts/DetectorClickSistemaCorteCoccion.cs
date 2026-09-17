@@ -51,6 +51,7 @@ public class DetectorClickSistemaCorteCoccion : MonoBehaviour, IPointerClickHand
         else if (clicDetectorEnActual == ClicDetectorEn.Emplatado) 
         {
             seHaPresionadoEmplatado?.Invoke();
+            //Debug.Log("Se hizo click en emplatado");
         }
     }
 }

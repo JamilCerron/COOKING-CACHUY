@@ -74,6 +74,7 @@ public class GestorDePlatillos : MonoBehaviour
 
     void AprobarEmplatado()
     {
+        //Debug.Log("Intentando aprobar el plato en emplatado...");
 
         if (platilloEnEmplatado != null)
         {

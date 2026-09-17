@@ -99,7 +99,7 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
             ingrediente.GetComponent<BoxCollider2D>().enabled = true;
             SistemaColocarIngredientes.Instancia.ColocarIngredienteEnMezclador(ingrediente.transform);
 
-            // NUEVA LÍNEA: Registramos el ingrediente en la memoria de la licuadora
+            // SE AGREGA EL INGREDIENTE SCRIPT AL MEZCLADOR
             GestorDePlatillos.Instancia.listaIngredientesEnMezclador.Add(ingrediente.GetComponent<Ingrediente>());
 
             Debug.Log($"Ingrediente {ingrediente.name} movido al mezclador");
