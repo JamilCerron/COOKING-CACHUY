@@ -13,6 +13,10 @@ PrefabInstance:
       value: CV_N1
       objectReference: {fileID: 0}
     - target: {fileID: 2078719131929594167, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
+      propertyPath: tiempoEsperaPlatillo
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 2078719131929594167, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
       propertyPath: menuDisponible.Array.size
       value: 3
       objectReference: {fileID: 0}

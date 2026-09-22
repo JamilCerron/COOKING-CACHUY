@@ -4,9 +4,9 @@ using UnityEngine;
 [System.Serializable]
 public class RequisitoIngrediente
 {
-    public Ingrediente.TipoIngrediente tipoIngredienteRequerido; 
-    //public Ingrediente.EstadoCorte estadoCorteRequerido;
-    //public Ingrediente.EstadoCoccion estadoCoccionRequerido;
+    public Ingrediente.TipoIngrediente tipoIngredienteRequerido;
+    public Ingrediente.EstadoCorte estadoCorteRequerido;
+    public Ingrediente.EstadoCoccion estadoCoccionRequerido;
 }
 
 [CreateAssetMenu(fileName = "NuevoPlatillo", menuName = "ScriptableObjects/NuevoPlatillo")]

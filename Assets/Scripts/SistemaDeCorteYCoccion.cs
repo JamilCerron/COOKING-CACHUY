@@ -90,7 +90,7 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
     public void CocinarEnOlla_MoverAMezclador()
     {
         //CONDICIÓN PARA TRASLADAR EL INGREDIENTE COCINADO AL MEZCLADOR
-        if (ingredienteACocinarOlla.GetComponent<Ingrediente>().estadoCoccionActual == Ingrediente.EstadoCoccion.Cocido_Frito)
+        if (ingredienteACocinarOlla.GetComponent<Ingrediente>().estadoCoccionActual == Ingrediente.EstadoCoccion.Cocido)
         {
             GameObject ingrediente = ingredienteACocinarOlla;
             FinalizarCoccionOlla();
@@ -127,7 +127,7 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
     {
 
         //CONDICIÓN PARA TRASLADAR EL INGREDIENTE CORTADO AL MEZCLADOR
-        if (ingredienteACocinarSarten.GetComponent<Ingrediente>().estadoCoccionActual == Ingrediente.EstadoCoccion.Cocido_Frito)
+        if (ingredienteACocinarSarten.GetComponent<Ingrediente>().estadoCoccionActual == Ingrediente.EstadoCoccion.Frito)
         {
             GameObject ingrediente = ingredienteACocinarSarten;
             FinalizarCoccionSarten();
@@ -222,15 +222,22 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
 
         yield return new WaitForSeconds(tiempoCoccion);
 
-        ingrediente.GetComponent<Ingrediente>().estadoCoccionActual = Ingrediente.EstadoCoccion.Cocido_Frito;
-        ingrediente.GetComponent<ArrastrarYSoltar>().CambiarEstadoDeBloqueo(ArrastrarYSoltar.EstadoBloqueado.SinBloqueo);
+        // CORRECCIÓN: Usar las variables 'estadoPreparacionOllaActual' y 'estadoPreparacionSartenActual'
+        if (estadoPreparacionOllaActual == EstadoPreparacionOlla.Cociendo && ingrediente.GetComponent<Ingrediente>().estadoCoccionActual == Ingrediente.EstadoCoccion.Crudo)
+        {
+            ingrediente.GetComponent<Ingrediente>().estadoCoccionActual = Ingrediente.EstadoCoccion.Cocido;
+        }
+        else if (estadoPreparacionSartenActual == EstadoPreparacionSarten.Friendo && ingrediente.GetComponent<Ingrediente>().estadoCoccionActual == Ingrediente.EstadoCoccion.Crudo)
+        {
+            ingrediente.GetComponent<Ingrediente>().estadoCoccionActual = Ingrediente.EstadoCoccion.Frito;
+        }
 
+        ingrediente.GetComponent<ArrastrarYSoltar>().CambiarEstadoDeBloqueo(ArrastrarYSoltar.EstadoBloqueado.SinBloqueo);
         Debug.Log($"{ingrediente.name} se ha cocido/frito");
 
         yield return new WaitForSeconds(tiempoQuemado);
 
         ingrediente.GetComponent<Ingrediente>().estadoCoccionActual = Ingrediente.EstadoCoccion.Quemado;
-       
         Debug.Log($"{ingrediente.name} se ha quemado");
 
         if (ingrediente == ingredienteACocinarOlla)

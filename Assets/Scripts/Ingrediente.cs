@@ -13,8 +13,7 @@ public class Ingrediente : MonoBehaviour
         Carne,
         Pollo,
         Higado,  
-        Alverjitas_Partidas,
-        Alverjitas_Verdes,
+        Arverja,
         Arroz,
         Ceviche,
         Ensalada,
@@ -24,14 +23,15 @@ public class Ingrediente : MonoBehaviour
     public enum EstadoCorte
     {
         Entero,
-        Cortado,
+        Cortado
     }
 
     public enum EstadoCoccion
     {
         Crudo,
-        Cocido_Frito,
-        Quemado,
+        Cocido,
+        Frito,
+        Quemado
     }
 
     public ArrastrarYSoltar arrastrarYSoltar;

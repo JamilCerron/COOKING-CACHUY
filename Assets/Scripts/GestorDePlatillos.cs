@@ -53,6 +53,14 @@ public class GestorDePlatillos : MonoBehaviour
         if (platilloPreparado != null)
         {
             platilloEnEmplatado = platilloPreparado;
+
+            foreach (Ingrediente ingrediente in listaIngredientesEnMezclador)
+            {
+                if (ingrediente != null)
+                {
+                    Destroy(ingrediente.gameObject);
+                }
+            }
             listaIngredientesEnMezclador.Clear();
 
             if (platilloPreparado.prefabPlatilloVisual != null)
@@ -121,7 +129,9 @@ public class GestorDePlatillos : MonoBehaviour
 
                 foreach (RequisitoIngrediente requisito in recetaTemp)
                 {
-                    if (requisito.tipoIngredienteRequerido == ingredienteEntregado.tipoIngrediente)
+                    if (requisito.tipoIngredienteRequerido == ingredienteEntregado.tipoIngrediente &&
+                        requisito.estadoCorteRequerido == ingredienteEntregado.estadoCorteActual &&
+                        requisito.estadoCoccionRequerido == ingredienteEntregado.estadoCoccionActual)
                     {
                         coincidencia = requisito;
                         break;

@@ -17,6 +17,12 @@ MonoBehaviour:
   precio: 15
   listaIngredientesNecesarios:
   - tipoIngredienteRequerido: 5
+    estadoCorteRequerido: 1
+    estadoCoccionRequerido: 2
   - tipoIngredienteRequerido: 0
-  - tipoIngredienteRequerido: 9
+    estadoCorteRequerido: 1
+    estadoCoccionRequerido: 1
+  - tipoIngredienteRequerido: 8
+    estadoCorteRequerido: 0
+    estadoCoccionRequerido: 1
   prefabPlatilloVisual: {fileID: 2454896349461687074, guid: 49319e577f652fb4bbe9561981160fb7, type: 3}
