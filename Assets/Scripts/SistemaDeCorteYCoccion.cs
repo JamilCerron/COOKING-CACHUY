@@ -97,6 +97,7 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
 
             ingrediente.GetComponent<SpriteRenderer>().enabled = true;
             ingrediente.GetComponent<BoxCollider2D>().enabled = true;
+            SistemaTaparYDestapar.Instancia.CambiarColorOriginal("tapaOlla");
             SistemaColocarIngredientes.Instancia.ColocarIngredienteEnMezclador(ingrediente.transform);
 
             // SE AGREGA EL INGREDIENTE SCRIPT AL MEZCLADOR
@@ -134,6 +135,7 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
 
             ingrediente.GetComponent<BoxCollider2D>().enabled = true;
             ingrediente.GetComponent<SpriteRenderer>().enabled = true;
+            SistemaTaparYDestapar.Instancia.CambiarColorOriginal("tapaSarten");
             SistemaColocarIngredientes.Instancia.ColocarIngredienteEnMezclador(ingrediente.transform);
 
             GestorDePlatillos.Instancia.listaIngredientesEnMezclador.Add(ingrediente.GetComponent<Ingrediente>());
@@ -226,10 +228,12 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
         if (estadoPreparacionOllaActual == EstadoPreparacionOlla.Cociendo && ingrediente.GetComponent<Ingrediente>().estadoCoccionActual == Ingrediente.EstadoCoccion.Crudo)
         {
             ingrediente.GetComponent<Ingrediente>().estadoCoccionActual = Ingrediente.EstadoCoccion.Cocido;
+            SistemaTaparYDestapar.Instancia.CambiarColor("tapaOlla");
         }
         else if (estadoPreparacionSartenActual == EstadoPreparacionSarten.Friendo && ingrediente.GetComponent<Ingrediente>().estadoCoccionActual == Ingrediente.EstadoCoccion.Crudo)
         {
             ingrediente.GetComponent<Ingrediente>().estadoCoccionActual = Ingrediente.EstadoCoccion.Frito;
+            SistemaTaparYDestapar.Instancia.CambiarColor("tapaSarten");
         }
 
         ingrediente.GetComponent<ArrastrarYSoltar>().CambiarEstadoDeBloqueo(ArrastrarYSoltar.EstadoBloqueado.SinBloqueo);

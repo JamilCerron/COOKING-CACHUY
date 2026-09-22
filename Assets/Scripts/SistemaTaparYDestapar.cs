@@ -17,6 +17,49 @@ public class SistemaTaparYDestapar : MonoBehaviour
     [SerializeField] private GameObject tapaOlla;
     [SerializeField] private GameObject tapaSarten;
         
+    public void CambiarColor(string nombreTapa)
+    {
+        GameObject tapa = null;
+        if (nombreTapa == "tapaOlla")
+        {
+            tapa = tapaOlla;
+        }
+        else if (nombreTapa == "tapaSarten")
+        {
+            tapa = tapaSarten;
+        }
+
+        if (tapa != null)
+        {
+            SpriteRenderer spriteRenderer = tapa.GetComponent<SpriteRenderer>();
+            if (spriteRenderer != null)
+            {
+                spriteRenderer.color = Color.green; 
+            }
+        }
+    }
+
+    public void CambiarColorOriginal(string nombreTapa)
+    {
+        GameObject tapa = null;
+        if (nombreTapa == "tapaOlla")
+        {
+            tapa = tapaOlla;
+        }
+        else if (nombreTapa == "tapaSarten")
+        {
+            tapa = tapaSarten;
+        }
+
+        if (tapa != null)
+        {
+            SpriteRenderer spriteRenderer = tapa.GetComponent<SpriteRenderer>();
+            if (spriteRenderer != null)
+            {
+                spriteRenderer.color = Color.red; 
+            }
+        }
+    }
     public void TaparOlla()
     {
         if (tapaOlla != null)
