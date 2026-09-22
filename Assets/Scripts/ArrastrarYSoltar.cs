@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using System;
+
 
 public class ArrastrarYSoltar : MonoBehaviour, 
     IBeginDragHandler,
@@ -106,6 +108,12 @@ public class ArrastrarYSoltar : MonoBehaviour,
                 {
                     Debug.Log("Primero debes poner el plato principal desde el mezclador.");
                 }
+            }
+
+            else if (objeto.CompareTag("ZonaDeTickect"))
+            {
+                GestorDePlatillos.Instancia.AprobarEmplatado();
+                GestorInventarios.Instancia.EliminarTickectActivo(GetComponent<Tickect>());
             }
         }
 

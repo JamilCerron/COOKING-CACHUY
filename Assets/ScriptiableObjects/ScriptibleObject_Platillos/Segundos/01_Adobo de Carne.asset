@@ -10,10 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 95f0e4750aa81284ca48cb4234a2faba, type: 3}
-  m_Name: Adobo de Carne
+  m_Name: 01_Adobo de Carne
   m_EditorClassIdentifier: 
+  idPlatillo: 1
   nombre: Adobo de Carne
-  precio: 15
+  precio: 18
   listaIngredientesNecesarios:
   - tipoIngredienteRequerido: 4
   - tipoIngredienteRequerido: 0

@@ -10,12 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 95f0e4750aa81284ca48cb4234a2faba, type: 3}
-  m_Name: "Filete de H\xEDgado"
+  m_Name: 02_Adobo de Pollo
   m_EditorClassIdentifier: 
-  nombre: "Filete de H\xEDgado"
+  idPlatillo: 2
+  nombre: Adobo de Pollo
   precio: 15
   listaIngredientesNecesarios:
-  - tipoIngredienteRequerido: 6
+  - tipoIngredienteRequerido: 5
   - tipoIngredienteRequerido: 0
+  - tipoIngredienteRequerido: 1
   - tipoIngredienteRequerido: 9
-  prefabPlatilloVisual: {fileID: 2454896349461687074, guid: 9dd1e9f698749224abe9acb9129cfcd4, type: 3}
+  prefabPlatilloVisual: {fileID: 2454896349461687074, guid: a60090d8fd2e4a8429ceeeafce0df8f6, type: 3}

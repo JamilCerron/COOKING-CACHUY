@@ -20,7 +20,6 @@ public class GestorDePlatillos : MonoBehaviour
     public List<Platillos> pedidosActivos = new List<Platillos>();
     public List<Ingrediente> listaIngredientesEnMezclador = new List<Ingrediente>();
     [SerializeField] DetectorClickSistemaCorteCoccion detectorClickMezclador;
-    [SerializeField] DetectorClickSistemaCorteCoccion detectorClickEmplatado;
     public Platillos platilloEnMano;
     public Ingrediente entradaEnMano;
 
@@ -29,13 +28,11 @@ public class GestorDePlatillos : MonoBehaviour
     private void OnEnable()
     {
         if (detectorClickMezclador != null) detectorClickMezclador.seHaPresionadoMezclador += ActivarMezclador;
-        if (detectorClickEmplatado != null) detectorClickEmplatado.seHaPresionadoEmplatado += AprobarEmplatado; 
     }
 
     private void OnDisable()
     {
         if (detectorClickMezclador != null) detectorClickMezclador.seHaPresionadoMezclador -= ActivarMezclador;
-        if (detectorClickEmplatado != null) detectorClickEmplatado.seHaPresionadoEmplatado -= AprobarEmplatado;
     }
     public void AñadirEntradaAEmplatado(GameObject objetoSoltado)
     {
@@ -72,7 +69,7 @@ public class GestorDePlatillos : MonoBehaviour
         }
     }
 
-    void AprobarEmplatado()
+    public void AprobarEmplatado()
     {
         //Debug.Log("Intentando aprobar el plato en emplatado...");
 

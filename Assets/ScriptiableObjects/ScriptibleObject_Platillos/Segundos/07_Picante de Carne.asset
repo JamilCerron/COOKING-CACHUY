@@ -10,12 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 95f0e4750aa81284ca48cb4234a2faba, type: 3}
-  m_Name: Milanesa de Pollo
+  m_Name: 07_Picante de Carne
   m_EditorClassIdentifier: 
-  nombre: Milanesa de Pollo
-  precio: 15
+  idPlatillo: 7
+  nombre: Picante de Carne
+  precio: 20
   listaIngredientesNecesarios:
-  - tipoIngredienteRequerido: 5
+  - tipoIngredienteRequerido: 4
   - tipoIngredienteRequerido: 0
   - tipoIngredienteRequerido: 9
-  prefabPlatilloVisual: {fileID: 2454896349461687074, guid: e2183c82f12fa1342b51a8ab5bc61c8e, type: 3}
+  - tipoIngredienteRequerido: 8
+  prefabPlatilloVisual: {fileID: 2454896349461687074, guid: 88a8b46483274ce4198dc984c5808f5f, type: 3}

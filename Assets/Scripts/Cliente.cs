@@ -69,11 +69,28 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
     }
 
     void OrdenarPlatillo()
-    {
-        int indiceAleatorio = UnityEngine.Random.Range(0, menuDisponible.Length);
-        platilloElegido = menuDisponible[indiceAleatorio];
+    {      
+        List<int> idsPlatillos = new List<int>();
 
+        foreach (Platillos platillo in menuDisponible)
+        {
+            idsPlatillos.Add(platillo.idPlatillo);
+        }
+
+        int idPlatilloAleatorio = idsPlatillos[UnityEngine.Random.Range(0, idsPlatillos.Count)];
+
+        foreach (Platillos platillo in menuDisponible)
+        {
+            if (platillo.idPlatillo == idPlatilloAleatorio)
+            {
+                platilloElegido = platillo;
+                break;
+            }
+        }
+
+        GestorInventarios.Instancia.AñadirTickectActivo(idPlatilloAleatorio);
         GestorDePlatillos.Instancia.pedidosActivos.Add(platilloElegido);
+        
 
         UI.Instancia.ActualizarUIPedidosClientes(platilloElegido, numeroDeMesa);
         Debug.Log("El cliente ordenó: " + platilloElegido.name);

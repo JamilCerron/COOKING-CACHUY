@@ -22,8 +22,6 @@ public class DetectorClickSistemaCorteCoccion : MonoBehaviour, IPointerClickHand
     public Action seHaPresionadoOlla;
     public Action seHaPresionadoSarten;
     public Action seHaPresionadoMezclador;
-    public Action seHaPresionadoEmplatado;
-
 
     public void OnPointerClick(PointerEventData eventData)
     {
@@ -46,12 +44,6 @@ public class DetectorClickSistemaCorteCoccion : MonoBehaviour, IPointerClickHand
         else if (clicDetectorEnActual == ClicDetectorEn.Mezclador)
         {
             seHaPresionadoMezclador?.Invoke();
-        }
-
-        else if (clicDetectorEnActual == ClicDetectorEn.Emplatado) 
-        {
-            seHaPresionadoEmplatado?.Invoke();
-            //Debug.Log("Se hizo click en emplatado");
         }
     }
 }

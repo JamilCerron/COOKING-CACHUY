@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 95f0e4750aa81284ca48cb4234a2faba, type: 3}
-  m_Name: Picante de Carne
+  m_Name: 04_Filete de Pollo
   m_EditorClassIdentifier: 
-  nombre: Picante de Carne
+  idPlatillo: 4
+  nombre: Filete de Pollo
   precio: 15
   listaIngredientesNecesarios:
-  - tipoIngredienteRequerido: 4
+  - tipoIngredienteRequerido: 5
   - tipoIngredienteRequerido: 0
   - tipoIngredienteRequerido: 9
-  - tipoIngredienteRequerido: 8
-  prefabPlatilloVisual: {fileID: 2454896349461687074, guid: 88a8b46483274ce4198dc984c5808f5f, type: 3}
+  prefabPlatilloVisual: {fileID: 2454896349461687074, guid: 49319e577f652fb4bbe9561981160fb7, type: 3}

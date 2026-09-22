@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 95f0e4750aa81284ca48cb4234a2faba, type: 3}
-  m_Name: Lomo Saltado
+  m_Name: "08_Pollo al Or\xE9gano"
   m_EditorClassIdentifier: 
-  nombre: Lomo Saltado
-  precio: 15
+  idPlatillo: 8
+  nombre: "Pollo al Or\xE9gano"
+  precio: 18
   listaIngredientesNecesarios:
-  - tipoIngredienteRequerido: 4
+  - tipoIngredienteRequerido: 5
   - tipoIngredienteRequerido: 0
-  - tipoIngredienteRequerido: 2
-  - tipoIngredienteRequerido: 3
   - tipoIngredienteRequerido: 9
-  prefabPlatilloVisual: {fileID: 2454896349461687074, guid: d6ff8ffb906fefd4c9ffd6c69297dabc, type: 3}
+  - tipoIngredienteRequerido: 8
+  prefabPlatilloVisual: {fileID: 2454896349461687074, guid: 8c912357cfb7b82418ffd9a62797b9d6, type: 3}

@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 95f0e4750aa81284ca48cb4234a2faba, type: 3}
-  m_Name: "Pollo al Or\xE9gano"
+  m_Name: "03_Filete de H\xEDgado"
   m_EditorClassIdentifier: 
-  nombre: "Pollo al Or\xE9gano"
+  idPlatillo: 3
+  nombre: "Filete de H\xEDgado"
   precio: 15
   listaIngredientesNecesarios:
-  - tipoIngredienteRequerido: 5
+  - tipoIngredienteRequerido: 6
   - tipoIngredienteRequerido: 0
   - tipoIngredienteRequerido: 9
-  - tipoIngredienteRequerido: 8
-  prefabPlatilloVisual: {fileID: 2454896349461687074, guid: 8c912357cfb7b82418ffd9a62797b9d6, type: 3}
+  prefabPlatilloVisual: {fileID: 2454896349461687074, guid: 9dd1e9f698749224abe9acb9129cfcd4, type: 3}

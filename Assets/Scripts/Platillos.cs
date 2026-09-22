@@ -12,6 +12,7 @@ public class RequisitoIngrediente
 [CreateAssetMenu(fileName = "NuevoPlatillo", menuName = "ScriptableObjects/NuevoPlatillo")]
 public class Platillos : ScriptableObject
 {
+    public int idPlatillo;
     public string nombre;
     public float precio;
     public List<RequisitoIngrediente> listaIngredientesNecesarios;
