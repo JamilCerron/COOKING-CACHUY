@@ -171,7 +171,7 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
             Debug.Log($"¡Excelente! Entregaste {platilloElegido.nombre} a la mesa {numeroDeMesa}");
 
             GestorDePlatillos.Instancia.platilloEnMano = null;
-
+            SistemaRecaudacion.Instancia.RecogerDinero((int)platilloElegido.precio);
             Saliendo();
         }
         else
