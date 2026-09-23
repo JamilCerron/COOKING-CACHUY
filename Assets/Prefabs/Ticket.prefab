@@ -117,7 +117,7 @@ GameObject:
   - component: {fileID: 6879733584686453438}
   m_Layer: 0
   m_Name: Ticket
-  m_TagString: Untagged
+  m_TagString: Tickect
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

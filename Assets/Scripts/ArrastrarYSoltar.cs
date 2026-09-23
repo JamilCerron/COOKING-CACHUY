@@ -49,48 +49,73 @@ public class ArrastrarYSoltar : MonoBehaviour,
 
         foreach (Collider2D objeto in objetos)
         {
-            if (objeto.CompareTag("BandejaDeCortar"))
+            if (objeto.CompareTag("BandejaDeCortar") && gameObject.CompareTag("Ingrediente")) 
             {
-                
+                if (SistemaDeCorteYCoccion.Instancia.ingredienteACortar == null)
+                {
                     SistemaColocarIngredientes.Instancia.ColocarIngredienteEnBandeja(transform);
                     CambiarEstadoDeBloqueo(EstadoBloqueado.Bloqueado);
                     SistemaDeCorteYCoccion.Instancia.ingredienteACortar = gameObject;
                     SistemaDeCorteYCoccion.Instancia.CambiarEstadoPreparacionBandeja(SistemaDeCorteYCoccion.EstadoPreparacionBandeja.Cortando);
+                    return;
+                }
 
-
-
-                return;
-            }
-
-            else if (objeto.CompareTag("AguaOlla"))
-            {
-                gameObject.GetComponent<SpriteRenderer>().enabled = false;
-                gameObject.GetComponent<BoxCollider2D>().enabled = false;
-
-                CambiarEstadoDeBloqueo(EstadoBloqueado.Bloqueado);
+                else
+                {
+                    Debug.Log("La bandeja esta llena");
+                }
+                  
                 
-                SistemaDeCorteYCoccion.Instancia.ingredienteACocinarOlla = gameObject;
-
-                SistemaDeCorteYCoccion.Instancia.CambiarEstadoPreparacionOlla(SistemaDeCorteYCoccion.EstadoPreparacionOlla.Cociendo);
-
-                return;
-
             }
 
-            else if (objeto.CompareTag("FondoSarten"))
+            else if (objeto.CompareTag("AguaOlla") && gameObject.CompareTag("Ingrediente"))
             {
-                gameObject.GetComponent<SpriteRenderer>().enabled = false;
-                gameObject.GetComponent<BoxCollider2D>().enabled = false;
 
-                CambiarEstadoDeBloqueo(EstadoBloqueado.Bloqueado);
+                if (SistemaDeCorteYCoccion.Instancia.ingredienteACocinarOlla == null)
+                {
+                    gameObject.GetComponent<SpriteRenderer>().enabled = false;
+                    gameObject.GetComponent<BoxCollider2D>().enabled = false;
 
-                SistemaDeCorteYCoccion.Instancia.CambiarEstadoPreparacionSarten(SistemaDeCorteYCoccion.EstadoPreparacionSarten.Friendo);
-                SistemaDeCorteYCoccion.Instancia.ingredienteACocinarSarten = gameObject;
+                    CambiarEstadoDeBloqueo(EstadoBloqueado.Bloqueado);
 
-                return;
+                    SistemaDeCorteYCoccion.Instancia.ingredienteACocinarOlla = gameObject;
+
+                    SistemaDeCorteYCoccion.Instancia.CambiarEstadoPreparacionOlla(SistemaDeCorteYCoccion.EstadoPreparacionOlla.Cociendo);
+
+                    return;
+                }
+
+                else
+                {
+                    Debug.Log("La olla esta llena");
+                }
+
+
             }
 
-            else if (objeto.CompareTag("FondoPlato"))
+            else if (objeto.CompareTag("FondoSarten") && gameObject.CompareTag("Ingrediente"))
+            {
+                if (SistemaDeCorteYCoccion.Instancia.ingredienteACocinarSarten == null)
+                {
+                    gameObject.GetComponent<SpriteRenderer>().enabled = false;
+                    gameObject.GetComponent<BoxCollider2D>().enabled = false;
+
+                    CambiarEstadoDeBloqueo(EstadoBloqueado.Bloqueado);
+
+                    SistemaDeCorteYCoccion.Instancia.CambiarEstadoPreparacionSarten(SistemaDeCorteYCoccion.EstadoPreparacionSarten.Friendo);
+                    SistemaDeCorteYCoccion.Instancia.ingredienteACocinarSarten = gameObject;
+
+                    return;
+                }
+
+                else
+                {
+                    Debug.Log("El sarten esta lleno");
+                }
+
+            }
+
+            else if (objeto.CompareTag("FondoPlato") && gameObject.CompareTag("Entrada"))
             {
                 // Solo permitimos poner la entrada si ya hay un plato principal esperando
                 if (GestorDePlatillos.Instancia.platilloEnEmplatado != null)
@@ -112,8 +137,7 @@ public class ArrastrarYSoltar : MonoBehaviour,
 
             else if (objeto.CompareTag("ZonaDeTickect"))
             {
-                GestorDePlatillos.Instancia.AprobarEmplatado();
-                GestorInventarios.Instancia.EliminarTickectActivo(GetComponent<Tickect>());
+                GestorDePlatillos.Instancia.AprobarEmplatado(GetComponent<Tickect>());
             }
         }
 

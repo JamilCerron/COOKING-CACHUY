@@ -12,6 +12,8 @@ TagManager:
   - Ingrediente
   - FondoPlato
   - ZonaDeTickect
+  - Tickect
+  - Entrada
   layers:
   - Default
   - TransparentFX

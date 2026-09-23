@@ -84,6 +84,8 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
         {
             GestorInventarios.Instancia.AñadirIngredienteARejilla(ingredienteACortar);
             Debug.Log($"Ingrediente {ingredienteACortar.name} movido a la rejilla");
+
+            ingredienteACortar = null;
         }
     }
 

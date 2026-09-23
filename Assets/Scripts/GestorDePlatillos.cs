@@ -77,22 +77,30 @@ public class GestorDePlatillos : MonoBehaviour
         }
     }
 
-    public void AprobarEmplatado()
+    public void AprobarEmplatado(Tickect tickect)
     {
-        //Debug.Log("Intentando aprobar el plato en emplatado...");
-
-        if (platilloEnEmplatado != null)
+        if (platilloEnEmplatado)
         {
-            platilloEnMano = platilloEnEmplatado;
-
-            platilloEnEmplatado = null;
-
-            if (platoFisicoEnEmplatado != null)
+            if (platilloEnEmplatado.idPlatillo == tickect.idTickect)
             {
+                GestorInventarios.Instancia.EliminarTickectActivo(tickect);
+                platilloEnMano = platilloEnEmplatado;
+
+                platilloEnEmplatado = null;
+
                 Destroy(platoFisicoEnEmplatado);
+
             }
 
-            Debug.Log($"¡Aprobaste el plato! Tienes {platilloEnMano.nombre} en la mano.");
+            else
+            {
+                Debug.Log("El tickect no corresponde al platillo emplatado");
+            }
+        }
+
+        else
+        {
+            Debug.Log("No hay ningun platillo emplatado");
         }
     }
     public Platillos IntentarPrepararPlatillo()
