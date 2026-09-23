@@ -432,7 +432,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 578b07e2fd0d5f348a6a6250026c3fcb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  tiempoRestante: 5
+  tiempoRestante: 225
   ActivarTemporizador: 0
 --- !u!4 &36714516
 Transform:
@@ -5673,7 +5673,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   estadoJuegoActual: 1
   menuPrincipalUI: {fileID: 0}
-  temporizadorNivel: 225
+  temporizadorNivel: 1
   clienteActual: []
 --- !u!4 &1376528443
 Transform:
