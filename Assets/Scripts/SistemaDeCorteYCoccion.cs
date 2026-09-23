@@ -226,13 +226,12 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
 
         yield return new WaitForSeconds(tiempoCoccion);
 
-        // CORRECCIÓN: Usar las variables 'estadoPreparacionOllaActual' y 'estadoPreparacionSartenActual'
-        if (estadoPreparacionOllaActual == EstadoPreparacionOlla.Cociendo && ingrediente.GetComponent<Ingrediente>().estadoCoccionActual == Ingrediente.EstadoCoccion.Crudo)
+        if (ingrediente == ingredienteACocinarOlla && estadoPreparacionOllaActual == EstadoPreparacionOlla.Cociendo && ingrediente.GetComponent<Ingrediente>().estadoCoccionActual == Ingrediente.EstadoCoccion.Crudo)
         {
             ingrediente.GetComponent<Ingrediente>().estadoCoccionActual = Ingrediente.EstadoCoccion.Cocido;
             SistemaTaparYDestapar.Instancia.CambiarColor("tapaOlla");
         }
-        else if (estadoPreparacionSartenActual == EstadoPreparacionSarten.Friendo && ingrediente.GetComponent<Ingrediente>().estadoCoccionActual == Ingrediente.EstadoCoccion.Crudo)
+        else if (ingrediente == ingredienteACocinarSarten && estadoPreparacionSartenActual == EstadoPreparacionSarten.Friendo && ingrediente.GetComponent<Ingrediente>().estadoCoccionActual == Ingrediente.EstadoCoccion.Crudo)
         {
             ingrediente.GetComponent<Ingrediente>().estadoCoccionActual = Ingrediente.EstadoCoccion.Frito;
             SistemaTaparYDestapar.Instancia.CambiarColor("tapaSarten");
