@@ -16,7 +16,7 @@ public class DetectorClickSistemaCorteCoccion : MonoBehaviour, IPointerClickHand
     }
 
     public ClicDetectorEn clicDetectorEnActual = ClicDetectorEn.NingunElemento;
-    
+
 
     public Action seHaPresionadoBandeja;
     public Action seHaPresionadoOlla;

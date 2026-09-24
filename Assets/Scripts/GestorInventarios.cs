@@ -22,8 +22,7 @@ public class GestorInventarios : MonoBehaviour
     public List<Transform> posicionesInventarioRejilla = new List<Transform>();
 
     public List<Transform> posicionesInventarioCorte = new List<Transform>();
-    public List<Transform> posicionesInventarioOlla = new List<Transform>();
-    public List<Transform> posicionesInventarioSarten = new List<Transform>();
+    public List<Transform> posicionesInventarioOlla_Sarten = new List<Transform>();
     public List<Transform> posicionesInventarioEnsamblado = new List<Transform>();
 
     public List<Tickect> listaDeTickectsTotales = new List<Tickect>();
@@ -101,6 +100,32 @@ public class GestorInventarios : MonoBehaviour
         {
             listaDeTickectsActivos.Remove(ticketAEliminar);
             Destroy(ticketAEliminar.gameObject);
+        }
+    }
+
+    public void ReponerIngredienteInfinito(GameObject ingredienteUsado, Transform padreOriginal)
+    {
+        if (padreOriginal == null) return;
+
+        if (posicionesInventarioCorte.Contains(padreOriginal) || posicionesInventarioOlla_Sarten.Contains(padreOriginal))
+        {
+            GameObject copia = Instantiate(ingredienteUsado, padreOriginal);
+            copia.name = ingredienteUsado.name; 
+
+            copia.transform.position = padreOriginal.position;
+
+            ArrastrarYSoltar scriptArrastre = copia.GetComponent<ArrastrarYSoltar>();
+            if (scriptArrastre != null)
+            {
+                scriptArrastre.posicionInicial = copia.transform.position;
+                scriptArrastre.CambiarEstadoDeBloqueo(ArrastrarYSoltar.EstadoBloqueado.SinBloqueo);
+            }
+
+            if (copia.GetComponent<SpriteRenderer>() != null)
+                copia.GetComponent<SpriteRenderer>().enabled = true;
+
+            if (copia.GetComponent<BoxCollider2D>() != null)
+                copia.GetComponent<BoxCollider2D>().enabled = true;
         }
     }
 

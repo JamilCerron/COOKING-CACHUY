@@ -57,37 +57,45 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
 
     private void OnEnable()
     {
-        detectorClickBandeja.seHaPresionadoBandeja += CortarIngrediente_MoverARejilla;
+        detectorClickBandeja.seHaPresionadoBandeja += MoverARejilla;
         detectorClickOlla.seHaPresionadoOlla += CocinarEnOlla_MoverAMezclador;
         detectorClickSarten.seHaPresionadoSarten += CocinarEnSarten_MoverMezclador;
     }
 
     private void OnDisable()
     {
-        detectorClickBandeja.seHaPresionadoBandeja -= CortarIngrediente_MoverARejilla;
+        detectorClickBandeja.seHaPresionadoBandeja -= MoverARejilla;
         detectorClickOlla.seHaPresionadoOlla -= CocinarEnOlla_MoverAMezclador;
         detectorClickSarten.seHaPresionadoSarten -= CocinarEnSarten_MoverMezclador;
     }
 
-    public void CortarIngrediente_MoverARejilla()
+    public void CortarIngrediente()
     {
-        if(estadoPreparacionBandejaActual==EstadoPreparacionBandeja.Cortando)
+        if (estadoPreparacionBandejaActual == EstadoPreparacionBandeja.Cortando)
         {
-            estadoPreparacionBandejaActual = EstadoPreparacionBandeja.SinPreparar;    
+            estadoPreparacionBandejaActual = EstadoPreparacionBandeja.SinPreparar;
             ingredienteACortar.GetComponent<Ingrediente>().CambiarEstadoCorte(Ingrediente.EstadoCorte.Cortado);
             ingredienteACortar.GetComponent<ArrastrarYSoltar>().CambiarEstadoDeBloqueo(ArrastrarYSoltar.EstadoBloqueado.SinBloqueo);
             Debug.Log($"Ingrediente {ingredienteACortar.name} cortado");
         }
-
-        //CONDICIÓN PARA TRASLADAR EL INGREDIENTE CORTADO A LA REJILLA
-        else if (ingredienteACortar.GetComponent<Ingrediente>().estadoCorteActual == Ingrediente.EstadoCorte.Cortado)
-        {
-            GestorInventarios.Instancia.AñadirIngredienteARejilla(ingredienteACortar);
-            Debug.Log($"Ingrediente {ingredienteACortar.name} movido a la rejilla");
-
-            ingredienteACortar = null;
-        }
     }
+
+    public void MoverARejilla()
+    {
+        // CONDICIÓN PARA TRASLADAR EL INGREDIENTE CORTADO A LA REJILLA
+
+        if (ingredienteACortar != null)
+        {
+            if (ingredienteACortar.GetComponent<Ingrediente>().estadoCorteActual == Ingrediente.EstadoCorte.Cortado)
+            {
+                GestorInventarios.Instancia.AñadirIngredienteARejilla(ingredienteACortar);
+                Debug.Log($"Ingrediente {ingredienteACortar.name} movido a la rejilla");
+
+                ingredienteACortar = null;
+            }
+        }     
+    }
+
 
     public void CocinarEnOlla_MoverAMezclador()
     {

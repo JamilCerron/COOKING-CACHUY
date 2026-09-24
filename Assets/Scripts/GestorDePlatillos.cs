@@ -110,36 +110,25 @@ public class GestorDePlatillos : MonoBehaviour
 
         foreach (Platillos ticketActivo in pedidosActivos)
         {
-            if (ticketActivo == null || ticketActivo.listaIngredientesNecesarios == null)
-            {
-                Debug.LogWarning("Hay un ticket nulo o un platillo sin ingredientes en el Inspector.");
-                continue; 
-            }
+            if (ticketActivo == null || ticketActivo.listaIngredientesNecesarios == null) continue;
 
-            if (listaIngredientesEnMezclador.Count != ticketActivo.listaIngredientesNecesarios.Count)
-            {
-                continue;
-            }
+            if (listaIngredientesEnMezclador.Count != ticketActivo.listaIngredientesNecesarios.Count) continue;
 
             List<RequisitoIngrediente> recetaTemp = new List<RequisitoIngrediente>(ticketActivo.listaIngredientesNecesarios);
+
+            List<Ingrediente> ingredientesEnMesaTemp = new List<Ingrediente>(listaIngredientesEnMezclador);
+
             bool recetaCorrecta = true;
 
-            foreach (Ingrediente ingredienteEntregado in listaIngredientesEnMezclador)
+            foreach (Ingrediente ingredienteMesa in listaIngredientesEnMezclador)
             {
-                if (ingredienteEntregado == null)
-                {
-                    Debug.LogWarning("Un ingrediente en el mezclador es nulo (¿se destruyó en la escena?).");
-                    recetaCorrecta = false;
-                    break;
-                }
-
                 RequisitoIngrediente coincidencia = null;
 
                 foreach (RequisitoIngrediente requisito in recetaTemp)
                 {
-                    if (requisito.tipoIngredienteRequerido == ingredienteEntregado.tipoIngrediente &&
-                        requisito.estadoCorteRequerido == ingredienteEntregado.estadoCorteActual &&
-                        requisito.estadoCoccionRequerido == ingredienteEntregado.estadoCoccionActual)
+                    if (requisito.tipoIngredienteRequerido == ingredienteMesa.tipoIngrediente &&
+                        requisito.estadoCorteRequerido == ingredienteMesa.estadoCorteActual &&
+                        requisito.estadoCoccionRequerido == ingredienteMesa.estadoCoccionActual)
                     {
                         coincidencia = requisito;
                         break;
@@ -149,6 +138,7 @@ public class GestorDePlatillos : MonoBehaviour
                 if (coincidencia != null)
                 {
                     recetaTemp.Remove(coincidencia);
+                    ingredientesEnMesaTemp.Remove(ingredienteMesa);
                 }
                 else
                 {
@@ -157,12 +147,11 @@ public class GestorDePlatillos : MonoBehaviour
                 }
             }
 
-            if (recetaCorrecta && recetaTemp.Count == 0)
+            if (recetaCorrecta && recetaTemp.Count == 0 && ingredientesEnMesaTemp.Count == 0)
             {
-                return ticketActivo;
+                return ticketActivo; // ¡Receta encontrada!
             }
         }
-
         return null;
     }
 }

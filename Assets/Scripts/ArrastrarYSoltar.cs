@@ -16,7 +16,9 @@ public class ArrastrarYSoltar : MonoBehaviour,
     [SerializeField] public EstadoBloqueado estadoBloqueoActual = EstadoBloqueado.SinBloqueo;
 
     public Vector3 posicionInicial;
+    Transform padreInicial;
     Ingrediente ingrediente;
+    public Action seHaSoltadoElCuchilloEnBandeja;
 
     public void CambiarEstadoDeBloqueo(EstadoBloqueado nuevoEstado)
     {
@@ -31,6 +33,7 @@ public class ArrastrarYSoltar : MonoBehaviour,
     {
         if (estadoBloqueoActual == EstadoBloqueado.Bloqueado) return;
         posicionInicial = transform.position;
+        padreInicial = transform.parent; 
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -53,6 +56,7 @@ public class ArrastrarYSoltar : MonoBehaviour,
             {
                 if (SistemaDeCorteYCoccion.Instancia.ingredienteACortar == null)
                 {
+                    GestorInventarios.Instancia.ReponerIngredienteInfinito(gameObject, padreInicial);
                     SistemaColocarIngredientes.Instancia.ColocarIngredienteEnBandeja(transform);
                     CambiarEstadoDeBloqueo(EstadoBloqueado.Bloqueado);
                     SistemaDeCorteYCoccion.Instancia.ingredienteACortar = gameObject;
@@ -68,11 +72,17 @@ public class ArrastrarYSoltar : MonoBehaviour,
                 
             }
 
+            else if(objeto.CompareTag("BandejaDeCortar") && gameObject.CompareTag("Cuchillo") && SistemaDeCorteYCoccion.Instancia.ingredienteACortar!=null && SistemaDeCorteYCoccion.Instancia.ingredienteACortar.GetComponent<Ingrediente>().estadoCorteActual!=Ingrediente.EstadoCorte.Cortado)
+            {
+                SistemaDeCorteYCoccion.Instancia.CortarIngrediente();
+            }
+
             else if (objeto.CompareTag("AguaOlla") && gameObject.CompareTag("Ingrediente"))
             {
 
                 if (SistemaDeCorteYCoccion.Instancia.ingredienteACocinarOlla == null)
                 {
+                    GestorInventarios.Instancia.ReponerIngredienteInfinito(gameObject, padreInicial);
                     gameObject.GetComponent<SpriteRenderer>().enabled = false;
                     gameObject.GetComponent<BoxCollider2D>().enabled = false;
 
@@ -97,6 +107,7 @@ public class ArrastrarYSoltar : MonoBehaviour,
             {
                 if (SistemaDeCorteYCoccion.Instancia.ingredienteACocinarSarten == null)
                 {
+                    GestorInventarios.Instancia.ReponerIngredienteInfinito(gameObject, padreInicial);
                     gameObject.GetComponent<SpriteRenderer>().enabled = false;
                     gameObject.GetComponent<BoxCollider2D>().enabled = false;
 
