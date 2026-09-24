@@ -76,6 +76,7 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
             estadoPreparacionBandejaActual = EstadoPreparacionBandeja.SinPreparar;
             ingredienteACortar.GetComponent<Ingrediente>().CambiarEstadoCorte(Ingrediente.EstadoCorte.Cortado);
             ingredienteACortar.GetComponent<ArrastrarYSoltar>().CambiarEstadoDeBloqueo(ArrastrarYSoltar.EstadoBloqueado.SinBloqueo);
+            ingredienteACortar.GetComponent<BoxCollider2D>().enabled = false;
             Debug.Log($"Ingrediente {ingredienteACortar.name} cortado");
         }
     }
@@ -88,6 +89,7 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
         {
             if (ingredienteACortar.GetComponent<Ingrediente>().estadoCorteActual == Ingrediente.EstadoCorte.Cortado)
             {
+                ingredienteACortar.GetComponent<BoxCollider2D>().enabled = true;
                 GestorInventarios.Instancia.AñadirIngredienteARejilla(ingredienteACortar);
                 Debug.Log($"Ingrediente {ingredienteACortar.name} movido a la rejilla");
 

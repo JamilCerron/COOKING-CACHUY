@@ -51,7 +51,7 @@ public class GestorInventarios : MonoBehaviour
     }
     public void MoverInventarioRejillaACoccion()
     {
-        inventarioRejilla.position= posicionesInventarioTotalRejilla[1].position;   
+        inventarioRejilla.position= posicionesInventarioTotalRejilla[1].position;
     }
 
     public void AñadirIngredienteARejilla(GameObject nuevoIngrediente)
