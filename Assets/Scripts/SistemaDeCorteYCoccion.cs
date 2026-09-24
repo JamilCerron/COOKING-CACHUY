@@ -160,6 +160,7 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
 
             FinalizarCoccionSarten();
 
+            SistemaTaparYDestapar.Instancia.CambiarColorOriginal("Sarten");
             ingrediente.GetComponent<SpriteRenderer>().enabled = true;
             ingrediente.GetComponent<BoxCollider2D>().enabled = false;
             SistemaColocarIngredientes.Instancia.ColocarIngredienteEnBasura(ingrediente.transform);

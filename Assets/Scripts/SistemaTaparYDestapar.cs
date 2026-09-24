@@ -16,7 +16,8 @@ public class SistemaTaparYDestapar : MonoBehaviour
     }
     [SerializeField] private GameObject OllaTapada;
     [SerializeField] private GameObject OllaSinTapar;
-    [SerializeField] private GameObject Sarten;
+    [SerializeField] private GameObject SartenTapada;
+    [SerializeField] private GameObject SartenSinTapar;
         
     public void IndicadorComidaCocidaFrita(string lugarDeCoccion)
     {
@@ -28,7 +29,7 @@ public class SistemaTaparYDestapar : MonoBehaviour
         }
         else if (lugarDeCoccion == "Sarten")
         {
-            tapa = Sarten;
+            tapa = SartenTapada;
         }
 
         if (tapa != null)
@@ -52,7 +53,7 @@ public class SistemaTaparYDestapar : MonoBehaviour
         }
         else if (lugarDeCoccion == "Sarten")
         {
-            tapa = Sarten;
+            tapa = SartenTapada;
         }
 
         if (tapa != null)
@@ -68,6 +69,7 @@ public class SistemaTaparYDestapar : MonoBehaviour
     public void CambiarColorOriginal(string nombreTapa)
     {
         GameObject tapa = null;
+        
         if (nombreTapa == "Olla")
         {
             tapa = OllaTapada;
@@ -76,43 +78,33 @@ public class SistemaTaparYDestapar : MonoBehaviour
         }
         else if (nombreTapa == "Sarten")
         {
-            tapa = Sarten;
+            tapa = SartenTapada;
             SpriteRenderer spriteRenderer = tapa.GetComponent<SpriteRenderer>();
-            spriteRenderer.color = Color.red;
+            spriteRenderer.color = Color.white;
         }
 
     }
     public void TaparOlla()
     {
-        if (OllaTapada != null)
-        {
-            OllaTapada.SetActive(true);
-            OllaSinTapar.SetActive(false);
-        }
+         OllaTapada.SetActive(true);
+         OllaSinTapar.SetActive(false);
     }
 
     public void DestaparOlla()
     {
-        if (OllaTapada != null)
-        {
-            OllaTapada.SetActive(false);
-            OllaSinTapar.SetActive(true);
-        }
+         OllaTapada.SetActive(false);
+         OllaSinTapar.SetActive(true);
     }
 
     public void TaparSarten()
     {
-        if (Sarten != null)
-        {
-            Sarten.SetActive(true);
-        }
+         SartenTapada.SetActive(true);
+         SartenSinTapar.SetActive(false);
     }
 
     public void DestaparSarten()
     {
-        if (Sarten != null)
-        {
-            Sarten.SetActive(false);
-        }
+         SartenSinTapar.SetActive(true);
+         SartenTapada.SetActive(false);
     }
 }
