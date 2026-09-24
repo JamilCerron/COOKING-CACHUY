@@ -17,7 +17,7 @@ public class SistemaRecaudacion : MonoBehaviour
     }
 
     int dineroAcumulado = 0;
-    int cuotaDiaria = 100; // Cuota diaria de recaudación
+    int cuotaDiaria = 50; 
 
     void ReiniciarDineroAcumulado()
     {

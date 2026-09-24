@@ -275,8 +275,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -489,6 +489,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 53280502}
     m_Modifications:
+    - target: {fileID: 3653466017973839603, guid: e4089e50538ed044e840abb4136b67f5, type: 3}
+      propertyPath: m_Color.b
+      value: 0.8477471
+      objectReference: {fileID: 0}
+    - target: {fileID: 3653466017973839603, guid: e4089e50538ed044e840abb4136b67f5, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3653466017973839603, guid: e4089e50538ed044e840abb4136b67f5, type: 3}
+      propertyPath: m_Color.r
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5174015200475076471, guid: e4089e50538ed044e840abb4136b67f5, type: 3}
       propertyPath: tipoIngrediente
       value: 11
@@ -532,6 +544,10 @@ PrefabInstance:
     - target: {fileID: 7191781548946439009, guid: e4089e50538ed044e840abb4136b67f5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7566197855383511768, guid: e4089e50538ed044e840abb4136b67f5, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 8075624019831133738, guid: e4089e50538ed044e840abb4136b67f5, type: 3}
       propertyPath: m_Name
@@ -2176,7 +2192,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &439818529
 Transform:
   m_ObjectHideFlags: 0
@@ -2187,7 +2203,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 17.78, y: 10, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 182092841}
@@ -2236,7 +2252,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: -5
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7708ba6415d81de499abdcb890a91980, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.57254905}
   m_FlipX: 0
   m_FlipY: 0
@@ -3792,6 +3808,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1205590052}
     m_Modifications:
+    - target: {fileID: 3653466017973839603, guid: f48b43750dd7e2a4dbe0271d34455efb, type: 3}
+      propertyPath: m_Color.b
+      value: 0.8477471
+      objectReference: {fileID: 0}
+    - target: {fileID: 3653466017973839603, guid: f48b43750dd7e2a4dbe0271d34455efb, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3653466017973839603, guid: f48b43750dd7e2a4dbe0271d34455efb, type: 3}
+      propertyPath: m_Color.r
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5174015200475076471, guid: f48b43750dd7e2a4dbe0271d34455efb, type: 3}
       propertyPath: tipoIngrediente
       value: 9
@@ -4585,8 +4613,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5586,6 +5614,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1137136909}
     m_Modifications:
+    - target: {fileID: 3653466017973839603, guid: f2c345dd5f19ce14cb8536f9a8195bb8, type: 3}
+      propertyPath: m_Color.b
+      value: 0.8477471
+      objectReference: {fileID: 0}
+    - target: {fileID: 3653466017973839603, guid: f2c345dd5f19ce14cb8536f9a8195bb8, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3653466017973839603, guid: f2c345dd5f19ce14cb8536f9a8195bb8, type: 3}
+      propertyPath: m_Color.r
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5174015200475076471, guid: f2c345dd5f19ce14cb8536f9a8195bb8, type: 3}
       propertyPath: tipoIngrediente
       value: 12
@@ -5660,7 +5700,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &1236933005
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -5705,11 +5745,11 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: -5
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.57254905}
+  m_Sprite: {fileID: 21300000, guid: 7708ba6415d81de499abdcb890a91980, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
-  m_DrawMode: 0
+  m_DrawMode: 1
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
@@ -5726,7 +5766,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 17.78, y: 10, z: 1}
+  m_LocalScale: {x: 19.2, y: 10.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 921228990}
@@ -5837,8 +5877,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5999,9 +6039,9 @@ RectTransform:
   - {fileID: 325233171}
   - {fileID: 1255258886}
   - {fileID: 1915295056}
+  - {fileID: 921854017}
   - {fileID: 826319086}
   - {fileID: 79402569}
-  - {fileID: 921854017}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -6570,7 +6610,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1414726465
 Transform:
   m_ObjectHideFlags: 0
@@ -6581,7 +6621,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 17.779999, y: 10, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1570243294}
@@ -6630,7 +6670,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: -10
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7708ba6415d81de499abdcb890a91980, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.57254905}
   m_FlipX: 0
   m_FlipY: 0
@@ -7292,8 +7332,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -7704,6 +7744,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1704860970}
     m_Modifications:
+    - target: {fileID: 3653466017973839603, guid: 198cc06787d297b41824c00cb87517be, type: 3}
+      propertyPath: m_Color.b
+      value: 0.8477471
+      objectReference: {fileID: 0}
+    - target: {fileID: 3653466017973839603, guid: 198cc06787d297b41824c00cb87517be, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3653466017973839603, guid: 198cc06787d297b41824c00cb87517be, type: 3}
+      propertyPath: m_Color.r
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5174015200475076471, guid: 198cc06787d297b41824c00cb87517be, type: 3}
       propertyPath: tipoIngrediente
       value: 10
@@ -8185,7 +8237,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 17.779999, y: 10, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 250400620}
@@ -8234,12 +8286,12 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: -5
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.57254905}
+  m_Sprite: {fileID: 21300000, guid: 7708ba6415d81de499abdcb890a91980, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_DrawMode: 2
+  m_Size: {x: 50, y: 100}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -8991,8 +9043,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:

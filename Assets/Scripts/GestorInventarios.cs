@@ -54,21 +54,21 @@ public class GestorInventarios : MonoBehaviour
         inventarioRejilla.position= posicionesInventarioTotalRejilla[1].position;
     }
 
-    public void AñadirIngredienteARejilla(GameObject nuevoIngrediente)
+    public bool AñadirIngredienteARejilla(GameObject nuevoIngrediente)
     {
         foreach (Transform posicion in posicionesInventarioRejilla)
         {
             if (posicion.childCount == 0)
             {
                 nuevoIngrediente.transform.SetParent(posicion);
-
                 nuevoIngrediente.transform.localPosition = Vector3.zero;
-
                 nuevoIngrediente.GetComponent<ArrastrarYSoltar>().posicionInicial = nuevoIngrediente.transform.position;
 
-                return;
+                return true; 
             }
         }
+
+        return false; 
     }
 
     public void AñadirTickectActivo(int idPlatillo)

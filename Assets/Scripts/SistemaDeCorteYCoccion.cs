@@ -83,19 +83,25 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
 
     public void MoverARejilla()
     {
-        // CONDICIÓN PARA TRASLADAR EL INGREDIENTE CORTADO A LA REJILLA
-
         if (ingredienteACortar != null)
         {
             if (ingredienteACortar.GetComponent<Ingrediente>().estadoCorteActual == Ingrediente.EstadoCorte.Cortado)
             {
-                ingredienteACortar.GetComponent<BoxCollider2D>().enabled = true;
-                GestorInventarios.Instancia.AñadirIngredienteARejilla(ingredienteACortar);
-                Debug.Log($"Ingrediente {ingredienteACortar.name} movido a la rejilla");
+                bool sePudoMover = GestorInventarios.Instancia.AñadirIngredienteARejilla(ingredienteACortar);
 
-                ingredienteACortar = null;
+                if (sePudoMover)
+                {
+                    ingredienteACortar.GetComponent<BoxCollider2D>().enabled = true;
+                    Debug.Log($"Ingrediente {ingredienteACortar.name} movido a la rejilla");
+
+                    ingredienteACortar = null;
+                }
+                else
+                {
+                    Debug.LogWarning("La rejilla está llena. El ingrediente se queda en la bandeja.");
+                }
             }
-        }     
+        }
     }
 
 
