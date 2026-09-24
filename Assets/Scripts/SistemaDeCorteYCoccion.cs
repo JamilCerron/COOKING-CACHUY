@@ -106,8 +106,7 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
             FinalizarCoccionOlla();
 
             ingrediente.GetComponent<SpriteRenderer>().enabled = true;
-            ingrediente.GetComponent<BoxCollider2D>().enabled = true;
-            SistemaTaparYDestapar.Instancia.CambiarColorOriginal("tapaOlla");
+            SistemaTaparYDestapar.Instancia.CambiarColorOriginal("Olla");
             SistemaColocarIngredientes.Instancia.ColocarIngredienteEnMezclador(ingrediente.transform);
 
             // SE AGREGA EL INGREDIENTE SCRIPT AL MEZCLADOR
@@ -122,6 +121,7 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
 
             FinalizarCoccionOlla();
 
+            SistemaTaparYDestapar.Instancia.CambiarColorOriginal("Olla");
             ingrediente.GetComponent<SpriteRenderer>().enabled = true;
             SistemaColocarIngredientes.Instancia.ColocarIngredienteEnBasura(ingrediente.transform);
 
@@ -143,9 +143,8 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
             GameObject ingrediente = ingredienteACocinarSarten;
             FinalizarCoccionSarten();
 
-            ingrediente.GetComponent<BoxCollider2D>().enabled = true;
             ingrediente.GetComponent<SpriteRenderer>().enabled = true;
-            SistemaTaparYDestapar.Instancia.CambiarColorOriginal("tapaSarten");
+            SistemaTaparYDestapar.Instancia.CambiarColorOriginal("Sarten");
             SistemaColocarIngredientes.Instancia.ColocarIngredienteEnMezclador(ingrediente.transform);
 
             GestorDePlatillos.Instancia.listaIngredientesEnMezclador.Add(ingrediente.GetComponent<Ingrediente>());
@@ -160,6 +159,7 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
             FinalizarCoccionSarten();
 
             ingrediente.GetComponent<SpriteRenderer>().enabled = true;
+            ingrediente.GetComponent<BoxCollider2D>().enabled = false;
             SistemaColocarIngredientes.Instancia.ColocarIngredienteEnBasura(ingrediente.transform);
 
             Debug.Log($"Ingrediente {ingrediente.name} movido a la basura");
@@ -237,12 +237,12 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
         if (ingrediente == ingredienteACocinarOlla && estadoPreparacionOllaActual == EstadoPreparacionOlla.Cociendo && ingrediente.GetComponent<Ingrediente>().estadoCoccionActual == Ingrediente.EstadoCoccion.Crudo)
         {
             ingrediente.GetComponent<Ingrediente>().estadoCoccionActual = Ingrediente.EstadoCoccion.Cocido;
-            SistemaTaparYDestapar.Instancia.CambiarColor("tapaOlla");
+            SistemaTaparYDestapar.Instancia.IndicadorComidaCocidaFrita("Olla");
         }
         else if (ingrediente == ingredienteACocinarSarten && estadoPreparacionSartenActual == EstadoPreparacionSarten.Friendo && ingrediente.GetComponent<Ingrediente>().estadoCoccionActual == Ingrediente.EstadoCoccion.Crudo)
         {
             ingrediente.GetComponent<Ingrediente>().estadoCoccionActual = Ingrediente.EstadoCoccion.Frito;
-            SistemaTaparYDestapar.Instancia.CambiarColor("tapaSarten");
+            SistemaTaparYDestapar.Instancia.IndicadorComidaCocidaFrita("Sarten");
         }
 
         ingrediente.GetComponent<ArrastrarYSoltar>().CambiarEstadoDeBloqueo(ArrastrarYSoltar.EstadoBloqueado.SinBloqueo);
@@ -255,10 +255,12 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
 
         if (ingrediente == ingredienteACocinarOlla)
         {
+            SistemaTaparYDestapar.Instancia.IndicadorComidaQuemada("Olla");
             temporizadorOlla = null;
         }
         else if (ingrediente == ingredienteACocinarSarten)
         {
+            SistemaTaparYDestapar.Instancia.IndicadorComidaQuemada("Sarten");
             temporizadorSarten = null;
         }
     }

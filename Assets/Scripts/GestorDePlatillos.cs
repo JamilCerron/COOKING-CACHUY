@@ -72,8 +72,17 @@ public class GestorDePlatillos : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning($"La mezcla falló. Tenías {listaIngredientesEnMezclador.Count} ingredientes atorados. Vaciando licuadora...");
-            listaIngredientesEnMezclador.Clear(); 
+            Debug.LogWarning($"La mezcla falló. Mandando {listaIngredientesEnMezclador.Count} ingredientes a la basura...");
+
+            foreach (Ingrediente ingrediente in listaIngredientesEnMezclador)
+            {
+                if (ingrediente != null)
+                {
+                    SistemaColocarIngredientes.Instancia.ColocarIngredienteEnBasura(ingrediente.transform);
+                }
+            }
+
+            listaIngredientesEnMezclador.Clear();
         }
     }
 

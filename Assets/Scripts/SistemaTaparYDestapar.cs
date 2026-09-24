@@ -14,24 +14,27 @@ public class SistemaTaparYDestapar : MonoBehaviour
             Destroy(gameObject);
         }
     }
-    [SerializeField] private GameObject tapaOlla;
-    [SerializeField] private GameObject tapaSarten;
+    [SerializeField] private GameObject OllaTapada;
+    [SerializeField] private GameObject OllaSinTapar;
+    [SerializeField] private GameObject Sarten;
         
-    public void CambiarColor(string nombreTapa)
+    public void IndicadorComidaCocidaFrita(string lugarDeCoccion)
     {
         GameObject tapa = null;
-        if (nombreTapa == "tapaOlla")
+        
+        if (lugarDeCoccion == "Olla")
         {
-            tapa = tapaOlla;
+            tapa = OllaTapada;
         }
-        else if (nombreTapa == "tapaSarten")
+        else if (lugarDeCoccion == "Sarten")
         {
-            tapa = tapaSarten;
+            tapa = Sarten;
         }
 
         if (tapa != null)
         {
             SpriteRenderer spriteRenderer = tapa.GetComponent<SpriteRenderer>();
+
             if (spriteRenderer != null)
             {
                 spriteRenderer.color = Color.green; 
@@ -39,16 +42,17 @@ public class SistemaTaparYDestapar : MonoBehaviour
         }
     }
 
-    public void CambiarColorOriginal(string nombreTapa)
+    public void IndicadorComidaQuemada(string lugarDeCoccion)
     {
         GameObject tapa = null;
-        if (nombreTapa == "tapaOlla")
+
+        if (lugarDeCoccion == "Olla")
         {
-            tapa = tapaOlla;
+            tapa = OllaTapada;
         }
-        else if (nombreTapa == "tapaSarten")
+        else if (lugarDeCoccion == "Sarten")
         {
-            tapa = tapaSarten;
+            tapa = Sarten;
         }
 
         if (tapa != null)
@@ -56,39 +60,59 @@ public class SistemaTaparYDestapar : MonoBehaviour
             SpriteRenderer spriteRenderer = tapa.GetComponent<SpriteRenderer>();
             if (spriteRenderer != null)
             {
-                spriteRenderer.color = Color.red; 
+                spriteRenderer.color = new Color(0.2f, 0.2f, 0.2f, 1f);
             }
         }
     }
+
+    public void CambiarColorOriginal(string nombreTapa)
+    {
+        GameObject tapa = null;
+        if (nombreTapa == "Olla")
+        {
+            tapa = OllaTapada;
+            SpriteRenderer spriteRenderer = tapa.GetComponent<SpriteRenderer>();
+            spriteRenderer.color = Color.white;
+        }
+        else if (nombreTapa == "Sarten")
+        {
+            tapa = Sarten;
+            SpriteRenderer spriteRenderer = tapa.GetComponent<SpriteRenderer>();
+            spriteRenderer.color = Color.red;
+        }
+
+    }
     public void TaparOlla()
     {
-        if (tapaOlla != null)
+        if (OllaTapada != null)
         {
-            tapaOlla.SetActive(true);
+            OllaTapada.SetActive(true);
+            OllaSinTapar.SetActive(false);
         }
     }
 
     public void DestaparOlla()
     {
-        if (tapaOlla != null)
+        if (OllaTapada != null)
         {
-            tapaOlla.SetActive(false);
+            OllaTapada.SetActive(false);
+            OllaSinTapar.SetActive(true);
         }
     }
 
     public void TaparSarten()
     {
-        if (tapaSarten != null)
+        if (Sarten != null)
         {
-            tapaSarten.SetActive(true);
+            Sarten.SetActive(true);
         }
     }
 
     public void DestaparSarten()
     {
-        if (tapaSarten != null)
+        if (Sarten != null)
         {
-            tapaSarten.SetActive(false);
+            Sarten.SetActive(false);
         }
     }
 }

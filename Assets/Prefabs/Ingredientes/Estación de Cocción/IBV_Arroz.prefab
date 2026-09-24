@@ -12,9 +12,25 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1794492126753939637, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
+      propertyPath: m_SpriteTilingProperty.pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1794492126753939637, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 3.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 1794492126753939637, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 2.76
+      objectReference: {fileID: 0}
+    - target: {fileID: 4458425808862983809, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -6279995869883305558, guid: c1cd56a531fd5e3488353abcc9cf9322, type: 3}
     - target: {fileID: 5233743737719703301, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
       propertyPath: tipoIngrediente
-      value: 9
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7827927323785931539, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
       propertyPath: m_LocalPosition.x
