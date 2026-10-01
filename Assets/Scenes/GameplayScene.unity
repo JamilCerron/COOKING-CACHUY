@@ -375,12 +375,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   listaUIDialogoClientes:
-  - {fileID: 806403633}
-  - {fileID: 1353753383}
-  - {fileID: 330716397}
-  - {fileID: 2134769869}
-  - {fileID: 645251766}
-  - {fileID: 203774811}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   recaudacionAcumuladaTMP: {fileID: 1255258888}
   recaudacionDiariaTMP: {fileID: 1915295054}
   listaPanelesVD:
@@ -432,7 +432,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 578b07e2fd0d5f348a6a6250026c3fcb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  tiempoRestante: 300
+  temporiadorALeer: 300
+  tiempoRestante: 5
   ActivarTemporizador: 0
 --- !u!4 &36714516
 Transform:
@@ -926,17 +927,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &203774811 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4649779854257562604, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
-  m_PrefabInstance: {fileID: 219998413}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &219998413
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1007,6 +997,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8438376389627824927, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
   m_PrefabInstance: {fileID: 219998413}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &219998415 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5606876532337743593, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
+  m_PrefabInstance: {fileID: 219998413}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c258341107a6694e93b31eda75e0b99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &244036593
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1077,6 +1078,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8438376389627824927, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
   m_PrefabInstance: {fileID: 244036593}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &244036595 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5606876532337743593, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
+  m_PrefabInstance: {fileID: 244036593}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c258341107a6694e93b31eda75e0b99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &248736473 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7191781548946439009, guid: 4a5a7bd8c1a8da040a984c0db892081c, type: 3}
@@ -1526,17 +1538,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330325355}
   m_CullTransparentMesh: 1
---- !u!114 &330716397 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4649779854257562604, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
-  m_PrefabInstance: {fileID: 1610264412}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &349603302
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1607,6 +1608,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8438376389627824927, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
   m_PrefabInstance: {fileID: 349603302}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &349603304 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5606876532337743593, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
+  m_PrefabInstance: {fileID: 349603302}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c258341107a6694e93b31eda75e0b99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &359451846
 GameObject:
   m_ObjectHideFlags: 0
@@ -3118,17 +3130,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &645251766 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4649779854257562604, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
-  m_PrefabInstance: {fileID: 244036593}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &649949454
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3618,12 +3619,24 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 26115422}
         m_TargetAssemblyTypeName: UI, Assembly-CSharp
-        m_MethodName: RecargarEscena
+        m_MethodName: PasarAEnJuego
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 26115422}
+        m_TargetAssemblyTypeName: UI, Assembly-CSharp
+        m_MethodName: DesactivarPanelVD
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 1
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -3878,17 +3891,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7191781548946439009, guid: f48b43750dd7e2a4dbe0271d34455efb, type: 3}
   m_PrefabInstance: {fileID: 802235997}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &806403633 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4649779854257562604, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
-  m_PrefabInstance: {fileID: 8557779949419972164}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &815165651
 GameObject:
   m_ObjectHideFlags: 0
@@ -4477,6 +4479,10 @@ PrefabInstance:
       propertyPath: numeroDeMesa
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 6451236252845452018, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8438376389627824927, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_LocalPosition.x
       value: -6.25
@@ -4531,6 +4537,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8438376389627824927, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
   m_PrefabInstance: {fileID: 902459118}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &902459120 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5606876532337743593, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
+  m_PrefabInstance: {fileID: 902459118}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c258341107a6694e93b31eda75e0b99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &921228989
 GameObject:
   m_ObjectHideFlags: 0
@@ -6315,17 +6332,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clicDetectorEnActual: 2
---- !u!114 &1353753383 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4649779854257562604, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
-  m_PrefabInstance: {fileID: 902459118}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1376528441
 GameObject:
   m_ObjectHideFlags: 0
@@ -6356,9 +6362,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   estadoJuegoActual: 1
-  menuPrincipalUI: {fileID: 0}
-  temporizadorNivel: 1
-  clienteActual: []
+  clientesActualesEscena:
+  - {fileID: 8557779949419972166}
+  - {fileID: 902459120}
+  - {fileID: 1610264414}
+  - {fileID: 349603304}
+  - {fileID: 244036595}
+  - {fileID: 219998415}
+  clientesPorNivel:
+  - {fileID: 651616443129028343, guid: 401ddef683bf5cd4a981c8800943a65f, type: 3}
+  - {fileID: 651616443129028343, guid: e5c5a2299a1acbb49a179100d2413efc, type: 3}
+  nivelActual: 1
+  pasoNivel: 0
 --- !u!4 &1376528443
 Transform:
   m_ObjectHideFlags: 0
@@ -6546,8 +6561,20 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 26115422}
         m_TargetAssemblyTypeName: UI, Assembly-CSharp
-        m_MethodName: RecargarEscena
+        m_MethodName: PasarAEnJuego
         m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 26115422}
+        m_TargetAssemblyTypeName: UI, Assembly-CSharp
+        m_MethodName: DesactivarPanelVD
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -7323,7 +7350,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: JUEGO TERMINADO
+  m_text: NIVEL SUPERADO
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -7736,6 +7763,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8438376389627824927, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
   m_PrefabInstance: {fileID: 1610264412}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1610264414 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5606876532337743593, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
+  m_PrefabInstance: {fileID: 1610264412}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c258341107a6694e93b31eda75e0b99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1620461880
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9513,6 +9551,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9690cd7fa583bb4583d639d5ea0ee6b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cuotaDiaria: 50
 --- !u!4 &2040595771
 Transform:
   m_ObjectHideFlags: 0
@@ -9733,7 +9772,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Reintentar
+  m_text: Continuar
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -10302,17 +10341,6 @@ Transform:
   - {fileID: 126620228}
   m_Father: {fileID: 818180832}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2134769869 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4649779854257562604, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
-  m_PrefabInstance: {fileID: 349603302}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1292909048703396532
 GameObject:
   m_ObjectHideFlags: 0
@@ -10569,6 +10597,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8438376389627824927, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
   m_PrefabInstance: {fileID: 8557779949419972164}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8557779949419972166 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5606876532337743593, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
+  m_PrefabInstance: {fileID: 8557779949419972164}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c258341107a6694e93b31eda75e0b99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

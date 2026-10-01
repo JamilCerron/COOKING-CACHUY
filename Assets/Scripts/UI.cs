@@ -34,11 +34,11 @@ public class UI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI temporizadorTMP;
     [SerializeField] private SistemaTemporizadorDeJuego temporizadorLogica;
 
-    public void RecargarEscena()
+    public void PasarAEnJuego()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        GameManager.Instancia.CambiarEstadoJuego(GameManager.EstadoJuego.EnJuego);
     }
-    
+
     private void Update()
     {
         TemporizadorUI();
@@ -70,14 +70,18 @@ public class UI : MonoBehaviour
         Debug.Log("Actualizando cuota diaria en UI: " + cuotaDiaria);
         recaudacionDiariaTMP.text = $"Cuota Diaria: {cuotaDiaria}";
     }
- 
 
-
-    private void Start()
+    public void ActualizarDialogosDeClientesDelNuevoNivel(List<TextMeshProUGUI> TMPClientesEnEscena)
     {
+        listaUIDialogoClientes = TMPClientesEnEscena;
         ActualizarDisponibilidadTodos();
-         
     }
+
+    //private void Start()
+    //{
+    //    ActualizarDisponibilidadTodos();
+         
+    //}
     public void ActualizarUIPedidosClientes(Platillos nuevoPlatillo, int numeroAsiento)
     {
         listaUIDialogoClientes[numeroAsiento - 1].text = $"{nuevoPlatillo.nombre}\nS/{nuevoPlatillo.precio}";
@@ -85,7 +89,8 @@ public class UI : MonoBehaviour
 
     void ActualizarDisponibilidadTodos()
     {
-        foreach (var dialogoCliente in listaUIDialogoClientes)
+        Debug.Log("actualizando disponibilidad");
+        foreach (TextMeshProUGUI dialogoCliente in listaUIDialogoClientes)
         {
             dialogoCliente.text = $"Asiento\nDisponible";
         }

@@ -30,9 +30,14 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
 
     public Platillos platilloElegido;
 
-    void Start()
+    Color colorBase;
+    private Camera miCamara;
+
+    void Awake()
     {
+        miCamara = Camera.main;
         spriteRenderer = GetComponent<SpriteRenderer>();
+        colorBase = spriteRenderer.color;
         tiempoBusquedaAsiento = UnityEngine.Random.Range(4, 11);
     }
 
@@ -53,6 +58,22 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
         {
             Saliendo();
         }    
+    }
+
+    public void ReiniciarClientePorCambioDeNivel()
+    {
+        if (platilloElegido != null)
+        {
+            GestorDePlatillos.Instancia.pedidosActivos.Remove(platilloElegido);
+        }
+        platilloElegido = null;
+        tiempoTranscurrido = 0;
+
+        estadoEsperaActual = EstadoEspera.Feliz;
+        tiempoBusquedaAsiento = UnityEngine.Random.Range(4, 11);
+
+        spriteRenderer.color = colorBase;
+        CambiarEstado(EstadoCliente.BuscandoAsiento);
     }
     void BuscandoAsiento()
     {
@@ -133,7 +154,7 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
         }
     }
 
-    void CambiarEstado(EstadoCliente nuevoEstado)
+    public void CambiarEstado(EstadoCliente nuevoEstado)
     {
         estadoActual = nuevoEstado;
         tiempoTranscurrido = 0;
@@ -178,6 +199,13 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
         {
             Debug.Log("¡Este no es mi pedido!");
         }
+    }
+
+    public void CopiarDatosPrefab(Cliente clientePrefab_NuevoNivel)
+    {
+        this.tiempoEsperaPlatillo = clientePrefab_NuevoNivel.tiempoEsperaPlatillo;
+        this.menuDisponible = clientePrefab_NuevoNivel.menuDisponible;
+        ReiniciarClientePorCambioDeNivel();
     }
 
 

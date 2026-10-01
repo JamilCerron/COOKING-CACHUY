@@ -17,9 +17,9 @@ public class SistemaRecaudacion : MonoBehaviour
     }
 
     int dineroAcumulado = 0;
-    int cuotaDiaria = 50; 
-
-    void ReiniciarDineroAcumulado()
+    [SerializeField] int cuotaDiaria = 50;
+    public int cuotaDiariaN2 = 75;
+    public void ReiniciarDineroAcumulado()
     {
         dineroAcumulado = 0;
         UI.Instancia.ActualizarRecaudacionAcumulada(0);
@@ -32,7 +32,7 @@ public class SistemaRecaudacion : MonoBehaviour
     }
 
 
-    void ActualizarCuotaDiaria(int nuevaCuota)
+    public void ActualizarCuotaDiaria(int nuevaCuota)
     {
         cuotaDiaria = nuevaCuota;
         UI.Instancia.ActualizarCuotaDiaria(cuotaDiaria);
@@ -49,6 +49,7 @@ public class SistemaRecaudacion : MonoBehaviour
         if(dineroAcumulado >= cuotaDiaria)
         {
             GameManager.Instancia.CambiarEstadoJuego(GameManager.EstadoJuego.Victoria);
+            GameManager.Instancia.pasoNivel = true;
         }
         else
         {

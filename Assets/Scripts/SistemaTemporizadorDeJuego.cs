@@ -14,7 +14,9 @@ public class SistemaTemporizadorDeJuego : MonoBehaviour
             Destroy(gameObject);
         }
     }
-    public float tiempoRestante = 225; 
+    public float temporiadorALeer = 300;
+    public float temporiadorALeerN2 = 275;
+    public float tiempoRestante; 
     public bool ActivarTemporizador = false;
 
     void Update()
@@ -29,9 +31,15 @@ public class SistemaTemporizadorDeJuego : MonoBehaviour
 
         if(tiempoRestante <= 0)
         {
-            tiempoRestante = 0;
             SistemaRecaudacion.Instancia.CobrarCuotaDiaria();
+            ActivarTemporizador = false;
             Debug.Log("¡Tiempo agotado!");
         }
+    }
+
+    public void ReiniciarTemporizadorNivelActual()
+    {
+        tiempoRestante = temporiadorALeer;
+        ActivarTemporizador = true;
     }
 }
