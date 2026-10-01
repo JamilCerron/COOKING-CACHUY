@@ -115,7 +115,7 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
 
             ingrediente.GetComponent<SpriteRenderer>().enabled = true;
             SistemaTaparYDestapar.Instancia.CambiarColorOriginal("Olla");
-            SistemaColocarIngredientes.Instancia.ColocarIngredienteEnMezclador(ingrediente.transform);
+            SistemaColocarIngredientesOEntradas.Instancia.ColocarIngredienteEnMezclador(ingrediente.transform);
 
             // SE AGREGA EL INGREDIENTE SCRIPT AL MEZCLADOR
             GestorDePlatillos.Instancia.listaIngredientesEnMezclador.Add(ingrediente.GetComponent<Ingrediente>());
@@ -131,7 +131,7 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
 
             SistemaTaparYDestapar.Instancia.CambiarColorOriginal("Olla");
             ingrediente.GetComponent<SpriteRenderer>().enabled = true;
-            SistemaColocarIngredientes.Instancia.ColocarIngredienteEnBasura(ingrediente.transform);
+            SistemaColocarIngredientesOEntradas.Instancia.ColocarIngredienteEnBasura(ingrediente.transform);
 
             Debug.Log($"Ingrediente {ingrediente.name} movido a la basura");
         }
@@ -153,7 +153,7 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
 
             ingrediente.GetComponent<SpriteRenderer>().enabled = true;
             SistemaTaparYDestapar.Instancia.CambiarColorOriginal("Sarten");
-            SistemaColocarIngredientes.Instancia.ColocarIngredienteEnMezclador(ingrediente.transform);
+            SistemaColocarIngredientesOEntradas.Instancia.ColocarIngredienteEnMezclador(ingrediente.transform);
 
             GestorDePlatillos.Instancia.listaIngredientesEnMezclador.Add(ingrediente.GetComponent<Ingrediente>());
 
@@ -169,7 +169,7 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
             SistemaTaparYDestapar.Instancia.CambiarColorOriginal("Sarten");
             ingrediente.GetComponent<SpriteRenderer>().enabled = true;
             ingrediente.GetComponent<BoxCollider2D>().enabled = false;
-            SistemaColocarIngredientes.Instancia.ColocarIngredienteEnBasura(ingrediente.transform);
+            SistemaColocarIngredientesOEntradas.Instancia.ColocarIngredienteEnBasura(ingrediente.transform);
 
             Debug.Log($"Ingrediente {ingrediente.name} movido a la basura");
         }

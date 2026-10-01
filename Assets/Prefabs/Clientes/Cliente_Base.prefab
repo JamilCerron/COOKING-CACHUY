@@ -105,9 +105,10 @@ MonoBehaviour:
   estadoActual: 0
   tiempoEsperaPlatillo: 60
   numeroDeMesa: 0
-  menuDisponible: []
+  menusDisponible: []
+  entradasDisponibles: []
   platilloElegido: {fileID: 0}
-  camera: {fileID: 0}
+  entradaElegida: {fileID: 0}
 --- !u!58 &-7440206008064424681
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -204,7 +205,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 5
   m_TargetDisplay: 0
 --- !u!114 &8516380806614079230
 MonoBehaviour:

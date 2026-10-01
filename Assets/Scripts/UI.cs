@@ -82,9 +82,17 @@ public class UI : MonoBehaviour
     //    ActualizarDisponibilidadTodos();
          
     //}
-    public void ActualizarUIPedidosClientes(Platillos nuevoPlatillo, int numeroAsiento)
+    public void ActualizarUIPedidosClientes(Platillos nuevoPlatillo, Entrada entrada, int numeroAsiento)
     {
-        listaUIDialogoClientes[numeroAsiento - 1].text = $"{nuevoPlatillo.nombre}\nS/{nuevoPlatillo.precio}";
+        if(entrada==null)
+        {
+            listaUIDialogoClientes[numeroAsiento - 1].text = $"{nuevoPlatillo.nombre}\nS/{nuevoPlatillo.precio}";
+        }
+
+        else
+        {
+            listaUIDialogoClientes[numeroAsiento - 1].text = $"{nuevoPlatillo.nombre}\ncon {entrada.entradaActual}\nS/{nuevoPlatillo.precio}";
+        }
     }
 
     void ActualizarDisponibilidadTodos()

@@ -16,15 +16,19 @@ public class GestorDePlatillos : MonoBehaviour
         }
     }
     public Platillos platilloEnEmplatado;
-    public Ingrediente entradaEnEmplatado;
+    public Entrada entradaEnEmplatado;
+    
     public List<Platillos> pedidosActivos = new List<Platillos>();
+    public List<Entrada> entradasActivas = new List<Entrada>();
+
     public List<Ingrediente> listaIngredientesEnMezclador = new List<Ingrediente>();
     [SerializeField] DetectorClickSistemaCorteCoccion detectorClickMezclador;
     public Platillos platilloEnMano;
-    public Ingrediente entradaEnMano;
+    public Entrada entradaEnMano;
 
     [SerializeField] Transform puntoFondoPlato;
     private GameObject platoFisicoEnEmplatado;
+    private GameObject entradaFisicaEnEmplatado;
     private void OnEnable()
     {
         if (detectorClickMezclador != null) detectorClickMezclador.seHaPresionadoMezclador += ActivarMezclador;
@@ -34,16 +38,20 @@ public class GestorDePlatillos : MonoBehaviour
     {
         if (detectorClickMezclador != null) detectorClickMezclador.seHaPresionadoMezclador -= ActivarMezclador;
     }
-    public void AñadirEntradaAEmplatado(GameObject objetoSoltado)
+    public bool AñadirEntradaAEmplatado(GameObject objetoSoltado)
     {
         if (platilloEnEmplatado != null)
         {
-            entradaEnEmplatado = objetoSoltado.GetComponent<Ingrediente>();
-            Debug.Log($"Añadiste {entradaEnEmplatado.tipoIngrediente} como entrada al plato principal.");
+            entradaFisicaEnEmplatado = objetoSoltado;
+            entradaEnEmplatado = objetoSoltado.GetComponent<Entrada>();
+
+            Debug.Log($"Añadiste {entradaEnEmplatado.entradaActual} como entrada al plato principal.");
+            return true;
         }
         else
         {
             Debug.Log("No puedes poner una entrada si todavía no hay un plato principal aquí.");
+            return false;
         }
     }
     void ActivarMezclador()
@@ -78,7 +86,7 @@ public class GestorDePlatillos : MonoBehaviour
             {
                 if (ingrediente != null)
                 {
-                    SistemaColocarIngredientes.Instancia.ColocarIngredienteEnBasura(ingrediente.transform);
+                    SistemaColocarIngredientesOEntradas.Instancia.ColocarIngredienteEnBasura(ingrediente.transform);
                 }
             }
 
@@ -88,22 +96,39 @@ public class GestorDePlatillos : MonoBehaviour
 
     public void AprobarEmplatado(Tickect tickect)
     {
-        if (platilloEnEmplatado)
+        if (platilloEnEmplatado && entradaEnEmplatado)
         {
-            if (platilloEnEmplatado.idPlatillo == tickect.idTickect)
+            if ((platilloEnEmplatado.idPlatillo == tickect.idTickectPlatillo) && (entradaEnEmplatado.idEntrada == tickect.idTickectEntrada))
             {
                 GestorInventarios.Instancia.EliminarTickectActivo(tickect);
                 platilloEnMano = platilloEnEmplatado;
+                entradaEnMano = entradaEnEmplatado;
 
                 platilloEnEmplatado = null;
+                entradaEnEmplatado = null;
 
                 Destroy(platoFisicoEnEmplatado);
-
+                Destroy(entradaFisicaEnEmplatado);
             }
-
             else
             {
-                Debug.Log("El tickect no corresponde al platillo emplatado");
+                Debug.Log("El ticket no corresponde al platillo o entrada emplatada");
+                Destroy(entradaFisicaEnEmplatado);
+            }
+        }
+
+        else if (platilloEnEmplatado && !entradaEnEmplatado)
+        {
+            if (platilloEnEmplatado.idPlatillo == tickect.idTickectPlatillo && tickect.idTickectEntrada == 0)
+            {
+                GestorInventarios.Instancia.EliminarTickectActivo(tickect);
+                platilloEnMano = platilloEnEmplatado;
+                platilloEnEmplatado = null;
+                Destroy(platoFisicoEnEmplatado);
+            }
+            else
+            {
+                Debug.Log("El ticket no corresponde al platillo emplatado o TE FALTA COLOCAR LA ENTRADA que exige el ticket");
             }
         }
 

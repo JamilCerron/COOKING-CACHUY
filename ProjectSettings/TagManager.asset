@@ -15,6 +15,7 @@ TagManager:
   - Tickect
   - Entrada
   - Cuchillo
+  - BandejaFinal
   layers:
   - Default
   - TransparentFX

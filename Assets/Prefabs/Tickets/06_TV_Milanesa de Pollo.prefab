@@ -50,19 +50,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3529137007913137217, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
       propertyPath: m_text
-      value: 'PICANTE
-
-        DE
-
-        CARNE'
+      value: "MILANESA\nDE \nPOLLO"
       objectReference: {fileID: 0}
     - target: {fileID: 6879733584686453438, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
       propertyPath: idTickect
-      value: 7
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6879733584686453438, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
+      propertyPath: idTickectPlatillo
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 8204947495693309524, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
       propertyPath: m_Name
-      value: 07_TV_Picante de Carne
+      value: 06_TV_Milanesa de Pollo
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

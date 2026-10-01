@@ -15,10 +15,6 @@ public class Ingrediente : MonoBehaviour
         Higado,  
         Arverja,
         Arroz,
-        Ceviche,
-        Ensalada,
-        Menestron,
-        Tequeños
     }
     public enum EstadoCorte
     {

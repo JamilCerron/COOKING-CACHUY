@@ -50,15 +50,71 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3529137007913137217, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
       propertyPath: m_text
-      value: "FILETE\nDE \nPOLLO"
+      value: "Adobo \nde \nCarne"
+      objectReference: {fileID: 0}
+    - target: {fileID: 3529137007913137217, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
+      propertyPath: m_fontSize
+      value: 24
+      objectReference: {fileID: 0}
+    - target: {fileID: 3529137007913137217, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
+      propertyPath: m_fontStyle
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 3529137007913137217, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3529137007913137217, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3529137007913137217, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3529137007913137217, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 24
+      objectReference: {fileID: 0}
+    - target: {fileID: 3529137007913137217, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4278190080
+      objectReference: {fileID: 0}
+    - target: {fileID: 3529137007913137217, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 512
+      objectReference: {fileID: 0}
+    - target: {fileID: 3529137007913137217, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6879733584686453438, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
       propertyPath: idTickect
-      value: 4
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6879733584686453438, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
+      propertyPath: idTickectPlatillo
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7413188023473671132, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 7413188023473671132, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.01
       objectReference: {fileID: 0}
     - target: {fileID: 8204947495693309524, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
       propertyPath: m_Name
-      value: 04_TV_Filete de Pollo
+      value: 01_TV_Adobo de Carne
+      objectReference: {fileID: 0}
+    - target: {fileID: 8914737565621830797, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8914737565621830797, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

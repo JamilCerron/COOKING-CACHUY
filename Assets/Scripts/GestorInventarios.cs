@@ -71,11 +71,11 @@ public class GestorInventarios : MonoBehaviour
         return false; 
     }
 
-    public void AñadirTickectActivo(int idPlatillo)
+    public void AñadirTickectActivo(int idPlatillo, int idEntrada, int mesaAsignada)
     {
         foreach (Tickect ticket in listaDeTickectsTotales)
         {
-            if (ticket.idTickect == idPlatillo)
+            if (ticket.idTickectPlatillo == idPlatillo)
             {
                 foreach (Transform posicion in posicionesInventarioTicket)
                 {
@@ -84,12 +84,18 @@ public class GestorInventarios : MonoBehaviour
                         Tickect nuevoTicket = Instantiate(ticket, posicion);
 
                         nuevoTicket.transform.localPosition = Vector3.zero;
-
+                        nuevoTicket.idTickectEntrada=idEntrada;
+                        nuevoTicket.mesaAsignada = mesaAsignada;
                         listaDeTickectsActivos.Add(nuevoTicket);
 
                         return;
                     }
                 }
+            }
+
+            else
+            {
+                Debug.Log("No se encontró un ticket con el idPlatillo: " + idPlatillo);
             }
         }
     }
@@ -101,6 +107,19 @@ public class GestorInventarios : MonoBehaviour
             listaDeTickectsActivos.Remove(ticketAEliminar);
             Destroy(ticketAEliminar.gameObject);
         }
+    }
+
+    public void EliminarTickectActivo(int mesaAsignada)
+    {
+        foreach (Tickect ticket in listaDeTickectsActivos)
+        {
+            if (ticket.mesaAsignada == mesaAsignada)
+            {
+                listaDeTickectsActivos.Remove(ticket);
+                Destroy(ticket.gameObject);
+                break;
+            }
+        }    
     }
 
     public void ReponerIngredienteInfinito(GameObject ingredienteUsado, Transform padreOriginal)

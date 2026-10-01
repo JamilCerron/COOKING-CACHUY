@@ -1,8 +1,8 @@
 using UnityEngine;
 
-public class SistemaColocarIngredientes : MonoBehaviour
+public class SistemaColocarIngredientesOEntradas : MonoBehaviour
 {
-    public static SistemaColocarIngredientes Instancia;
+    public static SistemaColocarIngredientesOEntradas Instancia;
     private void Awake()
     {
         if (Instancia == null)
@@ -17,6 +17,7 @@ public class SistemaColocarIngredientes : MonoBehaviour
     [SerializeField] private Transform puntoColocacionBandeja;
     [SerializeField] private Transform puntoColocacionBasura;
     [SerializeField] private Transform puntoColocacionMezclador;
+    [SerializeField] private Transform puntoColocacionBandejaFinal;
 
     public void ColocarIngredienteEnBandeja(Transform punto)
     {
@@ -31,6 +32,11 @@ public class SistemaColocarIngredientes : MonoBehaviour
     public void ColocarIngredienteEnMezclador(Transform punto)
     {
         punto.position = puntoColocacionMezclador.position;
+    }
+
+    public void ColocarIngredienteEnBandejaFinal(Transform punto)
+    {
+        punto.position = puntoColocacionBandejaFinal.position;
     }
 
 }

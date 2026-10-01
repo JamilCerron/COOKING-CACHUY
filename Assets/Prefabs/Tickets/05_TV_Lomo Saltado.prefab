@@ -50,19 +50,21 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3529137007913137217, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
       propertyPath: m_text
-      value: "Adobo \nde \nPollo\n"
-      objectReference: {fileID: 0}
-    - target: {fileID: 3529137007913137217, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
-      propertyPath: m_fontStyle
-      value: 16
+      value: 'LOMO
+
+        SALTADO'
       objectReference: {fileID: 0}
     - target: {fileID: 6879733584686453438, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
       propertyPath: idTickect
-      value: 2
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6879733584686453438, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
+      propertyPath: idTickectPlatillo
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8204947495693309524, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
       propertyPath: m_Name
-      value: 02_TV_Adobo de Pollo
+      value: 05_TV_Lomo Saltado
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

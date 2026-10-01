@@ -60,7 +60,7 @@ public class ArrastrarYSoltar : MonoBehaviour,
 
                     transform.SetParent(null); 
 
-                    SistemaColocarIngredientes.Instancia.ColocarIngredienteEnBandeja(transform);
+                    SistemaColocarIngredientesOEntradas.Instancia.ColocarIngredienteEnBandeja(transform);
                     CambiarEstadoDeBloqueo(EstadoBloqueado.Bloqueado);
                     SistemaDeCorteYCoccion.Instancia.ingredienteACortar = gameObject;
                     SistemaDeCorteYCoccion.Instancia.CambiarEstadoPreparacionBandeja(SistemaDeCorteYCoccion.EstadoPreparacionBandeja.Cortando);
@@ -125,18 +125,18 @@ public class ArrastrarYSoltar : MonoBehaviour,
                 }
             }
 
-            else if (objeto.CompareTag("FondoPlato") && gameObject.CompareTag("Entrada"))
+            else if (objeto.CompareTag("BandejaFinal") && gameObject.CompareTag("Entrada"))
             {
                 if (GestorDePlatillos.Instancia.platilloEnEmplatado != null)
                 {
-                    GestorDePlatillos.Instancia.AñadirEntradaAEmplatado(gameObject);
+                    if (GestorDePlatillos.Instancia.AñadirEntradaAEmplatado(gameObject))
+                    {
+                        transform.SetParent(null);
 
-                    transform.SetParent(null);
-
-                    gameObject.GetComponent<SpriteRenderer>().enabled = false;
-                    gameObject.GetComponent<BoxCollider2D>().enabled = false;
-                    CambiarEstadoDeBloqueo(EstadoBloqueado.Bloqueado);
-
+                        //gameObject.GetComponent<SpriteRenderer>().enabled = false;
+                        gameObject.GetComponent<BoxCollider2D>().enabled = false;
+                        CambiarEstadoDeBloqueo(EstadoBloqueado.Bloqueado);
+                    }
                     return;
                 }
                 else
@@ -145,9 +145,15 @@ public class ArrastrarYSoltar : MonoBehaviour,
                 }
             }
 
-            else if (objeto.CompareTag("ZonaDeTickect"))
+            else if (objeto.CompareTag("ZonaDeTickect") && gameObject.CompareTag("Tickect"))
             {
                 GestorDePlatillos.Instancia.AprobarEmplatado(GetComponent<Tickect>());
+            }
+
+            else if(objeto.CompareTag("BandejaFinal") && gameObject.CompareTag("Entrada"))
+            {
+                SistemaColocarIngredientesOEntradas.Instancia.ColocarIngredienteEnBandejaFinal(transform);
+                CambiarEstadoDeBloqueo(EstadoBloqueado.Bloqueado);
             }
         }
 
