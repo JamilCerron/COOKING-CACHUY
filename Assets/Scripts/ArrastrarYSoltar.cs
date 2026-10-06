@@ -59,12 +59,12 @@ public class ArrastrarYSoltar : MonoBehaviour,
             else if (objeto.CompareTag("AguaOlla") && gameObject.CompareTag("Ingrediente"))
             {
                 SistemaDeCorteYCoccion.Instancia.EvaluarSiAgregarIngrediente(objeto,GetComponent<Ingrediente>());
-                return;
+
             }
             else if (objeto.CompareTag("FondoSarten") && gameObject.CompareTag("Ingrediente"))
             {
                 SistemaDeCorteYCoccion.Instancia.EvaluarSiAgregarIngrediente(objeto,GetComponent<Ingrediente>());
-                return;
+
             }
             else if (objeto.CompareTag("BandejaFinal") && gameObject.CompareTag("Entrada"))
             {

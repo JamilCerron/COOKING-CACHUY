@@ -8,19 +8,20 @@ public abstract class Cocinador : MonoBehaviour
     [SerializeField] protected Ingrediente ingredienteACocinar;
     protected abstract Ingrediente.EstadoCoccion ObtenerEstadoCocinado();
     protected abstract string lugarCoccion();
+    private Coroutine temporizador;
 
     public void Cocinar()
     {
         Debug.Log($"Cocinando {ingredienteACocinar.name}...");
         estadoActual = EstadoPreparacion.Preparando;
-        StartCoroutine(IniciarTemporizador(ingredienteACocinar));
+        temporizador = StartCoroutine(IniciarTemporizador(ingredienteACocinar));
+
     }
 
     private IEnumerator IniciarTemporizador(Ingrediente ingrediente)
     {
         yield return new WaitForSeconds(ingrediente.TiempoParaCocinarse);
 
-        if (ingredienteACocinar != ingrediente) yield break;
 
         ingrediente.CambiarEstadoCoccion(ObtenerEstadoCocinado());
 
@@ -34,13 +35,13 @@ public abstract class Cocinador : MonoBehaviour
 
         yield return new WaitForSeconds(tiempoRestante);
 
-        if (ingredienteACocinar != ingrediente) yield break;
+        Debug.Log($"{ingrediente.name} se ha quemado");
 
         ingrediente.CambiarEstadoCoccion(Ingrediente.EstadoCoccion.Quemado);
 
         SistemaTaparYDestapar.Instancia.IndicadorComidaQuemada(lugarCoccion());
 
-        Debug.Log($"{ingrediente.name} se ha quemado");
+        
     }
 
     public Ingrediente ObtenerIngrediente()
@@ -55,6 +56,12 @@ public abstract class Cocinador : MonoBehaviour
 
     public void Limpiar()
     {
+        if (temporizador != null)
+        {
+            StopCoroutine(temporizador);
+            temporizador = null;
+        }
+
         ingredienteACocinar = null;
         estadoActual = EstadoPreparacion.SinPreparar;
     }

@@ -131,15 +131,22 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
     {
         Ingrediente ingrediente = Olla.ObtenerIngrediente();
 
-        if (ingrediente == null) return;
+        if (ingrediente == null)
+            return;
 
         if (ingrediente.estadoCoccionActual == Ingrediente.EstadoCoccion.Cocido)
         {
+            SistemaTaparYDestapar.Instancia.DestaparOlla();
+            SistemaTaparYDestapar.Instancia.CambiarColorOriginal("Olla");
+
             MoverAlMezclador(ingrediente);
             Olla.Limpiar();
         }
         else if (ingrediente.estadoCoccionActual == Ingrediente.EstadoCoccion.Quemado)
         {
+            SistemaTaparYDestapar.Instancia.DestaparOlla();
+            SistemaTaparYDestapar.Instancia.CambiarColorOriginal("Olla");
+
             MoverABasura(ingrediente);
             Olla.Limpiar();
         }
@@ -149,24 +156,29 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
     {
         Ingrediente ingrediente = Sarten.ObtenerIngrediente();
 
-        if (ingrediente == null) return;
+        if (ingrediente == null)
+            return;
 
         if (ingrediente.estadoCoccionActual == Ingrediente.EstadoCoccion.Frito)
         {
+            SistemaTaparYDestapar.Instancia.DestaparSarten();
+            SistemaTaparYDestapar.Instancia.CambiarColorOriginal("Sarten");
+
             MoverAlMezclador(ingrediente);
             Sarten.Limpiar();
         }
         else if (ingrediente.estadoCoccionActual == Ingrediente.EstadoCoccion.Quemado)
         {
+            SistemaTaparYDestapar.Instancia.DestaparSarten();
+            SistemaTaparYDestapar.Instancia.CambiarColorOriginal("Sarten");
+
             MoverABasura(ingrediente);
             Sarten.Limpiar();
         }
     }
     void EvaluarQueHacerEnOlla()
     {
-        SistemaTaparYDestapar.Instancia.DestaparOlla();
-        SistemaTaparYDestapar.Instancia.CambiarColorOriginal("Olla");
-
+       
         if (Olla.ObtenerEstadoDePreparacion() == Cocinador.EstadoPreparacion.SinPreparar)
         {
             CocinarEnOlla();
@@ -178,9 +190,6 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
 
     void EvaluarQueHacerEnSarten()
     {
-        SistemaTaparYDestapar.Instancia.DestaparSarten();
-        SistemaTaparYDestapar.Instancia.CambiarColorOriginal("Sarten");
-
         if (Sarten.ObtenerEstadoDePreparacion() == Cocinador.EstadoPreparacion.SinPreparar)
         {
             CocinarEnSarten();
@@ -207,6 +216,7 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
             {
                 Olla.AgregarNuevoIngrediente(ingrediente);
                 ingrediente.arrastrarYSoltar.SoltarCorrectamente();
+                Debug.Log( $"{ ingrediente.name} agregado a la olla");
             }
 
             else
