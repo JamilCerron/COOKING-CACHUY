@@ -32,6 +32,26 @@ PrefabInstance:
       propertyPath: tipoIngrediente
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 5233743737719703301, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
+      propertyPath: tiempoParaQuemarse
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 5233743737719703301, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
+      propertyPath: tiempoParaCocinarse
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 6207416100130262371, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
+      propertyPath: m_SpriteTilingProperty.pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6207416100130262371, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 3.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 6207416100130262371, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 2.76
+      objectReference: {fileID: 0}
     - target: {fileID: 7827927323785931539, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 
 public class DetectorClickSistemaCorteCoccion : MonoBehaviour, IPointerClickHandler
 {
-    public enum ClicDetectorEn
+    public enum DetectarClicEn
     {
         NingunElemento,
         Bandeja,
@@ -15,33 +15,32 @@ public class DetectorClickSistemaCorteCoccion : MonoBehaviour, IPointerClickHand
         Emplatado
     }
 
-    public ClicDetectorEn clicDetectorEnActual = ClicDetectorEn.NingunElemento;
+    public DetectarClicEn clicDetectorEn = DetectarClicEn.NingunElemento;
 
-
-    public Action seHaPresionadoBandeja;
-    public Action seHaPresionadoOlla;
-    public Action seHaPresionadoSarten;
-    public Action seHaPresionadoMezclador;
+    public event Action seHaPresionadoBandeja;
+    public event Action seHaPresionadoOlla;
+    public event Action seHaPresionadoSarten;
+    public event Action seHaPresionadoMezclador;
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (clicDetectorEnActual == ClicDetectorEn.Bandeja)
+        if (clicDetectorEn == DetectarClicEn.Bandeja)
         {
             seHaPresionadoBandeja?.Invoke();
             Debug.Log("Se hizo click en area de Bandeja");
         }
-        else if (clicDetectorEnActual == ClicDetectorEn.Olla)
+        else if (clicDetectorEn == DetectarClicEn.Olla)
         {
             seHaPresionadoOlla?.Invoke();
             //Debug.Log("Se hizo click en la Olla");
         }
-        else if (clicDetectorEnActual == ClicDetectorEn.Sarten)
+        else if (clicDetectorEn == DetectarClicEn.Sarten)
         {
             seHaPresionadoSarten?.Invoke();
             //Debug.Log("Se hizo click en la Sartén");
         }
 
-        else if (clicDetectorEnActual == ClicDetectorEn.Mezclador)
+        else if (clicDetectorEn == DetectarClicEn.Mezclador)
         {
             seHaPresionadoMezclador?.Invoke();
         }

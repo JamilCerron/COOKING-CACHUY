@@ -12,6 +12,14 @@ PrefabInstance:
       propertyPath: tipoIngrediente
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2275377791887355658, guid: ba2018024e7642342a9b76fe5567ca09, type: 3}
+      propertyPath: tiempoParaQuemarse
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 2275377791887355658, guid: ba2018024e7642342a9b76fe5567ca09, type: 3}
+      propertyPath: tiempoParaCocinarse
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 2903816946689404503, guid: ba2018024e7642342a9b76fe5567ca09, type: 3}
       propertyPath: m_Name
       value: IBV_Camote

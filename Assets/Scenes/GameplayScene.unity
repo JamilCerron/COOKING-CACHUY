@@ -148,18 +148,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90d7dbc2b9b6c2b409511294ce44a8b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Olla: {fileID: 1827034692}
+  Sarten: {fileID: 867704072}
   estadoPreparacionBandejaActual: 0
-  estadoPreparacionOllaActual: 0
-  estadoPreparacionSartenActual: 0
   detectorClickBandeja: {fileID: 425418407}
   detectorClickOlla: {fileID: 1353234159}
   detectorClickSarten: {fileID: 468462689}
   ingredienteACortar: {fileID: 0}
-  ingredienteACocinarOlla: {fileID: 0}
-  ingredienteACocinarSarten: {fileID: 0}
-  tiempoCoccionSarten: 3
-  tiempoCoccionOlla: 4
-  tiempoQuemado: 3
 --- !u!4 &15016203
 Transform:
   m_ObjectHideFlags: 0
@@ -704,7 +699,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8dc04af504fee434fbfeb2019dad683c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  clicDetectorEnActual: 0
+  clicDetectorEn: 0
 --- !u!61 &89598201
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2204,7 +2199,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8dc04af504fee434fbfeb2019dad683c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  clicDetectorEnActual: 1
+  clicDetectorEn: 1
 --- !u!1 &439818528
 GameObject:
   m_ObjectHideFlags: 0
@@ -2560,7 +2555,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8dc04af504fee434fbfeb2019dad683c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  clicDetectorEnActual: 3
+  clicDetectorEn: 3
 --- !u!1 &473365901
 GameObject:
   m_ObjectHideFlags: 0
@@ -4247,7 +4242,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8dc04af504fee434fbfeb2019dad683c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  clicDetectorEnActual: 5
+  clicDetectorEn: 5
 --- !u!61 &845174314
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4358,6 +4353,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 867704071}
+  - component: {fileID: 867704072}
   m_Layer: 0
   m_Name: Sarten
   m_TagString: Sarten
@@ -4385,6 +4381,19 @@ Transform:
   - {fileID: 1459336807}
   m_Father: {fileID: 182092841}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &867704072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 867704070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29201c73db04f9547ac2816e5e7612a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ingredienteACocinar: {fileID: 0}
 --- !u!1001 &877485329
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5054,8 +5063,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2eec366a2058864c9d631ad60fffb4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  estadoBloqueoActual: 0
   posicionInicial: {x: 0, y: 0, z: 0}
+  estadoBloqueoActual: 0
 --- !u!61 &957149174
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5180,7 +5189,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8dc04af504fee434fbfeb2019dad683c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  clicDetectorEnActual: 1
+  clicDetectorEn: 0
 --- !u!61 &1010882375
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6376,7 +6385,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8dc04af504fee434fbfeb2019dad683c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  clicDetectorEnActual: 2
+  clicDetectorEn: 2
 --- !u!1 &1376528441
 GameObject:
   m_ObjectHideFlags: 0
@@ -8982,6 +8991,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1827034691}
+  - component: {fileID: 1827034692}
   m_Layer: 0
   m_Name: Olla
   m_TagString: Olla
@@ -9010,6 +9020,19 @@ Transform:
   - {fileID: 1926435994}
   m_Father: {fileID: 182092841}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1827034692
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1827034690}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fcbb1be0a5745c4cb0d65883be16646, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ingredienteACocinar: {fileID: 0}
 --- !u!1 &1876980556
 GameObject:
   m_ObjectHideFlags: 0
@@ -9724,7 +9747,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8dc04af504fee434fbfeb2019dad683c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  clicDetectorEnActual: 4
+  clicDetectorEn: 4
 --- !u!61 &2061498386
 BoxCollider2D:
   m_ObjectHideFlags: 0

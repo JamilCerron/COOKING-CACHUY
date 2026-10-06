@@ -38,6 +38,12 @@ public class Ingrediente : MonoBehaviour
 
     [SerializeField] private TextMeshProUGUI textoEnGameplay;
 
+    //NUEVAS VARIABLES PARA TIEMPO DE COCINADO Y QUEMADO
+    [SerializeField] private float tiempoParaCocinarse;
+    [SerializeField] private float tiempoParaQuemarse;
+    public float TiempoParaCocinarse => tiempoParaCocinarse;
+    public float TiempoParaQuemarse => tiempoParaQuemarse; 
+
     private void Start()
     {
         arrastrarYSoltar = GetComponent<ArrastrarYSoltar>();
