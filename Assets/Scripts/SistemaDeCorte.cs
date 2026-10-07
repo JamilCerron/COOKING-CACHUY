@@ -26,7 +26,7 @@ public class SistemaCorte : MonoBehaviour
     public void MoverARejilla(Ingrediente ingrediente)
     {        
         bool sePudoMover = GestorInventarios.Instancia.AñadirIngredienteARejilla(ingrediente.gameObject);
-        Debug.Log(sePudoMover);
+        //Debug.Log(sePudoMover);
 
         if (sePudoMover)
         {

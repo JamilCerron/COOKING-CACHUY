@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &6283148446546749455
+--- !u!1001 &3478624918894521358
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -8,96 +8,76 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1794492126753939637, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
-      propertyPath: m_Offset.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1794492126753939637, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
-      propertyPath: m_SpriteTilingProperty.pivot.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 1794492126753939637, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
-      propertyPath: m_SpriteTilingProperty.oldSize.x
-      value: 3.02
-      objectReference: {fileID: 0}
-    - target: {fileID: 1794492126753939637, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
-      propertyPath: m_SpriteTilingProperty.oldSize.y
-      value: 2.76
-      objectReference: {fileID: 0}
-    - target: {fileID: 4458425808862983809, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
+    - target: {fileID: 1590852814831277856, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -6279995869883305558, guid: c1cd56a531fd5e3488353abcc9cf9322, type: 3}
-    - target: {fileID: 5233743737719703301, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
-      propertyPath: tipoIngrediente
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 5233743737719703301, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
-      propertyPath: tiempoParaQuemarse
-      value: 15
-      objectReference: {fileID: 0}
-    - target: {fileID: 5233743737719703301, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
-      propertyPath: tiempoParaCocinarse
-      value: 12
-      objectReference: {fileID: 0}
-    - target: {fileID: 6207416100130262371, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
-      propertyPath: m_SpriteTilingProperty.pivot.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6207416100130262371, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
-      propertyPath: m_SpriteTilingProperty.oldSize.x
-      value: 3.02
-      objectReference: {fileID: 0}
-    - target: {fileID: 6207416100130262371, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
-      propertyPath: m_SpriteTilingProperty.oldSize.y
-      value: 2.76
-      objectReference: {fileID: 0}
-    - target: {fileID: 7827927323785931539, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
+    - target: {fileID: 5147114093384125106, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7827927323785931539, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
+    - target: {fileID: 5147114093384125106, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7827927323785931539, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
+    - target: {fileID: 5147114093384125106, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7827927323785931539, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
+    - target: {fileID: 5147114093384125106, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 7827927323785931539, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
+    - target: {fileID: 5147114093384125106, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7827927323785931539, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
+    - target: {fileID: 5147114093384125106, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7827927323785931539, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
+    - target: {fileID: 5147114093384125106, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7827927323785931539, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
+    - target: {fileID: 5147114093384125106, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7827927323785931539, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
+    - target: {fileID: 5147114093384125106, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7827927323785931539, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
+    - target: {fileID: 5147114093384125106, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 9186872752934028888, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
+    - target: {fileID: 6102956431648876537, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
       propertyPath: m_Name
       value: IBV_Arroz
+      objectReference: {fileID: 0}
+    - target: {fileID: 7164563594610321060, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
+      propertyPath: tiempoParaQuemarse
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 7164563594610321060, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
+      propertyPath: tiempoParaCocinarse
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 9072913337004256450, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
+      propertyPath: m_SpriteTilingProperty.pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 9072913337004256450, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 3.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 9072913337004256450, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 2.76
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 5a0404c49cd5d4148b61ba751a61cc4e, type: 3}
+  m_SourcePrefab: {fileID: 100100000, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}

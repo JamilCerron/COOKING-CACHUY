@@ -2,12 +2,13 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using System;
 
-
+[RequireComponent(typeof(BoxCollider2D))]
 public class ArrastrarYSoltar : MonoBehaviour, 
     IBeginDragHandler,
     IDragHandler,
     IEndDragHandler
 {
+    private BoxCollider2D boxCollider;
     private Transform padreInicial;
     public Vector3 posicionInicial;
 
@@ -15,6 +16,11 @@ public class ArrastrarYSoltar : MonoBehaviour,
     public EstadoBloqueado estadoBloqueoActual = EstadoBloqueado.SinBloqueo;
 
     public event Action seHaSoltadoEnBandeja;
+
+    private void Awake()
+    {
+        boxCollider = GetComponent<BoxCollider2D>();
+    }
     public void OnBeginDrag(PointerEventData eventData)
     {
         if (estadoBloqueoActual == EstadoBloqueado.Bloqueado) return;
@@ -92,17 +98,22 @@ public class ArrastrarYSoltar : MonoBehaviour,
 
         if (estadoBloqueoActual == EstadoBloqueado.Bloqueado)
         {
-            gameObject.GetComponent<BoxCollider2D>().enabled = false;
+            boxCollider.enabled = false;
         }
 
         else
         {
-            gameObject.GetComponent<BoxCollider2D>().enabled = true;
+            boxCollider.enabled = true;
         }
     }
 
-    public EstadoBloqueado ObtenerEstadoBloqueado()
+    public void IniciarBloqueo()
     {
-        return estadoBloqueoActual;
+        CambiarEstadoDeBloqueo(EstadoBloqueado.Bloqueado);
+    }
+
+    public void Desbloquear()
+    {
+        CambiarEstadoDeBloqueo(EstadoBloqueado.SinBloqueo);
     }
 }

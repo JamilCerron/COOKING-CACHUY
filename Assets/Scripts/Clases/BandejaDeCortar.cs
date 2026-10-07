@@ -1,10 +1,10 @@
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using static ArrastrarYSoltar;
 
 public class BandejaDeCortar : Recipiente
 {
+    private ArrastrarYSoltar arrastrarYSoltar;
     public event Action<Ingrediente> OnseHaPresionadoArea;
     public override void OnPointerClick(PointerEventData eventData)
     {
@@ -17,7 +17,8 @@ public class BandejaDeCortar : Recipiente
     public override void AgregarNuevoIngrediente(Ingrediente ingrediente)
     {
         base.AgregarNuevoIngrediente(ingrediente);
-        ingredienteAlmacenado.GetComponent<ArrastrarYSoltar>().CambiarEstadoDeBloqueo(EstadoBloqueado.Bloqueado);
+        arrastrarYSoltar = ingredienteAlmacenado.GetComponent<ArrastrarYSoltar>();
+        arrastrarYSoltar.IniciarBloqueo();
         SistemaColocarIngredientesOEntradas.Instancia.ColocarIngredienteEnBandeja(ingrediente.transform);
     }
     protected override Ingrediente.Estado ObtenerEstadoFinal()
@@ -33,7 +34,8 @@ public class BandejaDeCortar : Recipiente
 
     public override void Limpiar()
     {
-        ingredienteAlmacenado.GetComponent<ArrastrarYSoltar>().CambiarEstadoDeBloqueo(EstadoBloqueado.SinBloqueo);
+        arrastrarYSoltar.Desbloquear();
+        arrastrarYSoltar = null;
         base.Limpiar();
     }
 }
