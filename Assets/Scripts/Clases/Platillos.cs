@@ -5,8 +5,7 @@ using UnityEngine;
 public class RequisitoIngrediente
 {
     public Ingrediente.TipoIngrediente tipoIngredienteRequerido;
-    public Ingrediente.EstadoCorte estadoCorteRequerido;
-    public Ingrediente.EstadoCoccion estadoCoccionRequerido;
+    public Ingrediente.Estado estadoRequerido;
 }
 
 [CreateAssetMenu(fileName = "NuevoPlatillo", menuName = "ScriptableObjects/NuevoPlatillo")]

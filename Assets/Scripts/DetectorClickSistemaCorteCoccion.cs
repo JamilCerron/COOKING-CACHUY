@@ -26,8 +26,8 @@ public class DetectorClickSistemaCorteCoccion : MonoBehaviour, IPointerClickHand
     {
         if (clicDetectorEn == DetectarClicEn.Bandeja)
         {
-            seHaPresionadoBandeja?.Invoke();
-            Debug.Log("Se hizo click en area de Bandeja");
+            //seHaPresionadoBandeja?.Invoke();
+            
         }
         else if (clicDetectorEn == DetectarClicEn.Olla)
         {

@@ -16,25 +16,18 @@ public class Ingrediente : MonoBehaviour
         Arverja,
         Arroz,
     }
-    public enum EstadoCorte
+    public enum Estado
     {
         Entero,
-        Cortado
-    }
-
-    public enum EstadoCoccion
-    {
+        Cortado,
         Crudo,
         Cocido,
         Frito,
         Quemado
     }
 
-    public ArrastrarYSoltar arrastrarYSoltar;
     [SerializeField] public TipoIngrediente tipoIngrediente;
-
-    [SerializeField] public EstadoCorte estadoCorteActual = EstadoCorte.Entero;
-    [SerializeField] public EstadoCoccion estadoCoccionActual = EstadoCoccion.Crudo;
+    [SerializeField] public Estado estadoActual = Estado.Entero;
 
     [SerializeField] private TextMeshProUGUI textoEnGameplay;
 
@@ -45,31 +38,20 @@ public class Ingrediente : MonoBehaviour
     public float TiempoParaQuemarse => tiempoParaQuemarse; 
 
     private void Start()
-    {
-        arrastrarYSoltar = GetComponent<ArrastrarYSoltar>();
-        
+    {        
         if (textoEnGameplay != null)
         {
             textoEnGameplay.text = tipoIngrediente.ToString();
         }
     }
-
-    public EstadoCorte ObtenerEstadoCorte()
+    public Estado ObtenerEstado()
     {
-        return estadoCorteActual;
+        return estadoActual;
     }
-    public EstadoCoccion ObtenerEstadoCoccion()
+    public void CambiarEstado(Estado nuevoEstado)
     {
-        return estadoCoccionActual;
-    }
-    public void CambiarEstadoCorte(EstadoCorte nuevoEstado)
-    {
-        estadoCorteActual = nuevoEstado;
+        estadoActual = nuevoEstado;
     }
 
-    public void CambiarEstadoCoccion(EstadoCoccion nuevoEstado)
-    {
-        estadoCoccionActual = nuevoEstado;
-    }
 
 }

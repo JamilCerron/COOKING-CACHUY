@@ -161,8 +161,7 @@ public class GestorDePlatillos : MonoBehaviour
                 foreach (RequisitoIngrediente requisito in recetaTemp)
                 {
                     if (requisito.tipoIngredienteRequerido == ingredienteMesa.tipoIngrediente &&
-                        requisito.estadoCorteRequerido == ingredienteMesa.estadoCorteActual &&
-                        requisito.estadoCoccionRequerido == ingredienteMesa.estadoCoccionActual)
+                        requisito.estadoRequerido == ingredienteMesa.estadoActual)
                     {
                         coincidencia = requisito;
                         break;

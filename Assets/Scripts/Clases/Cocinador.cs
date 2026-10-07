@@ -1,32 +1,31 @@
+using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
-public abstract class Cocinador : MonoBehaviour
+public abstract class Cocinador : Recipiente
 {
     public enum EstadoPreparacion { SinPreparar, Preparando }
     protected EstadoPreparacion estadoActual = EstadoPreparacion.SinPreparar;
-    [SerializeField] protected Ingrediente ingredienteACocinar;
-    protected abstract Ingrediente.EstadoCoccion ObtenerEstadoCocinado();
     protected abstract string lugarCoccion();
     private Coroutine temporizador;
 
+    public override void AgregarNuevoIngrediente(Ingrediente ingrediente)
+    {
+        base.AgregarNuevoIngrediente(ingrediente);
+        OcultarIngrediente(ingrediente);
+    }
     public void Cocinar()
     {
-        Debug.Log($"Cocinando {ingredienteACocinar.name}...");
+        Debug.Log($"Cocinando {ingredienteAlmacenado.name}...");
         estadoActual = EstadoPreparacion.Preparando;
-        temporizador = StartCoroutine(IniciarTemporizador(ingredienteACocinar));
-
+        temporizador = StartCoroutine(IniciarTemporizador(ingredienteAlmacenado));
     }
-
     private IEnumerator IniciarTemporizador(Ingrediente ingrediente)
     {
         yield return new WaitForSeconds(ingrediente.TiempoParaCocinarse);
-
-
-        ingrediente.CambiarEstadoCoccion(ObtenerEstadoCocinado());
-
+        ingrediente.CambiarEstado(ObtenerEstadoFinal());
         SistemaTaparYDestapar.Instancia.IndicadorComidaCocidaFrita(lugarCoccion());
-
         Debug.Log($"{ingrediente.name} se ha cocido/frito");
 
         float tiempoRestante =
@@ -34,42 +33,30 @@ public abstract class Cocinador : MonoBehaviour
             ingrediente.TiempoParaCocinarse;
 
         yield return new WaitForSeconds(tiempoRestante);
-
         Debug.Log($"{ingrediente.name} se ha quemado");
-
-        ingrediente.CambiarEstadoCoccion(Ingrediente.EstadoCoccion.Quemado);
-
+        ingrediente.CambiarEstado(Ingrediente.Estado.Quemado);
         SistemaTaparYDestapar.Instancia.IndicadorComidaQuemada(lugarCoccion());
-
-        
     }
 
-    public Ingrediente ObtenerIngrediente()
-    {
-        return ingredienteACocinar;
-    }
-
-    public void AgregarNuevoIngrediente(Ingrediente nuevoIngrediente)
-    {
-        ingredienteACocinar = nuevoIngrediente;
-    }
-
-    public void Limpiar()
+    public override void Limpiar()
     {
         if (temporizador != null)
         {
             StopCoroutine(temporizador);
             temporizador = null;
         }
-
-        ingredienteACocinar = null;
         estadoActual = EstadoPreparacion.SinPreparar;
+        base.Limpiar();
     }
 
+    private void OcultarIngrediente(Ingrediente ingrediente)
+    {
+        ingrediente.GetComponent<SpriteRenderer>().enabled = false;
+        ingrediente.GetComponent<BoxCollider2D>().enabled = false;
+    }
     public EstadoPreparacion ObtenerEstadoDePreparacion()
     {
         return estadoActual;
     }
-
 }
 
