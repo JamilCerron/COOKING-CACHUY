@@ -16,9 +16,4 @@ public class Sarten : Cocinador
     {
         return Ingrediente.Estado.Frito;
     }
-
-    protected override string lugarCoccion()
-    {
-        return "Sarten";
-    }
 }

@@ -129,7 +129,7 @@ public class GestorInventarios : MonoBehaviour
         if (posicionesInventarioCorte.Contains(padreOriginal) || posicionesInventarioOlla_Sarten.Contains(padreOriginal))
         {
             GameObject copia = Instantiate(ingredienteUsado, padreOriginal);
-            copia.name = ingredienteUsado.name; 
+            copia.name = ingredienteUsado.name;
 
             copia.transform.position = padreOriginal.position;
 

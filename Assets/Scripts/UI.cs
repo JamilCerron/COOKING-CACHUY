@@ -46,7 +46,7 @@ public class UI : MonoBehaviour
     void TemporizadorUI()
     {
         float tiempo = Mathf.Ceil(temporizadorLogica.tiempoRestante);
-        temporizadorTMP.text = $"Tiempo Restante: {tiempo.ToString()}";
+        temporizadorTMP.text = $"TIEMPO RESTANTE: {tiempo.ToString()}";
     }
 
     public void ActivarPanelVD(int numero)
@@ -62,13 +62,13 @@ public class UI : MonoBehaviour
     
     public void ActualizarRecaudacionAcumulada(int recaudacionAcumulada)
     {
-        recaudacionAcumuladaTMP.text = $"Ganancia: {recaudacionAcumulada}";
+        recaudacionAcumuladaTMP.text = $"GANANCIA: {recaudacionAcumulada}";
     }
 
     public void ActualizarCuotaDiaria(int cuotaDiaria)
     {
         Debug.Log("Actualizando cuota diaria en UI: " + cuotaDiaria);
-        recaudacionDiariaTMP.text = $"Cuota Diaria: {cuotaDiaria}";
+        recaudacionDiariaTMP.text = $"CUOTA DIARIA: {cuotaDiaria}";
     }
 
     public void ActualizarDialogosDeClientesDelNuevoNivel(List<TextMeshProUGUI> TMPClientesEnEscena)

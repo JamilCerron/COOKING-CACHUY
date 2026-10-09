@@ -73,17 +73,11 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
 
         if (ingrediente.estadoActual == Ingrediente.Estado.Cocido)
         {
-            SistemaTaparYDestapar.Instancia.DestaparOlla();
-            SistemaTaparYDestapar.Instancia.CambiarColorOriginal("Olla");
-
             MoverAlMezclador(ingrediente);
             Olla.Limpiar();
         }
         else if (ingrediente.estadoActual == Ingrediente.Estado.Quemado)
         {
-            SistemaTaparYDestapar.Instancia.DestaparOlla();
-            SistemaTaparYDestapar.Instancia.CambiarColorOriginal("Olla");
-
             MoverABasura(ingrediente);
             Olla.Limpiar();
         }
@@ -98,17 +92,11 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
 
         if (ingrediente.estadoActual == Ingrediente.Estado.Frito)
         {
-            SistemaTaparYDestapar.Instancia.DestaparSarten();
-            SistemaTaparYDestapar.Instancia.CambiarColorOriginal("Sarten");
-
             MoverAlMezclador(ingrediente);
             Sarten.Limpiar();
         }
         else if (ingrediente.estadoActual == Ingrediente.Estado.Quemado)
         {
-            SistemaTaparYDestapar.Instancia.DestaparSarten();
-            SistemaTaparYDestapar.Instancia.CambiarColorOriginal("Sarten");
-
             MoverABasura(ingrediente);
             Sarten.Limpiar();
         }
@@ -137,12 +125,10 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
     }
     public void CocinarEnOlla()
     {
-        SistemaTaparYDestapar.Instancia.TaparOlla();
         Olla.Cocinar();
     }
     public void CocinarEnSarten()
     {
-        SistemaTaparYDestapar.Instancia.TaparSarten();
         Sarten.Cocinar();
     }
     public void EvaluarSiAgregarIngrediente(Collider2D objeto, Ingrediente ingrediente)
@@ -172,6 +158,7 @@ public class SistemaDeCorteYCoccion : MonoBehaviour
             return;
         }
 
+        GestorInventarios.Instancia.ReponerIngredienteInfinito(ingrediente.gameObject, ingrediente.gameObject.transform.parent);
         ingrediente.GetComponent<ArrastrarYSoltar>().SoltarCorrectamente();
         recipiente.AgregarNuevoIngrediente(ingrediente);
         

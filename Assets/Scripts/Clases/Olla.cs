@@ -16,9 +16,4 @@ public class Olla : Cocinador
     {
         return Ingrediente.Estado.Cocido;
     }
-
-    protected override string lugarCoccion()
-    {
-        return "Olla";
-    }
 }

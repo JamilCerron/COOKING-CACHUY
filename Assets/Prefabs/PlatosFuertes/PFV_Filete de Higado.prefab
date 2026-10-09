@@ -10,7 +10,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3224260271145385526, guid: 0349b9e34ce95f04cbbb01f7925a42c4, type: 3}
       propertyPath: m_Name
-      value: PlatoFuerte_Base Variant
+      value: PFV_Filete de Higado
+      objectReference: {fileID: 0}
+    - target: {fileID: 4226726966693291877, guid: 0349b9e34ce95f04cbbb01f7925a42c4, type: 3}
+      propertyPath: m_SortingOrder
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6820476731312429491, guid: 0349b9e34ce95f04cbbb01f7925a42c4, type: 3}
       propertyPath: m_LocalPosition.x

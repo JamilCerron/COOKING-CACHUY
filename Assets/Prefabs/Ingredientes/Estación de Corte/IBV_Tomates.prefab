@@ -11,7 +11,7 @@ PrefabInstance:
     - target: {fileID: 1590852814831277856, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 7671464173839333660, guid: f0b3d96d3064a284893c776f28b51a05, type: 3}
+      objectReference: {fileID: 6571016343201387178, guid: cf4eafb45609e55448447765905f6a6b, type: 3}
     - target: {fileID: 5147114093384125106, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -60,6 +60,10 @@ PrefabInstance:
       propertyPath: spriteCortado
       value: 
       objectReference: {fileID: 6112777615733475730, guid: f9be43ab812da6e4b949216b442b7d5f, type: 3}
+    - target: {fileID: 7164563594610321060, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
+      propertyPath: tipoIngrediente
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 7164563594610321060, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
       propertyPath: tiempoParaQuemarse
       value: 8
