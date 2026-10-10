@@ -1,17 +1,17 @@
-using NUnit.Framework;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 public abstract class Cocinador : Recipiente
 {
-    public enum EstadoPreparacion {SinPreparar, Preparando}
-    protected EstadoPreparacion estadoActual = EstadoPreparacion.SinPreparar;
     [SerializeField] private List<Sprite> sprites;
     private SpriteRenderer spriteRenderer;
     private Coroutine temporizador;
-
+    public override void OnPointerClick(PointerEventData eventData)
+    {
+        if (!ingredienteAlmacenado) return;
+        Evaluar();
+    }
     private void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -23,14 +23,8 @@ public abstract class Cocinador : Recipiente
     }
     public void Cocinar()
     {
-        if (!ingredienteAlmacenado)
-        {
-            Debug.Log($"No hay ingrediente en {this.name}"); return;
-        }
-
         Debug.Log($"Cocinando {ingredienteAlmacenado.name}...");
         Tapar();
-        estadoActual = EstadoPreparacion.Preparando;
         temporizador = StartCoroutine(IniciarTemporizador(ingredienteAlmacenado));
     }
 
@@ -53,7 +47,7 @@ public abstract class Cocinador : Recipiente
         spriteRenderer.color = new Color(0.2f, 0.2f, 0.2f, 1f);
     }
 
-    private void  CambiarColorOriginal()
+    private void CambiarColorOriginal()
     {
         spriteRenderer.color = Color.white;
     }
@@ -63,7 +57,7 @@ public abstract class Cocinador : Recipiente
         Debug.Log($"{ingrediente.name} se ha cocido/frito");
         IndicadorComidaCocidaFrita();
         ingrediente.CambiarEstado(ObtenerEstadoFinal());
-        
+
         float tiempoRestante =
             ingrediente.TiempoParaQuemarse -
             ingrediente.TiempoParaCocinarse;
@@ -72,8 +66,51 @@ public abstract class Cocinador : Recipiente
         Debug.Log($"{ingrediente.name} se ha quemado");
         IndicadorComidaQuemada();
         ingrediente.CambiarEstado(Ingrediente.Estado.Quemado);
+
+        temporizador = null;
     }
 
+    private void Evaluar()
+    {
+        Debug.Log("Entramos");
+        if (ingredienteAlmacenado.estadoActual == ObtenerEstadoFinal())
+        {
+            Debug.Log("A Mezclador");
+            MoverAlMezclador();
+            Limpiar();
+            return;
+        }
+
+        if (ingredienteAlmacenado.estadoActual == Ingrediente.Estado.Quemado)
+        {
+            Debug.Log("A Basura");
+            MoverABasura();
+            Limpiar();
+            return;
+        }
+
+        if (temporizador == null)
+        {
+            Debug.Log("A Cocinar");
+            Cocinar();
+        }   
+    }
+
+    void MoverABasura()
+    {
+        ingredienteAlmacenado.GetComponent<SpriteRenderer>().enabled = true;
+        SistemaColocarIngredientesOEntradas.Instancia.ColocarIngredienteEnBasura(ingredienteAlmacenado.transform);
+
+        Debug.Log($"Ingrediente {ingredienteAlmacenado.name} movido a la basura");
+    }
+    void MoverAlMezclador()
+    {
+        ingredienteAlmacenado.GetComponent<SpriteRenderer>().enabled = true;
+        SistemaColocarIngredientesOEntradas.Instancia.ColocarIngredienteEnMezclador(ingredienteAlmacenado.transform);
+        GestorDePlatillos.Instancia.listaIngredientesEnMezclador.Add(ingredienteAlmacenado.GetComponent<Ingrediente>());
+
+        Debug.Log($"Ingrediente {ingredienteAlmacenado.name} movido al mezclador");
+    }
     public override void Limpiar()
     {
         Destapar();
@@ -84,7 +121,6 @@ public abstract class Cocinador : Recipiente
             StopCoroutine(temporizador);
             temporizador = null;
         }
-        estadoActual = EstadoPreparacion.SinPreparar;
         base.Limpiar();
     }
 
@@ -92,10 +128,6 @@ public abstract class Cocinador : Recipiente
     {
         ingrediente.GetComponent<SpriteRenderer>().enabled = false;
         ingrediente.GetComponent<BoxCollider2D>().enabled = false;
-    }
-    public EstadoPreparacion ObtenerEstadoDePreparacion()
-    {
-        return estadoActual;
     }
 }
 

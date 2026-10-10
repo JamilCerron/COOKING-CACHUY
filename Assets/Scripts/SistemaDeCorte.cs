@@ -1,6 +1,4 @@
 using UnityEngine;
-using static ArrastrarYSoltar;
-
 public class SistemaCorte : MonoBehaviour
 {
   [SerializeField] private Cuchillo cuchillo;

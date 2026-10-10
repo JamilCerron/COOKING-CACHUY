@@ -42,20 +42,20 @@ public class ArrastrarYSoltar : MonoBehaviour,
         Collider2D[] objetos = Physics2D.OverlapPointAll(transform.position);
         foreach (Collider2D objeto in objetos)
         {
-            if (objeto.CompareTag("BandejaDeCortar") && gameObject.CompareTag("Ingrediente"))
+            if (objeto.CompareTag("BandejaDeCortar") && gameObject.CompareTag("Ingrediente") && gameObject.GetComponent<Ingrediente>().estadoActual!=Ingrediente.Estado.Cortado)
             {
-                SistemaDeCorteYCoccion.Instancia.EvaluarSiAgregarIngrediente(objeto, GetComponent<Ingrediente>());
+                objeto.gameObject.GetComponent<BandejaDeCortar>().EvaluarSiAgregarIngrediente(GetComponent<Ingrediente>());
                 return; //CON ESTO EVITAMOS LA LECTURA DE VOLVER A SU POSICION INICIAL SI YA SE HA SOLTADO EN LA BANDEJA DE CORTAR
             }
 
             else if (objeto.CompareTag("AguaOlla") && gameObject.CompareTag("Ingrediente"))
             {
-                SistemaDeCorteYCoccion.Instancia.EvaluarSiAgregarIngrediente(objeto, GetComponent<Ingrediente>());
+                objeto.gameObject.GetComponentInParent<Olla>().EvaluarSiAgregarIngrediente(gameObject.GetComponent<Ingrediente>());
 
             }
             else if (objeto.CompareTag("FondoSarten") && gameObject.CompareTag("Ingrediente"))
             {
-                SistemaDeCorteYCoccion.Instancia.EvaluarSiAgregarIngrediente(objeto, GetComponent<Ingrediente>());
+                objeto.gameObject.GetComponentInParent<Sarten>().EvaluarSiAgregarIngrediente(gameObject.GetComponent<Ingrediente>());
 
             }
             else if (objeto.CompareTag("BandejaFinal") && gameObject.CompareTag("Entrada"))

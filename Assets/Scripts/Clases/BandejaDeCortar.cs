@@ -25,9 +25,9 @@ public class BandejaDeCortar : Recipiente
     {
         return Ingrediente.Estado.Cortado;
     }
-
     public void Cortar()
     {
+        if (!ingredienteAlmacenado) return;
         ingredienteAlmacenado.CambiarEstado(Ingrediente.Estado.Cortado);
         Debug.Log($"Ingrediente {ingredienteAlmacenado.name} cortado");
     }
