@@ -16,6 +16,7 @@ TagManager:
   - Entrada
   - Cuchillo
   - BandejaFinal
+  - CasillaEspecial
   layers:
   - Default
   - TransparentFX

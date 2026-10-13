@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 using UnityEngine.EventSystems;
 using System.Collections.Generic;
 
@@ -7,7 +8,7 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
     public enum EstadoCliente
     {
         BuscandoAsiento,
-        ListoParaOrdenar, 
+        ListoParaOrdenar,
         EsperandoPlatillo,
         Comiendo,
         Saliendo
@@ -32,6 +33,8 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
     public Platillos platilloElegido;
     public Entrada entradaElegida;
 
+    public static event Action<int, int, int> OnSeHaOrdenadoPlatillo;
+
     Color colorBase;
     private Camera miCamara;
 
@@ -43,15 +46,15 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
         tiempoBusquedaAsiento = UnityEngine.Random.Range(4, 11);
     }
 
-  
+
     void Update()
     {
-        if (estadoActual==EstadoCliente.BuscandoAsiento)
+        if (estadoActual == EstadoCliente.BuscandoAsiento)
         {
             BuscandoAsiento();
         }
 
-        if (estadoActual== EstadoCliente.EsperandoPlatillo)
+        if (estadoActual == EstadoCliente.EsperandoPlatillo)
         {
             EsperandoPlatillo();
         }
@@ -59,7 +62,7 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
         else if (estadoActual == EstadoCliente.Saliendo)
         {
             Saliendo();
-        }    
+        }
     }
 
     public void ReiniciarClientePorCambioDeNivel()
@@ -69,7 +72,7 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
             GestorDePlatillos.Instancia.pedidosActivos.Remove(platilloElegido);
         }
 
-        if(entradaElegida != null)
+        if (entradaElegida != null)
         {
             GestorDePlatillos.Instancia.entradasActivas.Remove(entradaElegida);
         }
@@ -100,7 +103,7 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
     }
 
     void OrdenarPlatilloYEntrada()
-    {      
+    {
         List<int> idsPlatillos = new List<int>();
         List<int> idsEntradas = new List<int>();
 
@@ -109,7 +112,8 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
             idsPlatillos.Add(platillo.idPlatillo);
         }
 
-        int idPlatilloAleatorio = idsPlatillos[UnityEngine.Random.Range(0, idsPlatillos.Count)];
+        int idPlatilloAleatorio =
+            idsPlatillos[UnityEngine.Random.Range(0, idsPlatillos.Count)];
 
         foreach (Platillos platillo in menusDisponible)
         {
@@ -120,15 +124,17 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
             }
         }
 
+        int idEntradaAleatoria = 0;
+
         if (entradasDisponibles.Length > 0)
         {
-            Debug.Log(entradasDisponibles);
             foreach (Entrada entrada in entradasDisponibles)
             {
                 idsEntradas.Add(entrada.idEntrada);
             }
 
-            int idEntradaAleatoria = idsEntradas[UnityEngine.Random.Range(0, idsEntradas.Count)];
+            idEntradaAleatoria =
+                idsEntradas[UnityEngine.Random.Range(0, idsEntradas.Count)];
 
             foreach (Entrada entrada in entradasDisponibles)
             {
@@ -138,26 +144,36 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
                     break;
                 }
             }
-            GestorDePlatillos.Instancia.pedidosActivos.Add(platilloElegido);
-            GestorDePlatillos.Instancia.entradasActivas.Add(entradaElegida);
-            GestorInventarios.Instancia.AñadirTickectActivo(idPlatilloAleatorio,idEntradaAleatoria,numeroDeMesa);
-            UI.Instancia.ActualizarUIPedidosClientes(platilloElegido,entradaElegida, numeroDeMesa);
-            Debug.Log("El cliente ordenó: " + platilloElegido.name + " con " + entradaElegida.name + " de entrada");
 
+            GestorDePlatillos.Instancia.entradasActivas.Add(entradaElegida);
         }
 
+        GestorDePlatillos.Instancia.pedidosActivos.Add(platilloElegido);
+
+        Debug.Log("El cliente va a emitir el evento");
+
+        OnSeHaOrdenadoPlatillo?.Invoke(
+            platilloElegido.idPlatillo,
+            idEntradaAleatoria,
+            numeroDeMesa
+        );
+
+        UI.Instancia.ActualizarUIPedidosClientes(
+            platilloElegido,
+            entradaElegida,
+            numeroDeMesa
+        );
+
+        if (entradaElegida != null)
+        {
+            Debug.Log("El cliente ordenó: " + platilloElegido.name +
+                      " con " + entradaElegida.name + " de entrada");
+        }
         else
         {
-            GestorDePlatillos.Instancia.pedidosActivos.Add(platilloElegido);
-            GestorInventarios.Instancia.AñadirTickectActivo(idPlatilloAleatorio,0,numeroDeMesa);
-            UI.Instancia.ActualizarUIPedidosClientes(platilloElegido,null, numeroDeMesa);
-            Debug.Log("El cliente ordenó: " + platilloElegido.name + " sin entrada");
+            Debug.Log("El cliente ordenó: " + platilloElegido.name +
+                      " sin entrada");
         }
-
-
-
-        
-        
     }
 
     void Saliendo()
@@ -165,16 +181,16 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
         if (platilloElegido != null)
         {
             GestorDePlatillos.Instancia.pedidosActivos.Remove(platilloElegido);
-          
+
         }
 
-        if(entradaElegida != null)
+        if (entradaElegida != null)
         {
             GestorDePlatillos.Instancia.entradasActivas.Remove(entradaElegida);
         }
 
-        GestorInventarios.Instancia.EliminarTickectActivo(numeroDeMesa);
-        
+        GestorInventario.Instancia.EliminarTickectActivo(numeroDeMesa);
+
         spriteRenderer.color = Color.white;
         CambiarEstado(EstadoCliente.BuscandoAsiento);
         UI.Instancia.ActualizarDisponibilidadIndividual(numeroDeMesa);
@@ -225,10 +241,10 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
     }
     void TomarPedido()
     {
-        OrdenarPlatilloYEntrada(); 
-        CambiarEstado(EstadoCliente.EsperandoPlatillo); 
+        OrdenarPlatilloYEntrada();
+        CambiarEstado(EstadoCliente.EsperandoPlatillo);
     }
-  
+
     void IntentarEntregarPlatillo()
     {
         Platillos platilloQueLlevaElJugador = GestorDePlatillos.Instancia.platilloEnMano;

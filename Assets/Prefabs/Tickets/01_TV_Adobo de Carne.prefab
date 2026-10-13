@@ -109,6 +109,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6879733584686453438, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
+      propertyPath: idTicketPlatillo
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6879733584686453438, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
       propertyPath: idTickectPlatillo
       value: 1
       objectReference: {fileID: 0}

@@ -17,7 +17,7 @@ public abstract class Recipiente : MonoBehaviour,IPointerClickHandler
             return;
         }
 
-        GestorInventarios.Instancia.ReponerIngredienteInfinito(ingrediente.gameObject, ingrediente.gameObject.transform.parent);
+        GestorInventario.Instancia.ReponerIngredienteInfinito(ingrediente.gameObject, ingrediente.gameObject.transform.parent);
         ingrediente.GetComponent<ArrastrarYSoltar>().SoltarCorrectamente();
         this.AgregarNuevoIngrediente(ingrediente);
 

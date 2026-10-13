@@ -5,13 +5,13 @@ using UnityEngine.EventSystems;
 public class BandejaDeCortar : Recipiente
 {
     private ArrastrarYSoltar arrastrarYSoltar;
-    public event Action<Ingrediente> OnseHaPresionadoArea;
+    public event Action<Transform> OnseHaPresionadoArea;
     public override void OnPointerClick(PointerEventData eventData)
     {
         Debug.Log("Se hizo click en area de Bandeja");
         if (!ingredienteAlmacenado) return;
         if (ingredienteAlmacenado.estadoActual != Ingrediente.Estado.Cortado) return;
-        OnseHaPresionadoArea?.Invoke(ingredienteAlmacenado);
+        OnseHaPresionadoArea?.Invoke(ingredienteAlmacenado.gameObject.transform);
         
     }
     public override void AgregarNuevoIngrediente(Ingrediente ingrediente)

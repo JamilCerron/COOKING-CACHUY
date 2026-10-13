@@ -96,6 +96,7 @@ public class GameManager : MonoBehaviour
     public void CargarCondicionesSiguienteNivel()
     {
         nivelActual++;
+        GestorInventario.Instancia.ReiniciarTodoTicket();
         SistemaTemporizadorDeJuego.Instancia.temporiadorALeer = SistemaTemporizadorDeJuego.Instancia.temporiadorALeerN2;
         SistemaTemporizadorDeJuego.Instancia.tiempoRestante = SistemaTemporizadorDeJuego.Instancia.temporiadorALeerN2;
         SistemaTemporizadorDeJuego.Instancia.ActivarTemporizador = true;

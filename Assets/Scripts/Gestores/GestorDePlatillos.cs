@@ -94,13 +94,13 @@ public class GestorDePlatillos : MonoBehaviour
         }
     }
 
-    public void AprobarEmplatado(Tickect tickect)
+    public void AprobarEmplatado(Ticket ticket)
     {
         if (platilloEnEmplatado && entradaEnEmplatado)
         {
-            if ((platilloEnEmplatado.idPlatillo == tickect.idTickectPlatillo) && (entradaEnEmplatado.idEntrada == tickect.idTickectEntrada))
+            if ((platilloEnEmplatado.idPlatillo == ticket.idTicketPlatillo) && (entradaEnEmplatado.idEntrada == ticket.idTicketEntrada))
             {
-                GestorInventarios.Instancia.EliminarTickectActivo(tickect);
+                GestorInventario.Instancia.EliminarTickectActivo(ticket);
                 platilloEnMano = platilloEnEmplatado;
                 entradaEnMano = entradaEnEmplatado;
 
@@ -119,9 +119,9 @@ public class GestorDePlatillos : MonoBehaviour
 
         else if (platilloEnEmplatado && !entradaEnEmplatado)
         {
-            if (platilloEnEmplatado.idPlatillo == tickect.idTickectPlatillo && tickect.idTickectEntrada == 0)
+            if (platilloEnEmplatado.idPlatillo == ticket.idTicketPlatillo && ticket.idTicketEntrada == 0)
             {
-                GestorInventarios.Instancia.EliminarTickectActivo(tickect);
+                GestorInventario.Instancia.EliminarTickectActivo(ticket);
                 platilloEnMano = platilloEnEmplatado;
                 platilloEnEmplatado = null;
                 Destroy(platoFisicoEnEmplatado);

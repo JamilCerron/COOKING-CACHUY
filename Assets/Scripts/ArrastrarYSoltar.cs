@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using System;
 
-[RequireComponent(typeof(BoxCollider2D))]
 public class ArrastrarYSoltar : MonoBehaviour, 
     IBeginDragHandler,
     IDragHandler,
@@ -15,8 +14,7 @@ public class ArrastrarYSoltar : MonoBehaviour,
     public enum EstadoBloqueado {SinBloqueo, Bloqueado}
     public EstadoBloqueado estadoBloqueoActual = EstadoBloqueado.SinBloqueo;
 
-    public event Action seHaSoltadoEnBandeja;
-
+    public static event Action<Transform, Transform> OnHaCaidoEnCasillaEspecial; //AGREGADO DE MANERA TEMPORAL
     private void Awake()
     {
         boxCollider = GetComponent<BoxCollider2D>();
@@ -80,7 +78,14 @@ public class ArrastrarYSoltar : MonoBehaviour,
 
             else if (objeto.CompareTag("ZonaDeTickect") && gameObject.CompareTag("Tickect"))
             {
-                GestorDePlatillos.Instancia.AprobarEmplatado(GetComponent<Tickect>());
+                GestorDePlatillos.Instancia.AprobarEmplatado(GetComponent<Ticket>());
+            }   
+
+            else if (objeto.CompareTag("CasillaEspecial") && gameObject.CompareTag("Tickect"))
+            {
+                Debug.Log("Ha caido en casilla especial");
+                OnHaCaidoEnCasillaEspecial?.Invoke(transform, padreInicial);
+                return;
             }
         }
 

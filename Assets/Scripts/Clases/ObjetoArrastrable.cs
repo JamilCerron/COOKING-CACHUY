@@ -1,7 +1,5 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
-using static ArrastrarYSoltar;
-
 public class ObjetoArrastrable : MonoBehaviour,
     IBeginDragHandler, IDragHandler, IEndDragHandler
 {

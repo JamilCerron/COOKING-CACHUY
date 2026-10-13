@@ -17,7 +17,7 @@ public class DetectorClickSistemaCorteCoccion : MonoBehaviour, IPointerClickHand
 
     public DetectarClicEn clicDetectorEn = DetectarClicEn.NingunElemento;
 
-    public event Action seHaPresionadoBandeja;
+    //public event Action seHaPresionadoBandeja;
     public event Action seHaPresionadoOlla;
     public event Action seHaPresionadoSarten;
     public event Action seHaPresionadoMezclador;

@@ -22,21 +22,21 @@ public class GestorEscenarios : MonoBehaviour
     public void IrECorte()
     {
         MoverCamaraA(anclaECorte);
-        GestorInventarios.Instancia.MoverInventarioRejillaACorte();
-        GestorInventarios.Instancia.MoverInventarioTicketACorte();
+        GestorInventario.Instancia.MoverInventarioRejillaACorte();
+        GestorInventario.Instancia.MoverInventarioTicketACorte();
     }
 
     public void IrECoccion()
     {
         MoverCamaraA(anclaECoccion);
-        GestorInventarios.Instancia.MoverInventarioRejillaACoccion();
-        GestorInventarios.Instancia.MoverInventarioTicketACoccion();
+        GestorInventario.Instancia.MoverInventarioRejillaACoccion();
+        GestorInventario.Instancia.MoverInventarioTicketACoccion();
     }
 
     public void IrEnsamblado()
     {
         MoverCamaraA(anclaEnsamblado);
-        GestorInventarios.Instancia.MoverInventarioTicketAEmplatado();
+        GestorInventario.Instancia.MoverInventarioTicketAEmplatado();
     }
 
     // Esta función hace el trabajo sucio

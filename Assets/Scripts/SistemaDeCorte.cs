@@ -3,6 +3,7 @@ public class SistemaCorte : MonoBehaviour
 {
   [SerializeField] private Cuchillo cuchillo;
   [SerializeField] private BandejaDeCortar bandejaDeCortar;
+  [SerializeField] private Rejilla rejilla;
 
     private void OnEnable()
     {
@@ -21,10 +22,9 @@ public class SistemaCorte : MonoBehaviour
         bandejaDeCortar.Cortar();
     }
 
-    public void MoverARejilla(Ingrediente ingrediente)
-    {        
-        bool sePudoMover = GestorInventarios.Instancia.AñadirIngredienteARejilla(ingrediente.gameObject);
-        //Debug.Log(sePudoMover);
+    public void MoverARejilla(Transform ingrediente)
+    {
+        bool sePudoMover = rejilla.EvaluarAnadirAInventario(ingrediente);
 
         if (sePudoMover)
         {
