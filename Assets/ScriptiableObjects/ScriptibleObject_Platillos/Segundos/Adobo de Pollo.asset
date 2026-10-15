@@ -10,18 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 95f0e4750aa81284ca48cb4234a2faba, type: 3}
-  m_Name: "08_Pollo al Or\xE9gano"
+  m_Name: Adobo de Pollo
   m_EditorClassIdentifier: 
-  idPlatillo: 8
-  nombre: "Pollo al Or\xE9gano"
+  idPlatillo: 2
   precio: 18
-  listaIngredientesNecesarios:
-  - tipoIngredienteRequerido: 5
+  receta:
+  - ingredienteRequerido: 0
     estadoRequerido: 3
-  - tipoIngredienteRequerido: 0
+  - ingredienteRequerido: 1
     estadoRequerido: 3
-  - tipoIngredienteRequerido: 7
+  - ingredienteRequerido: 8
     estadoRequerido: 3
-  - tipoIngredienteRequerido: 8
+  - ingredienteRequerido: 5
     estadoRequerido: 3
-  prefabPlatilloVisual: {fileID: 2454896349461687074, guid: 8c912357cfb7b82418ffd9a62797b9d6, type: 3}
+  prefabPlatilloVisual: {fileID: 2454896349461687074, guid: a60090d8fd2e4a8429ceeeafce0df8f6, type: 3}

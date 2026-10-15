@@ -1,11 +1,14 @@
 using System;
-using System.Collections;
+using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+    [SerializeField] private NavegadorDePaneles navegadorDePaneles;
+    [SerializeField] private SistemaTemporizadorDeJuego sistemaTemporizadorDeJuego;
+    [SerializeField] private HUD hud;
     public static GameManager Instancia;
     private void Awake()
     {
@@ -27,36 +30,58 @@ public class GameManager : MonoBehaviour
         Derrota
     }
 
-    public EstadoJuego estadoJuegoActual = EstadoJuego.EnJuego;
-    [SerializeField] private List<Cliente> clientesActualesEscena= new List<Cliente>();
+    public EstadoJuego estadoJuegoActual = EstadoJuego.MenuPrincipal;
+    [SerializeField] private List<Cliente> clientesActualesEscena = new List<Cliente>();
     [SerializeField] private List<Cliente> clientesPorNivel = new List<Cliente>();
     public int nivelActual = 1;
     public bool pasoNivel = false;
+
+    public event Action OnNivelSuperado;
+
+
     private void Start()
     {
         IniciarEstadoJuego();
     }
-    public void CambiarEstadoJuego(EstadoJuego estadoJuego )
+    public void CambiarEstadoJuego(EstadoJuego estadoJuego)
     {
         estadoJuegoActual = estadoJuego;
         IniciarEstadoJuego();
     }
-
+    public void CambiarEstadoJuegoPorIndice(int indice)
+    {
+        CambiarEstadoJuego((EstadoJuego)indice);
+    }
     public void IniciarEstadoJuego()
     {
         if (estadoJuegoActual == EstadoJuego.Victoria)
         {
             Time.timeScale = 0;
-            UI.Instancia.ActivarPanelVD(0);
+            navegadorDePaneles.CambiarPanel(4);
         }
         else if (estadoJuegoActual == EstadoJuego.Derrota)
         {
             Time.timeScale = 0;
-            UI.Instancia.ActivarPanelVD(1);
+            navegadorDePaneles.CambiarPanel(5);
         }
         else if (estadoJuegoActual == EstadoJuego.EnJuego)
         {
-            VerificarSiPasoNivel(pasoNivel);
+            Time.timeScale = 1;
+            sistemaTemporizadorDeJuego.ActivarTemporizador = true;
+            navegadorDePaneles.CambiarPanel(2);
+            //VerificarSiPasoNivel(pasoNivel);
+        }
+        else if (estadoJuegoActual == EstadoJuego.MenuPrincipal)
+        {
+            Time.timeScale = 0;
+            navegadorDePaneles.CambiarPanel(0);
+            
+        }
+        else if (estadoJuegoActual == EstadoJuego.Pausado)
+        {
+            Time.timeScale = 0;
+            sistemaTemporizadorDeJuego.ActivarTemporizador = false;
+            navegadorDePaneles.CambiarPanel(3);
         }
     }
 
@@ -74,8 +99,8 @@ public class GameManager : MonoBehaviour
         {
             clientesActualesEscena[i].CopiarDatosPrefab(clientesPorNivel[nivelActual - 1]);
         }
-        
-        UI.Instancia.ActualizarDialogosDeClientesDelNuevoNivel(TMPClientes);
+
+        hud.ActualizarDialogosDeClientesDelNuevoNivel(TMPClientes);
     }
 
     void VerificarSiPasoNivel(bool pasoNivel)
@@ -84,13 +109,13 @@ public class GameManager : MonoBehaviour
         {
             CargarCondicionesSiguienteNivel();
         }
-        
+
         else
         {
             RecargarCondicionesNivelActual();
-        } 
-            
-         pasoNivel = false;
+        }
+
+        pasoNivel = false;
 
     }
     public void CargarCondicionesSiguienteNivel()
@@ -100,18 +125,23 @@ public class GameManager : MonoBehaviour
         SistemaTemporizadorDeJuego.Instancia.temporiadorALeer = SistemaTemporizadorDeJuego.Instancia.temporiadorALeerN2;
         SistemaTemporizadorDeJuego.Instancia.tiempoRestante = SistemaTemporizadorDeJuego.Instancia.temporiadorALeerN2;
         SistemaTemporizadorDeJuego.Instancia.ActivarTemporizador = true;
-        SistemaRecaudacion.Instancia.ReiniciarDineroAcumulado();
-        SistemaRecaudacion.Instancia.ActualizarCuotaDiaria(SistemaRecaudacion.Instancia.cuotaDiariaN2);
+
+        OnNivelSuperado?.Invoke(); //ESTA INCOMPLETO, ACTUALIZAR DESPUES (EN LA CLASE "EVENTOS")
 
         InicializarClientes();
-        Time.timeScale = 1; 
+        Time.timeScale = 1;
     }
 
     public void RecargarCondicionesNivelActual()
     {
         SistemaTemporizadorDeJuego.Instancia.ReiniciarTemporizadorNivelActual();
         InicializarClientes();
-        Time.timeScale = 1; 
+        Time.timeScale = 1;
+    }
+
+    public void RecargarEscena()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
 }

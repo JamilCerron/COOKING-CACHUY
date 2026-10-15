@@ -4,29 +4,19 @@ using UnityEngine;
 public class GestorDePlatillos : MonoBehaviour
 {
     public static GestorDePlatillos Instancia;
-    private void Awake()
-    {
-        if (Instancia == null)
-        {
-            Instancia = this;
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
-    }
-    public Platillos platilloEnEmplatado;
+
+    public Platillo platilloEnEmplatado;
     public Entrada entradaEnEmplatado;
-    
-    public List<Platillos> pedidosActivos = new List<Platillos>();
+
+    public List<Platillo> platillosActivos = new List<Platillo>();
     public List<Entrada> entradasActivas = new List<Entrada>();
 
-    public List<Ingrediente> listaIngredientesEnMezclador = new List<Ingrediente>();
-    [SerializeField] DetectorClickSistemaCorteCoccion detectorClickMezclador;
-    public Platillos platilloEnMano;
+    public List<Ingrediente> ingredientesEnMezclador = new List<Ingrediente>();
+    [SerializeField] private DetectorClickSistemaCorteCoccion detectorClickMezclador;
+    public Platillo platilloEnMano;
     public Entrada entradaEnMano;
 
-    [SerializeField] Transform puntoFondoPlato;
+    [SerializeField] private Transform puntoFondoPlato;
     private GameObject platoFisicoEnEmplatado;
     private GameObject entradaFisicaEnEmplatado;
     private void OnEnable()
@@ -38,7 +28,24 @@ public class GestorDePlatillos : MonoBehaviour
     {
         if (detectorClickMezclador != null) detectorClickMezclador.seHaPresionadoMezclador -= ActivarMezclador;
     }
-    public bool AñadirEntradaAEmplatado(GameObject objetoSoltado)
+    private void Awake()
+    {
+        if (Instancia == null)
+        {
+            Instancia = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    public void AnadirPlatillo(Platillo platilloNuevo)
+    {
+        platillosActivos.Add(platilloNuevo);
+    }
+
+    public bool AnadirEntradaAEmplatado(GameObject objetoSoltado)
     {
         if (platilloEnEmplatado != null)
         {
@@ -54,35 +61,35 @@ public class GestorDePlatillos : MonoBehaviour
             return false;
         }
     }
-    void ActivarMezclador()
+    private void ActivarMezclador()
     {
-        Platillos platilloPreparado = IntentarPrepararPlatillo();
+        Platillo platilloPreparado = IntentarPrepararPlatillo();
 
         if (platilloPreparado != null)
         {
             platilloEnEmplatado = platilloPreparado;
 
-            foreach (Ingrediente ingrediente in listaIngredientesEnMezclador)
+            foreach (Ingrediente ingrediente in ingredientesEnMezclador)
             {
                 if (ingrediente != null)
                 {
                     Destroy(ingrediente.gameObject);
                 }
             }
-            listaIngredientesEnMezclador.Clear();
+            ingredientesEnMezclador.Clear();
 
             if (platilloPreparado.prefabPlatilloVisual != null)
             {
                 platoFisicoEnEmplatado = Instantiate(platilloPreparado.prefabPlatilloVisual, puntoFondoPlato.position, Quaternion.identity);
             }
 
-            Debug.Log($"{platilloPreparado.nombre} enviado a la estación de emplatado.");
+            Debug.Log($"{platilloPreparado.name} enviado a la estación de emplatado.");
         }
         else
         {
-            Debug.LogWarning($"La mezcla falló. Mandando {listaIngredientesEnMezclador.Count} ingredientes a la basura...");
+            Debug.LogWarning($"La mezcla falló. Mandando {ingredientesEnMezclador.Count} ingredientes a la basura...");
 
-            foreach (Ingrediente ingrediente in listaIngredientesEnMezclador)
+            foreach (Ingrediente ingrediente in ingredientesEnMezclador)
             {
                 if (ingrediente != null)
                 {
@@ -90,11 +97,60 @@ public class GestorDePlatillos : MonoBehaviour
                 }
             }
 
-            listaIngredientesEnMezclador.Clear();
+            ingredientesEnMezclador.Clear();
         }
     }
+    public Platillo IntentarPrepararPlatillo()
+    {
+        platillosActivos.RemoveAll(platillo => platillo == null);
+        ingredientesEnMezclador.RemoveAll(ingrediente => ingrediente == null);
 
-    public void AprobarEmplatado(Ticket ticket)
+        foreach (Platillo platillo in platillosActivos)
+        {
+            if (platillo == null || platillo.receta == null) continue;
+
+            if (ingredientesEnMezclador.Count != platillo.receta.Count) continue;
+
+            List<PreparacionRequerida> recetaTemp = new List<PreparacionRequerida>(platillo.receta);
+
+            List<Ingrediente> ingredientesEnMesaTemp = new List<Ingrediente>(ingredientesEnMezclador);
+
+            bool recetaCorrecta = true;
+
+            foreach (Ingrediente ingredienteMesa in ingredientesEnMezclador)
+            {
+                PreparacionRequerida coincidencia = null;
+
+                foreach (PreparacionRequerida requisito in recetaTemp)
+                {
+                    if (requisito.ingredienteRequerido == ingredienteMesa.tipoIngrediente &&
+                        requisito.estadoRequerido == ingredienteMesa.estadoActual)
+                    {
+                        coincidencia = requisito;
+                        break;
+                    }
+                }
+
+                if (coincidencia != null)
+                {
+                    recetaTemp.Remove(coincidencia);
+                    ingredientesEnMesaTemp.Remove(ingredienteMesa);
+                }
+                else
+                {
+                    recetaCorrecta = false;
+                    break;
+                }
+            }
+
+            if (recetaCorrecta && recetaTemp.Count == 0 && ingredientesEnMesaTemp.Count == 0)
+            {
+                return platillo; // ¡Receta encontrada!
+            }
+        }
+        return null;
+    }
+    public void IntentarAprobarEmplatado(Ticket ticket)
     {
         if (platilloEnEmplatado && entradaEnEmplatado)
         {
@@ -119,7 +175,7 @@ public class GestorDePlatillos : MonoBehaviour
 
         else if (platilloEnEmplatado && !entradaEnEmplatado)
         {
-            if (platilloEnEmplatado.idPlatillo == ticket.idTicketPlatillo && ticket.idTicketEntrada == 0)
+            if (platilloEnEmplatado.idPlatillo == ticket.idTicketPlatillo && ticket.idTicketEntrada == null)
             {
                 GestorInventario.Instancia.EliminarTickectActivo(ticket);
                 platilloEnMano = platilloEnEmplatado;
@@ -137,54 +193,5 @@ public class GestorDePlatillos : MonoBehaviour
             Debug.Log("No hay ningun platillo emplatado");
         }
     }
-    public Platillos IntentarPrepararPlatillo()
-    {
-        pedidosActivos.RemoveAll(ticket => ticket == null);
-        listaIngredientesEnMezclador.RemoveAll(ingrediente => ingrediente == null);
 
-        foreach (Platillos ticketActivo in pedidosActivos)
-        {
-            if (ticketActivo == null || ticketActivo.listaIngredientesNecesarios == null) continue;
-
-            if (listaIngredientesEnMezclador.Count != ticketActivo.listaIngredientesNecesarios.Count) continue;
-
-            List<RequisitoIngrediente> recetaTemp = new List<RequisitoIngrediente>(ticketActivo.listaIngredientesNecesarios);
-
-            List<Ingrediente> ingredientesEnMesaTemp = new List<Ingrediente>(listaIngredientesEnMezclador);
-
-            bool recetaCorrecta = true;
-
-            foreach (Ingrediente ingredienteMesa in listaIngredientesEnMezclador)
-            {
-                RequisitoIngrediente coincidencia = null;
-
-                foreach (RequisitoIngrediente requisito in recetaTemp)
-                {
-                    if (requisito.tipoIngredienteRequerido == ingredienteMesa.tipoIngrediente &&
-                        requisito.estadoRequerido == ingredienteMesa.estadoActual)
-                    {
-                        coincidencia = requisito;
-                        break;
-                    }
-                }
-
-                if (coincidencia != null)
-                {
-                    recetaTemp.Remove(coincidencia);
-                    ingredientesEnMesaTemp.Remove(ingredienteMesa);
-                }
-                else
-                {
-                    recetaCorrecta = false;
-                    break;
-                }
-            }
-
-            if (recetaCorrecta && recetaTemp.Count == 0 && ingredientesEnMesaTemp.Count == 0)
-            {
-                return ticketActivo; // ¡Receta encontrada!
-            }
-        }
-        return null;
-    }
 }

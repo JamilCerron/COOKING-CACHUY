@@ -60,7 +60,7 @@ public class ArrastrarYSoltar : MonoBehaviour,
             {
                 if (GestorDePlatillos.Instancia.platilloEnEmplatado != null)
                 {
-                    if (GestorDePlatillos.Instancia.AñadirEntradaAEmplatado(gameObject))
+                    if (GestorDePlatillos.Instancia.AnadirEntradaAEmplatado(gameObject))
                     {
                         transform.SetParent(null);
 
@@ -78,7 +78,7 @@ public class ArrastrarYSoltar : MonoBehaviour,
 
             else if (objeto.CompareTag("ZonaDeTickect") && gameObject.CompareTag("Tickect"))
             {
-                GestorDePlatillos.Instancia.AprobarEmplatado(GetComponent<Ticket>());
+                GestorDePlatillos.Instancia.IntentarAprobarEmplatado(GetComponent<Ticket>());
             }   
 
             else if (objeto.CompareTag("CasillaEspecial") && gameObject.CompareTag("Tickect"))

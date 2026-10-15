@@ -102,13 +102,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c258341107a6694e93b31eda75e0b99, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  estadoActual: 0
-  tiempoEsperaPlatillo: 60
   numeroDeMesa: 0
-  menusDisponible: []
-  entradasDisponibles: []
-  platilloElegido: {fileID: 0}
-  entradaElegida: {fileID: 0}
+  platillosPedibles: []
+  entradasPedibles: []
+  tiempoBusquedaAsiento: 8
+  tiempoEsperaPlatillo: 60
 --- !u!58 &-7440206008064424681
 CircleCollider2D:
   m_ObjectHideFlags: 0

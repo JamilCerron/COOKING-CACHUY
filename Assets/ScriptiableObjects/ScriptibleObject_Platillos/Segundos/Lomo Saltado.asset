@@ -10,20 +10,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 95f0e4750aa81284ca48cb4234a2faba, type: 3}
-  m_Name: 05_Lomo Saltado
+  m_Name: Lomo Saltado
   m_EditorClassIdentifier: 
   idPlatillo: 5
-  nombre: Lomo Saltado
   precio: 24
-  listaIngredientesNecesarios:
-  - tipoIngredienteRequerido: 4
+  receta:
+  - ingredienteRequerido: 0
     estadoRequerido: 4
-  - tipoIngredienteRequerido: 0
+  - ingredienteRequerido: 2
     estadoRequerido: 4
-  - tipoIngredienteRequerido: 2
+  - ingredienteRequerido: 3
     estadoRequerido: 4
-  - tipoIngredienteRequerido: 3
-    estadoRequerido: 4
-  - tipoIngredienteRequerido: 8
+  - ingredienteRequerido: 8
     estadoRequerido: 3
+  - ingredienteRequerido: 4
+    estadoRequerido: 4
   prefabPlatilloVisual: {fileID: 2454896349461687074, guid: d6ff8ffb906fefd4c9ffd6c69297dabc, type: 3}

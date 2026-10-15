@@ -10,16 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 95f0e4750aa81284ca48cb4234a2faba, type: 3}
-  m_Name: 06_Milanesa de Pollo
+  m_Name: Milanesa de Pollo
   m_EditorClassIdentifier: 
   idPlatillo: 6
-  nombre: Milanesa de Pollo
   precio: 13
-  listaIngredientesNecesarios:
-  - tipoIngredienteRequerido: 5
+  receta:
+  - ingredienteRequerido: 0
     estadoRequerido: 4
-  - tipoIngredienteRequerido: 0
-    estadoRequerido: 4
-  - tipoIngredienteRequerido: 8
+  - ingredienteRequerido: 8
     estadoRequerido: 3
+  - ingredienteRequerido: 5
+    estadoRequerido: 4
   prefabPlatilloVisual: {fileID: 2454896349461687074, guid: e2183c82f12fa1342b51a8ab5bc61c8e, type: 3}

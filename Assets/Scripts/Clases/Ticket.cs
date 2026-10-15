@@ -4,12 +4,12 @@ using UnityEngine.UIElements;
 public class Ticket : MonoBehaviour
 {
     public int idTicketPlatillo;
-    public int idTicketEntrada;
+    public int? idTicketEntrada;
     public int mesaAsignada;
 
     [SerializeField] TextMeshProUGUI textTMP;
 
-    public void Inicializar(int idPlatillo, int idEntrada, int mesaAsignada)
+    public void Inicializar(int idPlatillo, int? idEntrada, int mesaAsignada)
     {
         this.idTicketPlatillo = idPlatillo;
         this.idTicketEntrada = idEntrada;

@@ -1,19 +1,19 @@
 using System.Collections.Generic;
 using UnityEngine;
+using System;
 
-[System.Serializable]
-public class RequisitoIngrediente
+[Serializable]
+public class PreparacionRequerida
 {
-    public Ingrediente.TipoIngrediente tipoIngredienteRequerido;
+    public Ingrediente.TipoIngrediente ingredienteRequerido;
     public Ingrediente.Estado estadoRequerido;
 }
 
 [CreateAssetMenu(fileName = "NuevoPlatillo", menuName = "ScriptableObjects/NuevoPlatillo")]
-public class Platillos : ScriptableObject
+public class Platillo : ScriptableObject
 {
     public int idPlatillo;
-    public string nombre;
     public float precio;
-    public List<RequisitoIngrediente> listaIngredientesNecesarios;
+    public List<PreparacionRequerida> receta;
     public GameObject prefabPlatilloVisual;
 }

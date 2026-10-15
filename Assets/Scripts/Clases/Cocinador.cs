@@ -72,10 +72,8 @@ public abstract class Cocinador : Recipiente
 
     private void Evaluar()
     {
-        Debug.Log("Entramos");
         if (ingredienteAlmacenado.estadoActual == ObtenerEstadoFinal())
         {
-            Debug.Log("A Mezclador");
             MoverAlMezclador();
             Limpiar();
             return;
@@ -83,7 +81,6 @@ public abstract class Cocinador : Recipiente
 
         if (ingredienteAlmacenado.estadoActual == Ingrediente.Estado.Quemado)
         {
-            Debug.Log("A Basura");
             MoverABasura();
             Limpiar();
             return;
@@ -107,7 +104,7 @@ public abstract class Cocinador : Recipiente
     {
         ingredienteAlmacenado.GetComponent<SpriteRenderer>().enabled = true;
         SistemaColocarIngredientesOEntradas.Instancia.ColocarIngredienteEnMezclador(ingredienteAlmacenado.transform);
-        GestorDePlatillos.Instancia.listaIngredientesEnMezclador.Add(ingredienteAlmacenado.GetComponent<Ingrediente>());
+        GestorDePlatillos.Instancia.ingredientesEnMezclador.Add(ingredienteAlmacenado.GetComponent<Ingrediente>());
 
         Debug.Log($"Ingrediente {ingredienteAlmacenado.name} movido al mezclador");
     }

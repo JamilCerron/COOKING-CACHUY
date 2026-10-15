@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class GestorEscenarios : MonoBehaviour
+public class TransicionDeEstaciones : MonoBehaviour
 {
     [Header("Anclas de las Estaciones")]
     public Transform anclaComedor;

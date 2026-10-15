@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class SistemaTemporizadorDeJuego : MonoBehaviour
@@ -19,6 +20,7 @@ public class SistemaTemporizadorDeJuego : MonoBehaviour
     public float tiempoRestante; 
     public bool ActivarTemporizador = false;
 
+    public event Action OnTiempoAgotado;
     void Update()
     {
         Temporizador();
@@ -31,8 +33,8 @@ public class SistemaTemporizadorDeJuego : MonoBehaviour
 
         if(tiempoRestante <= 0)
         {
-            SistemaRecaudacion.Instancia.CobrarCuotaDiaria();
             ActivarTemporizador = false;
+            OnTiempoAgotado?.Invoke();
             Debug.Log("¡Tiempo agotado!");
         }
     }

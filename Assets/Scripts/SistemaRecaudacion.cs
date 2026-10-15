@@ -1,41 +1,30 @@
+using System;
 using UnityEngine;
 
 public class SistemaRecaudacion : MonoBehaviour
 {
-    public static SistemaRecaudacion Instancia;
-
-    private void Awake()
-    {
-        if (Instancia == null)
-        {
-            Instancia = this;
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
-    }
-
-    int dineroAcumulado = 0;
     [SerializeField] int cuotaDiaria = 50;
+    private int dineroAcumulado = 0;
     public int cuotaDiariaN2 = 75;
+    public event Action<int> OnRecaudacionActualizada;
+    public event Action<int> OnCuotaActualizada;
+
     public void ReiniciarDineroAcumulado()
     {
         dineroAcumulado = 0;
-        UI.Instancia.ActualizarRecaudacionAcumulada(0);
+        OnRecaudacionActualizada?.Invoke(dineroAcumulado);
     }
 
     public void RecogerDinero(int cantidadRecogida)
     {
         dineroAcumulado += cantidadRecogida;
-        UI.Instancia.ActualizarRecaudacionAcumulada(dineroAcumulado);
+        OnRecaudacionActualizada?.Invoke(dineroAcumulado);
     }
-
 
     public void ActualizarCuotaDiaria(int nuevaCuota)
     {
         cuotaDiaria = nuevaCuota;
-        UI.Instancia.ActualizarCuotaDiaria(cuotaDiaria);
+        OnCuotaActualizada?.Invoke(cuotaDiaria);
     }
 
     void Start()
