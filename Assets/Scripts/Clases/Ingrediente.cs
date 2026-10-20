@@ -27,7 +27,7 @@ public class Ingrediente : MonoBehaviour
     }
 
     [SerializeField] public TipoIngrediente tipoIngrediente;
-    [SerializeField] public Estado estadoActual = Estado.Entero;
+    [SerializeField] private Estado estadoActual = Estado.Entero;
 
     [SerializeField] private TextMeshProUGUI textoEnGameplay;
 

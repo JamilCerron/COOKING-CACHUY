@@ -1,28 +1,34 @@
+using System;
 using UnityEngine;
 public class SistemaPedidos : MonoBehaviour
 {
     [SerializeField] private PortaComandas portaComandas;
+    [SerializeField] private Ticket prefabTicket;
     private void OnEnable()
     {
         Debug.Log("SistemaPedidos habilitado");
-        Cliente.OnSeHaOrdenado += GenerarPedido;
+        Cliente.OnSeHaOrdenado += GenerarTicket;
     }
 
     private void OnDisable()
     {
-        Cliente.OnSeHaOrdenado -= GenerarPedido;
+        Cliente.OnSeHaOrdenado -= GenerarTicket;
     }
-    private void GenerarPedido(int idPlatilloElegido, int? idEntradaElegida, int numeroMesa)
+    private void GenerarTicket(int idPlatilloElegido, int? idEntradaElegida, int numeroMesa)
     {
         Debug.Log("SistemaPedidos recibió un pedido");
-        Pedido nuevoPedido = new Pedido(idPlatilloElegido, idEntradaElegida, numeroMesa);
-        IniciarEvaluacion(nuevoPedido);
+
+        Ticket nuevoTicket = Instantiate(prefabTicket);
+
+        nuevoTicket.Inicializar(idPlatilloElegido, idEntradaElegida, numeroMesa);
+
+        GestorInventario.Instancia.listaDeTickectsActivos.Add(nuevoTicket);
+
+        IniciarEvaluacion(nuevoTicket.transform);
     }
 
-    void IniciarEvaluacion(Pedido pedido)
+    void IniciarEvaluacion(Transform ticket)
     {
-        portaComandas.EvaluarAnadirAInventario(pedido);
-        // TODO: PortaComandas no necesita evaluar si hay espacio, pues la cantidad de pedidos no supera su capacidad.
-        // Se mantiene la evaluación por flexibilidad de Inventario.
+        portaComandas.EvaluarAnadir(ticket);     
     }
 }

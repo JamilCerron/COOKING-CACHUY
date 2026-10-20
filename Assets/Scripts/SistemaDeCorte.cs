@@ -1,20 +1,20 @@
 using UnityEngine;
 public class SistemaCorte : MonoBehaviour
 {
-  [SerializeField] private Cuchillo cuchillo;
-  [SerializeField] private BandejaDeCortar bandejaDeCortar;
-  [SerializeField] private Rejilla rejilla;
+    [SerializeField] private Cuchillo cuchillo;
+    [SerializeField] private BandejaDeCortar bandejaDeCortar;
+    [SerializeField] private Rejilla rejilla;
 
     private void OnEnable()
     {
         cuchillo.OnCuchilloSoltadoEnBandeja += IniciarCorte;
-        bandejaDeCortar.OnseHaPresionadoArea += MoverARejilla;
+        bandejaDeCortar.OnBandejaPresionada += MoverARejilla;
     }
 
     private void OnDisable()
     {
         cuchillo.OnCuchilloSoltadoEnBandeja -= IniciarCorte;
-        bandejaDeCortar.OnseHaPresionadoArea -= MoverARejilla;
+        bandejaDeCortar.OnBandejaPresionada -= MoverARejilla;
     }
 
     void IniciarCorte()
@@ -24,7 +24,7 @@ public class SistemaCorte : MonoBehaviour
 
     public void MoverARejilla(Transform ingrediente)
     {
-        bool sePudoMover = rejilla.EvaluarAnadirAInventario(ingrediente);
+        bool sePudoMover = rejilla.EvaluarAnadir(ingrediente);
 
         if (sePudoMover)
         {

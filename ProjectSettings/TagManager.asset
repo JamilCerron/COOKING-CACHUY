@@ -17,6 +17,8 @@ TagManager:
   - Cuchillo
   - BandejaFinal
   - CasillaEspecial
+  - Inventario
+  - InventarioReceptivo
   layers:
   - Default
   - TransparentFX

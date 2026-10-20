@@ -7,6 +7,10 @@ public class ArrastrarYSoltar : MonoBehaviour,
     IDragHandler,
     IEndDragHandler
 {
+    private SpriteRenderer spriteRenderer;
+    private int sortingOrderInicial;
+    [SerializeField] private int prioridadAlArrastrar = 100;
+
     private BoxCollider2D boxCollider;
     private Transform padreInicial;
     public Vector3 posicionInicial;
@@ -18,12 +22,24 @@ public class ArrastrarYSoltar : MonoBehaviour,
     private void Awake()
     {
         boxCollider = GetComponent<BoxCollider2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+
+        if (spriteRenderer != null)
+        {
+            sortingOrderInicial = spriteRenderer.sortingOrder;
+        }
     }
     public void OnBeginDrag(PointerEventData eventData)
     {
         if (estadoBloqueoActual == EstadoBloqueado.Bloqueado) return;
         posicionInicial = transform.position;
         padreInicial = transform.parent;
+
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.sortingOrder =
+                sortingOrderInicial + prioridadAlArrastrar;
+        }
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -37,23 +53,28 @@ public class ArrastrarYSoltar : MonoBehaviour,
     {
         if (estadoBloqueoActual == EstadoBloqueado.Bloqueado) return;
 
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.sortingOrder = sortingOrderInicial;
+        }
+
         Collider2D[] objetos = Physics2D.OverlapPointAll(transform.position);
         foreach (Collider2D objeto in objetos)
         {
-            if (objeto.CompareTag("BandejaDeCortar") && gameObject.CompareTag("Ingrediente") && gameObject.GetComponent<Ingrediente>().estadoActual!=Ingrediente.Estado.Cortado)
+            if (objeto.CompareTag("BandejaDeCortar") && gameObject.CompareTag("Ingrediente") && gameObject.GetComponent<Ingrediente>().ObtenerEstado()!=Ingrediente.Estado.Cortado)
             {
-                objeto.gameObject.GetComponent<BandejaDeCortar>().EvaluarSiAgregarIngrediente(GetComponent<Ingrediente>());
+                objeto.gameObject.GetComponent<BandejaDeCortar>().EvaluarAnadir(transform);
                 return; //CON ESTO EVITAMOS LA LECTURA DE VOLVER A SU POSICION INICIAL SI YA SE HA SOLTADO EN LA BANDEJA DE CORTAR
             }
 
             else if (objeto.CompareTag("AguaOlla") && gameObject.CompareTag("Ingrediente"))
             {
-                objeto.gameObject.GetComponentInParent<Olla>().EvaluarSiAgregarIngrediente(gameObject.GetComponent<Ingrediente>());
+                objeto.gameObject.GetComponentInParent<Olla>().EvaluarAnadir(GetComponent<Ingrediente>());
 
             }
             else if (objeto.CompareTag("FondoSarten") && gameObject.CompareTag("Ingrediente"))
             {
-                objeto.gameObject.GetComponentInParent<Sarten>().EvaluarSiAgregarIngrediente(gameObject.GetComponent<Ingrediente>());
+                objeto.gameObject.GetComponentInParent<Sarten>().EvaluarAnadir(GetComponent<Ingrediente>());
 
             }
             else if (objeto.CompareTag("BandejaFinal") && gameObject.CompareTag("Entrada"))

@@ -8,14 +8,17 @@ public class Cuchillo : ObjetoArrastrable
 
     public override void OnEndDrag(PointerEventData eventData)
     {
+        spriteRenderer.sortingOrder = sortingOrderInicial;
+        bool seAnadio = false;
+
         Collider2D[] objetos = Physics2D.OverlapPointAll(transform.position);
         foreach (Collider2D objeto in objetos)
         {
-            if (objeto.CompareTag("BandejaDeCortar"))
+            if (objeto.CompareTag("InventarioReceptivo") && CompareTag("Cuchillo"))
             {    
                 OnCuchilloSoltadoEnBandeja?.Invoke();
             }
         }
-        base.OnEndDrag(eventData);
+        transform.position = posicionInicial;
     }
 }

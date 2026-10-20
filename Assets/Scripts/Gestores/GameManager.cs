@@ -75,7 +75,7 @@ public class GameManager : MonoBehaviour
         {
             Time.timeScale = 0;
             navegadorDePaneles.CambiarPanel(0);
-            
+
         }
         else if (estadoJuegoActual == EstadoJuego.Pausado)
         {
@@ -142,6 +142,15 @@ public class GameManager : MonoBehaviour
     public void RecargarEscena()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void SalirDelJuego()
+    {
+        Application.Quit();
+        
+        #if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+        #endif
     }
 
 }

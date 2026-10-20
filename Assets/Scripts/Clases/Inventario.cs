@@ -3,18 +3,14 @@ using System.Collections.Generic;
 
 public abstract class Inventario<T> : MonoBehaviour
 {
-    [SerializeField] protected List<Transform> puntosDeColocacion = new List<Transform>();
-    public virtual bool EvaluarAnadirAInventario(T objeto)
+    [SerializeField] protected List<T> elementosAlmacenados;
+    public abstract bool EvaluarAnadir(T objeto);
+    protected virtual void Anadir(T objeto)
     {
-        foreach (Transform posicion in puntosDeColocacion)
-        {
-            if (posicion.childCount == 0)
-            {
-                AnadirAInventario(objeto, posicion);
-                return true;
-            }
-        }
-        return false; 
+        elementosAlmacenados.Add(objeto);
     }
-    protected abstract void AnadirAInventario(T objeto, Transform posicion);
+    public virtual void Limpiar()
+    {
+        elementosAlmacenados.Clear();
+    }
 }

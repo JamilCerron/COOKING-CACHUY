@@ -80,7 +80,7 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
         {
             spriteRenderer.color = Color.green;
             CambiarEstado(EstadoDeEspera.ListoParaOrdenar);
-            OnDialogoClienteActualizado?.Invoke(numeroDeMesa,"¡Listo para\npedir!" );           
+            OnDialogoClienteActualizado?.Invoke(numeroDeMesa, "¡Listo para\npedir!");
         }
     }
     void EsperarPlatillo()
@@ -140,7 +140,7 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
         entradaElegida = ElegirAleatorio(entradasPedibles);
 
         int? idEntrada = entradaElegida != null ? entradaElegida.idEntrada : null;
-        
+
         OnSeHaOrdenado?.Invoke(platilloElegido.idPlatillo, idEntrada, numeroDeMesa);
 
         GestorDePlatillos.Instancia.AnadirPlatillo(platilloElegido);

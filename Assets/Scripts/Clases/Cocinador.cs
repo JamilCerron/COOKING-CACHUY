@@ -2,54 +2,100 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
-public abstract class Cocinador : Recipiente
+public abstract class Cocinador : Inventario<Ingrediente>, IPointerClickHandler
 {
+    //COCINADOR
     [SerializeField] private List<Sprite> sprites;
-    private SpriteRenderer spriteRenderer;
+    private SpriteRenderer cocinadorRenderer;
     private Coroutine temporizador;
-    public override void OnPointerClick(PointerEventData eventData)
-    {
-        if (!ingredienteAlmacenado) return;
-        Evaluar();
-    }
+
+    //INGREDIENTE
+    private BoxCollider2D ingredienteBox;
+    private SpriteRenderer ingredienteRenderer;
+
+    protected abstract Ingrediente.Estado ObtenerEstadoFinal();
     private void Awake()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        cocinadorRenderer = GetComponent<SpriteRenderer>();
     }
-    public override void AgregarNuevoIngrediente(Ingrediente ingrediente)
+    public void OnPointerClick(PointerEventData eventData)
     {
-        base.AgregarNuevoIngrediente(ingrediente);
-        OcultarIngrediente(ingrediente);
+        if (elementosAlmacenados.Count == 0) return;
+        SegundaEvaluacion();
+    }
+    private void SegundaEvaluacion()
+    {
+        if (elementosAlmacenados[0].ObtenerEstado() == ObtenerEstadoFinal())
+        {
+            MoverAlMezclador();
+            Limpiar();
+            return;
+        }
+
+        if (elementosAlmacenados[0].ObtenerEstado() == Ingrediente.Estado.Quemado)
+        {
+            MoverABasura();
+            Limpiar();
+            return;
+        }
+
+        if (temporizador == null)
+        {
+            Debug.Log("A Cocinar");
+            Cocinar();
+        }
+    }
+
+    public override bool EvaluarAnadir(Ingrediente objeto)
+    {
+        if (elementosAlmacenados.Count == 0)
+        {
+            Anadir(objeto);
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+    protected override void Anadir(Ingrediente ingrediente)
+    {
+        base.Anadir(ingrediente);
+
+        ingredienteRenderer = ingrediente.GetComponent<SpriteRenderer>();
+        ingredienteBox = ingrediente.GetComponent<BoxCollider2D>();
+
+        OcultarIngrediente();
     }
     public void Cocinar()
     {
-        Debug.Log($"Cocinando {ingredienteAlmacenado.name}...");
+        Debug.Log($"Cocinando {elementosAlmacenados[0].name}...");
         Tapar();
-        temporizador = StartCoroutine(IniciarTemporizador(ingredienteAlmacenado));
+        temporizador = StartCoroutine(IniciarTemporizador(elementosAlmacenados[0]));
     }
 
     private void Tapar()
     {
-        spriteRenderer.sprite = sprites[1];
+        cocinadorRenderer.sprite = sprites[1];
     }
     private void Destapar()
     {
-        spriteRenderer.sprite = sprites[0];
+        cocinadorRenderer.sprite = sprites[0];
     }
 
     public void IndicadorComidaCocidaFrita()
     {
-        spriteRenderer.color = Color.green;
+        cocinadorRenderer.color = Color.green;
     }
 
     public void IndicadorComidaQuemada()
     {
-        spriteRenderer.color = new Color(0.2f, 0.2f, 0.2f, 1f);
+        cocinadorRenderer.color = new Color(0.2f, 0.2f, 0.2f, 1f);
     }
 
     private void CambiarColorOriginal()
     {
-        spriteRenderer.color = Color.white;
+        cocinadorRenderer.color = Color.white;
     }
     private IEnumerator IniciarTemporizador(Ingrediente ingrediente)
     {
@@ -69,44 +115,20 @@ public abstract class Cocinador : Recipiente
 
         temporizador = null;
     }
-
-    private void Evaluar()
-    {
-        if (ingredienteAlmacenado.estadoActual == ObtenerEstadoFinal())
-        {
-            MoverAlMezclador();
-            Limpiar();
-            return;
-        }
-
-        if (ingredienteAlmacenado.estadoActual == Ingrediente.Estado.Quemado)
-        {
-            MoverABasura();
-            Limpiar();
-            return;
-        }
-
-        if (temporizador == null)
-        {
-            Debug.Log("A Cocinar");
-            Cocinar();
-        }   
-    }
-
     void MoverABasura()
     {
-        ingredienteAlmacenado.GetComponent<SpriteRenderer>().enabled = true;
-        SistemaColocarIngredientesOEntradas.Instancia.ColocarIngredienteEnBasura(ingredienteAlmacenado.transform);
+        elementosAlmacenados[0].GetComponent<SpriteRenderer>().enabled = true;
+        SistemaColocarIngredientesOEntradas.Instancia.ColocarIngredienteEnBasura(elementosAlmacenados[0].transform);
 
-        Debug.Log($"Ingrediente {ingredienteAlmacenado.name} movido a la basura");
+        Debug.Log($"Ingrediente {elementosAlmacenados[0].name} movido a la basura");
     }
     void MoverAlMezclador()
     {
-        ingredienteAlmacenado.GetComponent<SpriteRenderer>().enabled = true;
-        SistemaColocarIngredientesOEntradas.Instancia.ColocarIngredienteEnMezclador(ingredienteAlmacenado.transform);
-        GestorDePlatillos.Instancia.ingredientesEnMezclador.Add(ingredienteAlmacenado.GetComponent<Ingrediente>());
+        elementosAlmacenados[0].GetComponent<SpriteRenderer>().enabled = true;
+        SistemaColocarIngredientesOEntradas.Instancia.ColocarIngredienteEnMezclador(elementosAlmacenados[0].transform);
+        GestorDePlatillos.Instancia.ingredientesEnMezclador.Add(elementosAlmacenados[0].GetComponent<Ingrediente>());
 
-        Debug.Log($"Ingrediente {ingredienteAlmacenado.name} movido al mezclador");
+        Debug.Log($"Ingrediente {elementosAlmacenados[0].name} movido al mezclador");
     }
     public override void Limpiar()
     {
@@ -121,10 +143,10 @@ public abstract class Cocinador : Recipiente
         base.Limpiar();
     }
 
-    private void OcultarIngrediente(Ingrediente ingrediente)
+    private void OcultarIngrediente()
     {
-        ingrediente.GetComponent<SpriteRenderer>().enabled = false;
-        ingrediente.GetComponent<BoxCollider2D>().enabled = false;
+        ingredienteRenderer.enabled = false;
+        ingredienteBox.enabled = false;
     }
 }
 

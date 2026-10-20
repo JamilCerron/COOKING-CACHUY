@@ -249,8 +249,8 @@ GameObject:
   - component: {fileID: 5147114093384125106}
   - component: {fileID: 1590852814831277856}
   - component: {fileID: 7164563594610321060}
-  - component: {fileID: -2841160865747292666}
   - component: {fileID: 9072913337004256450}
+  - component: {fileID: 7975501403136347660}
   m_Layer: 0
   m_Name: Ingrediente_Base
   m_TagString: Ingrediente
@@ -347,20 +347,6 @@ MonoBehaviour:
   spriteCortado: {fileID: 0}
   tiempoParaCocinarse: 0
   tiempoParaQuemarse: 0
---- !u!114 &-2841160865747292666
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6102956431648876537}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2eec366a2058864c9d631ad60fffb4e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  posicionInicial: {x: 0, y: 0, z: 0}
-  estadoBloqueoActual: 0
 --- !u!61 &9072913337004256450
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -407,3 +393,16 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2.57, y: 1.8}
   m_EdgeRadius: 0
+--- !u!114 &7975501403136347660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6102956431648876537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c8ed7aa8ef9e5940a3f2f68029e45b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prioridadAlArrastrar: 100

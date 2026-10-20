@@ -1,11 +1,12 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public class Rejilla : Inventario<Transform>
+public class Rejilla : InventarioReceptivo
 {
-    protected override void AnadirAInventario(Transform ingrediente, Transform posicion)
+    public override bool EvaluarAnadir(Transform objeto)
     {
-        ingrediente.SetParent(posicion);
-        ingrediente.localPosition = Vector3.zero;
+        Ingrediente ingrediente = objeto.GetComponent<Ingrediente>();
+        if (ingrediente.ObtenerEstado() != Ingrediente.Estado.Cortado) return false;
+        return base.EvaluarAnadir(objeto);
     }
 }

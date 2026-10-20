@@ -1,11 +1,10 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-public class PortaComandas : Inventario<Pedido>
+using UnityEngine.UIElements;
+public class PortaComandas : InventarioConColocaciones
 {
     [SerializeField] private Transform casillaEspecial;
-    [SerializeField] private Ticket prefabTicket;
-
     private void OnEnable() //TEMPORAL
     {
         ArrastrarYSoltar.OnHaCaidoEnCasillaEspecial += IntercambiarPorCasillaEspecial;
@@ -15,27 +14,20 @@ public class PortaComandas : Inventario<Pedido>
     {
         ArrastrarYSoltar.OnHaCaidoEnCasillaEspecial -= IntercambiarPorCasillaEspecial;
     }
-    protected override void AnadirAInventario(Pedido pedido, Transform posicion)
+    protected override void Colocar(Transform objeto, Transform transform)
     {
-        Ticket nuevoTicket = null;
         if (AnadirACasillaEspecial())
         {
-            nuevoTicket = Instantiate(prefabTicket, casillaEspecial);
+            objeto.SetParent(casillaEspecial,false);
         }
 
         else
         {
-            nuevoTicket = Instantiate(prefabTicket, posicion);
+            objeto.SetParent(transform,false);
         }
-        nuevoTicket.transform.localPosition = Vector3.zero;
-        nuevoTicket.Inicializar(pedido.IdPlatillo, pedido.IdEntrada, pedido.NumeroMesa);
-
-        //TEMPORAL 
-        GestorInventario.Instancia.listaDeTickectsActivos.Add(nuevoTicket);
-
+        objeto.localPosition = Vector3.zero;
     }
-
-    bool AnadirACasillaEspecial()
+    private bool AnadirACasillaEspecial()
     {
         if (casillaEspecial.childCount == 0)
         {
@@ -56,10 +48,10 @@ public class PortaComandas : Inventario<Pedido>
 
         Transform ticketEspecial = casillaEspecial.GetChild(0);
 
-        ticketEspecial.SetParent(padreOriginal,false);
+        ticketEspecial.SetParent(padreOriginal, false);
         ticketEspecial.localPosition = Vector3.zero;
 
-        ticket.SetParent(casillaEspecial,false);
+        ticket.SetParent(casillaEspecial, false);
         ticket.localPosition = Vector3.zero;
     }
     //public void AñadirTickectActivo(int idPlatillo, int idEntrada, int mesaAsignada)
