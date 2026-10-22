@@ -19,6 +19,7 @@ TagManager:
   - CasillaEspecial
   - Inventario
   - InventarioReceptivo
+  - Tacho
   layers:
   - Default
   - TransparentFX

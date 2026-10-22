@@ -44,11 +44,12 @@ public class GestorInventario : MonoBehaviour
 
             copia.transform.position = padreOriginal.position;
 
-            ArrastrarYSoltar scriptArrastre = copia.GetComponent<ArrastrarYSoltar>();
+            ObjetoArrastrable scriptArrastre = copia.GetComponent<ObjetoArrastrable>();
+
             if (scriptArrastre != null)
             {
-                scriptArrastre.posicionInicial = copia.transform.position;
-                scriptArrastre.CambiarEstadoDeBloqueo(ArrastrarYSoltar.EstadoBloqueado.SinBloqueo);
+                scriptArrastre.enabled = true;
+                scriptArrastre.Desbloquear();
             }
 
             if (copia.GetComponent<SpriteRenderer>() != null)
@@ -58,25 +59,6 @@ public class GestorInventario : MonoBehaviour
                 copia.GetComponent<BoxCollider2D>().enabled = true;
         }
     }
-
-
-    ////PARA MOVER DE BANDEJA A REJILLA
-    //public bool AñadirIngredienteARejilla(GameObject nuevoIngrediente)
-    //{
-    //    foreach (Transform posicion in posicionesInventarioRejilla)
-    //    {
-    //        if (posicion.childCount == 0)
-    //        {
-    //            nuevoIngrediente.transform.SetParent(posicion);
-    //            nuevoIngrediente.transform.localPosition = Vector3.zero;
-    //            nuevoIngrediente.GetComponent<ArrastrarYSoltar>().posicionInicial = nuevoIngrediente.transform.position;
-
-    //            return true;
-    //        }
-    //    }
-
-    //    return false;
-    //}
     public void MoverInventarioTicketACorte()
     {
         inventarioTicket.position = posicionesInventarioTotalTicket[0].position;
@@ -98,8 +80,6 @@ public class GestorInventario : MonoBehaviour
     {
         inventarioRejilla.position = posicionesInventarioTotalRejilla[1].position;
     }
-
-
 
     public void AñadirTickectActivo(int idPlatillo, int idEntrada, int mesaAsignada)
     {

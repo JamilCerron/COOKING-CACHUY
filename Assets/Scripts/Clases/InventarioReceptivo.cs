@@ -1,13 +1,9 @@
 using UnityEngine;
 
-public abstract class InventarioReceptivo : InventarioConColocaciones
+public abstract class InventarioReceptivo : InventarioConColocaciones, IReceptorArrastre
 {
-    private void OnEnable()
+    public bool ProcesarObjeto(Transform objeto)
     {
-        ObjetoArrastrable.OnEnInventario += EvaluarAnadir;
-    }
-    private void OnDisable()
-    {
-        ObjetoArrastrable.OnEnInventario -= EvaluarAnadir;
+        return EvaluarAnadir(objeto);
     }
 }

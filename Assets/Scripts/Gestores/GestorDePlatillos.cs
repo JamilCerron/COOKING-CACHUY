@@ -93,7 +93,7 @@ public class GestorDePlatillos : MonoBehaviour
             {
                 if (ingrediente != null)
                 {
-                    SistemaColocarIngredientesOEntradas.Instancia.ColocarIngredienteEnBasura(ingrediente.transform);
+                    Destroy(ingrediente.gameObject);
                 }
             }
 

@@ -14,7 +14,9 @@ public class ObjetoArrastrable : MonoBehaviour,
     protected Vector3 posicionInicial;
     private bool puedeArrastrarse = true;
 
-    public static event Func<Transform, bool> OnEnInventario;
+    [SerializeField] private InventarioReceptivo inventarioReceptivo;
+    private Transform posicionOriginalInventario;
+    private Transform padreOriginal;
 
     private void Awake()
     {
@@ -26,6 +28,18 @@ public class ObjetoArrastrable : MonoBehaviour,
         posicionInicial = transform.position;
 
         sortingOrderInicial = spriteRenderer.sortingOrder;
+
+        padreOriginal = transform.parent;
+
+        if (inventarioReceptivo)
+        {
+            posicionOriginalInventario = transform.parent;
+            inventarioReceptivo.RetirarElemento(transform);
+        }
+        else
+        {
+            posicionOriginalInventario = null;
+        }
     }
     public virtual void OnDrag(PointerEventData eventData)
     {
@@ -38,43 +52,111 @@ public class ObjetoArrastrable : MonoBehaviour,
     }
     public virtual void OnEndDrag(PointerEventData eventData)
     {
-        spriteRenderer.sortingOrder = sortingOrderInicial;
-        bool seAnadio = false;
+        if (!puedeArrastrarse) return;
 
+        spriteRenderer.sortingOrder = sortingOrderInicial;
+
+        IReceptorArrastre receptor = ObtenerReceptorEnPosicion();
+
+        // CASO 1: vuelve al mismo inventario y recupera su casilla original.
+        if (receptor is InventarioReceptivo inventarioDestino &&
+            inventarioDestino == inventarioReceptivo &&
+            inventarioDestino.RestaurarEnPosicion(transform, posicionOriginalInventario))
+
+        {
+            return;
+        }
+
+        // CASO 2: otro receptor acepta el objeto.
+        if (receptor != null && receptor.ProcesarObjeto(transform))
+        {
+            // Reponer únicamente al colocarlo en la tabla, olla o sartén.
+            if (receptor is BandejaDeCortar || receptor is Cocinador || receptor is Tacho)
+            {
+                GestorInventario.Instancia.ReponerIngredienteInfinito(gameObject, padreOriginal);
+            }
+
+            inventarioReceptivo = receptor as InventarioReceptivo;
+
+            posicionOriginalInventario = inventarioReceptivo != null
+                ? transform.parent
+                : null;
+
+            return;
+        }
+
+        // CASO 3: hay un receptor, pero rechaza el objeto.
+        if (receptor != null)
+        {
+            RestaurarOrigen();
+            return;
+        }
+
+        // CASO 4: no hay receptor y el objeto procede de un inventario.
+        if (inventarioReceptivo != null)
+        {
+            RestaurarEnInventarioAnterior();
+            return;
+        }
+
+        // CASO 5: no hay receptor y el objeto estaba libre.
+        RestaurarPosicionInicial();
+    }
+    private IReceptorArrastre ObtenerReceptorEnPosicion()
+    {
         Collider2D[] objetos = Physics2D.OverlapPointAll(transform.position);
+
         foreach (Collider2D objeto in objetos)
         {
-            if (objeto.CompareTag("InventarioReceptivo"))
+            foreach (MonoBehaviour componente in objeto.GetComponents<MonoBehaviour>())
             {
-                Debug.Log("Cayo en inventario receptivo");
-                InventarioReceptivo inventario = objeto.GetComponent<InventarioReceptivo>();
-                seAnadio = inventario.EvaluarAnadir(transform);
-                break;
-            }
-
-            if (objeto.CompareTag("Inventario"))
-            {
-                Debug.Log("Cayo en inventario");
-                Inventario<Ingrediente> inventario = objeto.GetComponent<Inventario<Ingrediente>>();
-                Ingrediente ingrediente = GetComponent<Ingrediente>();
-                seAnadio = inventario.EvaluarAnadir(ingrediente);
-                break;
+                if (componente is IReceptorArrastre receptor)
+                    return receptor;
             }
         }
 
-        if (!seAnadio)
+        return null;
+    }
+    private void RestaurarOrigen()
+    {
+        if (inventarioReceptivo != null)
         {
-            transform.position = posicionInicial;
-            Debug.Log("Elemento rechazado en inventario");
+            RestaurarEnInventarioAnterior();
+            return;
+        }
+
+        RestaurarPosicionInicial();
+    }
+
+    private void RestaurarEnInventarioAnterior()
+    {
+        // Primero intenta recuperar la casilla original.
+        if (inventarioReceptivo.RestaurarEnPosicion(
+            transform, posicionOriginalInventario))
+        {
+            return;
+        }
+
+        // Si no está disponible, busca cualquier casilla libre.
+        if (!inventarioReceptivo.EvaluarAnadir(transform))
+        {
+            RestaurarPosicionInicial();
         }
     }
+
+    private void RestaurarPosicionInicial()
+    {
+        transform.position = posicionInicial;
+    }
+
     public void Bloquear()
     {
-        puedeArrastrarse = true;
+        puedeArrastrarse = false;
     }
 
     public void Desbloquear()
     {
-        puedeArrastrarse = false;
+        puedeArrastrarse = true;
     }
+
 }

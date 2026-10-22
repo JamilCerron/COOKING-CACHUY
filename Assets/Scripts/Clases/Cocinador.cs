@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
-public abstract class Cocinador : Inventario<Ingrediente>, IPointerClickHandler
+public abstract class Cocinador : Inventario<Ingrediente>, IPointerClickHandler, IReceptorArrastre
 {
     //COCINADOR
     [SerializeField] private List<Sprite> sprites;
@@ -22,6 +22,15 @@ public abstract class Cocinador : Inventario<Ingrediente>, IPointerClickHandler
     {
         if (elementosAlmacenados.Count == 0) return;
         SegundaEvaluacion();
+    }
+    public bool ProcesarObjeto(Transform objeto)
+    {
+        Ingrediente ingrediente = objeto.GetComponent<Ingrediente>();
+
+        if (ingrediente == null)
+            return false;
+
+        return EvaluarAnadir(ingrediente);
     }
     private void SegundaEvaluacion()
     {
@@ -48,6 +57,8 @@ public abstract class Cocinador : Inventario<Ingrediente>, IPointerClickHandler
 
     public override bool EvaluarAnadir(Ingrediente objeto)
     {
+        Debug.Log($"Olla: intento de añadir {objeto.name}. " + $"Elementos actuales: {elementosAlmacenados.Count}");
+
         if (elementosAlmacenados.Count == 0)
         {
             Anadir(objeto);
