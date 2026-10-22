@@ -12,12 +12,17 @@ public class ObjetoArrastrable : MonoBehaviour,
     private int sortingOrderInicial;
     private Vector3 posicionInicial;
     private bool puedeArrastrarse = true;
+    
+    private AnimacionAparicionIngrediente animacionAparicion;
+    private Ingrediente ingrediente;
 
     private IComportamientoArrastre comportamiento;
 
     private void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
+        animacionAparicion = GetComponent<AnimacionAparicionIngrediente>();
+        ingrediente = GetComponent<Ingrediente>();
 
         foreach (MonoBehaviour componente in GetComponents<MonoBehaviour>())
         {
@@ -55,8 +60,25 @@ public class ObjetoArrastrable : MonoBehaviour,
         if (!puedeArrastrarse) return;
 
         spriteRenderer.sortingOrder = sortingOrderInicial;
+
         IReceptorArrastre receptor = ObtenerReceptorEnPosicion();
-        comportamiento.AlSoltar(receptor);
+
+        comportamiento?.AlSoltar(receptor);
+
+        Ingrediente ingrediente = GetComponent<Ingrediente>();
+
+        bool aceptadoPorBandeja =
+            receptor is BandejaDeCortar bandeja &&
+            ingrediente != null &&
+            bandeja.Ingrediente == ingrediente;
+
+        if (!aceptadoPorBandeja &&
+            ingrediente != null &&
+            ingrediente.ObtenerEstado() != Ingrediente.Estado.Cortado)
+        {
+            GetComponent<AnimacionAparicionIngrediente>()
+                ?.OcultarYRestablecer();
+        }
     }
 
     private IReceptorArrastre ObtenerReceptorEnPosicion()

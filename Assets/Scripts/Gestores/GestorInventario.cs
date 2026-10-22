@@ -53,7 +53,7 @@ public class GestorInventario : MonoBehaviour
             }
 
             if (copia.GetComponent<SpriteRenderer>() != null)
-                copia.GetComponent<SpriteRenderer>().enabled = true;
+                copia.GetComponent<SpriteRenderer>().enabled = false;
 
             if (copia.GetComponent<BoxCollider2D>() != null)
                 copia.GetComponent<BoxCollider2D>().enabled = true;

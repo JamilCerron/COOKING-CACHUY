@@ -5631,6 +5631,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -637178251205422216, guid: 0ce940ab70255614db8755a5b4184874, type: 3}
+    - target: {fileID: 8982247276791852027, guid: ee225608d3ad5bf42851a4bd57b194b1, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6314,7 +6318,7 @@ Transform:
   m_GameObject: {fileID: 791872602}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.5, y: 1.5, z: 0}
+  m_LocalPosition: {x: -2.5, y: 0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -8839,7 +8843,7 @@ Transform:
   m_GameObject: {fileID: 1179884527}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.5, y: 1.5, z: 0}
+  m_LocalPosition: {x: 2.5, y: 0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -10338,6 +10342,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -2266597034603711748, guid: 0ce940ab70255614db8755a5b4184874, type: 3}
+    - target: {fileID: 2724783003428838184, guid: 26b39d655fcd0384ea8f3bff23623533, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7453889536339930097, guid: 26b39d655fcd0384ea8f3bff23623533, type: 3}
       propertyPath: m_Name
       value: IBV_Higado
@@ -12692,6 +12700,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -1340678378972280933, guid: 0ce940ab70255614db8755a5b4184874, type: 3}
+    - target: {fileID: 4180809523434340284, guid: 2f11a2801fb26f448a606f65cffe6226, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7744177980728681006, guid: 2f11a2801fb26f448a606f65cffe6226, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -14056,7 +14068,7 @@ Transform:
   m_GameObject: {fileID: 1948732813}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.5, z: 0}
+  m_LocalPosition: {x: 0, y: 0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
