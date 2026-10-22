@@ -2,12 +2,17 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
-public abstract class Cocinador : Inventario<Ingrediente>, IPointerClickHandler, IReceptorArrastre
+public abstract class Cocinador : Inventario<Ingrediente>
+    , IPointerClickHandler
+    , IReceptorArrastre
+    , IComportamientoArrastre
 {
     //COCINADOR
     [SerializeField] private List<Sprite> sprites;
     private SpriteRenderer cocinadorRenderer;
     private Coroutine temporizador;
+    private Vector3 posicionInicial;
+    private bool estaArrastrando;
 
     //INGREDIENTE
     private BoxCollider2D ingredienteBox;
@@ -20,8 +25,29 @@ public abstract class Cocinador : Inventario<Ingrediente>, IPointerClickHandler,
     }
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (estaArrastrando) return;
+
         if (elementosAlmacenados.Count == 0) return;
+
         SegundaEvaluacion();
+    }
+
+    void IComportamientoArrastre.AlIniciarArrastre()
+    {
+        estaArrastrando = true;
+        posicionInicial = transform.position;
+    }
+
+    void IComportamientoArrastre.AlSoltar(IReceptorArrastre receptor)
+    {
+        if (receptor is Tacho && elementosAlmacenados.Count != 0)
+        {
+            Destroy(elementosAlmacenados[0].gameObject);
+            Limpiar();
+        }
+
+        transform.position = posicionInicial;
+        estaArrastrando = false;
     }
     public bool ProcesarObjeto(Transform objeto)
     {
@@ -34,6 +60,7 @@ public abstract class Cocinador : Inventario<Ingrediente>, IPointerClickHandler,
     }
     private void SegundaEvaluacion()
     {
+        Debug.Log("Se está ejecutando SegundaEvaluacion.");
         if (elementosAlmacenados[0].ObtenerEstado() == ObtenerEstadoFinal())
         {
             MoverAlMezclador();

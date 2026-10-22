@@ -6,6 +6,17 @@ public class BandejaDeCortar : InventarioReceptivo
 {
     private Ingrediente ingrediente;
     public Ingrediente Ingrediente => ingrediente;
+    public override bool EvaluarAnadir(Transform objeto)
+    {
+        Ingrediente ingrediente = objeto.GetComponent<Ingrediente>();
+
+        if (ingrediente == null || ingrediente.ObtenerEstado() == Ingrediente.Estado.Cortado)
+        {
+            return false;
+        }
+
+        return base.EvaluarAnadir(objeto);
+    }
     protected override void Anadir(Transform objeto)
     {
         base.Anadir(objeto);

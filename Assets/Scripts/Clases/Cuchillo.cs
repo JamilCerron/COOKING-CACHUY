@@ -1,23 +1,20 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
 
-public class Cuchillo : ObjetoArrastrable
+public class Cuchillo : MonoBehaviour, IComportamientoArrastre
 {
-    public override void OnEndDrag(PointerEventData eventData)
+    private Vector3 posicionInicial;
+
+    public void AlIniciarArrastre()
     {
-        spriteRenderer.sortingOrder = sortingOrderInicial;
+        posicionInicial = transform.position;
+    }
 
-        Collider2D[] objetos = Physics2D.OverlapPointAll(transform.position);
-
-        foreach (Collider2D objeto in objetos)
+    public void AlSoltar(IReceptorArrastre receptor)
+    {
+        if (receptor is BandejaDeCortar bandeja &&
+            bandeja.Ingrediente != null)
         {
-            BandejaDeCortar bandeja = objeto.GetComponent<BandejaDeCortar>();
-
-            if (bandeja == null)
-                continue;
-
             bandeja.Cortar();
-            break;
         }
 
         transform.position = posicionInicial;

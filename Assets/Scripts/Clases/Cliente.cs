@@ -135,7 +135,6 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
     }
     void Ordenar()
     {
-        Debug.Log("Cliente: ejecutando Ordenar");
         platilloElegido = ElegirAleatorio(platillosPedibles);
         entradaElegida = ElegirAleatorio(entradasPedibles);
 

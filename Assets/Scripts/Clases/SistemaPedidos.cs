@@ -6,7 +6,6 @@ public class SistemaPedidos : MonoBehaviour
     [SerializeField] private Ticket prefabTicket;
     private void OnEnable()
     {
-        Debug.Log("SistemaPedidos habilitado");
         Cliente.OnSeHaOrdenado += GenerarTicket;
     }
 
@@ -16,8 +15,6 @@ public class SistemaPedidos : MonoBehaviour
     }
     private void GenerarTicket(int idPlatilloElegido, int? idEntradaElegida, int numeroMesa)
     {
-        Debug.Log("SistemaPedidos recibió un pedido");
-
         Ticket nuevoTicket = Instantiate(prefabTicket);
 
         nuevoTicket.Inicializar(idPlatilloElegido, idEntradaElegida, numeroMesa);

@@ -3663,6 +3663,7 @@ GameObject:
   - component: {fileID: 468462688}
   - component: {fileID: 468462687}
   - component: {fileID: 468462690}
+  - component: {fileID: 468462691}
   m_Layer: 0
   m_Name: Sarten
   m_TagString: Inventario
@@ -3802,6 +3803,19 @@ MonoBehaviour:
   sprites:
   - {fileID: -7286567162997235092, guid: fd12a96ff18033147be0530dd56545c8, type: 3}
   - {fileID: -5954704653728264208, guid: f8a5f687229d83f4ab4d806c9da64f44, type: 3}
+--- !u!114 &468462691
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 468462685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c8ed7aa8ef9e5940a3f2f68029e45b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prioridadAlArrastrar: 100
 --- !u!1 &473365901
 GameObject:
   m_ObjectHideFlags: 0
@@ -7492,6 +7506,7 @@ GameObject:
   - component: {fileID: 957149172}
   - component: {fileID: 957149174}
   - component: {fileID: 957149175}
+  - component: {fileID: 957149176}
   m_Layer: 0
   m_Name: Cuchillo
   m_TagString: Cuchillo
@@ -7627,8 +7642,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a9e47da953698f49a47779fe66c69d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &957149176
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 957149170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c8ed7aa8ef9e5940a3f2f68029e45b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
   prioridadAlArrastrar: 100
-  inventarioReceptivo: {fileID: 0}
 --- !u!1 &969474959
 GameObject:
   m_ObjectHideFlags: 0
@@ -9144,7 +9170,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 4
   m_Sprite: {fileID: 678769101986318459, guid: c1cd56a531fd5e3488353abcc9cf9322, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -12807,6 +12833,7 @@ GameObject:
   - component: {fileID: 1827034692}
   - component: {fileID: 1827034693}
   - component: {fileID: 1827034694}
+  - component: {fileID: 1827034695}
   m_Layer: 0
   m_Name: Olla
   m_TagString: Inventario
@@ -12947,6 +12974,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 3.5, y: 3.5}
   m_EdgeRadius: 0
+--- !u!114 &1827034695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1827034690}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c8ed7aa8ef9e5940a3f2f68029e45b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prioridadAlArrastrar: 100
 --- !u!1 &1836233393
 GameObject:
   m_ObjectHideFlags: 0
