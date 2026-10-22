@@ -9,6 +9,7 @@ public abstract class Cocinador : Inventario<Ingrediente>
 {
     //COCINADOR
     [SerializeField] private List<Sprite> sprites;
+    [SerializeField] private BarraDeCoccion barraDeCoccion;
     private SpriteRenderer cocinadorRenderer;
     private Coroutine temporizador;
     private Vector3 posicionInicial;
@@ -137,17 +138,32 @@ public abstract class Cocinador : Inventario<Ingrediente>
     }
     private IEnumerator IniciarTemporizador(Ingrediente ingrediente)
     {
-        yield return new WaitForSeconds(ingrediente.TiempoParaCocinarse);
+        float tiempoCoccion = ingrediente.TiempoParaCocinarse;
+        float tiempoTranscurrido = 0f;
+
+        barraDeCoccion.ReiniciarProgreso();
+
+        while (tiempoTranscurrido < tiempoCoccion)
+        {
+            tiempoTranscurrido += Time.deltaTime;
+
+            barraDeCoccion.ActualizarProgreso(tiempoTranscurrido, tiempoCoccion);
+            yield return null;
+        }
+
+        barraDeCoccion.ActualizarProgreso(tiempoCoccion, tiempoCoccion);
+
         Debug.Log($"{ingrediente.name} se ha cocido/frito");
+
         IndicadorComidaCocidaFrita();
         ingrediente.CambiarEstado(ObtenerEstadoFinal());
 
-        float tiempoRestante =
-            ingrediente.TiempoParaQuemarse -
-            ingrediente.TiempoParaCocinarse;
+        float tiempoRestante = Mathf.Max(0f, ingrediente.TiempoParaQuemarse - tiempoCoccion);
 
         yield return new WaitForSeconds(tiempoRestante);
+
         Debug.Log($"{ingrediente.name} se ha quemado");
+
         IndicadorComidaQuemada();
         ingrediente.CambiarEstado(Ingrediente.Estado.Quemado);
 
@@ -172,6 +188,7 @@ public abstract class Cocinador : Inventario<Ingrediente>
     {
         Destapar();
         CambiarColorOriginal();
+        barraDeCoccion.ReiniciarProgreso();
 
         if (temporizador != null)
         {
