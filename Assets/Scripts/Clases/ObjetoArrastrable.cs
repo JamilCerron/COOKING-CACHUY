@@ -4,7 +4,8 @@ using UnityEngine.EventSystems;
 public class ObjetoArrastrable : MonoBehaviour,
     IBeginDragHandler,
     IDragHandler,
-    IEndDragHandler
+    IEndDragHandler,
+    IPointerUpHandler
 {
     [SerializeField] private int prioridadAlArrastrar = 100;
 
@@ -12,9 +13,11 @@ public class ObjetoArrastrable : MonoBehaviour,
     private int sortingOrderInicial;
     private Vector3 posicionInicial;
     private bool puedeArrastrarse = true;
-    
+
     private AnimacionAparicionIngrediente animacionAparicion;
     private Ingrediente ingrediente;
+    private bool arrastreIniciado;
+    private bool estaEnBandejaDeCortar;
 
     private IComportamientoArrastre comportamiento;
 
@@ -37,6 +40,8 @@ public class ObjetoArrastrable : MonoBehaviour,
     public void OnBeginDrag(PointerEventData eventData)
     {
         if (!puedeArrastrarse) return;
+
+        arrastreIniciado = true;
 
         posicionInicial = transform.position;
         sortingOrderInicial = spriteRenderer.sortingOrder;
@@ -65,20 +70,39 @@ public class ObjetoArrastrable : MonoBehaviour,
 
         comportamiento?.AlSoltar(receptor);
 
-        Ingrediente ingrediente = GetComponent<Ingrediente>();
+        // Si ya está cortado, no ocultarlo.
+        if (ingrediente != null &&
+            ingrediente.ObtenerEstado() == Ingrediente.Estado.Cortado)
+            return;
+
+        // Si ya pertenece al inventario de la bandeja,
+        // no ocultarlo aunque termine fuera de ella.
+        if (estaEnBandejaDeCortar)
+            return;
 
         bool aceptadoPorBandeja =
             receptor is BandejaDeCortar bandeja &&
             ingrediente != null &&
             bandeja.Ingrediente == ingrediente;
 
-        if (!aceptadoPorBandeja &&
+        if (!aceptadoPorBandeja)
+        {
+            animacionAparicion?.OcultarYRestablecer();
+        }
+
+        estaEnBandejaDeCortar = aceptadoPorBandeja;
+    }
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        if (!arrastreIniciado &&
+            !estaEnBandejaDeCortar &&
             ingrediente != null &&
             ingrediente.ObtenerEstado() != Ingrediente.Estado.Cortado)
         {
-            GetComponent<AnimacionAparicionIngrediente>()
-                ?.OcultarYRestablecer();
+            animacionAparicion?.OcultarYRestablecer();
         }
+
+        arrastreIniciado = false;
     }
 
     private IReceptorArrastre ObtenerReceptorEnPosicion()
