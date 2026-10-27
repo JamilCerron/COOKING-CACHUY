@@ -38,7 +38,7 @@ public class ComportamientoArrastreIngrediente : MonoBehaviour, IComportamientoA
         // CASO 2: el receptor acepta el ingrediente.
         if (receptor != null && receptor.ProcesarObjeto(transform))
         {
-            if (receptor is BandejaDeCortar || receptor is Cocinador || receptor is Tacho)
+            if (receptor is TablaDePicar || receptor is Cocinador || receptor is Tacho)
             {
                 GestorInventario.Instancia.ReponerIngredienteInfinito(gameObject, padreOriginal);
             }

@@ -63,7 +63,7 @@ public class ArrastrarYSoltar : MonoBehaviour,
         {
             if (objeto.CompareTag("BandejaDeCortar") && gameObject.CompareTag("Ingrediente") && gameObject.GetComponent<Ingrediente>().ObtenerEstado()!=Ingrediente.Estado.Cortado)
             {
-                objeto.gameObject.GetComponent<BandejaDeCortar>().EvaluarAnadir(transform);
+                objeto.gameObject.GetComponent<TablaDePicar>().EvaluarAnadir(transform);
                 return; //CON ESTO EVITAMOS LA LECTURA DE VOLVER A SU POSICION INICIAL SI YA SE HA SOLTADO EN LA BANDEJA DE CORTAR
             }
 

@@ -20,13 +20,19 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
         Enojado
     }
 
-    [Header("Configuración")]
+    [Header("CONFIGURACIÓN")]
     [SerializeField] private int numeroDeMesa;
     [SerializeField] private Platillo[] platillosPedibles;
     [SerializeField] private Entrada[] entradasPedibles;
 
     [SerializeField] private int tiempoBusquedaAsiento;
     [SerializeField] private int tiempoEsperaPlatillo;
+
+    [SerializeField] private bool Autoiniciable = true;
+
+    [Header("SOLO DE LECTURA")]
+    [SerializeField] private EstadoDeEspera estadoDeEsperaActual = EstadoDeEspera.BuscandoAsiento;
+    [SerializeField] private EstadoEmocional estadoEmocionalActual = EstadoEmocional.Feliz;
 
     private SpriteRenderer spriteRenderer;
     private Color colorBase;
@@ -35,14 +41,17 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
 
     private Platillo platilloElegido;
     private Entrada entradaElegida;
-    private EstadoDeEspera estadoDeEsperaActual = EstadoDeEspera.BuscandoAsiento;
-    private EstadoEmocional estadoEmocionalActual = EstadoEmocional.Feliz;
+
 
     float tiempoTranscurrido = 0; //DEBERIA IRSE
 
     public static event Action<int, int?, int> OnSeHaOrdenado;
     public static event Action<int, string> OnDialogoClienteActualizado;
     public static event Action<int> OnPlatilloEntregado;
+
+    //TUTORIAL
+    public event Action OnListoParaOrdenar;
+    public event Action OnOrdenado;
 
     void Awake()
     {
@@ -53,8 +62,15 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
 
         miCamara = Camera.main;
     }
+
+    void Start()
+    {
+        if (!Autoiniciable) return;
+        OnDialogoClienteActualizado?.Invoke(numeroDeMesa, $"Mesa\ndisponible");
+    }
     void Update()
     {
+        if (!Autoiniciable) return;
         switch (estadoDeEsperaActual)
         {
             case EstadoDeEspera.BuscandoAsiento: BuscarAsiento(); break;
@@ -80,7 +96,7 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
         {
             spriteRenderer.color = Color.green;
             CambiarEstado(EstadoDeEspera.ListoParaOrdenar);
-            OnDialogoClienteActualizado?.Invoke(numeroDeMesa, "¡Listo para\npedir!");
+            OnDialogoClienteActualizado?.Invoke(numeroDeMesa, "¡Listo para\npedir!"); 
         }
     }
     void EsperarPlatillo()
@@ -111,7 +127,6 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
         if (platilloElegido != null)
         {
             GestorDePlatillos.Instancia.platillosActivos.Remove(platilloElegido);
-
         }
 
         if (entradaElegida != null)
@@ -123,8 +138,7 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
 
         spriteRenderer.color = Color.white;
         CambiarEstado(EstadoDeEspera.BuscandoAsiento);
-        OnDialogoClienteActualizado?.Invoke(numeroDeMesa, "¡Listo para\npedir!");
-        Debug.Log($"El cliente abandonó la mesa {numeroDeMesa}");
+        OnDialogoClienteActualizado?.Invoke(numeroDeMesa, $"Mesa\ndisponible");
     }
 
     //ACCIONES
@@ -135,6 +149,8 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
     }
     void Ordenar()
     {
+        OnOrdenado?.Invoke();
+
         platilloElegido = ElegirAleatorio(platillosPedibles);
         entradaElegida = ElegirAleatorio(entradasPedibles);
 
@@ -210,6 +226,20 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
     {
         estadoDeEsperaActual = nuevoEstado;
         tiempoTranscurrido = 0;
+
+        if(nuevoEstado == EstadoDeEspera.ListoParaOrdenar)
+        {
+            spriteRenderer.enabled = true;
+            OnListoParaOrdenar?.Invoke();
+            return;
+        }
+        if (nuevoEstado == EstadoDeEspera.BuscandoAsiento)
+        {
+            spriteRenderer.enabled = false;
+            return;
+        }
+
+
     }
 
 }

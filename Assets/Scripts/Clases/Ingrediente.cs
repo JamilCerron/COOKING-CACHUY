@@ -63,7 +63,7 @@ public class Ingrediente : MonoBehaviour
     }
     void VerificarSiEsEstadoCortado()
     {
-        if (estadoActual == Ingrediente.Estado.Cortado)
+        if (estadoActual == Estado.Cortado)
         {
             CambiarASpriteCortado();
         }

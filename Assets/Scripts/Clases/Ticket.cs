@@ -7,7 +7,7 @@ public class Ticket : MonoBehaviour
     public int? idTicketEntrada;
     public int mesaAsignada;
 
-    [SerializeField] TextMeshProUGUI textTMP;
+    [SerializeField] private TextMeshProUGUI textTMP;
 
     public void Inicializar(int idPlatillo, int? idEntrada, int mesaAsignada)
     {

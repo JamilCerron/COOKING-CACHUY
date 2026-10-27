@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -17,10 +18,13 @@ public class ObjetoArrastrable : MonoBehaviour,
     private AnimacionAparicionIngrediente animacionAparicion;
     private Ingrediente ingrediente;
     private bool arrastreIniciado;
-    private bool estaEnBandejaDeCortar;
+    private bool estaEnTablaDePicar;
 
     private IComportamientoArrastre comportamiento;
 
+    //TUTORIAL
+    public event Action OnSeHaPulsado;
+    public  event Action OnSeHaSoltado;
     private void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -47,6 +51,7 @@ public class ObjetoArrastrable : MonoBehaviour,
         sortingOrderInicial = spriteRenderer.sortingOrder;
 
         comportamiento?.AlIniciarArrastre();
+        OnSeHaPulsado?.Invoke();
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -77,25 +82,31 @@ public class ObjetoArrastrable : MonoBehaviour,
 
         // Si ya pertenece al inventario de la bandeja,
         // no ocultarlo aunque termine fuera de ella.
-        if (estaEnBandejaDeCortar)
+        if (estaEnTablaDePicar)
             return;
 
-        bool aceptadoPorBandeja =
-            receptor is BandejaDeCortar bandeja &&
+        bool aceptadoPorTabla =
+            receptor is TablaDePicar bandeja &&
             ingrediente != null &&
             bandeja.Ingrediente == ingrediente;
 
-        if (!aceptadoPorBandeja)
+        if (aceptadoPorTabla)
+        {
+            OnSeHaSoltado?.Invoke();
+        }
+
+        if (!aceptadoPorTabla)
         {
             animacionAparicion?.OcultarYRestablecer();
         }
 
-        estaEnBandejaDeCortar = aceptadoPorBandeja;
+        estaEnTablaDePicar = aceptadoPorTabla;
+       
     }
     public void OnPointerUp(PointerEventData eventData)
     {
         if (!arrastreIniciado &&
-            !estaEnBandejaDeCortar &&
+            !estaEnTablaDePicar &&
             ingrediente != null &&
             ingrediente.ObtenerEstado() != Ingrediente.Estado.Cortado)
         {

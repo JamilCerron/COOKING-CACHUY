@@ -49,7 +49,7 @@ public class HUD : MonoBehaviour
         Debug.Log("actualizando disponibilidad");
         foreach (TextMeshProUGUI dialogoCliente in clientesTMP)
         {
-            dialogoCliente.text = $"Asiento\nDisponible";
+            dialogoCliente.text = $"Mesa\nvacía";
         }
     }
 

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -14,12 +15,18 @@ public abstract class Cocinador : Inventario<Ingrediente>
     private Coroutine temporizador;
     private Vector3 posicionInicial;
     private bool estaArrastrando;
+    protected abstract Ingrediente.Estado ObtenerEstadoFinal();
 
     //INGREDIENTE
     private BoxCollider2D ingredienteBox;
     private SpriteRenderer ingredienteRenderer;
 
-    protected abstract Ingrediente.Estado ObtenerEstadoFinal();
+    //TUTORIAL 
+    public event Action OnIngredienteAnadido;
+    public event Action OnCocinadorPresionado;
+    public event Action OnIngredienteQuemado;
+
+    
     private void Awake()
     {
         cocinadorRenderer = GetComponent<SpriteRenderer>();
@@ -30,6 +37,7 @@ public abstract class Cocinador : Inventario<Ingrediente>
 
         if (elementosAlmacenados.Count == 0) return;
 
+        OnCocinadorPresionado?.Invoke();
         SegundaEvaluacion();
     }
 
@@ -64,15 +72,15 @@ public abstract class Cocinador : Inventario<Ingrediente>
         Debug.Log("Se está ejecutando SegundaEvaluacion.");
         if (elementosAlmacenados[0].ObtenerEstado() == ObtenerEstadoFinal())
         {
-            MoverAlMezclador();
-            Limpiar();
+            //MoverAlMezclador();
+            //Limpiar();
             return;
         }
 
         if (elementosAlmacenados[0].ObtenerEstado() == Ingrediente.Estado.Quemado)
         {
-            MoverABasura();
-            Limpiar();
+            //MoverABasura();
+            //Limpiar();
             return;
         }
 
@@ -90,6 +98,7 @@ public abstract class Cocinador : Inventario<Ingrediente>
         if (elementosAlmacenados.Count == 0)
         {
             Anadir(objeto);
+            OnIngredienteAnadido?.Invoke();
             return true;
         }
         else
@@ -163,6 +172,7 @@ public abstract class Cocinador : Inventario<Ingrediente>
         yield return new WaitForSeconds(tiempoRestante);
 
         Debug.Log($"{ingrediente.name} se ha quemado");
+        OnIngredienteQuemado?.Invoke();
 
         IndicadorComidaQuemada();
         ingrediente.CambiarEstado(Ingrediente.Estado.Quemado);

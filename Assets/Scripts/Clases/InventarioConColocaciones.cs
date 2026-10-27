@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public abstract class InventarioConColocaciones : Inventario<Transform>
 {
     [SerializeField] private List<Transform> puntosDeColocacion;
+    public Action OnInventarioLleno;
     public override bool EvaluarAnadir(Transform objeto)
     {
         foreach (Transform posicion in puntosDeColocacion)
@@ -15,13 +17,35 @@ public abstract class InventarioConColocaciones : Inventario<Transform>
                 Colocar(objeto, posicion);
 
                 Debug.Log($"{name}: ACEPTADO");
+
+                //TUTORIAL
+                bool contienePapa = elementosAlmacenados.Any(
+                elemento => elemento != null &&
+                elemento.TryGetComponent(out Ingrediente ingrediente) &&
+                ingrediente.tipoIngrediente == Ingrediente.TipoIngrediente.Papa);
+
+
+                bool contieneHigado = elementosAlmacenados.Any(
+                    elemento => elemento != null &&
+                    elemento.TryGetComponent(out Ingrediente ingrediente) &&
+                    ingrediente.tipoIngrediente == Ingrediente.TipoIngrediente.Higado);
+
+
+                if (contienePapa && contieneHigado)
+                {
+                    OnInventarioLleno?.Invoke();
+                }
+
                 return true;
             }
         }
         Debug.Log($"{name}: RECHAZADO");
+
+
+
         return false;
     }
-    protected virtual void Colocar(Transform objeto,Transform transform)
+    protected virtual void Colocar(Transform objeto, Transform transform)
     {
         objeto.SetParent(transform);
         objeto.localPosition = Vector3.zero;
@@ -32,7 +56,7 @@ public abstract class InventarioConColocaciones : Inventario<Transform>
     public override void Limpiar()
     {
         base.Limpiar();
-        
+
         foreach (Transform posicion in puntosDeColocacion)
         {
             if (posicion.childCount != 0)

@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class BandejaDeCortar : InventarioReceptivo
+public class TablaDePicar : InventarioReceptivo
 {
     private Ingrediente ingrediente;
     public Ingrediente Ingrediente => ingrediente;
