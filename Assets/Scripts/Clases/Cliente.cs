@@ -52,6 +52,7 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
     //TUTORIAL
     public event Action OnListoParaOrdenar;
     public event Action OnOrdenado;
+    public event Action OnEntregado;
 
     void Awake()
     {
@@ -184,6 +185,7 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
 
             GestorDePlatillos.Instancia.platilloEnMano = null;
             OnPlatilloEntregado?.Invoke((int)platilloElegido.precio);
+            OnEntregado?.Invoke();
             Salir();
         }
         else

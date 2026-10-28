@@ -58,6 +58,10 @@ public class Eventos : MonoBehaviour
         olla.OnIngredienteQuemado += VerificarIngredienteQuemado;
         sarten.OnIngredienteQuemado += VerificarIngredienteQuemado;
         tacho.OnIngredienteBotado += VerificarCocinadorVaciado;
+        GestorDePlatillos.Instancia.OnMezclaAprobada += VerificarMezclaAprobada;
+        GestorDePlatillos.Instancia.OnTiketAprobado += VerificarTiketAprobado;
+        cliente.OnEntregado += VerificarPlatilloEntregado;
+
 
     }
 
@@ -96,6 +100,10 @@ public class Eventos : MonoBehaviour
         olla.OnIngredienteQuemado -= VerificarIngredienteQuemado;
         sarten.OnIngredienteQuemado -= VerificarIngredienteQuemado;
         tacho.OnIngredienteBotado -= VerificarCocinadorVaciado;
+        GestorDePlatillos.Instancia.OnMezclaAprobada -= VerificarMezclaAprobada;
+        GestorDePlatillos.Instancia.OnTiketAprobado -= VerificarTiketAprobado;
+        cliente.OnEntregado -= VerificarPlatilloEntregado;
+
 
     }
     private void ActualizarCuotaNivel2()
@@ -111,7 +119,7 @@ public class Eventos : MonoBehaviour
 
     private void VerificarOrdenado()
     {
-        GameManager.Instancia.VerificarContinuar(AccionEsperada.PulsarCliente);
+        GameManager.Instancia.VerificarContinuar(AccionEsperada.RegistrarPedido);
     }
 
     public void VerificarBotonCorte()
@@ -170,5 +178,25 @@ public class Eventos : MonoBehaviour
     public void VerificarCocinadorVaciado()
     {
         GameManager.Instancia.VerificarContinuar(AccionEsperada.VaciarCocinador);
+    }
+    public void VerificarMezclaAprobada()
+    {
+        GameManager.Instancia.VerificarContinuar(AccionEsperada.AprobarMezcla);
+    }
+    public void VerificarTiketAprobado()
+    {
+        GameManager.Instancia.VerificarContinuar(AccionEsperada.ColocarTiketActivo);
+    }
+    public void VerificarBotonEmplatado()
+    {
+        GameManager.Instancia.VerificarContinuar(AccionEsperada.PulsarBotonIrEmplatado);
+    }
+    public void VerificarBotonComedor()
+    {
+        GameManager.Instancia.VerificarContinuar(AccionEsperada.PulsarBotonIrComedor);
+    }
+    public void VerificarPlatilloEntregado()
+    {
+        GameManager.Instancia.VerificarContinuar(AccionEsperada.EntregarPlatillo);
     }
 }

@@ -39,7 +39,6 @@ public class TransicionDeEstaciones : MonoBehaviour
         GestorInventario.Instancia.MoverInventarioTicketAEmplatado();
     }
 
-    // Esta función hace el trabajo sucio
     private void MoverCamaraA(Transform anclaDestino)
     {
         camara.position = new Vector3(anclaDestino.position.x, anclaDestino.position.y, camara.position.z);

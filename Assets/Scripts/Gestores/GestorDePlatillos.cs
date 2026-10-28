@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -19,6 +20,10 @@ public class GestorDePlatillos : MonoBehaviour
     [SerializeField] private Transform puntoFondoPlato;
     private GameObject platoFisicoEnEmplatado;
     private GameObject entradaFisicaEnEmplatado;
+
+    //TUTORIAL
+    public event Action OnMezclaAprobada;
+    public event Action OnTiketAprobado;
     private void OnEnable()
     {
         if (detectorClickMezclador != null) detectorClickMezclador.seHaPresionadoMezclador += ActivarMezclador;
@@ -127,6 +132,7 @@ public class GestorDePlatillos : MonoBehaviour
                         requisito.estadoRequerido == ingredienteMesa.ObtenerEstado())
                     {
                         coincidencia = requisito;
+                        OnMezclaAprobada?.Invoke();
                         break;
                     }
                 }
@@ -181,6 +187,7 @@ public class GestorDePlatillos : MonoBehaviour
                 platilloEnMano = platilloEnEmplatado;
                 platilloEnEmplatado = null;
                 Destroy(platoFisicoEnEmplatado);
+                OnTiketAprobado?.Invoke();
             }
             else
             {

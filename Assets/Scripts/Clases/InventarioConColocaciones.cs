@@ -16,7 +16,7 @@ public abstract class InventarioConColocaciones : Inventario<Transform>
                 Anadir(objeto);
                 Colocar(objeto, posicion);
 
-                Debug.Log($"{name}: ACEPTADO");
+                //Debug.Log($"{name}: ACEPTADO");
 
                 //TUTORIAL
                 bool contienePapa = elementosAlmacenados.Any(
@@ -39,7 +39,7 @@ public abstract class InventarioConColocaciones : Inventario<Transform>
                 return true;
             }
         }
-        Debug.Log($"{name}: RECHAZADO");
+        //Debug.Log($"{name}: RECHAZADO");
 
 
 

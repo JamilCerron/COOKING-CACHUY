@@ -26,7 +26,7 @@ public class TablaDePicar : InventarioReceptivo
     {
         if (ingrediente == null) return;
         ingrediente.CambiarEstado(Ingrediente.Estado.Cortado);
-        Debug.Log($"Ingrediente {ingrediente.name} cortado");
+        //Debug.Log($"Ingrediente {ingrediente.name} cortado");
     }
     public override void Limpiar()
     {

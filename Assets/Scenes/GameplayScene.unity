@@ -399,7 +399,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 578b07e2fd0d5f348a6a6250026c3fcb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  temporiadorALeer: 300
+  temporiadorALeer: 60
   temporiadorALeerN2: 275
   tiempoRestante: 300
   ActivarTemporizador: 0
@@ -1172,6 +1172,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 144930051}
   m_CullTransparentMesh: 1
+--- !u!212 &155630203 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 7266585617654857681, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
+  m_PrefabInstance: {fileID: 8557779949419972164}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &163698013 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4649779854257562604, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
@@ -2536,6 +2541,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1508393246}
         m_TargetAssemblyTypeName: GestorEscenarios, Assembly-CSharp
         m_MethodName: IrEnsamblado
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 407831843}
+        m_TargetAssemblyTypeName: Eventos, Assembly-CSharp
+        m_MethodName: VerificarBotonEmplatado
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5174,7 +5191,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 396}
-  m_SizeDelta: {x: 600, y: 100}
+  m_SizeDelta: {x: 800, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &644923291
 MonoBehaviour:
@@ -5196,7 +5213,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Esto es un ejemplo del di\xE1logo"
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -5231,7 +5248,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 2
-  m_VerticalAlignment: 256
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
@@ -7953,7 +7970,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &921854015
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9752,7 +9769,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1255258886
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10132,7 +10149,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 10
+  m_SortingOrder: 20
   m_TargetDisplay: 0
 --- !u!224 &1316861425
 RectTransform:
@@ -10516,44 +10533,61 @@ MonoBehaviour:
   pasoNivel: 0
   sprites:
   - tipoSprite: 0
-    spriteRenderer: {fileID: 8557779949419972169}
+    spriteRenderer: {fileID: 155630203}
   - tipoSprite: 1
-    spriteRenderer: {fileID: 1919392757}
-  - tipoSprite: 2
-    spriteRenderer: {fileID: 1919392757}
+    spriteRenderer: {fileID: 8557779949419972169}
   - tipoSprite: 3
-    spriteRenderer: {fileID: 694625191}
+    spriteRenderer: {fileID: 1919392757}
   - tipoSprite: 4
-    spriteRenderer: {fileID: 956653461}
+    spriteRenderer: {fileID: 694625191}
   - tipoSprite: 5
-    spriteRenderer: {fileID: 425418404}
+    spriteRenderer: {fileID: 956653461}
   - tipoSprite: 6
-    spriteRenderer: {fileID: 957149172}
+    spriteRenderer: {fileID: 425418404}
   - tipoSprite: 7
-    spriteRenderer: {fileID: 395593653}
+    spriteRenderer: {fileID: 957149172}
   - tipoSprite: 8
-    spriteRenderer: {fileID: 1691931587}
+    spriteRenderer: {fileID: 395593653}
   - tipoSprite: 9
-    spriteRenderer: {fileID: 1827034693}
+    spriteRenderer: {fileID: 1691931587}
   - tipoSprite: 10
-    spriteRenderer: {fileID: 468462688}
+    spriteRenderer: {fileID: 1827034693}
   - tipoSprite: 11
-    spriteRenderer: {fileID: 974142859}
+    spriteRenderer: {fileID: 468462688}
   - tipoSprite: 12
+    spriteRenderer: {fileID: 974142859}
+  - tipoSprite: 13
     spriteRenderer: {fileID: 2061498387}
+  - tipoSprite: 14
+    spriteRenderer: {fileID: 1448579461}
+  - tipoSprite: 15
+    spriteRenderer: {fileID: 845174315}
+  - tipoSprite: 16
+    spriteRenderer: {fileID: 258776254}
   gameObjects:
   - tipoGameObject: 0
     objeto: {fileID: 1613725622}
+  - tipoGameObject: 1
+    objeto: {fileID: 921854014}
+  - tipoGameObject: 2
+    objeto: {fileID: 1915295053}
+  - tipoGameObject: 3
+    objeto: {fileID: 1255258885}
   buttons:
   - tipoBoton: 0
     boton: {fileID: 1876980558}
   - tipoBoton: 1
     boton: {fileID: 330325357}
+  - tipoBoton: 2
+    boton: {fileID: 325233172}
+  - tipoBoton: 3
+    boton: {fileID: 2109326701}
   canvases:
   - tipoCanvas: 0
     canvas: {fileID: 300975408}
   TMP: {fileID: 644923291}
   bloqueador: {fileID: 1613725622}
+  transicionDeEstaciones: {fileID: 1508393246}
   enTutorial: 1
   continuar: 0
 --- !u!4 &1376528443
@@ -14311,7 +14345,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1915295054
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15404,7 +15438,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9690cd7fa583bb4583d639d5ea0ee6b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cuotaDiaria: 50
+  cuotaDiaria: 1
   cuotaDiariaN2: 65
 --- !u!4 &2040595771
 Transform:
@@ -15991,7 +16025,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 2
+          m_IntArgument: 3
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -16207,6 +16241,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1508393246}
         m_TargetAssemblyTypeName: GestorEscenarios, Assembly-CSharp
         m_MethodName: IrAComedor
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 407831843}
+        m_TargetAssemblyTypeName: Eventos, Assembly-CSharp
+        m_MethodName: VerificarBotonComedor
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

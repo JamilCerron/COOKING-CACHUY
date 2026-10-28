@@ -26,7 +26,7 @@ public abstract class Cocinador : Inventario<Ingrediente>
     public event Action OnCocinadorPresionado;
     public event Action OnIngredienteQuemado;
 
-    
+
     private void Awake()
     {
         cocinadorRenderer = GetComponent<SpriteRenderer>();
@@ -49,10 +49,14 @@ public abstract class Cocinador : Inventario<Ingrediente>
 
     void IComportamientoArrastre.AlSoltar(IReceptorArrastre receptor)
     {
-        if (receptor is Tacho && elementosAlmacenados.Count != 0)
+        if (receptor is Tacho && elementosAlmacenados.Count > 0)
         {
-            Destroy(elementosAlmacenados[0].gameObject);
-            Limpiar();
+            Transform ingrediente = elementosAlmacenados[0].transform;
+
+            if (receptor.ProcesarObjeto(ingrediente))
+            {
+                Limpiar();
+            }
         }
 
         transform.position = posicionInicial;
@@ -72,8 +76,8 @@ public abstract class Cocinador : Inventario<Ingrediente>
         Debug.Log("Se está ejecutando SegundaEvaluacion.");
         if (elementosAlmacenados[0].ObtenerEstado() == ObtenerEstadoFinal())
         {
-            //MoverAlMezclador();
-            //Limpiar();
+            MoverAlMezclador();
+            Limpiar();
             return;
         }
 
@@ -93,7 +97,7 @@ public abstract class Cocinador : Inventario<Ingrediente>
 
     public override bool EvaluarAnadir(Ingrediente objeto)
     {
-        Debug.Log($"Olla: intento de añadir {objeto.name}. " + $"Elementos actuales: {elementosAlmacenados.Count}");
+        //Debug.Log($"Olla: intento de añadir {objeto.name}. " + $"Elementos actuales: {elementosAlmacenados.Count}");
 
         if (elementosAlmacenados.Count == 0)
         {
@@ -117,7 +121,7 @@ public abstract class Cocinador : Inventario<Ingrediente>
     }
     public void Cocinar()
     {
-        Debug.Log($"Cocinando {elementosAlmacenados[0].name}...");
+        //Debug.Log($"Cocinando {elementosAlmacenados[0].name}...");
         Tapar();
         temporizador = StartCoroutine(IniciarTemporizador(elementosAlmacenados[0]));
     }
@@ -162,7 +166,7 @@ public abstract class Cocinador : Inventario<Ingrediente>
 
         barraDeCoccion.ActualizarProgreso(tiempoCoccion, tiempoCoccion);
 
-        Debug.Log($"{ingrediente.name} se ha cocido/frito");
+        //Debug.Log($"{ingrediente.name} se ha cocido/frito");
 
         IndicadorComidaCocidaFrita();
         ingrediente.CambiarEstado(ObtenerEstadoFinal());
