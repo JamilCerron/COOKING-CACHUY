@@ -69,6 +69,10 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
         if (!Autoiniciable) return;
         OnDialogoClienteActualizado?.Invoke(numeroDeMesa, $"Mesa\ndisponible");
     }
+    public void ActivarAutoiniciable()
+    {
+        Autoiniciable = true;
+    }
     void Update()
     {
         if (!Autoiniciable) return;

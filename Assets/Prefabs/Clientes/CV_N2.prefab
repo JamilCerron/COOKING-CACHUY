@@ -25,6 +25,10 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 2078719131929594167, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
+      propertyPath: entradasPedibles.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2078719131929594167, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
       propertyPath: 'menuDisponible.Array.data[0]'
       value: 
       objectReference: {fileID: 11400000, guid: e2d366236020afa4b972126fb9694b7f, type: 2}
@@ -57,6 +61,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 5bfc6d918fbabe046898696ede02524c, type: 2}
     - target: {fileID: 2078719131929594167, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
+      propertyPath: platillosPedibles.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2078719131929594167, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
       propertyPath: 'menusDisponible.Array.data[0]'
       value: 
       objectReference: {fileID: 11400000, guid: 7951cb2e1ffefad4bbf6a3628d32c7fe, type: 2}
@@ -80,6 +88,42 @@ PrefabInstance:
       propertyPath: entradasDisponibles.Array.size
       value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 2078719131929594167, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
+      propertyPath: 'entradasPedibles.Array.data[0]'
+      value: 
+      objectReference: {fileID: 6499426359839938745, guid: 202aa34e48412ae44b99fe3c76a5737b, type: 3}
+    - target: {fileID: 2078719131929594167, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
+      propertyPath: 'entradasPedibles.Array.data[1]'
+      value: 
+      objectReference: {fileID: 6499426359839938745, guid: 47e7d75ec58984845bb316ce2e658d3f, type: 3}
+    - target: {fileID: 2078719131929594167, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
+      propertyPath: 'platillosPedibles.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 7951cb2e1ffefad4bbf6a3628d32c7fe, type: 2}
+    - target: {fileID: 2078719131929594167, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
+      propertyPath: 'platillosPedibles.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 57341ca8c0838a74699f80daf7af6a18, type: 2}
+    - target: {fileID: 2078719131929594167, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
+      propertyPath: 'platillosPedibles.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e2d366236020afa4b972126fb9694b7f, type: 2}
+    - target: {fileID: 2078719131929594167, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
+      propertyPath: 'platillosPedibles.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 5bfc6d918fbabe046898696ede02524c, type: 2}
+    - target: {fileID: 2078719131929594167, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
+      propertyPath: 'platillosPedibles.Array.data[4]'
+      value: 
+      objectReference: {fileID: 11400000, guid: f2ea2adb2e1c55e409e9c560cd62070e, type: 2}
+    - target: {fileID: 2078719131929594167, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
+      propertyPath: 'platillosPedibles.Array.data[5]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 547c821938164434f9099d6b3927e9f7, type: 2}
+    - target: {fileID: 2078719131929594167, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
+      propertyPath: 'platillosPedibles.Array.data[6]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 5bfc6d918fbabe046898696ede02524c, type: 2}
     - target: {fileID: 2078719131929594167, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
       propertyPath: 'entradasDisponibles.Array.data[0]'
       value: 

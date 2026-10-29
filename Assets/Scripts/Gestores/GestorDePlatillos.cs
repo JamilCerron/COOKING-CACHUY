@@ -20,6 +20,7 @@ public class GestorDePlatillos : MonoBehaviour
     [SerializeField] private Transform puntoFondoPlato;
     private GameObject platoFisicoEnEmplatado;
     private GameObject entradaFisicaEnEmplatado;
+    [SerializeField] private PortaComandas portaComandas;
 
     //TUTORIAL
     public event Action OnMezclaAprobada;
@@ -172,6 +173,17 @@ public class GestorDePlatillos : MonoBehaviour
     }
     public void IntentarAprobarEmplatado(Ticket ticket)
     {
+        if (portaComandas == null)
+        {
+            Debug.LogError("No se ha asignado PortaComandas en GestorDePlatillos.", this);
+            return;
+        }
+
+        if (!portaComandas.EsTicketActivo(ticket))
+        {
+            Debug.Log("Solo el ticket de la casilla especial puede validar el pedido.");
+            return;
+        }
         if (platilloEnEmplatado && entradaEnEmplatado)
         {
             if ((platilloEnEmplatado.idPlatillo == ticket.idTicketPlatillo) && (entradaEnEmplatado.idEntrada == ticket.idTicketEntrada))

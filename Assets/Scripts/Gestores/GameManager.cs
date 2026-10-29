@@ -105,7 +105,7 @@ public class GameManager : MonoBehaviour
             Time.timeScale = 1;
             sistemaTemporizadorDeJuego.ActivarTemporizador = true;
             navegadorDePaneles.CambiarPanel(NavegadorDePaneles.TipoPanel.HUD);
-            //VerificarSiPasoNivel(pasoNivel);
+            VerificarSiPasoNivel(pasoNivel);
         }
         else if (estadoJuegoActual == EstadoJuego.Pausado)
         {
@@ -134,40 +134,46 @@ public class GameManager : MonoBehaviour
             TextMeshProUGUI textoEncontrado = clientesActualesEscena[i].gameObject.GetComponentInChildren<TextMeshProUGUI>();
             TMPClientes.Add(textoEncontrado);
         }
-
         for (int i = 0; i < clientesActualesEscena.Count; i++)
         {
+            clientesActualesEscena[i].ActivarAutoiniciable();
             clientesActualesEscena[i].CopiarDatosPrefab(clientesPorNivel[nivelActual - 1]);
         }
-
         hud.ActualizarDialogosDeClientesDelNuevoNivel(TMPClientes);
     }
 
     void VerificarSiPasoNivel(bool pasoNivel)
     {
+        this.pasoNivel = false;
+
         if (pasoNivel)
         {
             CargarCondicionesSiguienteNivel();
         }
-
         else
         {
             RecargarCondicionesNivelActual();
         }
-
-        pasoNivel = false;
-
     }
     public void CargarCondicionesSiguienteNivel()
     {
+        if (nivelActual >= clientesPorNivel.Count)
+        {
+            this.pasoNivel = false;
+            CambiarEstadoJuego(EstadoJuego.Victoria);
+            Debug.Log("Se completaron todos los niveles configurados.");
+            return;
+        }
+
         nivelActual++;
+
         GestorInventario.Instancia.ReiniciarTodoTicket();
+
         SistemaTemporizadorDeJuego.Instancia.temporiadorALeer = SistemaTemporizadorDeJuego.Instancia.temporiadorALeerN2;
         SistemaTemporizadorDeJuego.Instancia.tiempoRestante = SistemaTemporizadorDeJuego.Instancia.temporiadorALeerN2;
         SistemaTemporizadorDeJuego.Instancia.ActivarTemporizador = true;
 
-        OnNivelSuperado?.Invoke(); //ESTA INCOMPLETO, ACTUALIZAR DESPUES (EN LA CLASE "EVENTOS")
-
+        OnNivelSuperado?.Invoke();
         InicializarClientes();
         Time.timeScale = 1;
     }
@@ -704,10 +710,11 @@ public class GameManager : MonoBehaviour
         continuar = false;
 
         TMP.text = $"¡Platillo entregado con éxito!";
-        yield return new WaitForSeconds(1.5f);
-        TMP.text = $"¡Platillo entregado con éxito!\n(PRESIONE PARA CONTINUAR)";
         DesactivarSprite(TipoSprite.Cliente1);
         DesactivarSprite(TipoSprite.Mesa1);
+        yield return new WaitForSeconds(1.5f);
+        TMP.text = $"¡Platillo entregado con éxito!\n(PRESIONE PARA CONTINUAR)";
+
         EstablecerAccionesEsperadas(AccionEsperada.PulsarBloqueador);
 
         yield return new WaitUntil(() => continuar);
@@ -804,6 +811,7 @@ public class GameManager : MonoBehaviour
 
     public void InsertarTiketTuto()
     {
+        if (!enTutorial) return;
         Ticket nuevoTicket = Instantiate(prefabTicket);
 
         int? idEntrada = idEntradaTutorial == 0

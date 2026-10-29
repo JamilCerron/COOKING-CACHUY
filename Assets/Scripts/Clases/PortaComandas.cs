@@ -36,7 +36,12 @@ public class PortaComandas : InventarioConColocaciones
 
         return false;
     }
-
+    public bool EsTicketActivo(Ticket ticket)
+    {
+        return ticket != null &&
+               casillaEspecial != null &&
+               ticket.transform.parent == casillaEspecial;
+    }
     void IntercambiarPorCasillaEspecial(Transform ticket, Transform padreOriginal)
     {
         if (casillaEspecial.childCount == 0)
