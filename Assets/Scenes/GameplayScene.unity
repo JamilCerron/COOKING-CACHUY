@@ -5025,8 +5025,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1376528442}
         m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
-        m_MethodName: CambiarEstadoJuegoPorIndice
-        m_Mode: 3
+        m_MethodName: VerificarSiPasarEstadoTutorial
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -10584,6 +10584,8 @@ MonoBehaviour:
     spriteRenderer: {fileID: 0}
   - tipoSprite: 22
     spriteRenderer: {fileID: 1535479202}
+  - tipoSprite: 23
+    spriteRenderer: {fileID: 0}
   gameObjects:
   - tipoGameObject: 0
     objeto: {fileID: 1613725622}
@@ -10612,8 +10614,13 @@ MonoBehaviour:
   TMP: {fileID: 644923291}
   bloqueador: {fileID: 1613725622}
   transicionDeEstaciones: {fileID: 1508393246}
+  portaComandas: {fileID: 877861332}
   enTutorial: 1
   continuar: 0
+  prefabTicket: {fileID: 6879733584686453438, guid: 00b49e472f6cc3848b5061881828552f, type: 3}
+  idPlatilloTutorial: 4
+  idEntradaTutorial: 0
+  mesaAsignadaTutorial: 2
 --- !u!4 &1376528443
 Transform:
   m_ObjectHideFlags: 0

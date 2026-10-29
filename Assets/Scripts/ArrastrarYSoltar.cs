@@ -24,10 +24,10 @@ public class ArrastrarYSoltar : MonoBehaviour,
         boxCollider = GetComponent<BoxCollider2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
 
-        if (spriteRenderer != null)
-        {
-            sortingOrderInicial = spriteRenderer.sortingOrder;
-        }
+        //if (spriteRenderer != null)
+        //{
+        //    sortingOrderInicial = spriteRenderer.sortingOrder;
+        //}
     }
     public void OnBeginDrag(PointerEventData eventData)
     {
@@ -37,8 +37,8 @@ public class ArrastrarYSoltar : MonoBehaviour,
 
         if (spriteRenderer != null)
         {
-            spriteRenderer.sortingOrder =
-                sortingOrderInicial + prioridadAlArrastrar;
+            sortingOrderInicial = spriteRenderer.sortingOrder;
+            spriteRenderer.sortingOrder = sortingOrderInicial + prioridadAlArrastrar;
         }
     }
 

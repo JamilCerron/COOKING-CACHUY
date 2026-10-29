@@ -184,6 +184,7 @@ public class GestorInventario : MonoBehaviour
 
             if (copia.GetComponent<SpriteRenderer>() != null)
                 copia.GetComponent<SpriteRenderer>().sortingOrder = 4;
+                copia.GetComponent<SpriteRenderer>().enabled = true;
 
             if (copia.GetComponent<BoxCollider2D>() != null)
                 copia.GetComponent<BoxCollider2D>().enabled = true;

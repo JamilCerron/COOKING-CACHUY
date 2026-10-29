@@ -53,6 +53,8 @@ public class PortaComandas : InventarioConColocaciones
 
         ticket.SetParent(casillaEspecial, false);
         ticket.localPosition = Vector3.zero;
+
+        GameManager.Instancia.VerificarContinuar(GameManager.AccionEsperada.CambiarEntreTikets);
     }
     //public void AñadirTickectActivo(int idPlatillo, int idEntrada, int mesaAsignada)
     //{

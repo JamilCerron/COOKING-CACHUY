@@ -82,10 +82,24 @@ public class GestorDePlatillos : MonoBehaviour
                 }
             }
             ingredientesEnMezclador.Clear();
-
             if (platilloPreparado.prefabPlatilloVisual != null)
             {
-                platoFisicoEnEmplatado = Instantiate(platilloPreparado.prefabPlatilloVisual, puntoFondoPlato.position, Quaternion.identity);
+                platoFisicoEnEmplatado = Instantiate(
+                    platilloPreparado.prefabPlatilloVisual,
+                    puntoFondoPlato.position,
+                    Quaternion.identity
+                );
+
+                SpriteRenderer spritePlatillo =
+                    platoFisicoEnEmplatado.GetComponentInChildren<SpriteRenderer>();
+
+                if (spritePlatillo != null)
+                {
+                    GameManager.Instancia.AsignarSprite(
+                        GameManager.TipoSprite.PlatilloHigadoPrefab,
+                        spritePlatillo
+                    );
+                }
             }
 
             Debug.Log($"{platilloPreparado.name} enviado a la estación de emplatado.");

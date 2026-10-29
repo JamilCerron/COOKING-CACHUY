@@ -142,7 +142,7 @@ public abstract class Cocinador : Inventario<Ingrediente>
 
     public void IndicadorComidaQuemada()
     {
-        cocinadorRenderer.color = new Color(0.2f, 0.2f, 0.2f, 1f);
+        cocinadorRenderer.color = new Color(0.4f, 0.22f, 0.22f, 1f);
     }
 
     private void CambiarColorOriginal()

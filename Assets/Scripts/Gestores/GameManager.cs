@@ -59,6 +59,10 @@ public class GameManager : MonoBehaviour
         estadoDeJuegoAnterior = estadoJuegoActual;
         IniciarEstadoJuego();
         Bloqueador = bloqueador.GetComponent<Bloqueador>();
+
+        ActivarBoton(TipoBoton.BotonIrCorte);
+        ActivarBoton(TipoBoton.BotonIrCoccion);
+        ActivarBoton(TipoBoton.BotonIrEmplatado);
     }
     public void CambiarEstadoJuego(EstadoJuego estadoNuevo)
     {
@@ -229,6 +233,7 @@ public class GameManager : MonoBehaviour
         Tiket1,
         Tiket2,
         Papa,
+        PlatilloHigadoPrefab, //SE AGREGA DESDE GESTOR DE PLATILLOS
     }
 
     [Serializable]
@@ -289,6 +294,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI TMP;
     [SerializeField] private GameObject bloqueador;
     [SerializeField] private TransicionDeEstaciones transicionDeEstaciones;
+    [SerializeField] private PortaComandas portaComandas;
     private Coroutine corrutinaTutorial;
 
     public enum AccionEsperada
@@ -314,6 +320,7 @@ public class GameManager : MonoBehaviour
         PulsarBotonIrComedor,
         EntregarPlatillo,
         TiketAnadido,
+        CambiarEntreTikets,
     }
 
     private Bloqueador Bloqueador;
@@ -445,7 +452,7 @@ public class GameManager : MonoBehaviour
         continuar = false;
 
 
-        TMP.text = $"Pulse sobre la mesa para atender el pedido";
+        TMP.text = $"Pulse sobre la mesa para atender el pedido.";
         ActivarGameObject(TipoGameObject.Bloqueador);
         ActivarSprite(TipoSprite.Mesa1);
         ActivarSprite(TipoSprite.Cliente1);
@@ -454,25 +461,25 @@ public class GameManager : MonoBehaviour
         yield return new WaitUntil(() => continuar);
         continuar = false;
 
-        TMP.text = $"Vaya a la estación de corte";
+        TMP.text = $"Vaya a la Estación de Corte.";
         ActivarBoton(TipoBoton.BotonIrCorte);
         EstablecerAccionesEsperadas(AccionEsperada.PulsarBotonIrCorte);
 
         yield return new WaitUntil(() => continuar);
         continuar = false;
 
-        TMP.text = $"El ticket muestra los ingredientes y su tipo preparación";
+        TMP.text = $"El Tiket muestra los ingredientes y su tipo preparación.";
         ActivarSprite(TipoSprite.Tiket1);
         ActivarCanvas(TipoCanvas.TextoTiket1);
         ActivarGameObject(TipoGameObject.Bloqueador);
         yield return new WaitForSeconds(1.5f);
-        TMP.text = $"El ticket muestra los ingredientes y su tipo preparación\n(PRESIONE EN CUALQUIER LUGAR PARA CONTINUAR)";
+        TMP.text = $"El Tiket muestra los ingredientes y su tipo preparación.\n(PRESIONE EN CUALQUIER LUGAR PARA CONTINUAR)";
         EstablecerAccionesEsperadas(AccionEsperada.PulsarBloqueador);
 
         yield return new WaitUntil(() => continuar);
         continuar = false;
 
-        TMP.text = $"Mantenga pulsado sobre los recipientes para extraer su contenido";
+        TMP.text = $"Mantenga pulsado sobre los recipientes para extraer su contenido.";
         ActivarSprite(TipoSprite.Carne);
         ActivarSprite(TipoSprite.Pollo);
         ActivarSprite(TipoSprite.Higado);
@@ -485,7 +492,7 @@ public class GameManager : MonoBehaviour
         yield return new WaitUntil(() => continuar);
         continuar = false;
 
-        TMP.text = $"Coloque el ingrediente extraído sobre la tabla de picar";
+        TMP.text = $"Coloque el ingrediente extraído sobre la Tabla de Picar.";
         ActivarSprite(TipoSprite.TablaDePicar);
         EstablecerAccionesEsperadas(AccionEsperada.SoltarIngredienteSobreTabla);
 
@@ -493,35 +500,35 @@ public class GameManager : MonoBehaviour
         continuar = false;
 
 
-        TMP.text = $"Arrastre el cuchillo sobre el ingrediente para cortarlo";
+        TMP.text = $"Arrastre el cuchillo sobre el ingrediente para cortarlo.";
         ActivarSprite(TipoSprite.Cuchillo);
         EstablecerAccionesEsperadas(AccionEsperada.SoltarCuchilloSobreIngrediente);
 
         yield return new WaitUntil(() => continuar);
         continuar = false;
 
-        TMP.text = $"Si usted se ha equivocado al cortar, siempre puede arrastrar el ingrediente al tacho";
+        TMP.text = $"Si usted se ha equivocado al cortar, siempre puede arrastrar el ingrediente al Tacho.";
         ActivarSprite(TipoSprite.TachoCorte);
         yield return new WaitForSeconds(1.5f);
-        TMP.text = $"Si usted se ha equivocado al cortar, siempre puede arrastrar el ingrediente al tacho\n(PRESIONE PARA CONTINUAR)";
+        TMP.text = $"Si usted se ha equivocado al cortar, siempre puede arrastrar el ingrediente al Tacho.\n(PRESIONE PARA CONTINUAR)";
         EstablecerAccionesEsperadas(AccionEsperada.PulsarBloqueador);
 
         yield return new WaitUntil(() => continuar);
         continuar = false;
 
 
-        TMP.text = $"La rejilla almacena y transporta los ingredientes cortados";
+        TMP.text = $"La Rejilla almacena y transporta los ingredientes cortados.";
         ActivarSprite(TipoSprite.Rejilla);
         yield return new WaitForSeconds(1.5f);
-        TMP.text = $"La rejilla almacena y transporta los ingredientes cortados\n(PRESIONE PARA CONTINUAR)";
+        TMP.text = $"La Rejilla almacena y transporta los ingredientes cortados.\n(PRESIONE PARA CONTINUAR)";
         EstablecerAccionesEsperadas(AccionEsperada.PulsarBloqueador);
 
         yield return new WaitUntil(() => continuar);
         continuar = false;
 
-        TMP.text = $"Termine de cortar los ingredientes requeridos y póngalos sobre la rejilla";
+        TMP.text = $"Termine de cortar los ingredientes requeridos y póngalos sobre la Rejilla.";
         yield return new WaitForSeconds(1.5f);
-        TMP.text = $"Termine de cortar los ingredientes requeridos y póngalos sobre la rejilla\n(PRESIONE PARA CONTINUAR)";
+        TMP.text = $"Termine de cortar los ingredientes requeridos y póngalos sobre la Rejilla.\n(PRESIONE PARA CONTINUAR)";
         EstablecerAccionesEsperadas(AccionEsperada.PulsarBloqueador);
 
         yield return new WaitUntil(() => continuar);
@@ -546,7 +553,7 @@ public class GameManager : MonoBehaviour
         yield return new WaitUntil(() => continuar);
         continuar = false;
 
-        TMP.text = $"Vaya a la estación de cocción";
+        TMP.text = $"Vaya a la Estación de Cocción.";
         DesactivarSprite(TipoSprite.Higado);
         DesactivarSprite(TipoSprite.Papa);
         ActivarGameObject(TipoGameObject.Bloqueador);
@@ -557,7 +564,7 @@ public class GameManager : MonoBehaviour
         continuar = false;
 
 
-        TMP.text = $"Cocine los ingredientes colocándolos en la sarten o en la olla ";
+        TMP.text = $"Cocine los ingredientes colocándolos en la Olla o en la Sartén.";
         ActivarSprite(TipoSprite.Rejilla);
         ActivarSprite(TipoSprite.Carne);
         ActivarSprite(TipoSprite.Pollo);
@@ -570,13 +577,16 @@ public class GameManager : MonoBehaviour
         yield return new WaitUntil(() => continuar);
         continuar = false;
 
-        TMP.text = $"Presione para empezar la cocción";
+        TMP.text = $"Presione sobre ellos para empezar la cocción.";
+        DesactivarSprite(TipoSprite.Rejilla);
+        DesactivarSprite(TipoSprite.Papa);
+        DesactivarSprite(TipoSprite.Higado);
         EstablecerAccionesEsperadas(AccionEsperada.PulsarCocinador);
 
         yield return new WaitUntil(() => continuar);
         continuar = false;
 
-        TMP.text = $"La barra indica el progreso de cocción";
+        TMP.text = $"La Barra indica el progreso de cocción.";
         DesactivarSprite(TipoSprite.Olla);
         DesactivarSprite(TipoSprite.Sarten);
         ActivarCanvas(TipoCanvas.BarraDeCoccion);
@@ -585,15 +595,15 @@ public class GameManager : MonoBehaviour
         yield return new WaitUntil(() => continuar);
         continuar = false;
 
-        TMP.text = $"Los ingredientes se queman pasados cierto tiempo sino los presiona para recogerlos";
+        TMP.text = $"Los ingredientes se queman pasados cierto tiempo sino los presiona para recogerlos.";
         yield return new WaitForSeconds(1.5f);
-        TMP.text = $"Los ingredientes se queman pasados cierto tiempo sino los presiona para recogerlos\n(PRESIONE PARA CONTINUAR)";
+        TMP.text = $"Los ingredientes se queman pasados cierto tiempo sino los presiona para recogerlos.\n(PRESIONE PARA CONTINUAR)";
         EstablecerAccionesEsperadas(AccionEsperada.PulsarBloqueador);
 
         yield return new WaitUntil(() => continuar);
         continuar = false;
 
-        TMP.text = $"Arrastre la olla o la sartén quemados hacia el tacho para vaciarlos";
+        TMP.text = $"Siempre podrá arrastrar la Olla o la Sartén hacia el Tacho para vaciarla.\nInténtelo ahora con la que contiene el ingrediente quemado.";
         ActivarSprite(TipoSprite.TachoCoccion);
         ActivarSprite(TipoSprite.Olla);
         ActivarSprite(TipoSprite.Sarten);
@@ -602,37 +612,36 @@ public class GameManager : MonoBehaviour
         yield return new WaitUntil(() => continuar);
         continuar = false;
 
-        TMP.text = $"Cuando recoja los ingredientes cocinados, estos esperaran en el mezclador";
+        TMP.text = $"Recoger los ingredientes cocinados, los moverá al Mezclador.";
         DesactivarSprite(TipoSprite.TachoCoccion);
         DesactivarSprite(TipoSprite.Olla);
         DesactivarSprite(TipoSprite.Sarten);
         ActivarSprite(TipoSprite.Mezclador);
         yield return new WaitForSeconds(1.5f);
-        TMP.text = $"Cuando recoja los ingredientes cocinados, estos esperaran en el mezclador\n(PRESIONE PARA CONTINUAR)";
+        TMP.text = $"Recoger los ingredientes cocinados, los moverá al Mezclador.\n(PRESIONE PARA CONTINUAR)";
         EstablecerAccionesEsperadas(AccionEsperada.PulsarBloqueador);
 
         yield return new WaitUntil(() => continuar);
         continuar = false;
 
-        TMP.text = $"Podrá pulsar sobre el mezclador para validar el platillo preparado,pero si el platillo no es el correcto se eliminará";
+        TMP.text = $"Pulsar sobre el Mezclador validará el platillo preparado, pero si el platillo no es el correcto se eliminará.";
         yield return new WaitForSeconds(1.5f);
-        TMP.text = $"Podrá pulsar sobre el mezclador para validar el platillo preparado,pero si el platillo no es el correcto se eliminará\n(PRESIONE PARA CONTINUAR)";
+        TMP.text = $"Pulsar sobre el Mezclador validará el platillo preparado, pero si el platillo no es el correcto se eliminará.\n(PRESIONE PARA CONTINUAR)";
         EstablecerAccionesEsperadas(AccionEsperada.PulsarBloqueador);
 
         yield return new WaitUntil(() => continuar);
         continuar = false;
 
-        TMP.text = $"Termine de cocinar los ingredientes requeridos y póngalos sobre el mezclador";
+        TMP.text = $"Termine de cocinar los ingredientes requeridos y póngalos sobre el Mezclador.";
         DesactivarCanvas(TipoCanvas.BarraDeCoccion);
         yield return new WaitForSeconds(1.5f);
-        TMP.text = $"Termine de cocinar los ingredientes requeridos y póngalos sobre el mezclador\n(PRESIONE PARA CONTINUAR)";
+        TMP.text = $"Termine de cocinar los ingredientes requeridos y póngalos sobre el Mezclador.\n(PRESIONE PARA CONTINUAR)";
         EstablecerAccionesEsperadas(AccionEsperada.PulsarBloqueador);
 
         yield return new WaitUntil(() => continuar);
         continuar = false;
 
         TMP.text = $"";
-        DesactivarSprite(TipoSprite.Rejilla);
         DesactivarSprite(TipoSprite.Mezclador);
         DesactivarGameObject(TipoGameObject.Bloqueador);
         EstablecerAccionesEsperadas(AccionEsperada.AprobarMezcla);
@@ -640,7 +649,7 @@ public class GameManager : MonoBehaviour
         yield return new WaitUntil(() => continuar);
         continuar = false;
 
-        TMP.text = $"Vaya a la estación de emplatado";
+        TMP.text = $"Vaya a la Estación de Emplatado.";
         ActivarBoton(TipoBoton.BotonIrEmplatado);
         ActivarGameObject(TipoGameObject.Bloqueador);
         EstablecerAccionesEsperadas(AccionEsperada.PulsarBotonIrEmplatado);
@@ -648,33 +657,39 @@ public class GameManager : MonoBehaviour
         yield return new WaitUntil(() => continuar);
         continuar = false;
 
-        TMP.text = $"El platillo esta listo para ser llevado";
+        TMP.text = $"El platillo necesita ser aprobado.";
+        ActivarSprite(TipoSprite.PlatilloHigadoPrefab);
         ActivarSprite(TipoSprite.Bandeja);
         ActivarSprite(TipoSprite.PlatoDeBandeja);
         yield return new WaitForSeconds(1.5f);
-        TMP.text = $"El platillo esta listo para ser llevado\n(PRESIONE PARA CONTINUAR)";
+        TMP.text = $"El platillo necesita ser aprobado.\n(PRESIONE PARA CONTINUAR)";
         EstablecerAccionesEsperadas(AccionEsperada.PulsarBloqueador);
 
         yield return new WaitUntil(() => continuar);
         continuar = false;
 
-        TMP.text = $"Cuando haya más de un tiket, siempre podrá arrastrar cualquier tiket de la cola hacia la derecha para convertirlo en el ticket Activo";
+        TMP.text = $"Arrastre cualquier Ticket de la cola hacia la derecha para convertirlo en el Ticket Activo.";
+        DesactivarSprite(TipoSprite.PlatilloHigadoPrefab);
+        DesactivarSprite(TipoSprite.Bandeja);
+        DesactivarSprite(TipoSprite.PlatoDeBandeja);
         ActivarSprite(TipoSprite.Tiket1);
-        yield return new WaitForSeconds(1.5f);
-        TMP.text = $"Cuando haya más de un tiket, siempre podrá arrastrar cualquier tiket de la cola hacia la derecha para convertirlo en el ticket Activo\n(PRESIONE PARA CONTINUAR)";
-        EstablecerAccionesEsperadas(AccionEsperada.PulsarBloqueador);
+        ActivarCanvas(TipoCanvas.TextoTiket1);
+        InsertarTiketTuto();
+        ActivarSprite(TipoSprite.Tiket2);
+        ActivarCanvas(TipoCanvas.TextoTiket2);
+        EstablecerAccionesEsperadas(AccionEsperada.CambiarEntreTikets);
 
         yield return new WaitUntil(() => continuar);
         continuar = false;
 
-        TMP.text = $"Arrastre el ticket activo correspondiente hacia la bandeja para validarlo";
+        TMP.text = $"Arrastre el Ticket Activo correspondiente hacia la bandeja para validarlo.";
         ActivarSprite(TipoSprite.BandejaTiket);
         EstablecerAccionesEsperadas(AccionEsperada.ColocarTiketActivo);
 
         yield return new WaitUntil(() => continuar);
         continuar = false;
 
-        TMP.text = $"El platillo ha sido recogido, ahora vaya al comedor";
+        TMP.text = $"El platillo ha sido recogido, ahora vaya al comedor.";
         EstablecerAccionesEsperadas(AccionEsperada.PulsarBotonIrComedor);
 
         yield return new WaitUntil(() => continuar);
@@ -682,23 +697,26 @@ public class GameManager : MonoBehaviour
 
         DesactivarSprite(TipoSprite.BandejaTiket);
         DesactivarSprite(TipoSprite.Bandeja);
-        TMP.text = $"Pulse sobre la mesa correspondiente para entrega el platillo";
+        TMP.text = $"Pulse sobre la mesa correspondiente para entrega el platillo.";
         EstablecerAccionesEsperadas(AccionEsperada.EntregarPlatillo);
 
         yield return new WaitUntil(() => continuar);
         continuar = false;
 
-        TMP.text = $"Tenga cuidado, si el cliente espera demasiado, abandonará su mesa";
-        TMP.text = $"Tenga cuidado, si el cliente espera demasiado, abandonará su mesa\n(PRESIONE PARA CONTINUAR)";
+        TMP.text = $"¡Platillo entregado con éxito!";
+        yield return new WaitForSeconds(1.5f);
+        TMP.text = $"¡Platillo entregado con éxito!\n(PRESIONE PARA CONTINUAR)";
+        DesactivarSprite(TipoSprite.Cliente1);
+        DesactivarSprite(TipoSprite.Mesa1);
         EstablecerAccionesEsperadas(AccionEsperada.PulsarBloqueador);
 
         yield return new WaitUntil(() => continuar);
         continuar = false;
 
-        TMP.text = $"Tutorial completado.\nAlcance la cuota diaria, antes que se termine el tiempo";
+        TMP.text = $"Tutorial completado.\nAlcance la cuota diaria, antes que se termine el tiempo.";
         yield return new WaitForSeconds(1.5f);
-        TMP.text = $"Tutorial completado.\nAlcance la cuota diaria, antes que se termine el tiempo\n(PRESIONE PARA CONTINUAR)";
-
+        TMP.text = $"Tutorial completado.\nAlcance la cuota diaria, antes que se termine el tiempo.\n(PRESIONE PARA CONTINUAR)";
+        
         EstablecerAccionesEsperadas(AccionEsperada.PulsarBloqueador);
         yield return new WaitUntil(() => continuar);
         continuar = false;
@@ -709,6 +727,7 @@ public class GameManager : MonoBehaviour
         enTutorial = false;
 
         TMP.text = $"";
+        portaComandas.Limpiar();
         ActivarGameObject(TipoGameObject.TMP_RecaudacionAcumulado);
         ActivarGameObject(TipoGameObject.TMP_RecaudacionDiaria);
         ActivarGameObject(TipoGameObject.TMP_Temporizador);
@@ -776,5 +795,62 @@ public class GameManager : MonoBehaviour
             tipoCanvas = tipoSeleccionado,
             canvas = canvas
         });
+    }
+
+    [SerializeField] private Ticket prefabTicket;
+    [SerializeField] private int idPlatilloTutorial;
+    [SerializeField] private int idEntradaTutorial; 
+    [SerializeField] private int mesaAsignadaTutorial;
+
+    public void InsertarTiketTuto()
+    {
+        Ticket nuevoTicket = Instantiate(prefabTicket);
+
+        int? idEntrada = idEntradaTutorial == 0
+            ? null
+            : idEntradaTutorial;
+
+        nuevoTicket.Inicializar(
+            idPlatilloTutorial,
+            idEntrada,
+            mesaAsignadaTutorial
+        );
+
+        SpriteRenderer spriteTicket =
+            nuevoTicket.GetComponentInChildren<SpriteRenderer>(true);
+
+        Canvas canvasTicket =
+            nuevoTicket.GetComponentInChildren<Canvas>(true);
+
+        if (spriteTicket == null || canvasTicket == null)
+        {
+            Debug.LogWarning("El ticket no tiene SpriteRenderer o Canvas.");
+            Destroy(nuevoTicket.gameObject);
+            return;
+        }
+
+        if (!portaComandas.EvaluarAnadir(nuevoTicket.transform))
+        {
+            Debug.LogWarning("No hay espacio para añadir el ticket.");
+            Destroy(nuevoTicket.gameObject);
+            return;
+        }
+
+        AsignarSprite(TipoSprite.Tiket2, spriteTicket);
+        AsignarCanvas(TipoCanvas.TextoTiket2, canvasTicket);
+    }
+
+    public void VerificarSiPasarEstadoTutorial()
+    {
+        if (PlayerPrefs.GetInt(ClaveTutorialCompletado, 0) == 1)
+        {
+            enTutorial = false;
+            CambiarEstadoJuego(EstadoJuego.EnJuego);
+        }
+        else
+        {
+            enTutorial = true;
+            CambiarEstadoJuego(EstadoJuego.Tutorial);
+        }
     }
 }
