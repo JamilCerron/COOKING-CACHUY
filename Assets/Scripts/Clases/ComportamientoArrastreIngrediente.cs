@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using UnityEngine;
 
 public class ComportamientoArrastreIngrediente : MonoBehaviour, IComportamientoArrastre
@@ -7,20 +8,35 @@ public class ComportamientoArrastreIngrediente : MonoBehaviour, IComportamientoA
     private Vector3 posicionInicial;
     private Transform posicionOriginalInventario;
     private Transform padreOriginal;
+    private Transform posicionOrigenInicial;
+    private void Awake()
+    {
+        Ingrediente ingrediente = GetComponent<Ingrediente>();
 
+        if (ingrediente != null &&
+            (ingrediente.tipoIngrediente == Ingrediente.TipoIngrediente.Papa ||
+             ingrediente.tipoIngrediente == Ingrediente.TipoIngrediente.Higado))
+        {
+            posicionOrigenInicial = transform.parent;
+        }
+    }
     public void AlIniciarArrastre()
     {
         posicionInicial = transform.position;
-        padreOriginal = transform.parent;
+
+        Transform nuevoPadre = transform.parent;
+
+        if (nuevoPadre != null && nuevoPadre.name != "PuntoDeColocacion")
+        {
+            padreOriginal = nuevoPadre;
+        }
+
+        Debug.Log($"Padre conservado: {padreOriginal}");
 
         if (inventarioReceptivo != null)
         {
             posicionOriginalInventario = transform.parent;
             inventarioReceptivo.RetirarElemento(transform);
-        }
-        else
-        {
-            posicionOriginalInventario = null;
         }
     }
 
@@ -38,9 +54,26 @@ public class ComportamientoArrastreIngrediente : MonoBehaviour, IComportamientoA
         // CASO 2: el receptor acepta el ingrediente.
         if (receptor != null && receptor.ProcesarObjeto(transform))
         {
-            if (receptor is TablaDePicar || receptor is Cocinador || receptor is Tacho)
+            if (receptor is Tacho)
             {
-                GestorInventario.Instancia.ReponerIngredienteInfinito(gameObject, padreOriginal);
+                Ingrediente ingrediente = GetComponent<Ingrediente>();
+
+                Transform destinoReposicion = padreOriginal;
+
+                if (ingrediente != null &&
+                    (ingrediente.tipoIngrediente == Ingrediente.TipoIngrediente.Papa ||
+                     ingrediente.tipoIngrediente == Ingrediente.TipoIngrediente.Higado))
+                {
+                    destinoReposicion = posicionOrigenInicial;
+                }
+
+                GestorInventario.Instancia.ReponerIngredienteInfinito(
+                    gameObject, destinoReposicion, true);
+            }
+            else if (receptor is TablaDePicar || receptor is Cocinador)
+            {
+                GestorInventario.Instancia.ReponerIngredienteInfinito(gameObject, padreOriginal, false);
+
             }
 
             inventarioReceptivo = receptor as InventarioReceptivo;
@@ -101,4 +134,5 @@ public class ComportamientoArrastreIngrediente : MonoBehaviour, IComportamientoA
     {
         transform.position = posicionInicial;
     }
+
 }

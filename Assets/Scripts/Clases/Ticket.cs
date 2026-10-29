@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using System;
 using UnityEngine.UIElements;
 public class Ticket : MonoBehaviour
 {

@@ -6,7 +6,12 @@ using UnityEngine;
 public abstract class InventarioConColocaciones : Inventario<Transform>
 {
     [SerializeField] private List<Transform> puntosDeColocacion;
-    public Action OnInventarioLleno;
+
+    //TUTORIAL
+    public event Action OnInventarioLleno;
+    public event Action <SpriteRenderer, Canvas> OnPrimerTiketAnadido;
+    public event Action <SpriteRenderer,Canvas> OnSegundoTiketAnadido;
+    private int contadorTiket;
     public override bool EvaluarAnadir(Transform objeto)
     {
         foreach (Transform posicion in puntosDeColocacion)
@@ -35,6 +40,32 @@ public abstract class InventarioConColocaciones : Inventario<Transform>
                 {
                     OnInventarioLleno?.Invoke();
                 }
+                if (objeto.TryGetComponent<Ticket>(out _))
+                {
+                    SpriteRenderer spriteTiket =
+                        objeto.GetComponentInChildren<SpriteRenderer>(true);
+
+                    Canvas canvasTiket =
+                        objeto.GetComponentInChildren<Canvas>(true);
+
+                    if (spriteTiket == null || canvasTiket == null)
+                    {
+                        Debug.LogWarning(
+                            "El ticket no tiene SpriteRenderer o Canvas asignado."
+                        );
+                    }
+                    else if (contadorTiket == 0)
+                    {
+                        contadorTiket++;
+                        OnPrimerTiketAnadido?.Invoke(spriteTiket, canvasTiket);
+                    }
+                    else if (contadorTiket == 1)
+                    {
+                        contadorTiket++;
+                        OnSegundoTiketAnadido?.Invoke(spriteTiket, canvasTiket);
+                    }
+                }
+
 
                 return true;
             }

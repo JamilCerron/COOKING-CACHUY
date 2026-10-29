@@ -9,6 +9,7 @@ public class Tacho : MonoBehaviour, IReceptorArrastre
     {
         OnIngredienteBotado?.Invoke();
         Destroy(objeto.gameObject);
+        Debug.Log("Ingrediente destruido");
         return true;
     }
 }

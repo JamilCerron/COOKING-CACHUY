@@ -2,10 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
-using UnityEditor.PackageManager;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -22,6 +19,11 @@ public class GameManager : MonoBehaviour
         if (Instancia == null)
         {
             Instancia = this;
+            foreach (SpriteData spriteData in sprites)
+            {
+                if (spriteData.spriteRenderer != null)
+                    spriteData.sortingOrderOriginal = spriteData.spriteRenderer.sortingOrder;
+            }
         }
         else
         {
@@ -39,6 +41,7 @@ public class GameManager : MonoBehaviour
     }
 
     public EstadoJuego estadoJuegoActual = EstadoJuego.MenuPrincipal;
+    private EstadoJuego estadoDeJuegoAnterior;
     [SerializeField] private List<Cliente> clientesActualesEscena = new List<Cliente>();
     [SerializeField] private List<Cliente> clientesPorNivel = new List<Cliente>();
 
@@ -53,12 +56,18 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        estadoDeJuegoAnterior = estadoJuegoActual;
         IniciarEstadoJuego();
         Bloqueador = bloqueador.GetComponent<Bloqueador>();
     }
-    public void CambiarEstadoJuego(EstadoJuego estadoJuego)
+    public void CambiarEstadoJuego(EstadoJuego estadoNuevo)
     {
-        estadoJuegoActual = estadoJuego;
+        if (estadoNuevo == EstadoJuego.EnJuego && enTutorial)
+        {
+            estadoNuevo = EstadoJuego.Tutorial;
+        }
+
+        estadoJuegoActual = estadoNuevo;
         IniciarEstadoJuego();
     }
     public void CambiarEstadoJuegoPorIndice(int indice)
@@ -82,7 +91,10 @@ public class GameManager : MonoBehaviour
         {
             Time.timeScale = 1;
             navegadorDePaneles.CambiarPanel(NavegadorDePaneles.TipoPanel.HUD);
-            StartCoroutine(IniciarTutorial());
+            if (corrutinaTutorial == null)
+            {
+                corrutinaTutorial = StartCoroutine(IniciarTutorial());
+            }
         }
         else if (estadoJuegoActual == EstadoJuego.EnJuego)
         {
@@ -211,6 +223,12 @@ public class GameManager : MonoBehaviour
         Bandeja,
         PlatoDeBandeja,
         BandejaTiket,
+        Carne,
+        Pollo,
+        Higado,
+        Tiket1,
+        Tiket2,
+        Papa,
     }
 
     [Serializable]
@@ -218,6 +236,8 @@ public class GameManager : MonoBehaviour
     {
         public TipoSprite tipoSprite;
         public SpriteRenderer spriteRenderer;
+
+        [NonSerialized] public int sortingOrderOriginal;
     }
     public enum TipoGameObject
     {
@@ -258,6 +278,8 @@ public class GameManager : MonoBehaviour
     public enum TipoCanvas
     {
         BarraDeCoccion,
+        TextoTiket1,
+        TextoTiket2,
     }
     [Header("CONFIGURACIÓN")]
     [SerializeField] private List<SpriteData> sprites;
@@ -267,6 +289,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI TMP;
     [SerializeField] private GameObject bloqueador;
     [SerializeField] private TransicionDeEstaciones transicionDeEstaciones;
+    private Coroutine corrutinaTutorial;
 
     public enum AccionEsperada
     {
@@ -290,6 +313,7 @@ public class GameManager : MonoBehaviour
         ColocarTiketActivo,
         PulsarBotonIrComedor,
         EntregarPlatillo,
+        TiketAnadido,
     }
 
     private Bloqueador Bloqueador;
@@ -323,30 +347,49 @@ public class GameManager : MonoBehaviour
     }
     public void ActivarSprite(TipoSprite tipoSeleccionado)
     {
-        SpriteRenderer spriteSeleccionado = null;
-
         foreach (SpriteData spriteData in sprites)
         {
-            if (spriteData.tipoSprite == tipoSeleccionado)
+            if (spriteData.tipoSprite != tipoSeleccionado)
+                continue;
+
+            Debug.Log(
+                $"[ActivarSprite] Tipo: {tipoSeleccionado} | " +
+                $"Referencia destruida o nula: " +
+                $"{spriteData.spriteRenderer == null}"
+            );
+
+            if (spriteData.spriteRenderer == null)
             {
-                spriteSeleccionado = spriteData.spriteRenderer;
-                spriteSeleccionado.sortingOrder = spriteSeleccionado.sortingOrder * 10;
-                break;
+                Debug.LogError(
+                    $"[ActivarSprite] La referencia de {tipoSeleccionado} " +
+                    "está destruida."
+                );
+                return;
             }
+
+            spriteData.spriteRenderer.sortingOrder =
+     spriteData.sortingOrderOriginal * 10;
+            return;
         }
+
+        Debug.LogWarning(
+            $"[ActivarSprite] No existe el registro de {tipoSeleccionado}."
+        );
     }
     public void DesactivarSprite(TipoSprite tipoSeleccionado)
     {
-        SpriteRenderer spriteSeleccionado = null;
-
         foreach (SpriteData spriteData in sprites)
         {
-            if (spriteData.tipoSprite == tipoSeleccionado)
-            {
-                spriteSeleccionado = spriteData.spriteRenderer;
-                spriteSeleccionado.sortingOrder = spriteSeleccionado.sortingOrder / 10;
-                break;
-            }
+            if (spriteData.tipoSprite != tipoSeleccionado)
+                continue;
+
+            if (spriteData.spriteRenderer == null)
+                return;
+
+            spriteData.spriteRenderer.sortingOrder =
+                spriteData.sortingOrderOriginal;
+
+            return;
         }
     }
 
@@ -419,7 +462,8 @@ public class GameManager : MonoBehaviour
         continuar = false;
 
         TMP.text = $"El ticket muestra los ingredientes y su tipo preparación";
-        //ActivarSprite(TipoSprite.Ticket);
+        ActivarSprite(TipoSprite.Tiket1);
+        ActivarCanvas(TipoCanvas.TextoTiket1);
         ActivarGameObject(TipoGameObject.Bloqueador);
         yield return new WaitForSeconds(1.5f);
         TMP.text = $"El ticket muestra los ingredientes y su tipo preparación\n(PRESIONE EN CUALQUIER LUGAR PARA CONTINUAR)";
@@ -429,6 +473,9 @@ public class GameManager : MonoBehaviour
         continuar = false;
 
         TMP.text = $"Mantenga pulsado sobre los recipientes para extraer su contenido";
+        ActivarSprite(TipoSprite.Carne);
+        ActivarSprite(TipoSprite.Pollo);
+        ActivarSprite(TipoSprite.Higado);
         ActivarSprite(TipoSprite.RecipienteCarne);
         ActivarSprite(TipoSprite.RecipientePollo);
         ActivarSprite(TipoSprite.RecipienteHigado);
@@ -482,6 +529,12 @@ public class GameManager : MonoBehaviour
 
         TMP.text = $"";
         DesactivarGameObject(TipoGameObject.Bloqueador);
+        DesactivarSprite(TipoSprite.TachoCorte);
+        DesactivarSprite(TipoSprite.Tiket1);
+        DesactivarCanvas(TipoCanvas.TextoTiket1);
+        DesactivarSprite(TipoSprite.Carne);
+        DesactivarSprite(TipoSprite.Pollo);
+        DesactivarSprite(TipoSprite.Higado);
         DesactivarSprite(TipoSprite.TablaDePicar);
         DesactivarSprite(TipoSprite.Rejilla);
         DesactivarSprite(TipoSprite.Cuchillo);
@@ -494,6 +547,8 @@ public class GameManager : MonoBehaviour
         continuar = false;
 
         TMP.text = $"Vaya a la estación de cocción";
+        DesactivarSprite(TipoSprite.Higado);
+        DesactivarSprite(TipoSprite.Papa);
         ActivarGameObject(TipoGameObject.Bloqueador);
         ActivarBoton(TipoBoton.BotonIrCoccion);
         EstablecerAccionesEsperadas(AccionEsperada.PulsarBotonIrCoccion);
@@ -503,6 +558,11 @@ public class GameManager : MonoBehaviour
 
 
         TMP.text = $"Cocine los ingredientes colocándolos en la sarten o en la olla ";
+        ActivarSprite(TipoSprite.Rejilla);
+        ActivarSprite(TipoSprite.Carne);
+        ActivarSprite(TipoSprite.Pollo);
+        ActivarSprite(TipoSprite.Higado);
+        ActivarSprite(TipoSprite.Papa);
         ActivarSprite(TipoSprite.Olla);
         ActivarSprite(TipoSprite.Sarten);
         EstablecerAccionesEsperadas(AccionEsperada.ColocarIngredienteEnCocinador);
@@ -572,6 +632,7 @@ public class GameManager : MonoBehaviour
         continuar = false;
 
         TMP.text = $"";
+        DesactivarSprite(TipoSprite.Rejilla);
         DesactivarSprite(TipoSprite.Mezclador);
         DesactivarGameObject(TipoGameObject.Bloqueador);
         EstablecerAccionesEsperadas(AccionEsperada.AprobarMezcla);
@@ -598,6 +659,7 @@ public class GameManager : MonoBehaviour
         continuar = false;
 
         TMP.text = $"Cuando haya más de un tiket, siempre podrá arrastrar cualquier tiket de la cola hacia la derecha para convertirlo en el ticket Activo";
+        ActivarSprite(TipoSprite.Tiket1);
         yield return new WaitForSeconds(1.5f);
         TMP.text = $"Cuando haya más de un tiket, siempre podrá arrastrar cualquier tiket de la cola hacia la derecha para convertirlo en el ticket Activo\n(PRESIONE PARA CONTINUAR)";
         EstablecerAccionesEsperadas(AccionEsperada.PulsarBloqueador);
@@ -645,7 +707,7 @@ public class GameManager : MonoBehaviour
         PlayerPrefs.Save();
 
         enTutorial = false;
-        
+
         TMP.text = $"";
         ActivarGameObject(TipoGameObject.TMP_RecaudacionAcumulado);
         ActivarGameObject(TipoGameObject.TMP_RecaudacionDiaria);
@@ -671,4 +733,48 @@ public class GameManager : MonoBehaviour
         accionesEsperadas.Clear();
     }
     #endregion
+
+    public void AsignarSprite(TipoSprite tipoSeleccionado, SpriteRenderer spriteRenderer)
+    {
+        foreach (SpriteData spriteData in sprites)
+        {
+            if (spriteData.tipoSprite == tipoSeleccionado)
+            {
+                if (spriteData.spriteRenderer != spriteRenderer)
+                {
+                    spriteData.spriteRenderer = spriteRenderer;
+
+                    spriteData.sortingOrderOriginal =
+                        spriteRenderer != null ? spriteRenderer.sortingOrder : 0;
+                }
+
+                return;
+            }
+        }
+
+        sprites.Add(new SpriteData
+        {
+            tipoSprite = tipoSeleccionado,
+            spriteRenderer = spriteRenderer,
+            sortingOrderOriginal =
+             spriteRenderer != null ? spriteRenderer.sortingOrder : 0
+        });
+    }
+    public void AsignarCanvas(TipoCanvas tipoSeleccionado, Canvas canvas)
+    {
+        foreach (CanvasData canvasData in canvases)
+        {
+            if (canvasData.tipoCanvas == tipoSeleccionado)
+            {
+                canvasData.canvas = canvas;
+                return;
+            }
+        }
+
+        canvases.Add(new CanvasData
+        {
+            tipoCanvas = tipoSeleccionado,
+            canvas = canvas
+        });
+    }
 }

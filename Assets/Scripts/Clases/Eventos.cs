@@ -1,4 +1,5 @@
 
+using Unity.VisualScripting;
 using UnityEngine;
 using static GameManager;
 
@@ -21,6 +22,7 @@ public class Eventos : MonoBehaviour
     [SerializeField] private Olla olla;
     [SerializeField] private Sarten sarten;
     [SerializeField] private Tacho tacho;
+    [SerializeField] private PortaComandas portaComandas;
     
 
     private void OnEnable()
@@ -61,7 +63,10 @@ public class Eventos : MonoBehaviour
         GestorDePlatillos.Instancia.OnMezclaAprobada += VerificarMezclaAprobada;
         GestorDePlatillos.Instancia.OnTiketAprobado += VerificarTiketAprobado;
         cliente.OnEntregado += VerificarPlatilloEntregado;
-
+        portaComandas.OnPrimerTiketAnadido += VerificarTiket1Anadido;
+        portaComandas.OnSegundoTiketAnadido += VerificarTiket2Anadido;
+        GestorInventario.Instancia.OnHigadoRespuesto += VerificarHigadoRepuesto;
+        GestorInventario.Instancia.OnPapaRepuesta += VerificarPapaRepuesta;
 
     }
 
@@ -103,6 +108,11 @@ public class Eventos : MonoBehaviour
         GestorDePlatillos.Instancia.OnMezclaAprobada -= VerificarMezclaAprobada;
         GestorDePlatillos.Instancia.OnTiketAprobado -= VerificarTiketAprobado;
         cliente.OnEntregado -= VerificarPlatilloEntregado;
+        portaComandas.OnPrimerTiketAnadido -= VerificarTiket1Anadido;
+        portaComandas.OnSegundoTiketAnadido -= VerificarTiket2Anadido;
+
+        GestorInventario.Instancia.OnHigadoRespuesto -= VerificarHigadoRepuesto;
+        GestorInventario.Instancia.OnPapaRepuesta -= VerificarPapaRepuesta;
 
 
     }
@@ -198,5 +208,39 @@ public class Eventos : MonoBehaviour
     public void VerificarPlatilloEntregado()
     {
         GameManager.Instancia.VerificarContinuar(AccionEsperada.EntregarPlatillo);
+    }
+
+    public void VerificarTiket1Anadido(SpriteRenderer tiket, Canvas canvas)
+    {
+        GameManager.Instancia.AsignarSprite(GameManager.TipoSprite.Tiket1, tiket);
+        GameManager.Instancia.AsignarCanvas(GameManager.TipoCanvas.TextoTiket1, canvas);
+        GameManager.Instancia.VerificarContinuar(AccionEsperada.TiketAnadido);
+    }
+    public void VerificarTiket2Anadido(SpriteRenderer tiket, Canvas canvas)
+    {
+        GameManager.Instancia.AsignarSprite(GameManager.TipoSprite.Tiket2, tiket);
+        GameManager.Instancia.AsignarCanvas(GameManager.TipoCanvas.TextoTiket2, canvas);
+        GameManager.Instancia.VerificarContinuar(AccionEsperada.TiketAnadido);
+    }
+
+    public void VerificarPapaRepuesta(SpriteRenderer papa)
+    {
+        Debug.Log(
+            $"[Evento papa] Se recibió el evento. " +
+            $"Referencia nula o destruida: {papa == null}"
+        );
+
+        GameManager.Instancia.AsignarSprite(
+            GameManager.TipoSprite.Papa, papa);
+    }
+    public void VerificarHigadoRepuesto(SpriteRenderer higado)
+    {
+        Debug.Log(
+            $"[Evento hígado] Se recibió el evento. " +
+            $"Referencia nula o destruida: {higado == null}"
+        );
+
+        GameManager.Instancia.AsignarSprite(
+            GameManager.TipoSprite.Higado, higado);
     }
 }

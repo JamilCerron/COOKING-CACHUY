@@ -1,5 +1,7 @@
-using UnityEngine;
+using System;
 using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.U2D;
 
 public class GestorInventario : MonoBehaviour
 {
@@ -32,13 +34,76 @@ public class GestorInventario : MonoBehaviour
     public List<Transform> posicionesInventarioTotalTicket = new List<Transform>();
     public List<Transform> posicionesInventarioTicket = new List<Transform>();
 
-    //PARA INGREDIENTES EN BANDEJA
-    public void ReponerIngredienteInfinito(GameObject ingredienteUsado, Transform padreOriginal)
-    {
-        if (padreOriginal == null) return;
+    //TUTORIAL
+    public event Action<SpriteRenderer> OnPapaRepuesta;
+    public event Action<SpriteRenderer> OnHigadoRespuesto;
 
-        if (posicionesInventarioCorte.Contains(padreOriginal) || posicionesInventarioOlla_Sarten.Contains(padreOriginal))
+
+    //PARA INGREDIENTES EN BANDEJA
+    public void ReponerIngredienteInfinito(GameObject ingredienteUsado, Transform padreOriginal, bool fueAlTacho)
+    {
+        if (padreOriginal == null)
         {
+            Debug.LogWarning("No hay padre. Se cancela la reposición.");
+            return;
+        }
+        Ingrediente ingredienteUsadoScript =
+        ingredienteUsado.GetComponent<Ingrediente>();
+
+            bool esPapaOHigadoAlTacho =
+                fueAlTacho &&
+                ingredienteUsadoScript != null &&
+                (ingredienteUsadoScript.tipoIngrediente == Ingrediente.TipoIngrediente.Papa ||
+                 ingredienteUsadoScript.tipoIngrediente == Ingrediente.TipoIngrediente.Higado);
+            Debug.Log($"Padre recibido: {padreOriginal.name}");
+            Debug.Log($"El bool tiene este valor: {fueAlTacho}");
+
+        if (posicionesInventarioCorte.Contains(padreOriginal) || posicionesInventarioOlla_Sarten.Contains(padreOriginal) || esPapaOHigadoAlTacho)
+        {
+            if (fueAlTacho && ingredienteUsadoScript != null)
+            {
+                foreach (Transform hijo in padreOriginal)
+                {
+                    // Ignorar el ingrediente que acabamos de tirar al tacho.
+                    if (hijo.gameObject == ingredienteUsado)
+                        continue;
+
+                    Ingrediente ingredienteExistente = hijo.GetComponent<Ingrediente>();
+
+                    if (ingredienteExistente == null ||
+                        ingredienteExistente.tipoIngrediente != ingredienteUsadoScript.tipoIngrediente)
+                    {
+                        continue;
+                    }
+                    Debug.LogWarning(
+                    $"[REEMPLAZO ENCONTRADO] " +
+                    $"Objeto: {hijo.name} | " +
+                    $"ID: {hijo.gameObject.GetInstanceID()} | " +
+                    $"Padre: {padreOriginal.name} | " +
+                    $"Activo: {hijo.gameObject.activeSelf} | " +
+                    $"Activo en escena: {hijo.gameObject.activeInHierarchy} | " +
+                    $"Posición: {hijo.position} | " +
+                    $"SpriteRenderer habilitado: " +
+                    $"{ingredienteExistente.GetComponent<SpriteRenderer>()?.enabled}"
+                    );
+
+                    SpriteRenderer spriteExistente =
+                        ingredienteExistente.GetComponent<SpriteRenderer>();
+
+                    if (ingredienteExistente.tipoIngrediente == Ingrediente.TipoIngrediente.Papa)
+                    {
+                        OnPapaRepuesta?.Invoke(spriteExistente);
+                    }
+                    else if (ingredienteExistente.tipoIngrediente == Ingrediente.TipoIngrediente.Higado)
+                    {
+                        OnHigadoRespuesto?.Invoke(spriteExistente);
+                    }
+
+                    Debug.Log($"Ya existía un reemplazo de {ingredienteExistente.tipoIngrediente}. No se crea otra copia.");
+                    return;
+                }
+            }
+
             GameObject copia = Instantiate(ingredienteUsado, padreOriginal);
             copia.name = ingredienteUsado.name;
 
@@ -52,8 +117,73 @@ public class GestorInventario : MonoBehaviour
                 scriptArrastre.Desbloquear();
             }
 
-            if (copia.GetComponent<SpriteRenderer>() != null)
+            //TUTORIAL
+            Ingrediente scriptIngrediente = copia.GetComponent<Ingrediente>();
+            SpriteRenderer spriteIngrediente = copia.GetComponent<SpriteRenderer>();
+
+
+            if (scriptIngrediente != null)
+                scriptIngrediente.enabled = true;
+
+            ComportamientoArrastreIngrediente comportamiento =
+                copia.GetComponent<ComportamientoArrastreIngrediente>();
+
+            if (comportamiento != null)
+                comportamiento.enabled = true;
+
+            AnimacionAparicionIngrediente animacion =
+                copia.GetComponent<AnimacionAparicionIngrediente>();
+
+            if (animacion != null)
+                animacion.enabled = true;
+
+            if (scriptIngrediente.tipoIngrediente == Ingrediente.TipoIngrediente.Higado)
+            {
+
+                copia.GetComponent<SpriteRenderer>().sortingOrder = 4;
                 copia.GetComponent<SpriteRenderer>().enabled = false;
+                copia.GetComponent<BoxCollider2D>().enabled = true;
+
+                if (fueAlTacho)
+                {
+                    OnHigadoRespuesto?.Invoke(spriteIngrediente);
+                    Debug.Log($"Entramos al higado: +{spriteIngrediente}");
+                }
+
+                return;
+            }
+            if (scriptIngrediente.tipoIngrediente == Ingrediente.TipoIngrediente.Carne)
+            {
+                copia.GetComponent<SpriteRenderer>().sortingOrder = 4;
+                copia.GetComponent<SpriteRenderer>().enabled = false;
+                copia.GetComponent<BoxCollider2D>().enabled = true;
+                return;
+            }
+            if (scriptIngrediente.tipoIngrediente == Ingrediente.TipoIngrediente.Pollo)
+            {
+                copia.GetComponent<SpriteRenderer>().sortingOrder = 4;
+                copia.GetComponent<SpriteRenderer>().enabled = false;
+                copia.GetComponent<BoxCollider2D>().enabled = true;
+                return;
+            }
+            if (scriptIngrediente.tipoIngrediente == Ingrediente.TipoIngrediente.Papa)
+            {
+
+                copia.GetComponent<SpriteRenderer>().sortingOrder = 4;
+                copia.GetComponent<SpriteRenderer>().enabled = true;
+                copia.GetComponent<BoxCollider2D>().enabled = true;
+
+                if (fueAlTacho)
+                {
+                    OnPapaRepuesta?.Invoke(spriteIngrediente);
+                    Debug.Log(spriteIngrediente);
+                }
+                return;
+            }
+
+
+            if (copia.GetComponent<SpriteRenderer>() != null)
+                copia.GetComponent<SpriteRenderer>().sortingOrder = 4;
 
             if (copia.GetComponent<BoxCollider2D>() != null)
                 copia.GetComponent<BoxCollider2D>().enabled = true;

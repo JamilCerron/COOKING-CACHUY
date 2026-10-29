@@ -56,7 +56,7 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
 
     void Awake()
     {
-        tiempoBusquedaAsiento = UnityEngine.Random.Range(4, 11);
+        //tiempoBusquedaAsiento = UnityEngine.Random.Range(4, 11);
 
         spriteRenderer = GetComponent<SpriteRenderer>();
         colorBase = spriteRenderer.color;
