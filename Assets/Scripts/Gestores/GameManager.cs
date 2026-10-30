@@ -59,10 +59,6 @@ public class GameManager : MonoBehaviour
         estadoDeJuegoAnterior = estadoJuegoActual;
         IniciarEstadoJuego();
         Bloqueador = bloqueador.GetComponent<Bloqueador>();
-
-        ActivarBoton(TipoBoton.BotonIrCorte);
-        ActivarBoton(TipoBoton.BotonIrCoccion);
-        ActivarBoton(TipoBoton.BotonIrEmplatado);
     }
     public void CambiarEstadoJuego(EstadoJuego estadoNuevo)
     {
@@ -102,6 +98,9 @@ public class GameManager : MonoBehaviour
         }
         else if (estadoJuegoActual == EstadoJuego.EnJuego)
         {
+            ActivarBoton(TipoBoton.BotonIrCorte);
+            ActivarBoton(TipoBoton.BotonIrCoccion);
+            ActivarBoton(TipoBoton.BotonIrEmplatado);
             Time.timeScale = 1;
             sistemaTemporizadorDeJuego.ActivarTemporizador = true;
             navegadorDePaneles.CambiarPanel(NavegadorDePaneles.TipoPanel.HUD);

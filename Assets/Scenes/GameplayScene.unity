@@ -399,7 +399,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 578b07e2fd0d5f348a6a6250026c3fcb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  temporiadorALeer: 60
+  temporiadorALeer: 300
   temporiadorALeerN2: 275
   tiempoRestante: 300
   ActivarTemporizador: 0
@@ -15809,7 +15809,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9690cd7fa583bb4583d639d5ea0ee6b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cuotaDiaria: 1
+  cuotaDiaria: 55
   cuotaDiariaN2: 65
 --- !u!4 &2040595771
 Transform:
