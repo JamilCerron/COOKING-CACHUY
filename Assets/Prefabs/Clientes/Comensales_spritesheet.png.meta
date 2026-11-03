@@ -1,0 +1,1391 @@
+fileFormatVersion: 2
+guid: ae01cfd917d48954086411efe4b742c7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4661072026912122271
+    second: Comensales_spritesheet_0
+  - first:
+      213: 2042494280616891058
+    second: Comensales_spritesheet_1
+  - first:
+      213: -5806239592521938163
+    second: Comensales_spritesheet_2
+  - first:
+      213: 7251155527805999219
+    second: Comensales_spritesheet_3
+  - first:
+      213: -6616257211871947265
+    second: Comensales_spritesheet_4
+  - first:
+      213: 246352374009259412
+    second: Comensales_spritesheet_5
+  - first:
+      213: -488288403015104466
+    second: Comensales_spritesheet_6
+  - first:
+      213: 2859926094719460478
+    second: Comensales_spritesheet_7
+  - first:
+      213: 3293968063761985238
+    second: Comensales_spritesheet_8
+  - first:
+      213: 1627957134394208626
+    second: Comensales_spritesheet_9
+  - first:
+      213: -3907167545411144002
+    second: Comensales_spritesheet_10
+  - first:
+      213: 7538026023484248008
+    second: Comensales_spritesheet_11
+  - first:
+      213: 4703928024392141537
+    second: Comensales_spritesheet_12
+  - first:
+      213: 3040858320087587670
+    second: Comensales_spritesheet_13
+  - first:
+      213: 120732470348846414
+    second: Comensales_spritesheet_14
+  - first:
+      213: 6818838686602260633
+    second: Comensales_spritesheet_15
+  - first:
+      213: -1322354678546779648
+    second: Comensales_spritesheet_16
+  - first:
+      213: 7737298975193031425
+    second: Comensales_spritesheet_17
+  - first:
+      213: -5824712145414687209
+    second: Comensales_spritesheet_18
+  - first:
+      213: 2624077733965350761
+    second: Comensales_spritesheet_19
+  - first:
+      213: -6122661364749375628
+    second: Comensales_spritesheet_20
+  - first:
+      213: -3024294075099984281
+    second: Comensales_spritesheet_21
+  - first:
+      213: -6055825809068857419
+    second: Comensales_spritesheet_22
+  - first:
+      213: 5852229087209756028
+    second: Comensales_spritesheet_23
+  - first:
+      213: -132083957568277061
+    second: Comensales_spritesheet_24
+  - first:
+      213: 1835240193340686941
+    second: Comensales_spritesheet_25
+  - first:
+      213: 3360016428127133779
+    second: Comensales_spritesheet_26
+  - first:
+      213: -7873779772684046120
+    second: Comensales_spritesheet_27
+  - first:
+      213: -4714568780914853431
+    second: Comensales_spritesheet_28
+  - first:
+      213: 3920056287582712117
+    second: Comensales_spritesheet_29
+  - first:
+      213: -3840579571325426762
+    second: Comensales_spritesheet_30
+  - first:
+      213: 5077168048457293366
+    second: Comensales_spritesheet_31
+  - first:
+      213: 5985468263695700035
+    second: Comensales_spritesheet_32
+  - first:
+      213: 9217966297835422221
+    second: Comensales_spritesheet_33
+  - first:
+      213: -6883157673385341943
+    second: Comensales_spritesheet_34
+  - first:
+      213: 1009925591620176380
+    second: Comensales_spritesheet_35
+  - first:
+      213: 2887066204626806173
+    second: Comensales_spritesheet_36
+  - first:
+      213: 8809579161037556756
+    second: Comensales_spritesheet_37
+  - first:
+      213: 1955695802913260276
+    second: Comensales_spritesheet_38
+  - first:
+      213: -8013729785393025430
+    second: Comensales_spritesheet_39
+  - first:
+      213: 4928428273584618154
+    second: Comensales_spritesheet_40
+  - first:
+      213: -1732098213568693970
+    second: Comensales_spritesheet_41
+  - first:
+      213: -5711629126087775099
+    second: Comensales_spritesheet_42
+  - first:
+      213: 8605200257813728400
+    second: Comensales_spritesheet_43
+  - first:
+      213: 4882950661846093803
+    second: Comensales_spritesheet_44
+  - first:
+      213: -1006043321641231544
+    second: Comensales_spritesheet_45
+  - first:
+      213: 3805485788893207958
+    second: Comensales_spritesheet_46
+  - first:
+      213: -5807954837314759208
+    second: Comensales_spritesheet_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Comensales_spritesheet_0
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 116
+        width: 25
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16a946bdfab805fb0800000000000000
+      internalID: -4661072026912122271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_1
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 116
+        width: 28
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b2dfe30ab5685c10800000000000000
+      internalID: 2042494280616891058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_2
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 116
+        width: 25
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0bcbe67ad71c6fa0800000000000000
+      internalID: -5806239592521938163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_3
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 117
+        width: 27
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3789cf5c88741a460800000000000000
+      internalID: 7251155527805999219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_4
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 117
+        width: 25
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff591c7ce155e24a0800000000000000
+      internalID: -6616257211871947265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_5
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 117
+        width: 26
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 495656ecd283b6300800000000000000
+      internalID: 246352374009259412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_6
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 117
+        width: 27
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e288756d8404939f0800000000000000
+      internalID: -488288403015104466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_7
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 117
+        width: 26
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e74af9f61af70b720800000000000000
+      internalID: 2859926094719460478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_8
+      rect:
+        serializedVersion: 2
+        x: 1077
+        y: 117
+        width: 26
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dea306708686bd20800000000000000
+      internalID: 3293968063761985238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_9
+      rect:
+        serializedVersion: 2
+        x: 1205
+        y: 117
+        width: 28
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2713121736aa79610800000000000000
+      internalID: 1627957134394208626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_10
+      rect:
+        serializedVersion: 2
+        x: 1333
+        y: 117
+        width: 26
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb675d981d3f6c9c0800000000000000
+      internalID: -3907167545411144002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_11
+      rect:
+        serializedVersion: 2
+        x: 1461
+        y: 117
+        width: 26
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cfcd6deab27c9860800000000000000
+      internalID: 7538026023484248008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_12
+      rect:
+        serializedVersion: 2
+        x: 1587
+        y: 117
+        width: 29
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ea06ee9d95b74140800000000000000
+      internalID: 4703928024392141537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_13
+      rect:
+        serializedVersion: 2
+        x: 1709
+        y: 117
+        width: 36
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65b9c1de78c433a20800000000000000
+      internalID: 3040858320087587670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_14
+      rect:
+        serializedVersion: 2
+        x: 1831
+        y: 117
+        width: 35
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e459ff7ca8deca100800000000000000
+      internalID: 120732470348846414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_15
+      rect:
+        serializedVersion: 2
+        x: 1959
+        y: 117
+        width: 35
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9907e9f58a161ae50800000000000000
+      internalID: 6818838686602260633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_16
+      rect:
+        serializedVersion: 2
+        x: 2087
+        y: 117
+        width: 35
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 002b42e0d6d06ade0800000000000000
+      internalID: -1322354678546779648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_17
+      rect:
+        serializedVersion: 2
+        x: 2215
+        y: 117
+        width: 35
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 103ef598c68606b60800000000000000
+      internalID: 7737298975193031425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_18
+      rect:
+        serializedVersion: 2
+        x: 2343
+        y: 117
+        width: 35
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71677a51a277a2fa0800000000000000
+      internalID: -5824712145414687209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_19
+      rect:
+        serializedVersion: 2
+        x: 2471
+        y: 117
+        width: 36
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 967440ccbc89a6420800000000000000
+      internalID: 2624077733965350761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_20
+      rect:
+        serializedVersion: 2
+        x: 2599
+        y: 117
+        width: 35
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 477ea129defe70ba0800000000000000
+      internalID: -6122661364749375628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_21
+      rect:
+        serializedVersion: 2
+        x: 2727
+        y: 117
+        width: 35
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76ec855ef8c8706d0800000000000000
+      internalID: -3024294075099984281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_22
+      rect:
+        serializedVersion: 2
+        x: 2855
+        y: 117
+        width: 35
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b7eec4038265fba0800000000000000
+      internalID: -6055825809068857419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_23
+      rect:
+        serializedVersion: 2
+        x: 2983
+        y: 117
+        width: 35
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c75985f295b473150800000000000000
+      internalID: 5852229087209756028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_24
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 20
+        width: 38
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb57d94275eba2ef0800000000000000
+      internalID: -132083957568277061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_25
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 20
+        width: 38
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5247997b35187910800000000000000
+      internalID: 1835240193340686941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_26
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 20
+        width: 38
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 350aef5a32d21ae20800000000000000
+      internalID: 3360016428127133779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_27
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 21
+        width: 38
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d0f2898307bab290800000000000000
+      internalID: -7873779772684046120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_28
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 21
+        width: 38
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c97c603cac729eb0800000000000000
+      internalID: -4714568780914853431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_29
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 21
+        width: 38
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53177e89c66d66630800000000000000
+      internalID: 3920056287582712117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_30
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 21
+        width: 38
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b3a6876a3583bac0800000000000000
+      internalID: -3840579571325426762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_31
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 21
+        width: 38
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63e9249a079b57640800000000000000
+      internalID: 5077168048457293366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_32
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 21
+        width: 39
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 340d4f76ca7a01350800000000000000
+      internalID: 5985468263695700035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_33
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 21
+        width: 38
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d02c00e428bccef70800000000000000
+      internalID: 9217966297835422221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_34
+      rect:
+        serializedVersion: 2
+        x: 1323
+        y: 21
+        width: 38
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90cccd8809c1a70a0800000000000000
+      internalID: -6883157673385341943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_35
+      rect:
+        serializedVersion: 2
+        x: 1451
+        y: 21
+        width: 38
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf9c81a89f9f30e00800000000000000
+      internalID: 1009925591620176380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_36
+      rect:
+        serializedVersion: 2
+        x: 1579
+        y: 21
+        width: 38
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d95e0d1ba6be01820800000000000000
+      internalID: 2887066204626806173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_37
+      rect:
+        serializedVersion: 2
+        x: 1708
+        y: 21
+        width: 44
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41cc3526299e14a70800000000000000
+      internalID: 8809579161037556756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_38
+      rect:
+        serializedVersion: 2
+        x: 1819
+        y: 21
+        width: 49
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f20e5598f6042b10800000000000000
+      internalID: 1955695802913260276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_39
+      rect:
+        serializedVersion: 2
+        x: 1947
+        y: 21
+        width: 49
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6e6eaff73389c090800000000000000
+      internalID: -8013729785393025430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_40
+      rect:
+        serializedVersion: 2
+        x: 2075
+        y: 21
+        width: 49
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaab004276b456440800000000000000
+      internalID: 4928428273584618154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_41
+      rect:
+        serializedVersion: 2
+        x: 2203
+        y: 21
+        width: 49
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2936201ad956f7e0800000000000000
+      internalID: -1732098213568693970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_42
+      rect:
+        serializedVersion: 2
+        x: 2331
+        y: 21
+        width: 49
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58c63c242973cb0b0800000000000000
+      internalID: -5711629126087775099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_43
+      rect:
+        serializedVersion: 2
+        x: 2459
+        y: 21
+        width: 49
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09c461cca00db6770800000000000000
+      internalID: 8605200257813728400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_44
+      rect:
+        serializedVersion: 2
+        x: 2587
+        y: 21
+        width: 49
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bef481781c9b3c340800000000000000
+      internalID: 4882950661846093803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_45
+      rect:
+        serializedVersion: 2
+        x: 2715
+        y: 21
+        width: 49
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84b9be0ede0d902f0800000000000000
+      internalID: -1006043321641231544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_46
+      rect:
+        serializedVersion: 2
+        x: 2843
+        y: 21
+        width: 49
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69dd6c4a92dcfc430800000000000000
+      internalID: 3805485788893207958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comensales_spritesheet_47
+      rect:
+        serializedVersion: 2
+        x: 2971
+        y: 21
+        width: 49
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d5975ae8dff56fa0800000000000000
+      internalID: -5807954837314759208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Comensales_spritesheet_0: -4661072026912122271
+      Comensales_spritesheet_1: 2042494280616891058
+      Comensales_spritesheet_10: -3907167545411144002
+      Comensales_spritesheet_11: 7538026023484248008
+      Comensales_spritesheet_12: 4703928024392141537
+      Comensales_spritesheet_13: 3040858320087587670
+      Comensales_spritesheet_14: 120732470348846414
+      Comensales_spritesheet_15: 6818838686602260633
+      Comensales_spritesheet_16: -1322354678546779648
+      Comensales_spritesheet_17: 7737298975193031425
+      Comensales_spritesheet_18: -5824712145414687209
+      Comensales_spritesheet_19: 2624077733965350761
+      Comensales_spritesheet_2: -5806239592521938163
+      Comensales_spritesheet_20: -6122661364749375628
+      Comensales_spritesheet_21: -3024294075099984281
+      Comensales_spritesheet_22: -6055825809068857419
+      Comensales_spritesheet_23: 5852229087209756028
+      Comensales_spritesheet_24: -132083957568277061
+      Comensales_spritesheet_25: 1835240193340686941
+      Comensales_spritesheet_26: 3360016428127133779
+      Comensales_spritesheet_27: -7873779772684046120
+      Comensales_spritesheet_28: -4714568780914853431
+      Comensales_spritesheet_29: 3920056287582712117
+      Comensales_spritesheet_3: 7251155527805999219
+      Comensales_spritesheet_30: -3840579571325426762
+      Comensales_spritesheet_31: 5077168048457293366
+      Comensales_spritesheet_32: 5985468263695700035
+      Comensales_spritesheet_33: 9217966297835422221
+      Comensales_spritesheet_34: -6883157673385341943
+      Comensales_spritesheet_35: 1009925591620176380
+      Comensales_spritesheet_36: 2887066204626806173
+      Comensales_spritesheet_37: 8809579161037556756
+      Comensales_spritesheet_38: 1955695802913260276
+      Comensales_spritesheet_39: -8013729785393025430
+      Comensales_spritesheet_4: -6616257211871947265
+      Comensales_spritesheet_40: 4928428273584618154
+      Comensales_spritesheet_41: -1732098213568693970
+      Comensales_spritesheet_42: -5711629126087775099
+      Comensales_spritesheet_43: 8605200257813728400
+      Comensales_spritesheet_44: 4882950661846093803
+      Comensales_spritesheet_45: -1006043321641231544
+      Comensales_spritesheet_46: 3805485788893207958
+      Comensales_spritesheet_47: -5807954837314759208
+      Comensales_spritesheet_5: 246352374009259412
+      Comensales_spritesheet_6: -488288403015104466
+      Comensales_spritesheet_7: 2859926094719460478
+      Comensales_spritesheet_8: 3293968063761985238
+      Comensales_spritesheet_9: 1627957134394208626
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
