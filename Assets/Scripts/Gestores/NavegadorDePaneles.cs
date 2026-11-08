@@ -41,4 +41,8 @@ public class NavegadorDePaneles : MonoBehaviour
             panel.objetoPanel.SetActive(panel.objetoPanel == panelSeleccionado);
         }
     }
+    public void CambiarPanel(int indice)
+    {
+        CambiarPanel((TipoPanel)indice);
+    }
 }

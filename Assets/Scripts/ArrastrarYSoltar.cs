@@ -1,6 +1,7 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using System;
 
 public class ArrastrarYSoltar : MonoBehaviour, 
     IBeginDragHandler,
@@ -58,9 +59,15 @@ public class ArrastrarYSoltar : MonoBehaviour,
             spriteRenderer.sortingOrder = sortingOrderInicial;
         }
 
+        // Se usa la posición del objeto (la misma que usa OverlapPoint), no la del puntero
+        Vector2 posPantalla = Camera.main.WorldToScreenPoint(transform.position);
+        bool hayBloqueador = ObtenerOrdenBloqueador(posPantalla, out int capaBloq, out int ordenBloq);
+
         Collider2D[] objetos = Physics2D.OverlapPointAll(transform.position);
         foreach (Collider2D objeto in objetos)
         {
+            if (hayBloqueador && !objeto.CompareTag("CasillaEspecial") && BloqueadorCubre(objeto, capaBloq, ordenBloq)) continue;
+
             if (objeto.CompareTag("BandejaDeCortar") && gameObject.CompareTag("Ingrediente") && gameObject.GetComponent<Ingrediente>().ObtenerEstado()!=Ingrediente.Estado.Cortado)
             {
                 objeto.gameObject.GetComponent<TablaDePicar>().EvaluarAnadir(transform);
@@ -141,5 +148,39 @@ public class ArrastrarYSoltar : MonoBehaviour,
     public void Desbloquear()
     {
         CambiarEstadoDeBloqueo(EstadoBloqueado.SinBloqueo);
+    }
+
+
+    private bool ObtenerOrdenBloqueador(Vector2 posicionPantalla, out int capa, out int orden)
+    {
+        capa = 0; orden = 0;
+
+        var datos = new PointerEventData(EventSystem.current) { position = posicionPantalla };
+        var resultados = new List<RaycastResult>();
+        EventSystem.current.RaycastAll(datos, resultados);
+
+        foreach (var r in resultados)
+        {
+            if (!r.gameObject.CompareTag("Bloqueador")) continue;
+
+            Canvas canvas = r.gameObject.GetComponentInParent<Canvas>();
+            if (canvas == null) continue;
+            if (!canvas.overrideSorting) canvas = canvas.rootCanvas;
+
+            capa = SortingLayer.GetLayerValueFromID(canvas.sortingLayerID);
+            orden = canvas.sortingOrder;
+            return true;
+        }
+        return false;
+    }
+
+    private bool BloqueadorCubre(Collider2D col, int capaBloq, int ordenBloq)
+    {
+        SpriteRenderer sr = col.GetComponentInParent<SpriteRenderer>();
+        if (sr == null) return true; // sin sprite no se puede comparar: se considera bloqueado
+
+        int capaSprite = SortingLayer.GetLayerValueFromID(sr.sortingLayerID);
+        if (capaSprite != capaBloq) return capaSprite < capaBloq;
+        return sr.sortingOrder <= ordenBloq; // en empate, gana el bloqueador
     }
 }

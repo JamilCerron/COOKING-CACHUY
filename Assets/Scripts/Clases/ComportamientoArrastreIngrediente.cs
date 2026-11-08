@@ -1,5 +1,6 @@
-using System.Security.Cryptography;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class ComportamientoArrastreIngrediente : MonoBehaviour, IComportamientoArrastre
 {
@@ -9,6 +10,7 @@ public class ComportamientoArrastreIngrediente : MonoBehaviour, IComportamientoA
     private Transform posicionOriginalInventario;
     private Transform padreOriginal;
     private Transform posicionOrigenInicial;
+
     private void Awake()
     {
         Ingrediente ingrediente = GetComponent<Ingrediente>();
@@ -42,6 +44,11 @@ public class ComportamientoArrastreIngrediente : MonoBehaviour, IComportamientoA
 
     public void AlSoltar(IReceptorArrastre receptor)
     {
+        if (receptor is Component componenteReceptor && BloqueadorCubreReceptor(componenteReceptor))
+        {
+            RestaurarOrigen();
+            return;
+        }
         // CASO 1: recuperar la casilla original.
         if (receptor is InventarioReceptivo inventarioDestino &&
             inventarioDestino == inventarioReceptivo &&
@@ -135,4 +142,38 @@ public class ComportamientoArrastreIngrediente : MonoBehaviour, IComportamientoA
         transform.position = posicionInicial;
     }
 
+
+    //TUTORIAL
+    private bool BloqueadorCubreReceptor(Component receptor)
+    {
+        if (EventSystem.current == null || Camera.main == null) return false;
+
+        // Mismo punto que usa la física: la posición del objeto arrastrado
+        Vector2 posPantalla = Camera.main.WorldToScreenPoint(transform.position);
+        var datos = new PointerEventData(EventSystem.current) { position = posPantalla };
+
+        var resultados = new List<RaycastResult>();
+        EventSystem.current.RaycastAll(datos, resultados);
+
+        foreach (RaycastResult r in resultados)
+        {
+            if (r.gameObject.GetComponentInParent<Bloqueador>() == null) continue;
+
+            Canvas canvas = r.gameObject.GetComponentInParent<Canvas>();
+            if (canvas == null) continue;
+            if (!canvas.overrideSorting) canvas = canvas.rootCanvas;
+
+            int capaBloq = SortingLayer.GetLayerValueFromID(canvas.sortingLayerID);
+            int ordenBloq = canvas.sortingOrder;
+
+            SpriteRenderer sr = receptor.GetComponentInParent<SpriteRenderer>();
+            if (sr == null) return true; // sin sprite no se puede comparar: se bloquea
+
+            int capaSprite = SortingLayer.GetLayerValueFromID(sr.sortingLayerID);
+            if (capaSprite != capaBloq) return capaSprite < capaBloq;
+            return sr.sortingOrder <= ordenBloq; // en empate gana el bloqueador
+        }
+
+        return false; // no hay bloqueador sobre ese punto
+    }
 }

@@ -674,6 +674,7 @@ public class GameManager : MonoBehaviour
         continuar = false;
 
         TMP.text = $"Arrastre cualquier Ticket de la cola hacia la derecha para convertirlo en el Ticket Activo.";
+        DesactivarSprite(TipoSprite.BandejaTiket);
         DesactivarSprite(TipoSprite.PlatilloHigadoPrefab);
         DesactivarSprite(TipoSprite.Bandeja);
         DesactivarSprite(TipoSprite.PlatoDeBandeja);
