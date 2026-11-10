@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 5882644530448732110}
   - component: {fileID: 2078719131929594167}
   - component: {fileID: 6247495770973034110}
+  - component: {fileID: 9168770480530435850}
+  - component: {fileID: -4062209254871019827}
   m_Layer: 0
   m_Name: Cliente_Base
   m_TagString: Untagged
@@ -79,8 +81,8 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 2
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0.3443396, g: 0.4149021, b: 1, a: 1}
+  m_Sprite: {fileID: -4661072026912122271, guid: ae01cfd917d48954086411efe4b742c7, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -102,12 +104,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c258341107a6694e93b31eda75e0b99, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  numeroDeMesa: 0
+  mesaObjetivo: {fileID: 0}
+  numeroMesa: 0
   platillosPedibles: []
   entradasPedibles: []
   tiempoBusquedaAsiento: 8
   tiempoEsperaPlatillo: 60
   Autoiniciable: 1
+  clientesSpr: []
+  animator: {fileID: 9168770480530435850}
+  personajes:
+  - {fileID: 9100000, guid: 8606b2b10ddd7a641a623f6322c8d0e0, type: 2}
+  - {fileID: 22100000, guid: 2bc09b53b5e84c845ad826fe6c89056d, type: 2}
   estadoDeEsperaActual: 0
   estadoEmocionalActual: 0
 --- !u!61 &6247495770973034110
@@ -147,8 +155,8 @@ BoxCollider2D:
   m_Offset: {x: -1.25, y: 1}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0}
+    oldSize: {x: 0.5, y: 1.3399999}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -156,6 +164,56 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2.5, y: 2}
   m_EdgeRadius: 0
+--- !u!95 &9168770480530435850
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 595751842989141756}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: 2bc09b53b5e84c845ad826fe6c89056d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &-4062209254871019827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 595751842989141756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 373b52eb9bf8c40f785bb6947a1aee66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 1
+  drawGizmos: 1
+  detailedGizmos: 0
+  startEndModifier:
+    addPoints: 0
+    exactStartPoint: 3
+    exactEndPoint: 3
+    useRaycasting: 0
+    mask:
+      serializedVersion: 2
+      m_Bits: 4294967295
+    useGraphRaycasting: 0
+  traversableTags: -1
+  tagPenalties: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  graphMask:
+    value: -1
 --- !u!1 &3074072247364879647
 GameObject:
   m_ObjectHideFlags: 0
@@ -174,7 +232,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2205950726654843964
 RectTransform:
   m_ObjectHideFlags: 0

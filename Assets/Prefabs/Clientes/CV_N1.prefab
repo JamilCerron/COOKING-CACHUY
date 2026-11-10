@@ -21,6 +21,10 @@ PrefabInstance:
       value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 2078719131929594167, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
+      propertyPath: tiempoBusquedaAsiento
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2078719131929594167, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
       propertyPath: menuDisponible.Array.size
       value: 3
       objectReference: {fileID: 0}
@@ -74,11 +78,11 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: f2ea2adb2e1c55e409e9c560cd62070e, type: 2}
     - target: {fileID: 5045839261325257004, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.75
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5045839261325257004, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.95
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5045839261325257004, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
       propertyPath: m_LocalPosition.z

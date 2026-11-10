@@ -10,9 +10,10 @@ public class Eventos : MonoBehaviour
     [SerializeField] private SistemaPedidos sistemaPedidos;
     [SerializeField] private SistemaTemporizadorDeJuego temporizador;
     [SerializeField] private HUD hud;
+    [SerializeField] private ClienteSpwan clienteSpwan;
 
     [Header("TUTORIAL")]
-    [SerializeField] private Cliente cliente;
+    //[SerializeField] private Cliente cliente;
     [SerializeField] private Bloqueador bloqueador;
     [SerializeField] private ObjetoArrastrable recipienteCarne;
     [SerializeField] private ObjetoArrastrable recipientePollo;
@@ -41,8 +42,10 @@ public class Eventos : MonoBehaviour
         temporizador.OnTiempoAgotado += sistemaRecaudacion.CobrarCuotaDiaria;
 
         // EVENTOS TUTORIAL
-        cliente.OnListoParaOrdenar += VerificarListoParaOrdenar;
-        cliente.OnOrdenado += VerificarOrdenado;
+        clienteSpwan.OnPrimeraMesaActiva += VerificarPrimeraMesaActiva;
+
+        Cliente.OnListoParaOrdenar += VerificarListoParaOrdenar;
+        Cliente.OnOrdenado += VerificarOrdenado;
 
         bloqueador.OnSeHaPulsado += VerificarClicPantalla;
         recipienteCarne.OnSeHaPulsado += VerificarCarne;
@@ -62,7 +65,7 @@ public class Eventos : MonoBehaviour
         tacho.OnIngredienteBotado += VerificarCocinadorVaciado;
         GestorDePlatillos.Instancia.OnMezclaAprobada += VerificarMezclaAprobada;
         GestorDePlatillos.Instancia.OnTiketAprobado += VerificarTiketAprobado;
-        cliente.OnEntregado += VerificarPlatilloEntregado;
+        Cliente.OnEntregado += VerificarPlatilloEntregado;
         portaComandas.OnPrimerTiketAnadido += VerificarTiket1Anadido;
         portaComandas.OnSegundoTiketAnadido += VerificarTiket2Anadido;
         GestorInventario.Instancia.OnHigadoRespuesto += VerificarHigadoRepuesto;
@@ -86,8 +89,10 @@ public class Eventos : MonoBehaviour
         temporizador.OnTiempoAgotado -= sistemaRecaudacion.CobrarCuotaDiaria;
 
         // EVENTOS TUTORIAL
-        cliente.OnListoParaOrdenar -= VerificarListoParaOrdenar;
-        cliente.OnOrdenado -= VerificarOrdenado;
+        clienteSpwan.OnPrimeraMesaActiva -= VerificarPrimeraMesaActiva;
+
+        Cliente.OnListoParaOrdenar -= VerificarListoParaOrdenar;
+        Cliente.OnOrdenado -= VerificarOrdenado;
 
         bloqueador.OnSeHaPulsado -= VerificarClicPantalla;
         recipienteCarne.OnSeHaPulsado -= VerificarCarne;
@@ -107,14 +112,12 @@ public class Eventos : MonoBehaviour
         tacho.OnIngredienteBotado -= VerificarCocinadorVaciado;
         GestorDePlatillos.Instancia.OnMezclaAprobada -= VerificarMezclaAprobada;
         GestorDePlatillos.Instancia.OnTiketAprobado -= VerificarTiketAprobado;
-        cliente.OnEntregado -= VerificarPlatilloEntregado;
+        Cliente.OnEntregado -= VerificarPlatilloEntregado;
         portaComandas.OnPrimerTiketAnadido -= VerificarTiket1Anadido;
         portaComandas.OnSegundoTiketAnadido -= VerificarTiket2Anadido;
 
         GestorInventario.Instancia.OnHigadoRespuesto -= VerificarHigadoRepuesto;
         GestorInventario.Instancia.OnPapaRepuesta -= VerificarPapaRepuesta;
-
-
     }
     private void ActualizarCuotaNivel2()
     {
@@ -122,6 +125,12 @@ public class Eventos : MonoBehaviour
     }
     
     // MÉTODOS DEL TUTORIAL
+    
+    private void VerificarPrimeraMesaActiva(SpriteRenderer mesa)
+    {
+        GameManager.Instancia.AsignarSprite(TipoSprite.Mesa1,mesa);
+        Debug.Log($"{mesa} asignada");
+    }
     private void VerificarListoParaOrdenar()
     {
         GameManager.Instancia.VerificarContinuar(AccionEsperada.Cliente_ListoParaOrdenar);

@@ -5,7 +5,7 @@ using UnityEngine;
 public class HUD : MonoBehaviour
 {
     //DIALOGO CLIENTES
-    [SerializeField] private List<TextMeshProUGUI> clientesTMP;
+    [SerializeField] private List<TextMesh> mesasTM;
 
     //RECAUDACION
     [SerializeField] private TextMeshProUGUI recaudacionAcumuladaTMP;
@@ -33,21 +33,25 @@ public class HUD : MonoBehaviour
     {
         if (tmp != null) tmp.text = texto;
     }
+    private void ActualizarTexto(TextMesh tm, string texto)
+    {
+        if (tm != null) tm.text = texto;
+    }
 
     // CLIENTES
     public void ActualizarUIClientes(int numeroDeMesa, string texto)  //EL CLIENTE ES EL QUE ENVIA EL TEXTO
     {
-        ActualizarTexto(clientesTMP[numeroDeMesa - 1], texto);
+        ActualizarTexto(mesasTM[numeroDeMesa - 1], texto);
     }
-    public void ActualizarDialogosDeClientesDelNuevoNivel(List<TextMeshProUGUI> TMPClientesEnEscena)
+    public void ActualizarDialogosDeClientesDelNuevoNivel(List<TextMesh> TMClientesEnEscena)
     {
-        clientesTMP = TMPClientesEnEscena;
+        mesasTM = TMClientesEnEscena;
         ActualizarDisponibilidadTodos();
     }
     void ActualizarDisponibilidadTodos()
     {
         Debug.Log("actualizando disponibilidad");
-        foreach (TextMeshProUGUI dialogoCliente in clientesTMP)
+        foreach (TextMesh dialogoCliente in mesasTM)
         {
             dialogoCliente.text = $"Mesa\nvacía";
         }

@@ -1,10 +1,13 @@
-using UnityEngine;
 using System;
+using System.Collections;
+using System.Collections.Generic;
+using Pathfinding;
+using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class Cliente : MonoBehaviour, IPointerClickHandler
+public class Cliente : MonoBehaviour/*, IPointerClickHandler*/
 {
-    public enum EstadoDeEspera
+    public enum EstadoEspera
     {
         BuscandoAsiento,
         ListoParaOrdenar,
@@ -20,19 +23,42 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
         Enojado
     }
 
-    [Header("CONFIGURACIÓN")]
-    [SerializeField] private int numeroDeMesa;
+    [Header("MESAS")]
+    [SerializeField] private Transform posicionInicial;
+    [SerializeField] private Transform mesaObjetivo;
+    [SerializeField] private int numeroMesa;
+
+
+    [Space(10)]
+    [Header("PEDIDOS")]
     [SerializeField] private Platillo[] platillosPedibles;
     [SerializeField] private Entrada[] entradasPedibles;
 
+    [Space(10)]
+    [Header("TIEMPOS DE ESPERA")]
     [SerializeField] private int tiempoBusquedaAsiento;
     [SerializeField] private int tiempoEsperaPlatillo;
 
+
+    [Space(10)]
+    [Header("TUTORIAL")]
     [SerializeField] private bool Autoiniciable = true;
 
-    [Header("SOLO DE LECTURA")]
-    [SerializeField] private EstadoDeEspera estadoDeEsperaActual = EstadoDeEspera.BuscandoAsiento;
+
+    [Space(10)]
+    [Header("VISUALIZACIÓN")]
+    [SerializeField] private List<Sprite> clientesSpr;
+    [SerializeField] private Animator animator;
+    [SerializeField] private RuntimeAnimatorController[] personajes;
+
+    [Header("A*")]
+    private Seeker seeker;
+
+    [Space(10)]
+    [Header("SOLO LECTURA")]
+    [SerializeField] private EstadoEspera estadoDeEsperaActual = EstadoEspera.BuscandoAsiento;
     [SerializeField] private EstadoEmocional estadoEmocionalActual = EstadoEmocional.Feliz;
+
 
     private SpriteRenderer spriteRenderer;
     private Color colorBase;
@@ -42,32 +68,43 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
     private Platillo platilloElegido;
     private Entrada entradaElegida;
 
+    private Coroutine corrutinaMovimiento;
 
     float tiempoTranscurrido = 0; //DEBERIA IRSE
 
     public static event Action<int, int?, int> OnSeHaOrdenado;
     public static event Action<int, string> OnDialogoClienteActualizado;
     public static event Action<int> OnPlatilloEntregado;
+    public static event Action<GameObject> OnClienteDestruido;
+
 
     //TUTORIAL
-    public event Action OnListoParaOrdenar;
-    public event Action OnOrdenado;
-    public event Action OnEntregado;
+    public static event Action OnListoParaOrdenar;
+    public static event Action OnOrdenado;
+    public static event Action OnEntregado;
 
     void Awake()
     {
-        //tiempoBusquedaAsiento = UnityEngine.Random.Range(4, 11);
-
+        posicionInicial = transform;
         spriteRenderer = GetComponent<SpriteRenderer>();
         colorBase = spriteRenderer.color;
 
         miCamara = Camera.main;
+        seeker = GetComponent<Seeker>();
     }
 
     void Start()
     {
         if (!Autoiniciable) return;
-        OnDialogoClienteActualizado?.Invoke(numeroDeMesa, $"Mesa\ndisponible");
+        //OnDialogoClienteActualizado?.Invoke(numeroMesa, $"Mesa\ndisponible");
+    }
+
+    public void Configurar(Transform mesa, int numero)
+    {
+        mesaObjetivo = mesa;
+        numeroMesa = numero;
+
+        animator.runtimeAnimatorController = personajes[UnityEngine.Random.Range(0, personajes.Length)];
     }
     public void ActivarAutoiniciable()
     {
@@ -78,32 +115,93 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
         if (!Autoiniciable) return;
         switch (estadoDeEsperaActual)
         {
-            case EstadoDeEspera.BuscandoAsiento: BuscarAsiento(); break;
-            case EstadoDeEspera.EsperandoPlatillo: EsperarPlatillo(); break;
-            case EstadoDeEspera.Saliendo: Salir(); break;
+            case EstadoEspera.BuscandoAsiento:
+                if (corrutinaMovimiento == null)
+                    corrutinaMovimiento = StartCoroutine(BuscarAsiento());
+                break;
+            case EstadoEspera.EsperandoPlatillo: EsperarPlatillo(); break;
+            case EstadoEspera.Saliendo: Salir(); break;
         }
     }
-    public void OnPointerClick(PointerEventData eventData)
-    {
-        switch (estadoDeEsperaActual)
-        {
-            case EstadoDeEspera.ListoParaOrdenar: Ordenar(); break;
-            case EstadoDeEspera.EsperandoPlatillo: IntentarRecibirPedido(); break;
-        }
-    }
+    //public void OnPointerClick(PointerEventData eventData)
+    //{
+    //    switch (estadoDeEsperaActual)
+    //    {
+    //        case EstadoEspera.ListoParaOrdenar: Ordenar(); break;
+    //        case EstadoEspera.EsperandoPlatillo: IntentarRecibirPedido(); break;
+    //    }
+    //}
 
     //ESTADOS
-    void BuscarAsiento()
+    private IEnumerator BuscarAsiento()
     {
-        tiempoTranscurrido += Time.deltaTime;
+        yield return StartCoroutine(MoverAMesa(mesaObjetivo));
 
-        if (tiempoTranscurrido >= tiempoBusquedaAsiento)
-        {
-            spriteRenderer.color = Color.green;
-            CambiarEstado(EstadoDeEspera.ListoParaOrdenar);
-            OnDialogoClienteActualizado?.Invoke(numeroDeMesa, "¡Listo para\npedir!"); 
-        }
+        CambiarEstado(EstadoEspera.ListoParaOrdenar);
+        OnDialogoClienteActualizado?.Invoke(numeroMesa, "¡Listo para\npedir!");
+
+        corrutinaMovimiento = null;
     }
+
+    private IEnumerator MoverAMesa(Transform objetivo)
+    {
+        animator.SetBool("Caminando", true);
+
+        Path rutaCalculada = null;
+
+        seeker.StartPath(transform.position, objetivo.position, ruta => rutaCalculada = ruta);
+        yield return new WaitUntil(() => rutaCalculada != null);
+
+        if (rutaCalculada.error)
+        {
+            Debug.LogError("No se pudo encontrar una ruta hacia la mesa.");
+            animator.SetBool("Caminando", false);
+            yield break;
+        }
+
+        List<Vector3> puntos = rutaCalculada.vectorPath;
+
+        for (int i = 0; i < puntos.Count; i++)
+        {
+            Vector3 posicionInicial = transform.position;
+            Vector3 posicionFinal = puntos[i];
+
+            float distancia = Vector3.Distance(posicionInicial, posicionFinal);
+            float duracion = distancia / 2f;
+            float tiempo = 0f;
+
+            while (tiempo < duracion)
+            {
+                tiempo += Time.deltaTime;
+
+                float progreso = tiempo / duracion;
+
+                transform.position = Vector3.Lerp(
+                    posicionInicial,
+                    posicionFinal,
+                    progreso
+                );
+
+                yield return null;
+            }
+
+            transform.position = posicionFinal;
+
+            if(estadoDeEsperaActual==EstadoEspera.Saliendo)
+            {
+                Destroy(gameObject);
+            }
+        }
+
+     
+        animator.SetBool("Caminando", false);
+    }
+
+    private void OnDestroy()
+    {
+        OnClienteDestruido?.Invoke(gameObject);
+    }
+
     void EsperarPlatillo()
     {
         tiempoTranscurrido += Time.deltaTime;
@@ -112,7 +210,7 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
 
         if (tiempoRestante <= 0)
         {
-            CambiarEstado(EstadoDeEspera.Saliendo);
+            CambiarEstado(EstadoEspera.Saliendo);
             return;
         }
 
@@ -139,11 +237,12 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
             GestorDePlatillos.Instancia.entradasActivas.Remove(entradaElegida);
         }
 
-        GestorInventario.Instancia.EliminarTickectActivo(numeroDeMesa);
+        GestorInventario.Instancia.EliminarTickectActivo(numeroMesa);
 
         spriteRenderer.color = Color.white;
-        CambiarEstado(EstadoDeEspera.BuscandoAsiento);
-        OnDialogoClienteActualizado?.Invoke(numeroDeMesa, $"Mesa\ndisponible");
+        StartCoroutine(MoverAMesa(posicionInicial));
+        CambiarEstado(EstadoEspera.BuscandoAsiento);
+        OnDialogoClienteActualizado?.Invoke(numeroMesa, $"Mesa\ndisponible");
     }
 
     //ACCIONES
@@ -152,7 +251,7 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
         if (opciones.Length == 0) return default;
         return opciones[UnityEngine.Random.Range(0, opciones.Length)];
     }
-    void Ordenar()
+    public void Ordenar()
     {
         OnOrdenado?.Invoke();
 
@@ -161,7 +260,7 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
 
         int? idEntrada = entradaElegida != null ? entradaElegida.idEntrada : null;
 
-        OnSeHaOrdenado?.Invoke(platilloElegido.idPlatillo, idEntrada, numeroDeMesa);
+        OnSeHaOrdenado?.Invoke(platilloElegido.idPlatillo, idEntrada, numeroMesa);
 
         GestorDePlatillos.Instancia.AnadirPlatillo(platilloElegido);
 
@@ -169,11 +268,11 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
             ? $"{platilloElegido.name}\ncon {entradaElegida.name}\nS/{platilloElegido.precio}"
             : $"{platilloElegido.name}\nS/{platilloElegido.precio}";
 
-        OnDialogoClienteActualizado?.Invoke(numeroDeMesa, textoPedido);
+        OnDialogoClienteActualizado?.Invoke(numeroMesa, textoPedido);
 
-        CambiarEstado(EstadoDeEspera.EsperandoPlatillo);
+        CambiarEstado(EstadoEspera.EsperandoPlatillo);
     }
-    void IntentarRecibirPedido()
+    public void IntentarRecibirPedido()
     {
         Platillo platilloQueLlevaElJugador = GestorDePlatillos.Instancia.platilloEnMano;
 
@@ -185,7 +284,7 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
 
         if (platilloQueLlevaElJugador == platilloElegido)
         {
-            Debug.Log($"¡Excelente! Entregaste {platilloElegido.name} a la mesa {numeroDeMesa}");
+            Debug.Log($"¡Excelente! Entregaste {platilloElegido.name} a la mesa {numeroMesa}");
 
             GestorDePlatillos.Instancia.platilloEnMano = null;
             OnPlatilloEntregado?.Invoke((int)platilloElegido.precio);
@@ -226,26 +325,29 @@ public class Cliente : MonoBehaviour, IPointerClickHandler
         tiempoBusquedaAsiento = UnityEngine.Random.Range(4, 11);
 
         spriteRenderer.color = colorBase;
-        CambiarEstado(EstadoDeEspera.BuscandoAsiento);
+        CambiarEstado(EstadoEspera.BuscandoAsiento);
     }
-    private void CambiarEstado(EstadoDeEspera nuevoEstado)
+    private void CambiarEstado(EstadoEspera nuevoEstado)
     {
         estadoDeEsperaActual = nuevoEstado;
         tiempoTranscurrido = 0;
 
-        if(nuevoEstado == EstadoDeEspera.ListoParaOrdenar)
+        if (nuevoEstado == EstadoEspera.ListoParaOrdenar)
         {
             spriteRenderer.enabled = true;
             OnListoParaOrdenar?.Invoke();
             return;
         }
-        if (nuevoEstado == EstadoDeEspera.BuscandoAsiento)
+        if (nuevoEstado == EstadoEspera.BuscandoAsiento)
         {
             spriteRenderer.enabled = false;
             return;
         }
+    }
 
-
+    public EstadoEspera ObtenerEstadoEspera()
+    {
+        return estadoDeEsperaActual;
     }
 
 }

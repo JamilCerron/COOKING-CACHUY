@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private NavegadorDePaneles navegadorDePaneles;
     [SerializeField] private SistemaTemporizadorDeJuego sistemaTemporizadorDeJuego;
     [SerializeField] private HUD hud;
+    [SerializeField] private ClienteSpwan clienteSpwan;
     public static GameManager Instancia;
     private const string ClaveTutorialCompletado = "TutorialCompletado";
     private void Awake()
@@ -94,6 +95,7 @@ public class GameManager : MonoBehaviour
             if (corrutinaTutorial == null)
             {
                 corrutinaTutorial = StartCoroutine(IniciarTutorial());
+                clienteSpwan.StartCoroutine(clienteSpwan.CambiarLimite());
             }
         }
         else if (estadoJuegoActual == EstadoJuego.EnJuego)
@@ -124,22 +126,22 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void InicializarClientes()
-    {
-        List<TextMeshProUGUI> TMPClientes = new List<TextMeshProUGUI>();
+    //public void InicializarClientes()
+    //{
+    //    List<TextMeshProUGUI> TMPClientes = new List<TextMeshProUGUI>();
 
-        for (int i = 0; i < clientesActualesEscena.Count; i++)
-        {
-            TextMeshProUGUI textoEncontrado = clientesActualesEscena[i].gameObject.GetComponentInChildren<TextMeshProUGUI>();
-            TMPClientes.Add(textoEncontrado);
-        }
-        for (int i = 0; i < clientesActualesEscena.Count; i++)
-        {
-            clientesActualesEscena[i].ActivarAutoiniciable();
-            clientesActualesEscena[i].CopiarDatosPrefab(clientesPorNivel[nivelActual - 1]);
-        }
-        hud.ActualizarDialogosDeClientesDelNuevoNivel(TMPClientes);
-    }
+    //    for (int i = 0; i < clientesActualesEscena.Count; i++)
+    //    {
+    //        TextMeshProUGUI textoEncontrado = clientesActualesEscena[i].gameObject.GetComponentInChildren<TextMeshProUGUI>();
+    //        TMPClientes.Add(textoEncontrado);
+    //    }
+    //    for (int i = 0; i < clientesActualesEscena.Count; i++)
+    //    {
+    //        clientesActualesEscena[i].ActivarAutoiniciable();
+    //        clientesActualesEscena[i].CopiarDatosPrefab(clientesPorNivel[nivelActual - 1]);
+    //    }
+    //    hud.ActualizarDialogosDeClientesDelNuevoNivel(TMPClientes);
+    //}
 
     void VerificarSiPasoNivel(bool pasoNivel)
     {
@@ -173,14 +175,13 @@ public class GameManager : MonoBehaviour
         SistemaTemporizadorDeJuego.Instancia.ActivarTemporizador = true;
 
         OnNivelSuperado?.Invoke();
-        InicializarClientes();
+        //InicializarClientes();
         Time.timeScale = 1;
     }
 
     public void RecargarCondicionesNivelActual()
     {
         SistemaTemporizadorDeJuego.Instancia.ReiniciarTemporizadorNivelActual();
-        InicializarClientes();
         Time.timeScale = 1;
     }
 
@@ -460,7 +461,7 @@ public class GameManager : MonoBehaviour
         TMP.text = $"Pulse sobre la mesa para atender el pedido.";
         ActivarGameObject(TipoGameObject.Bloqueador);
         ActivarSprite(TipoSprite.Mesa1);
-        ActivarSprite(TipoSprite.Cliente1);
+        //ActivarSprite(TipoSprite.Cliente1);
         EstablecerAccionesEsperadas(AccionEsperada.RegistrarPedido);
 
         yield return new WaitUntil(() => continuar);
@@ -723,7 +724,7 @@ public class GameManager : MonoBehaviour
         TMP.text = $"Tutorial completado.\nAlcance la cuota diaria, antes que se termine el tiempo.";
         yield return new WaitForSeconds(1.5f);
         TMP.text = $"Tutorial completado.\nAlcance la cuota diaria, antes que se termine el tiempo.\n(PRESIONE PARA CONTINUAR)";
-        
+
         EstablecerAccionesEsperadas(AccionEsperada.PulsarBloqueador);
         yield return new WaitUntil(() => continuar);
         continuar = false;
@@ -770,8 +771,7 @@ public class GameManager : MonoBehaviour
                 {
                     spriteData.spriteRenderer = spriteRenderer;
 
-                    spriteData.sortingOrderOriginal =
-                        spriteRenderer != null ? spriteRenderer.sortingOrder : 0;
+                    spriteData.sortingOrderOriginal = spriteRenderer != null ? spriteRenderer.sortingOrder : 0;
                 }
 
                 return;
@@ -806,7 +806,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private Ticket prefabTicket;
     [SerializeField] private int idPlatilloTutorial;
-    [SerializeField] private int idEntradaTutorial; 
+    [SerializeField] private int idEntradaTutorial;
     [SerializeField] private int mesaAsignadaTutorial;
 
     public void InsertarTiketTuto()
@@ -815,20 +815,14 @@ public class GameManager : MonoBehaviour
         Ticket nuevoTicket = Instantiate(prefabTicket);
 
         int? idEntrada = idEntradaTutorial == 0
-            ? null
-            : idEntradaTutorial;
+                         ? null
+                         : idEntradaTutorial;
 
-        nuevoTicket.Inicializar(
-            idPlatilloTutorial,
-            idEntrada,
-            mesaAsignadaTutorial
-        );
+        nuevoTicket.Inicializar(idPlatilloTutorial, idEntrada, mesaAsignadaTutorial);
 
-        SpriteRenderer spriteTicket =
-            nuevoTicket.GetComponentInChildren<SpriteRenderer>(true);
+        SpriteRenderer spriteTicket = nuevoTicket.GetComponentInChildren<SpriteRenderer>(true);
+        Canvas canvasTicket = nuevoTicket.GetComponentInChildren<Canvas>(true);
 
-        Canvas canvasTicket =
-            nuevoTicket.GetComponentInChildren<Canvas>(true);
 
         if (spriteTicket == null || canvasTicket == null)
         {
@@ -861,4 +855,15 @@ public class GameManager : MonoBehaviour
             CambiarEstadoJuego(EstadoJuego.Tutorial);
         }
     }
+
+#if UNITY_EDITOR
+    [ContextMenu("Completar tutorial")]
+    private void CompletarTutorial()
+    {
+        PlayerPrefs.SetInt(ClaveTutorialCompletado, 1);
+        PlayerPrefs.Save();
+
+        Debug.Log("Tutorial marcado como completado.");
+    }
+#endif
 }
