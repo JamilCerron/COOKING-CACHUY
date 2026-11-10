@@ -14,6 +14,18 @@ TextureImporter:
   - first:
       213: 2772879707636616169
     second: PlatosFuertes_3
+  - first:
+      213: -7482626714678883448
+    second: PlatosFuertes_4
+  - first:
+      213: -8278411415471288009
+    second: PlatosFuertes_5
+  - first:
+      213: 1033832838068402010
+    second: PlatosFuertes_6
+  - first:
+      213: 8033364075963303280
+    second: PlatosFuertes_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -138,10 +150,10 @@ TextureImporter:
       name: PlatosFuertes_0
       rect:
         serializedVersion: 2
-        x: 436
-        y: 523
+        x: 47
+        y: 514
         width: 417
-        height: 278
+        height: 279
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -160,10 +172,10 @@ TextureImporter:
       name: PlatosFuertes_1
       rect:
         serializedVersion: 2
-        x: 903
-        y: 534
+        x: 477
+        y: 523
         width: 417
-        height: 272
+        height: 264
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -182,10 +194,10 @@ TextureImporter:
       name: PlatosFuertes_2
       rect:
         serializedVersion: 2
-        x: 431
-        y: 205
+        x: 944
+        y: 534
         width: 417
-        height: 286
+        height: 272
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -204,10 +216,10 @@ TextureImporter:
       name: PlatosFuertes_3
       rect:
         serializedVersion: 2
-        x: 886
-        y: 208
+        x: 1399
+        y: 533
         width: 417
-        height: 276
+        height: 270
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -222,11 +234,99 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: PlatosFuertes_4
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 206
+        width: 417
+        height: 276
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88b87bcc5ae582890800000000000000
+      internalID: -7482626714678883448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlatosFuertes_5
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 205
+        width: 417
+        height: 286
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7319b44bdac2d1d80800000000000000
+      internalID: -8278411415471288009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlatosFuertes_6
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 208
+        width: 417
+        height: 276
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a57733e1d79e85e00800000000000000
+      internalID: 1033832838068402010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlatosFuertes_7
+      rect:
+        serializedVersion: 2
+        x: 1395
+        y: 205
+        width: 417
+        height: 283
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0754d23801e3c7f60800000000000000
+      internalID: 8033364075963303280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: f2aa0f2ea3aa95244ad7082443e0996d
+    spriteID: 7858becc6426b074fa7a2eabd89c3bbd
     internalID: 0
     vertices: []
     indices: 
@@ -240,6 +340,10 @@ TextureImporter:
       PlatosFuertes_1: 5566670477563399280
       PlatosFuertes_2: 6898967471153436139
       PlatosFuertes_3: 2772879707636616169
+      PlatosFuertes_4: -7482626714678883448
+      PlatosFuertes_5: -8278411415471288009
+      PlatosFuertes_6: 1033832838068402010
+      PlatosFuertes_7: 8033364075963303280
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -13,6 +13,14 @@ PrefabInstance:
       value: "PFV_Pollo al Or\xE9gano"
       objectReference: {fileID: 0}
     - target: {fileID: 4226726966693291877, guid: 0349b9e34ce95f04cbbb01f7925a42c4, type: 3}
+      propertyPath: m_Size.x
+      value: 4.19
+      objectReference: {fileID: 0}
+    - target: {fileID: 4226726966693291877, guid: 0349b9e34ce95f04cbbb01f7925a42c4, type: 3}
+      propertyPath: m_Size.y
+      value: 2.72
+      objectReference: {fileID: 0}
+    - target: {fileID: 4226726966693291877, guid: 0349b9e34ce95f04cbbb01f7925a42c4, type: 3}
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 2772879707636616169, guid: a49fd72696283564ebb84934136d3dea, type: 3}
