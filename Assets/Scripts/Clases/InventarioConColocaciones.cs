@@ -14,6 +14,7 @@ public abstract class InventarioConColocaciones : Inventario<Transform>
     private int contadorTiket;
     public override bool EvaluarAnadir(Transform objeto)
     {
+        elementosAlmacenados.RemoveAll(e => e == null);
         foreach (Transform posicion in puntosDeColocacion)
         {
             if (posicion.childCount == 0)

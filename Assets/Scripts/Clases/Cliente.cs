@@ -24,7 +24,7 @@ public class Cliente : MonoBehaviour/*, IPointerClickHandler*/
     }
 
     [Header("MESAS")]
-    [SerializeField] private Transform posicionInicial;
+    [SerializeField] private Vector3 posicionInicial;
     [SerializeField] private Transform mesaObjetivo;
     [SerializeField] private int numeroMesa;
 
@@ -69,13 +69,14 @@ public class Cliente : MonoBehaviour/*, IPointerClickHandler*/
     private Entrada entradaElegida;
 
     private Coroutine corrutinaMovimiento;
+    private Coroutine corrutinaSaliendo;
 
     float tiempoTranscurrido = 0; //DEBERIA IRSE
 
     public static event Action<int, int?, int> OnSeHaOrdenado;
     public static event Action<int, string> OnDialogoClienteActualizado;
     public static event Action<int> OnPlatilloEntregado;
-    public static event Action<GameObject> OnClienteDestruido;
+    public static event Action<GameObject, Transform> OnClienteDestruido;
 
 
     //TUTORIAL
@@ -85,7 +86,6 @@ public class Cliente : MonoBehaviour/*, IPointerClickHandler*/
 
     void Awake()
     {
-        posicionInicial = transform;
         spriteRenderer = GetComponent<SpriteRenderer>();
         colorBase = spriteRenderer.color;
 
@@ -101,6 +101,7 @@ public class Cliente : MonoBehaviour/*, IPointerClickHandler*/
 
     public void Configurar(Transform mesa, int numero)
     {
+        posicionInicial = transform.position;
         mesaObjetivo = mesa;
         numeroMesa = numero;
 
@@ -118,9 +119,14 @@ public class Cliente : MonoBehaviour/*, IPointerClickHandler*/
             case EstadoEspera.BuscandoAsiento:
                 if (corrutinaMovimiento == null)
                     corrutinaMovimiento = StartCoroutine(BuscarAsiento());
-                break;
+                    break;
+            
             case EstadoEspera.EsperandoPlatillo: EsperarPlatillo(); break;
-            case EstadoEspera.Saliendo: Salir(); break;
+           
+            case EstadoEspera.Saliendo:
+                if (corrutinaSaliendo == null)
+                    corrutinaSaliendo = StartCoroutine(Salir());
+                    break;
         }
     }
     //public void OnPointerClick(PointerEventData eventData)
@@ -135,7 +141,7 @@ public class Cliente : MonoBehaviour/*, IPointerClickHandler*/
     //ESTADOS
     private IEnumerator BuscarAsiento()
     {
-        yield return StartCoroutine(MoverAMesa(mesaObjetivo));
+        yield return StartCoroutine(MoverAMesa(mesaObjetivo.position));
 
         CambiarEstado(EstadoEspera.ListoParaOrdenar);
         OnDialogoClienteActualizado?.Invoke(numeroMesa, "¡Listo para\npedir!");
@@ -143,13 +149,13 @@ public class Cliente : MonoBehaviour/*, IPointerClickHandler*/
         corrutinaMovimiento = null;
     }
 
-    private IEnumerator MoverAMesa(Transform objetivo)
+    private IEnumerator MoverAMesa(Vector3 destino)
     {
         animator.SetBool("Caminando", true);
 
         Path rutaCalculada = null;
 
-        seeker.StartPath(transform.position, objetivo.position, ruta => rutaCalculada = ruta);
+        seeker.StartPath(transform.position, destino, ruta => rutaCalculada = ruta);
         yield return new WaitUntil(() => rutaCalculada != null);
 
         if (rutaCalculada.error)
@@ -186,20 +192,15 @@ public class Cliente : MonoBehaviour/*, IPointerClickHandler*/
             }
 
             transform.position = posicionFinal;
-
-            if(estadoDeEsperaActual==EstadoEspera.Saliendo)
-            {
-                Destroy(gameObject);
-            }
         }
 
-     
+
         animator.SetBool("Caminando", false);
     }
 
     private void OnDestroy()
     {
-        OnClienteDestruido?.Invoke(gameObject);
+        OnClienteDestruido?.Invoke(gameObject, mesaObjetivo);
     }
 
     void EsperarPlatillo()
@@ -221,11 +222,11 @@ public class Cliente : MonoBehaviour/*, IPointerClickHandler*/
         }
         else if (tiempoRestante <= 30 && estadoEmocionalActual == EstadoEmocional.Feliz)
         {
-            spriteRenderer.color = Color.yellow;
+            spriteRenderer.color = Color.orangeRed;
             estadoEmocionalActual = EstadoEmocional.Impaciente;
         }
     }
-    void Salir()
+    IEnumerator Salir()
     {
         if (platilloElegido != null)
         {
@@ -239,10 +240,13 @@ public class Cliente : MonoBehaviour/*, IPointerClickHandler*/
 
         GestorInventario.Instancia.EliminarTickectActivo(numeroMesa);
 
-        spriteRenderer.color = Color.white;
-        StartCoroutine(MoverAMesa(posicionInicial));
-        CambiarEstado(EstadoEspera.BuscandoAsiento);
+        spriteRenderer.flipX = true;
         OnDialogoClienteActualizado?.Invoke(numeroMesa, $"Mesa\ndisponible");
+        yield return StartCoroutine(MoverAMesa(posicionInicial));
+        corrutinaSaliendo = null;
+        Destroy(gameObject);
+        //CambiarEstado(EstadoEspera.BuscandoAsiento);
+        
     }
 
     //ACCIONES
@@ -289,7 +293,7 @@ public class Cliente : MonoBehaviour/*, IPointerClickHandler*/
             GestorDePlatillos.Instancia.platilloEnMano = null;
             OnPlatilloEntregado?.Invoke((int)platilloElegido.precio);
             OnEntregado?.Invoke();
-            Salir();
+            CambiarEstado(EstadoEspera.Saliendo);
         }
         else
         {
@@ -325,6 +329,7 @@ public class Cliente : MonoBehaviour/*, IPointerClickHandler*/
         tiempoBusquedaAsiento = UnityEngine.Random.Range(4, 11);
 
         spriteRenderer.color = colorBase;
+        corrutinaSaliendo = null;
         CambiarEstado(EstadoEspera.BuscandoAsiento);
     }
     private void CambiarEstado(EstadoEspera nuevoEstado)
@@ -334,13 +339,13 @@ public class Cliente : MonoBehaviour/*, IPointerClickHandler*/
 
         if (nuevoEstado == EstadoEspera.ListoParaOrdenar)
         {
-            spriteRenderer.enabled = true;
+            //spriteRenderer.enabled = true;
             OnListoParaOrdenar?.Invoke();
             return;
         }
         if (nuevoEstado == EstadoEspera.BuscandoAsiento)
         {
-            spriteRenderer.enabled = false;
+            //spriteRenderer.enabled = false;
             return;
         }
     }

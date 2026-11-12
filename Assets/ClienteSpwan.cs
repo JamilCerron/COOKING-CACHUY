@@ -115,10 +115,13 @@ public class ClienteSpwan : MonoBehaviour
         cantidadMaxima = 6;
     }
 
-    private void RemoverCliente(GameObject cliente)
+    private void RemoverCliente(GameObject cliente, Transform mesa)
     {
         activos.Remove(cliente);
+        mesasAsignadas.Remove(mesa);
+
+        Mesa m = mesa.parent.GetComponent<Mesa>();
+        if (m != null && m.cliente != null && m.cliente.gameObject == cliente)
+            m.cliente = null;
     }
-
-
 }

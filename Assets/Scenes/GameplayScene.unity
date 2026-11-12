@@ -1723,6 +1723,7 @@ MonoBehaviour:
   - {fileID: 1522845693460041583}
   - {fileID: 1522845692634156419}
   - {fileID: 1522845692855135874}
+  portaComandas: {fileID: 877861332}
 --- !u!4 &194755615
 Transform:
   m_ObjectHideFlags: 0
@@ -3095,7 +3096,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8438376389627824927, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.15999985
+      value: 0.37
       objectReference: {fileID: 0}
     - target: {fileID: 8438376389627824927, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_LocalPosition.y
@@ -8354,11 +8355,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8438376389627824927, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.09
+      value: -4.71
       objectReference: {fileID: 0}
     - target: {fileID: 8438376389627824927, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.75
+      value: -2.87
       objectReference: {fileID: 0}
     - target: {fileID: 8438376389627824927, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_LocalPosition.z
@@ -17932,11 +17933,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 8438376389627824927, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.84
+      value: -5.19
       objectReference: {fileID: 0}
     - target: {fileID: 8438376389627824927, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.5
+      value: 0.93
       objectReference: {fileID: 0}
     - target: {fileID: 8438376389627824927, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_LocalPosition.z

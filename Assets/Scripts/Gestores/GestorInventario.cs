@@ -33,6 +33,7 @@ public class GestorInventario : MonoBehaviour
     public Transform inventarioTicket;
     public List<Transform> posicionesInventarioTotalTicket = new List<Transform>();
     public List<Transform> posicionesInventarioTicket = new List<Transform>();
+    [SerializeField] private PortaComandas portaComandas;
 
     //TUTORIAL
     public event Action<SpriteRenderer> OnPapaRepuesta;
@@ -243,20 +244,24 @@ public class GestorInventario : MonoBehaviour
 
     public void EliminarTickectActivo(Ticket ticketAEliminar)
     {
-        if (listaDeTickectsActivos.Contains(ticketAEliminar))
+        if (ticketAEliminar == null) return;
+
+        if (listaDeTickectsActivos.Remove(ticketAEliminar))
         {
-            listaDeTickectsActivos.Remove(ticketAEliminar);
+            portaComandas.RetirarElemento(ticketAEliminar.transform); // saca de la lista y hace SetParent(null)
             Destroy(ticketAEliminar.gameObject);
         }
     }
 
     public void EliminarTickectActivo(int mesaAsignada)
     {
-        foreach (Ticket ticket in listaDeTickectsActivos)
+        for (int i = 0; i < listaDeTickectsActivos.Count; i++)
         {
-            if (ticket.mesaAsignada == mesaAsignada)
+            Ticket ticket = listaDeTickectsActivos[i];
+            if (ticket != null && ticket.mesaAsignada == mesaAsignada)
             {
-                listaDeTickectsActivos.Remove(ticket);
+                listaDeTickectsActivos.RemoveAt(i);
+                portaComandas.RetirarElemento(ticket.transform);
                 Destroy(ticket.gameObject);
                 break;
             }
@@ -270,6 +275,7 @@ public class GestorInventario : MonoBehaviour
             Ticket ticket = listaDeTickectsActivos[0];
 
             listaDeTickectsActivos.RemoveAt(0);
+            portaComandas.RetirarElemento(ticket.transform);
             Destroy(ticket.gameObject);
         }
     }

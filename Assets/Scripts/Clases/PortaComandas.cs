@@ -46,7 +46,7 @@ public class PortaComandas : InventarioConColocaciones
     {
         if (casillaEspecial.childCount == 0)
         {
-            ticket.SetParent(casillaEspecial);
+            ticket.SetParent(casillaEspecial, false);
             ticket.localPosition = Vector3.zero;
             return;
         }
