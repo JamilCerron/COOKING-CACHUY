@@ -4,6 +4,7 @@ using UnityEngine;
 public class SistemaTemporizadorDeJuego : MonoBehaviour
 {
     public static SistemaTemporizadorDeJuego Instancia;
+
     private void Awake()
     {
         if (Instancia == null)
@@ -15,28 +16,49 @@ public class SistemaTemporizadorDeJuego : MonoBehaviour
             Destroy(gameObject);
         }
     }
+
+    // Tiempo total del nivel actual (lo asigna ConfiguracionNivel).
     public float temporiadorALeer = 300;
-    public float temporiadorALeerN2 = 275;
-    public float tiempoRestante; 
+    public float tiempoRestante;
     public bool ActivarTemporizador = false;
 
     public event Action OnTiempoAgotado;
-    void Update()
+
+    private void Start()
+    {
+        if (GameManager.Instancia != null)
+            GameManager.Instancia.OnNivelCargado += AplicarNivel;
+    }
+
+    private void OnDestroy()
+    {
+        if (GameManager.Instancia != null)
+            GameManager.Instancia.OnNivelCargado -= AplicarNivel;
+    }
+
+    private void Update()
     {
         Temporizador();
     }
-    void Temporizador()
+
+    private void Temporizador()
     {
-        if(!ActivarTemporizador) return;
-        
+        if (!ActivarTemporizador) return;
+
         tiempoRestante -= Time.deltaTime;
 
-        if(tiempoRestante <= 0)
+        if (tiempoRestante <= 0)
         {
             ActivarTemporizador = false;
             OnTiempoAgotado?.Invoke();
             Debug.Log("¡Tiempo agotado!");
         }
+    }
+
+    private void AplicarNivel(ConfiguracionNivel nivel)
+    {
+        temporiadorALeer = nivel.tiempoDelNivel;
+        ReiniciarTemporizadorNivelActual();
     }
 
     public void ReiniciarTemporizadorNivelActual()

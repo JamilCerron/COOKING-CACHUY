@@ -16,10 +16,7 @@ public class SistemaPedidos : MonoBehaviour
     private void GenerarTicket(int idPlatilloElegido, int? idEntradaElegida, int numeroMesa)
     {
         Ticket nuevoTicket = Instantiate(prefabTicket);
-
         nuevoTicket.Inicializar(idPlatilloElegido, idEntradaElegida, numeroMesa);
-
-        GestorInventario.Instancia.listaDeTickectsActivos.Add(nuevoTicket);
 
         IniciarEvaluacion(nuevoTicket.transform);
     }

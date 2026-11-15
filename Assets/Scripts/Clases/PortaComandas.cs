@@ -1,48 +1,76 @@
-using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
-using UnityEngine.UIElements;
+
 public class PortaComandas : InventarioConColocaciones
 {
+    public static PortaComandas Instancia;
+
+
+    #region REFERENCIAS
+
     [SerializeField] private Transform casillaEspecial;
-    private void OnEnable() //TEMPORAL
+
+    [Header("POSICIONES DEL PORTACOMANDAS POR ESTACIÓN")]
+    [SerializeField] private List<Transform> posicionesPortacomanda = new List<Transform>();
+    public Ticket TicketActivo =>
+    casillaEspecial != null && casillaEspecial.childCount > 0
+        ? casillaEspecial.GetChild(0).GetComponent<Ticket>()
+        : null;
+
+    #endregion
+
+    #region CICLO DE VIDA
+
+    private void Awake()
+    {
+        if (Instancia == null)
+            Instancia = this;
+        else
+            Destroy(gameObject);
+    }
+
+    private void OnEnable()
     {
         ArrastrarYSoltar.OnHaCaidoEnCasillaEspecial += IntercambiarPorCasillaEspecial;
     }
 
-    private void OnDisable() //TEMPORAL
+    private void OnDisable()
     {
         ArrastrarYSoltar.OnHaCaidoEnCasillaEspecial -= IntercambiarPorCasillaEspecial;
     }
+
+    #endregion
+
+    #region COLOCACIÓN
+
     protected override void Colocar(Transform objeto, Transform transform)
     {
         if (AnadirACasillaEspecial())
         {
-            objeto.SetParent(casillaEspecial,false);
+            objeto.SetParent(casillaEspecial, false);
         }
-
         else
         {
-            objeto.SetParent(transform,false);
-        }
-        objeto.localPosition = Vector3.zero;
-    }
-    private bool AnadirACasillaEspecial()
-    {
-        if (casillaEspecial.childCount == 0)
-        {
-            return true;
+            objeto.SetParent(transform, false);
         }
 
-        return false;
+        objeto.localPosition = Vector3.zero;
     }
+
+    private bool AnadirACasillaEspecial()
+    {
+        return casillaEspecial.childCount == 0;
+    }
+
     public bool EsTicketActivo(Ticket ticket)
     {
         return ticket != null &&
                casillaEspecial != null &&
                ticket.transform.parent == casillaEspecial;
     }
-    void IntercambiarPorCasillaEspecial(Transform ticket, Transform padreOriginal)
+
+    private void IntercambiarPorCasillaEspecial(Transform ticket, Transform padreOriginal)
     {
         if (casillaEspecial.childCount == 0)
         {
@@ -59,56 +87,60 @@ public class PortaComandas : InventarioConColocaciones
         ticket.SetParent(casillaEspecial, false);
         ticket.localPosition = Vector3.zero;
 
-        GameManager.Instancia.VerificarContinuar(GameManager.AccionEsperada.CambiarEntreTikets);
+        TutorialManager.Instancia.VerificarContinuar(TutorialManager.AccionEsperada.CambiarEntreTikets);
     }
-    //public void AñadirTickectActivo(int idPlatillo, int idEntrada, int mesaAsignada)
-    //{
-    //    foreach (Tickect ticket in listaDeTickectsTotales)
-    //    {
-    //        if (ticket.idTicketPlatillo == idPlatillo)
-    //        {
-    //            foreach (Transform posicion in posicionesInventarioTicket)
-    //            {
-    //                if (posicion.childCount == 0)
-    //                {
-    //                    Tickect nuevoTicket = Instantiate(ticket, posicion);
 
-    //                    nuevoTicket.transform.localPosition = Vector3.zero;
-    //                    nuevoTicket.idTicketEntrada = idEntrada;
-    //                    nuevoTicket.mesaAsignada = mesaAsignada;
-    //                    listaDeTickectsActivos.Add(nuevoTicket);
+    #endregion
 
-    //                    return;
-    //                }
-    //            }
-    //        }
+    #region MOVIMIENTO ENTRE ESTACIONES
 
-    //        else
-    //        {
-    //            Debug.Log("No se encontró un ticket con el idPlatillo: " + idPlatillo);
-    //        }
-    //    }
-    //}
+    public void MoverACorte() => transform.position = posicionesPortacomanda[0].position;
+    public void MoverACoccion() => transform.position = posicionesPortacomanda[1].position;
+    public void MoverAEmplatado() => transform.position = posicionesPortacomanda[2].position;
 
-    //public void EliminarTickectActivo(Ticket ticketAEliminar)
-    //{
-    //    if (listaDeTickectsActivos.Contains(ticketAEliminar))
-    //    {
-    //        listaDeTickectsActivos.Remove(ticketAEliminar);
-    //        Destroy(ticketAEliminar.gameObject);
-    //    }
-    //}
+    #endregion
 
-    //public void EliminarTickectActivo(int mesaAsignada)
-    //{
-    //    foreach (Tickect ticket in listaDeTickectsActivos)
-    //    {
-    //        if (ticket.mesaAsignada == mesaAsignada)
-    //        {
-    //            listaDeTickectsActivos.Remove(ticket);
-    //            Destroy(ticket.gameObject);
-    //            break;
-    //        }
-    //    }
-    //}
+    #region GESTIÓN DE TICKETS
+
+    // Reemplaza la lista "tickets" del GestorInventario.
+    public IEnumerable<Ticket> ObtenerTickets()
+    {
+        foreach (Transform elemento in ElementosAlmacenados)
+        {
+            if (elemento == null)
+                continue;
+
+            Ticket ticket = elemento.GetComponent<Ticket>();
+
+            if (ticket != null)
+                yield return ticket;
+        }
+    }
+
+    public void EliminarTicket(Ticket ticketAEliminar)
+    {
+        if (ticketAEliminar == null)
+            return;
+
+        if (!ElementosAlmacenados.Contains(ticketAEliminar.transform))
+            return;
+
+        RetirarElemento(ticketAEliminar.transform);
+        Destroy(ticketAEliminar.gameObject);
+    }
+
+    public void EliminarTicket(int mesaAsignada)
+    {
+        foreach (Ticket ticket in ObtenerTickets())
+        {
+            if (ticket.mesaAsignada == mesaAsignada)
+            {
+                EliminarTicket(ticket);
+                break;
+            }
+        }
+    }
+
+    public void VaciarPortacomandas() => VaciarYDestruir();
+    #endregion
 }

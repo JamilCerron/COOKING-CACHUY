@@ -2,11 +2,14 @@ using UnityEngine;
 
 public class TransicionDeEstaciones : MonoBehaviour
 {
-    [Header("Anclas de las Estaciones")]
-    public Transform anclaComedor;
-    public Transform anclaECorte;
-    public Transform anclaECoccion;
-    public Transform anclaEnsamblado;
+    [Header("ANCLAS DE LAS ESTACIONES")]
+    [SerializeField] private Transform anclaComedor;
+    [SerializeField] private Transform anclaECorte;
+    [SerializeField] private Transform anclaECoccion;
+    [SerializeField] private Transform anclaEnsamblado;
+
+    [Header("TRANSICIONABLES")]
+    [SerializeField] private PortaComandas portaComandas;
 
     private Transform camara;
 
@@ -23,20 +26,20 @@ public class TransicionDeEstaciones : MonoBehaviour
     {
         MoverCamaraA(anclaECorte);
         GestorInventario.Instancia.MoverInventarioRejillaACorte();
-        GestorInventario.Instancia.MoverInventarioTicketACorte();
+        portaComandas.MoverACorte();
     }
 
     public void IrECoccion()
     {
         MoverCamaraA(anclaECoccion);
         GestorInventario.Instancia.MoverInventarioRejillaACoccion();
-        GestorInventario.Instancia.MoverInventarioTicketACoccion();
+        portaComandas.MoverACoccion();
     }
 
     public void IrEnsamblado()
     {
         MoverCamaraA(anclaEnsamblado);
-        GestorInventario.Instancia.MoverInventarioTicketAEmplatado();
+        portaComandas.MoverAEmplatado();
     }
 
     private void MoverCamaraA(Transform anclaDestino)

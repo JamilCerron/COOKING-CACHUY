@@ -3,58 +3,131 @@ using System.Collections.Generic;
 using System.Collections;
 using System;
 using UnityEngine.Rendering;
-using Unity.VisualScripting;
 
 public class ClienteSpwan : MonoBehaviour
 {
     [Header("SPAWN")]
     [SerializeField] private List<Transform> spawnsTrf;
-    [SerializeField] private List<GameObject> clientesBaseNivel;
     [SerializeField] private int intervaloMinimo = 2;
     [SerializeField] private int intervaloMaximo = 8;
+    [SerializeField] private int cantidadMaxima = 6;
     [SerializeField] private List<GameObject> activos;
 
     [Header("MESAS")]
     [SerializeField] private List<Transform> mesasObjetivo;
     private List<Transform> mesasAsignadas = new List<Transform>();
 
-    [Header("SOLO LECTURA")]
-    [SerializeField] private int nivelActual = 1;
+    // Lo asigna ConfiguracionNivel (GameManager.niveles).
+    private GameObject prefabClienteNivel;
 
     private Coroutine corrutinaSpawn;
 
     [Header("TUTORIAL")]
-    [SerializeField] private int cantidadMaxima = 6;
+    [SerializeField] private GameObject clienteTutorialPrefab;
     public event Action<SpriteRenderer> OnPrimeraMesaActiva;
-    SortingGroup sortingGroup;
-    private int numero = 0;
+    private SortingGroup sortingGroup;
+    private bool clienteTutorialSpawneado = false;
 
+    #region CICLO DE VIDA
 
     private void Start()
     {
+        if (GameManager.Instancia != null)
+        {
+            // Prefab del nivel inicial, sin esperar a que se cargue.
+            prefabClienteNivel = GameManager.Instancia.NivelActual.prefabCliente;
+            GameManager.Instancia.OnNivelCargado += AplicarNivel;
+        }
+
         EmpezarNivelActual();
     }
+
     private void OnEnable()
     {
-        Cliente.OnClienteDestruido += RemoverCliente; 
+        Cliente.OnClienteDestruido += RemoverCliente;
     }
+
     private void OnDisable()
     {
         Cliente.OnClienteDestruido -= RemoverCliente;
     }
+
+    private void OnDestroy()
+    {
+        if (GameManager.Instancia != null)
+            GameManager.Instancia.OnNivelCargado -= AplicarNivel;
+    }
+
+    #endregion
+
+    #region NIVELES
+
+    // Se llama cada vez que el GameManager carga un nivel (siguiente, reinicio o fin de tutorial).
+    private void AplicarNivel(ConfiguracionNivel nivel)
+    {
+        prefabClienteNivel = nivel.prefabCliente;
+
+        CancelarSpawn();
+        EliminarTodosLosClientes();
+        EmpezarNivelActual();
+    }
+
+    private void EliminarTodosLosClientes()
+    {
+        foreach (GameObject cliente in new List<GameObject>(activos))
+        {
+            if (cliente != null)
+                Destroy(cliente);
+        }
+
+        activos.Clear();
+        mesasAsignadas.Clear();
+
+        for (int i = 0; i < mesasObjetivo.Count; i++)
+        {
+            Mesa mesa = mesasObjetivo[i].parent.GetComponent<Mesa>();
+
+            if (mesa != null)
+                mesa.cliente = null;
+
+            Cliente.NotificarMesaDisponible(i + 1);
+        }
+    }
+
+    #endregion
+
+    #region SPAWN
 
     private void EmpezarNivelActual()
     {
         corrutinaSpawn = StartCoroutine(Spawn());
     }
 
+    private void CancelarSpawn()
+    {
+        if (corrutinaSpawn == null)
+            return;
+
+        StopCoroutine(corrutinaSpawn);
+        corrutinaSpawn = null;
+    }
+
     private IEnumerator Spawn()
     {
         while (true)
         {
-            yield return new WaitUntil(() => activos.Count < cantidadMaxima && mesasAsignadas.Count < mesasObjetivo.Count);
+            yield return new WaitUntil(() =>
+                activos.Count < cantidadMaxima &&
+                mesasAsignadas.Count < mesasObjetivo.Count &&
+                (!TutorialManager.Instancia.enTutorial || !clienteTutorialSpawneado)
+            );
 
             yield return new WaitForSeconds(UnityEngine.Random.Range(intervaloMinimo, intervaloMaximo + 1));
+
+            // Verificación extra tras la espera por si el estado cambió
+            if (TutorialManager.Instancia.enTutorial && clienteTutorialSpawneado)
+                continue;
+
             List<Transform> mesasDisponibles = new List<Transform>(mesasObjetivo);
 
             foreach (Transform mesaAsignada in mesasAsignadas)
@@ -69,7 +142,13 @@ public class ClienteSpwan : MonoBehaviour
 
             Transform spawn = spawnsTrf[UnityEngine.Random.Range(0, spawnsTrf.Count)];
 
-            GameObject cliente = Instantiate(clientesBaseNivel[nivelActual - 1], spawn.position, spawn.rotation);
+            // Elegir prefab según si está en tutorial o en juego normal
+            bool esTutorial = TutorialManager.Instancia.enTutorial;
+            GameObject prefabAInstanciar = (esTutorial && clienteTutorialPrefab != null)
+                ? clienteTutorialPrefab
+                : prefabClienteNivel;
+
+            GameObject cliente = Instantiate(prefabAInstanciar, spawn.position, spawn.rotation);
             cliente.GetComponent<Cliente>().Configurar(mesaTrf, numeroMesa);
 
             mesasAsignadas.Add(mesaTrf);
@@ -78,41 +157,18 @@ public class ClienteSpwan : MonoBehaviour
             Mesa mesa = mesaObject.GetComponent<Mesa>();
             mesa.cliente = cliente.GetComponent<Cliente>();
 
-            //TUTORIAL
-            if (numero == 0)
+            // TUTORIAL (solo para el único cliente del tutorial)
+            if (esTutorial && !clienteTutorialSpawneado)
             {
-                indice++;
+                clienteTutorialSpawneado = true;
                 SpriteRenderer mesaSpr = mesaObject.GetComponent<SpriteRenderer>();
                 sortingGroup = mesaObject.GetComponentInChildren<SortingGroup>();
-                sortingGroup.sortingOrder = 10;
+                if (sortingGroup != null)
+                    sortingGroup.sortingOrder = 10;
 
                 OnPrimeraMesaActiva?.Invoke(mesaSpr);
             }
-
         }
-    }
-
-    private void CancelarSpawn()
-    {
-        StopCoroutine(corrutinaSpawn);
-        corrutinaSpawn = null;
-    }
-
-    public void EmpezarSiguienteNivel(int valor)
-    {
-        CancelarSpawn();
-        nivelActual++;
-        EmpezarNivelActual();
-    }
-
-    //TUTORIAL
-
-    public IEnumerator CambiarLimite()
-    {
-        cantidadMaxima = 1;
-        yield return new WaitUntil(() => !GameManager.Instancia.enTutorial);
-        sortingGroup.sortingOrder = 4;
-        cantidadMaxima = 6;
     }
 
     private void RemoverCliente(GameObject cliente, Transform mesa)
@@ -124,4 +180,19 @@ public class ClienteSpwan : MonoBehaviour
         if (m != null && m.cliente != null && m.cliente.gameObject == cliente)
             m.cliente = null;
     }
+
+    #endregion
+
+    #region TUTORIAL
+
+    public IEnumerator CambiarLimite()
+    {
+        cantidadMaxima = 1;
+        yield return new WaitUntil(() => !TutorialManager.Instancia.enTutorial);
+        if (sortingGroup != null)
+            sortingGroup.sortingOrder = 4;
+        cantidadMaxima = 6;
+    }
+
+    #endregion
 }

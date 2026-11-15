@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+
 public abstract class Cocinador : Inventario<Ingrediente>
     , IPointerClickHandler
     , IReceptorArrastre
@@ -11,6 +12,7 @@ public abstract class Cocinador : Inventario<Ingrediente>
     //COCINADOR
     [SerializeField] private List<Sprite> sprites;
     [SerializeField] private BarraDeCoccion barraDeCoccion;
+    [SerializeField] private Mezclador mezclador;
     private SpriteRenderer cocinadorRenderer;
     private Coroutine temporizador;
     private Vector3 posicionInicial;
@@ -30,6 +32,29 @@ public abstract class Cocinador : Inventario<Ingrediente>
     private void Awake()
     {
         cocinadorRenderer = GetComponent<SpriteRenderer>();
+    }
+    private void Start()
+    {
+        if (GameManager.Instancia != null)
+            GameManager.Instancia.OnNivelCargado += ReiniciarPorNivel;
+    }
+
+    private void OnDestroy()
+    {
+        if (GameManager.Instancia != null)
+            GameManager.Instancia.OnNivelCargado -= ReiniciarPorNivel;
+    }
+
+    private void ReiniciarPorNivel(ConfiguracionNivel nivel)
+    {
+        foreach (Ingrediente ingrediente in new List<Ingrediente>(elementosAlmacenados))
+        {
+            if (ingrediente != null)
+                Destroy(ingrediente.gameObject);
+        }
+
+        // Destapa, quita colores, detiene la cocción y vacía la lista.
+        Limpiar();
     }
     public void OnPointerClick(PointerEventData eventData)
     {
@@ -76,8 +101,10 @@ public abstract class Cocinador : Inventario<Ingrediente>
         Debug.Log("Se está ejecutando SegundaEvaluacion.");
         if (elementosAlmacenados[0].ObtenerEstado() == ObtenerEstadoFinal())
         {
-            MoverAlMezclador();
-            Limpiar();
+            // Solo se limpia el cocinador si el mezclador aceptó el ingrediente.
+            if (MoverAlMezclador())
+                Limpiar();
+
             return;
         }
 
@@ -190,13 +217,21 @@ public abstract class Cocinador : Inventario<Ingrediente>
 
         Debug.Log($"Ingrediente {elementosAlmacenados[0].name} movido a la basura");
     }
-    void MoverAlMezclador()
-    {
-        elementosAlmacenados[0].GetComponent<SpriteRenderer>().enabled = true;
-        SistemaColocarIngredientesOEntradas.Instancia.ColocarIngredienteEnMezclador(elementosAlmacenados[0].transform);
-        GestorDePlatillos.Instancia.ingredientesEnMezclador.Add(elementosAlmacenados[0].GetComponent<Ingrediente>());
 
-        Debug.Log($"Ingrediente {elementosAlmacenados[0].name} movido al mezclador");
+    private bool MoverAlMezclador()
+    {
+        Ingrediente ingrediente = elementosAlmacenados[0];
+
+        if (!mezclador.EvaluarAnadir(ingrediente.transform))    
+        {
+            Debug.LogWarning("El mezclador no tiene espacio libre.");
+            return false;
+        }
+
+        ingredienteRenderer.enabled = true;
+
+        Debug.Log($"Ingrediente {ingrediente.name} movido al mezclador");
+        return true;
     }
     public override void Limpiar()
     {
@@ -218,4 +253,3 @@ public abstract class Cocinador : Inventario<Ingrediente>
         ingredienteBox.enabled = false;
     }
 }
-

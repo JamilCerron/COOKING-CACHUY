@@ -19,6 +19,7 @@ public class ArrastrarYSoltar : MonoBehaviour,
     public enum EstadoBloqueado {SinBloqueo, Bloqueado}
     public EstadoBloqueado estadoBloqueoActual = EstadoBloqueado.SinBloqueo;
 
+    [SerializeField] Transform posicionEntrada;
     public static event Action<Transform, Transform> OnHaCaidoEnCasillaEspecial; //AGREGADO DE MANERA TEMPORAL
     private void Awake()
     {
@@ -86,22 +87,21 @@ public class ArrastrarYSoltar : MonoBehaviour,
             }
             else if (objeto.CompareTag("BandejaFinal") && gameObject.CompareTag("Entrada"))
             {
-                if (GestorDePlatillos.Instancia.platilloEnEmplatado != null)
+                if (GestorDePlatillos.Instancia.AnadirEntradaAEmplatado(gameObject))
                 {
-                    if (GestorDePlatillos.Instancia.AnadirEntradaAEmplatado(gameObject))
-                    {
-                        transform.SetParent(null);
+                    GestorInventario.Instancia.ReponerEntradaInfinita(gameObject, padreInicial, posicionInicial);
 
-                        //gameObject.GetComponent<SpriteRenderer>().enabled = false;
-                        gameObject.GetComponent<BoxCollider2D>().enabled = false;
-                        CambiarEstadoDeBloqueo(EstadoBloqueado.Bloqueado);
-                    }
+                    transform.SetParent(null);
+
+                    transform.position = posicionEntrada.position;
+                    gameObject.GetComponent<BoxCollider2D>().enabled = false;
+                    CambiarEstadoDeBloqueo(EstadoBloqueado.Bloqueado);
                     return;
                 }
-                else
-                {
-                    Debug.Log("Primero debes poner el plato principal desde el mezclador.");
-                }
+
+                // Rechazada: vuelve a su posición original.
+                transform.position = posicionInicial;
+                return;
             }
 
             else if (objeto.CompareTag("ZonaDeTickect") && gameObject.CompareTag("Tickect"))

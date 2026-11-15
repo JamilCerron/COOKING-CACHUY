@@ -18,7 +18,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2078719131929594167, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
       propertyPath: tiempoEsperaPlatillo
-      value: 6
+      value: 70
       objectReference: {fileID: 0}
     - target: {fileID: 2078719131929594167, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
       propertyPath: tiempoBusquedaAsiento

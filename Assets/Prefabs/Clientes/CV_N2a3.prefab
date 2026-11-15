@@ -10,11 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 595751842989141756, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
       propertyPath: m_Name
-      value: CV_N2
+      value: CV_N2a3
       objectReference: {fileID: 0}
     - target: {fileID: 2078719131929594167, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
       propertyPath: tiempoEsperaPlatillo
-      value: 55
+      value: 65
+      objectReference: {fileID: 0}
+    - target: {fileID: 2078719131929594167, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
+      propertyPath: tiempoBusquedaAsiento
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 2078719131929594167, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
       propertyPath: menuDisponible.Array.size

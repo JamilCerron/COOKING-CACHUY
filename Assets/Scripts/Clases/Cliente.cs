@@ -5,7 +5,7 @@ using Pathfinding;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class Cliente : MonoBehaviour/*, IPointerClickHandler*/
+public class Cliente : MonoBehaviour
 {
     public enum EstadoEspera
     {
@@ -72,6 +72,7 @@ public class Cliente : MonoBehaviour/*, IPointerClickHandler*/
     private Coroutine corrutinaSaliendo;
 
     float tiempoTranscurrido = 0; //DEBERIA IRSE
+    public const string TextoMesaDisponible = "Mesa\ndisponible";
 
     public static event Action<int, int?, int> OnSeHaOrdenado;
     public static event Action<int, string> OnDialogoClienteActualizado;
@@ -96,7 +97,6 @@ public class Cliente : MonoBehaviour/*, IPointerClickHandler*/
     void Start()
     {
         if (!Autoiniciable) return;
-        //OnDialogoClienteActualizado?.Invoke(numeroMesa, $"Mesa\ndisponible");
     }
 
     public void Configurar(Transform mesa, int numero)
@@ -110,6 +110,10 @@ public class Cliente : MonoBehaviour/*, IPointerClickHandler*/
     public void ActivarAutoiniciable()
     {
         Autoiniciable = true;
+    }
+    public static void NotificarMesaDisponible(int numeroMesa)
+    {
+        OnDialogoClienteActualizado?.Invoke(numeroMesa, TextoMesaDisponible);
     }
     void Update()
     {
@@ -129,14 +133,6 @@ public class Cliente : MonoBehaviour/*, IPointerClickHandler*/
                     break;
         }
     }
-    //public void OnPointerClick(PointerEventData eventData)
-    //{
-    //    switch (estadoDeEsperaActual)
-    //    {
-    //        case EstadoEspera.ListoParaOrdenar: Ordenar(); break;
-    //        case EstadoEspera.EsperandoPlatillo: IntentarRecibirPedido(); break;
-    //    }
-    //}
 
     //ESTADOS
     private IEnumerator BuscarAsiento()
@@ -238,15 +234,13 @@ public class Cliente : MonoBehaviour/*, IPointerClickHandler*/
             GestorDePlatillos.Instancia.entradasActivas.Remove(entradaElegida);
         }
 
-        GestorInventario.Instancia.EliminarTickectActivo(numeroMesa);
+        PortaComandas.Instancia.EliminarTicket(numeroMesa);
 
         spriteRenderer.flipX = true;
-        OnDialogoClienteActualizado?.Invoke(numeroMesa, $"Mesa\ndisponible");
+        OnDialogoClienteActualizado?.Invoke(numeroMesa, TextoMesaDisponible);
         yield return StartCoroutine(MoverAMesa(posicionInicial));
         corrutinaSaliendo = null;
         Destroy(gameObject);
-        //CambiarEstado(EstadoEspera.BuscandoAsiento);
-        
     }
 
     //ACCIONES
@@ -293,6 +287,7 @@ public class Cliente : MonoBehaviour/*, IPointerClickHandler*/
             GestorDePlatillos.Instancia.platilloEnMano = null;
             OnPlatilloEntregado?.Invoke((int)platilloElegido.precio);
             OnEntregado?.Invoke();
+            spriteRenderer.color = Color.white;
             CambiarEstado(EstadoEspera.Saliendo);
         }
         else
@@ -339,13 +334,11 @@ public class Cliente : MonoBehaviour/*, IPointerClickHandler*/
 
         if (nuevoEstado == EstadoEspera.ListoParaOrdenar)
         {
-            //spriteRenderer.enabled = true;
             OnListoParaOrdenar?.Invoke();
             return;
         }
         if (nuevoEstado == EstadoEspera.BuscandoAsiento)
         {
-            //spriteRenderer.enabled = false;
             return;
         }
     }

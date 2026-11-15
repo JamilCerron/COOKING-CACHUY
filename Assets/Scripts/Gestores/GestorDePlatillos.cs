@@ -4,36 +4,48 @@ using UnityEngine;
 
 public class GestorDePlatillos : MonoBehaviour
 {
+    #region INSTANCIA
+
     public static GestorDePlatillos Instancia;
 
+    #endregion
+
+    #region REFERENCIAS
+
+    [Header("ESTACIONES")]
+    [SerializeField] private Mezclador mezclador;
+    [SerializeField] private Emplatado emplatado;
+    [SerializeField] private PortaComandas portaComandas;
+
+    #endregion
+
+    #region PLATILLOS Y ENTRADAS
+
+    [Header("EMPLATADO")]
     public Platillo platilloEnEmplatado;
     public Entrada entradaEnEmplatado;
 
-    public List<Platillo> platillosActivos = new List<Platillo>();
-    public List<Entrada> entradasActivas = new List<Entrada>();
+    private GameObject entradaFisicaEnEmplatado;
 
-    public List<Ingrediente> ingredientesEnMezclador = new List<Ingrediente>();
-    [SerializeField] private DetectorClickSistemaCorteCoccion detectorClickMezclador;
+    [Header("OBJETOS EN MANO")]
     public Platillo platilloEnMano;
     public Entrada entradaEnMano;
 
-    [SerializeField] private Transform puntoFondoPlato;
-    private GameObject platoFisicoEnEmplatado;
-    private GameObject entradaFisicaEnEmplatado;
-    [SerializeField] private PortaComandas portaComandas;
+    [Header("OBJETOS ACTIVOS")]
+    public List<Platillo> platillosActivos = new List<Platillo>();
+    public List<Entrada> entradasActivas = new List<Entrada>();
 
-    //TUTORIAL
+    #endregion
+
+    #region EVENTOS - TUTORIAL
+
     public event Action OnMezclaAprobada;
     public event Action OnTiketAprobado;
-    private void OnEnable()
-    {
-        if (detectorClickMezclador != null) detectorClickMezclador.seHaPresionadoMezclador += ActivarMezclador;
-    }
 
-    private void OnDisable()
-    {
-        if (detectorClickMezclador != null) detectorClickMezclador.seHaPresionadoMezclador -= ActivarMezclador;
-    }
+    #endregion
+
+    #region CICLO DE VIDA
+
     private void Awake()
     {
         if (Instancia == null)
@@ -45,6 +57,52 @@ public class GestorDePlatillos : MonoBehaviour
             Destroy(gameObject);
         }
     }
+    private void Start()
+    {
+        if (GameManager.Instancia != null)
+            GameManager.Instancia.OnNivelCargado += ReiniciarPorNivel;
+    }
+
+    private void OnDestroy()
+    {
+        if (GameManager.Instancia != null)
+            GameManager.Instancia.OnNivelCargado -= ReiniciarPorNivel;
+    }
+
+    private void ReiniciarPorNivel(ConfiguracionNivel nivel)
+    {
+        platillosActivos.Clear();
+        entradasActivas.Clear();
+
+        platilloEnEmplatado = null;
+        entradaEnEmplatado = null;
+        platilloEnMano = null;
+        entradaEnMano = null;
+
+        if (entradaFisicaEnEmplatado != null)
+            Destroy(entradaFisicaEnEmplatado);
+    }
+    private void OnEnable()
+    {
+        if (mezclador != null)
+        {
+            mezclador.OnPlatilloPreparado += RecibirPlatilloPreparado;
+            mezclador.OnMezclaAprobada += ReenviarMezclaAprobada;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (mezclador != null)
+        {
+            mezclador.OnPlatilloPreparado -= RecibirPlatilloPreparado;
+            mezclador.OnMezclaAprobada -= ReenviarMezclaAprobada;
+        }
+    }
+
+    #endregion
+
+    #region GESTIÓN DE PLATILLOS Y ENTRADAS
 
     public void AnadirPlatillo(Platillo platilloNuevo)
     {
@@ -53,124 +111,65 @@ public class GestorDePlatillos : MonoBehaviour
 
     public bool AnadirEntradaAEmplatado(GameObject objetoSoltado)
     {
-        if (platilloEnEmplatado != null)
-        {
-            entradaFisicaEnEmplatado = objetoSoltado;
-            entradaEnEmplatado = objetoSoltado.GetComponent<Entrada>();
-
-            Debug.Log($"Añadiste {entradaEnEmplatado.entradaActual} como entrada al plato principal.");
-            return true;
-        }
-        else
+        if (platilloEnEmplatado == null)
         {
             Debug.Log("No puedes poner una entrada si todavía no hay un plato principal aquí.");
             return false;
         }
+
+        // Evita que una segunda entrada deje huérfana a la primera.
+        if (entradaEnEmplatado != null)
+        {
+            Debug.Log("Ya hay una entrada en la bandeja.");
+            return false;
+        }
+
+        Entrada entrada = objetoSoltado.GetComponent<Entrada>();
+        if (entrada == null)
+            return false;
+
+        Ticket ticketActivo = portaComandas.TicketActivo;
+
+        if (ticketActivo == null)
+        {
+            Debug.Log("Primero coloca un ticket en la casilla activa.");
+            return false;
+        }
+
+        if (ticketActivo.idTicketEntrada == null ||
+            ticketActivo.idTicketEntrada != entrada.idEntrada)
+        {
+            Debug.Log("Esta entrada no corresponde al ticket activo.");
+            return false;
+        }
+
+        entradaFisicaEnEmplatado = objetoSoltado;
+        entradaEnEmplatado = entrada;
+
+        Debug.Log($"Añadiste {entradaEnEmplatado.entradaActual} como entrada al plato principal.");
+        return true;
     }
-    private void ActivarMezclador()
+
+    #endregion
+
+    #region MEZCLADOR (eventos recibidos)
+
+    // Solo el estado lógico. El plato físico lo crea Emplatado.
+    private void RecibirPlatilloPreparado(Platillo platillo)
     {
-        Platillo platilloPreparado = IntentarPrepararPlatillo();
-
-        if (platilloPreparado != null)
-        {
-            platilloEnEmplatado = platilloPreparado;
-
-            foreach (Ingrediente ingrediente in ingredientesEnMezclador)
-            {
-                if (ingrediente != null)
-                {
-                    Destroy(ingrediente.gameObject);
-                }
-            }
-            ingredientesEnMezclador.Clear();
-            if (platilloPreparado.prefabPlatilloVisual != null)
-            {
-                platoFisicoEnEmplatado = Instantiate(
-                    platilloPreparado.prefabPlatilloVisual,
-                    puntoFondoPlato.position,
-                    Quaternion.identity
-                );
-
-                SpriteRenderer spritePlatillo =
-                    platoFisicoEnEmplatado.GetComponentInChildren<SpriteRenderer>();
-
-                if (spritePlatillo != null)
-                {
-                    GameManager.Instancia.AsignarSprite(
-                        GameManager.TipoSprite.PlatilloHigadoPrefab,
-                        spritePlatillo
-                    );
-                }
-            }
-
-            Debug.Log($"{platilloPreparado.name} enviado a la estación de emplatado.");
-        }
-        else
-        {
-            Debug.LogWarning($"La mezcla falló. Mandando {ingredientesEnMezclador.Count} ingredientes a la basura...");
-
-            foreach (Ingrediente ingrediente in ingredientesEnMezclador)
-            {
-                if (ingrediente != null)
-                {
-                    Destroy(ingrediente.gameObject);
-                }
-            }
-
-            ingredientesEnMezclador.Clear();
-        }
+        platilloEnEmplatado = platillo;
     }
-    public Platillo IntentarPrepararPlatillo()
+
+    // Mantiene el evento original para que el tutorial no se rompa.
+    private void ReenviarMezclaAprobada()
     {
-        platillosActivos.RemoveAll(platillo => platillo == null);
-        ingredientesEnMezclador.RemoveAll(ingrediente => ingrediente == null);
-
-        foreach (Platillo platillo in platillosActivos)
-        {
-            if (platillo == null || platillo.receta == null) continue;
-
-            if (ingredientesEnMezclador.Count != platillo.receta.Count) continue;
-
-            List<PreparacionRequerida> recetaTemp = new List<PreparacionRequerida>(platillo.receta);
-
-            List<Ingrediente> ingredientesEnMesaTemp = new List<Ingrediente>(ingredientesEnMezclador);
-
-            bool recetaCorrecta = true;
-
-            foreach (Ingrediente ingredienteMesa in ingredientesEnMezclador)
-            {
-                PreparacionRequerida coincidencia = null;
-
-                foreach (PreparacionRequerida requisito in recetaTemp)
-                {
-                    if (requisito.ingredienteRequerido == ingredienteMesa.tipoIngrediente &&
-                        requisito.estadoRequerido == ingredienteMesa.ObtenerEstado())
-                    {
-                        coincidencia = requisito;
-                        OnMezclaAprobada?.Invoke();
-                        break;
-                    }
-                }
-
-                if (coincidencia != null)
-                {
-                    recetaTemp.Remove(coincidencia);
-                    ingredientesEnMesaTemp.Remove(ingredienteMesa);
-                }
-                else
-                {
-                    recetaCorrecta = false;
-                    break;
-                }
-            }
-
-            if (recetaCorrecta && recetaTemp.Count == 0 && ingredientesEnMesaTemp.Count == 0)
-            {
-                return platillo; // ¡Receta encontrada!
-            }
-        }
-        return null;
+        OnMezclaAprobada?.Invoke();
     }
+
+    #endregion
+
+    #region VALIDACIÓN DE TICKETS
+
     public void IntentarAprobarEmplatado(Ticket ticket)
     {
         if (portaComandas == null)
@@ -184,47 +183,73 @@ public class GestorDePlatillos : MonoBehaviour
             Debug.Log("Solo el ticket de la casilla especial puede validar el pedido.");
             return;
         }
-        if (platilloEnEmplatado && entradaEnEmplatado)
+
+        if (platilloEnEmplatado != null && entradaEnEmplatado != null)
         {
-            if ((platilloEnEmplatado.idPlatillo == ticket.idTicketPlatillo) && (entradaEnEmplatado.idEntrada == ticket.idTicketEntrada))
-            {
-                GestorInventario.Instancia.EliminarTickectActivo(ticket);
-                platilloEnMano = platilloEnEmplatado;
-                entradaEnMano = entradaEnEmplatado;
-
-                platilloEnEmplatado = null;
-                entradaEnEmplatado = null;
-
-                Destroy(platoFisicoEnEmplatado);
-                Destroy(entradaFisicaEnEmplatado);
-            }
-            else
-            {
-                Debug.Log("El ticket no corresponde al platillo o entrada emplatada");
-                Destroy(entradaFisicaEnEmplatado);
-            }
+            AprobarPlatilloConEntrada(ticket);
+            return;
         }
 
-        else if (platilloEnEmplatado && !entradaEnEmplatado)
+        if (platilloEnEmplatado != null && entradaEnEmplatado == null)
         {
-            if (platilloEnEmplatado.idPlatillo == ticket.idTicketPlatillo && ticket.idTicketEntrada == null)
-            {
-                GestorInventario.Instancia.EliminarTickectActivo(ticket);
-                platilloEnMano = platilloEnEmplatado;
-                platilloEnEmplatado = null;
-                Destroy(platoFisicoEnEmplatado);
-                OnTiketAprobado?.Invoke();
-            }
-            else
-            {
-                Debug.Log("El ticket no corresponde al platillo emplatado o TE FALTA COLOCAR LA ENTRADA que exige el ticket");
-            }
+            AprobarPlatilloSinEntrada(ticket);
+            return;
         }
 
+        Debug.Log("No hay ningun platillo emplatado");
+    }
+
+    private void AprobarPlatilloConEntrada(Ticket ticket)
+    {
+        bool platilloCorrecto =
+            platilloEnEmplatado.idPlatillo == ticket.idTicketPlatillo;
+
+        bool entradaCorrecta =
+            entradaEnEmplatado.idEntrada == ticket.idTicketEntrada;
+
+        if (platilloCorrecto && entradaCorrecta)
+        {
+            portaComandas.EliminarTicket(ticket);
+
+            platilloEnMano = platilloEnEmplatado;
+            entradaEnMano = entradaEnEmplatado;
+
+            platilloEnEmplatado = null;
+            entradaEnEmplatado = null;
+
+            emplatado.VaciarPlato();
+            Destroy(entradaFisicaEnEmplatado);
+        }
         else
         {
-            Debug.Log("No hay ningun platillo emplatado");
+            Debug.Log("El ticket no corresponde al platillo o entrada emplatada.");
+            Destroy(entradaFisicaEnEmplatado);
         }
     }
 
+    private void AprobarPlatilloSinEntrada(Ticket ticket)
+    {
+        bool platilloCorrecto =
+            platilloEnEmplatado.idPlatillo == ticket.idTicketPlatillo;
+
+        bool ticketSinEntrada = ticket.idTicketEntrada == null;
+
+        if (platilloCorrecto && ticketSinEntrada)
+        {
+            portaComandas.EliminarTicket(ticket);
+
+            platilloEnMano = platilloEnEmplatado;
+            platilloEnEmplatado = null;
+
+            emplatado.VaciarPlato();
+
+            OnTiketAprobado?.Invoke();
+        }
+        else
+        {
+            Debug.Log("El ticket no corresponde al platillo emplatado o TE FALTA COLOCAR LA ENTRADA que exige el ticket.");
+        }
+    }
+
+    #endregion
 }
