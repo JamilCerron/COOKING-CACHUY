@@ -18,7 +18,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2078719131929594167, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
       propertyPath: tiempoBusquedaAsiento
-      value: 5
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 2078719131929594167, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
       propertyPath: platillosPedibles.Array.size
@@ -67,6 +67,10 @@ PrefabInstance:
     - target: {fileID: 5045839261325257004, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5882644530448732110, guid: a73987a70027eb64d8c0ac53d5466a0e, type: 3}
+      propertyPath: m_SortingOrder
+      value: 300
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

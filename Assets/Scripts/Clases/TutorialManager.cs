@@ -18,7 +18,7 @@ public class TutorialManager : MonoBehaviour
 
     private const float PausaAntesDeContinuar = 1.5f;
     private const string SufijoContinuar = "\n(PRESIONE PARA CONTINUAR)";
-    private const string SufijoContinuarEnCualquierLugar = "\n(PRESIONE EN CUALQUIER LUGAR PARA CONTINUAR)";
+    private const string SufijoContinuarEnCualquierLugar = "\n(PRESIONE PARA CONTINUAR)";
 
     #endregion
 
@@ -586,8 +586,6 @@ public class TutorialManager : MonoBehaviour
         EstablecerAccionesEsperadas(AccionEsperada.EntregarPlatillo);
         yield return EsperarAccion();
 
-        DesactivarSprite(TipoSprite.Cliente1);
-        DesactivarSprite(TipoSprite.Mesa1);
         yield return MostrarYEsperarClick("¡Platillo entregado con éxito!");
     }
 
@@ -602,6 +600,8 @@ public class TutorialManager : MonoBehaviour
         enTutorial = false;
 
         TMP.text = "";
+        DesactivarSprite(TipoSprite.Cliente1);
+        DesactivarSprite(TipoSprite.Mesa1);
         portaComandas.VaciarPortacomandas();   
         ActivarGameObject(TipoGameObject.TMP_RecaudacionAcumulado);
         ActivarGameObject(TipoGameObject.TMP_RecaudacionDiaria);
