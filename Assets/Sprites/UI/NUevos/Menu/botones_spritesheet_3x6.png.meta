@@ -1,0 +1,657 @@
+fileFormatVersion: 2
+guid: 523d26a9dcbbc174f9a0fd9898f30ef2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 754832674097332204
+    second: botones_spritesheet_3x6_0
+  - first:
+      213: 3792904145952142552
+    second: botones_spritesheet_3x6_1
+  - first:
+      213: -446709884108514589
+    second: botones_spritesheet_3x6_2
+  - first:
+      213: -8136295311952034950
+    second: botones_spritesheet_3x6_3
+  - first:
+      213: -411841985356882349
+    second: botones_spritesheet_3x6_4
+  - first:
+      213: 216749296421414545
+    second: botones_spritesheet_3x6_5
+  - first:
+      213: -6543162763124549293
+    second: botones_spritesheet_3x6_6
+  - first:
+      213: -3866639984550472675
+    second: botones_spritesheet_3x6_7
+  - first:
+      213: 8805326196385726490
+    second: botones_spritesheet_3x6_8
+  - first:
+      213: -2746013296816012412
+    second: botones_spritesheet_3x6_9
+  - first:
+      213: 5201777321644533279
+    second: botones_spritesheet_3x6_10
+  - first:
+      213: 3883490171492070020
+    second: botones_spritesheet_3x6_11
+  - first:
+      213: 1215541587818777973
+    second: botones_spritesheet_3x6_12
+  - first:
+      213: 2278580024516976895
+    second: botones_spritesheet_3x6_13
+  - first:
+      213: -2857095797260496569
+    second: botones_spritesheet_3x6_14
+  - first:
+      213: 3122121777144495501
+    second: botones_spritesheet_3x6_15
+  - first:
+      213: 8869976932335340556
+    second: botones_spritesheet_3x6_16
+  - first:
+      213: -7983014672551613294
+    second: botones_spritesheet_3x6_17
+  - first:
+      213: -4403902234618128463
+    second: boton_jugar_normal
+  - first:
+      213: 1467034350649591779
+    second: boton_jugar_hover
+  - first:
+      213: -6671851617712880801
+    second: boton_jugar_pressed
+  - first:
+      213: 4396376430866769781
+    second: boton_reiniciar_normal
+  - first:
+      213: 5513491469504885499
+    second: boton_reiniciar_hover
+  - first:
+      213: -6013499788965943617
+    second: boton_reiniciar_pressed
+  - first:
+      213: 2455118519069464871
+    second: boton_menu_normal
+  - first:
+      213: -5826903627202035657
+    second: boton_menu_hover
+  - first:
+      213: -8730877542599713598
+    second: boton_menu_pressed
+  - first:
+      213: -5930645470942979384
+    second: boton_salir_normal
+  - first:
+      213: -5552481399272813722
+    second: boton_salir_hover
+  - first:
+      213: 6049626137717041742
+    second: boton_salir_pressed
+  - first:
+      213: 8624805974347967916
+    second: boton_creditos_normal
+  - first:
+      213: 4357280752708774080
+    second: boton_creditos_hover
+  - first:
+      213: -7250860085685190601
+    second: boton_creditos_pressed
+  - first:
+      213: -9047000916785077522
+    second: boton_continuar_normal
+  - first:
+      213: -2428192841979833009
+    second: boton_continuar_hover
+  - first:
+      213: -3009641815151158972
+    second: boton_continuar_pressed
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: boton_jugar_normal
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 140
+        width: 132
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b79900204232e2c0800000000000000
+      internalID: -4403902234618128463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boton_jugar_hover
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 140
+        width: 132
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e7c3cf18f3fb5410800000000000000
+      internalID: 1467034350649591779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boton_jugar_pressed
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 140
+        width: 132
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f53cb1c7d42d863a0800000000000000
+      internalID: -6671851617712880801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boton_reiniciar_normal
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 132
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 577a6b42211130d30800000000000000
+      internalID: 4396376430866769781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boton_reiniciar_hover
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 112
+        width: 132
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf23cff974bd38c40800000000000000
+      internalID: 5513491469504885499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boton_reiniciar_pressed
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 112
+        width: 132
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb66cc58dc1cb8ca0800000000000000
+      internalID: -6013499788965943617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boton_menu_normal
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 84
+        width: 132
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7295e9a0945521220800000000000000
+      internalID: 2455118519069464871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boton_menu_hover
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 84
+        width: 132
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7300038f50ea22fa0800000000000000
+      internalID: -5826903627202035657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boton_menu_pressed
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 84
+        width: 132
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cc98e71221b5d680800000000000000
+      internalID: -8730877542599713598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boton_salir_normal
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 56
+        width: 132
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ca1aa7bd5d12bda0800000000000000
+      internalID: -5930645470942979384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boton_salir_hover
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 56
+        width: 132
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66b416ee59f91f2b0800000000000000
+      internalID: -5552481399272813722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boton_salir_pressed
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 56
+        width: 132
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4aea828be694f350800000000000000
+      internalID: 6049626137717041742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boton_creditos_normal
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 28
+        width: 132
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cad6da5665771b770800000000000000
+      internalID: 8624805974347967916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boton_creditos_hover
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 28
+        width: 132
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c86adb32cb287c30800000000000000
+      internalID: 4357280752708774080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boton_creditos_pressed
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 28
+        width: 132
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7300da43b25cf5b90800000000000000
+      internalID: -7250860085685190601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boton_continuar_normal
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 132
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee264686998927280800000000000000
+      internalID: -9047000916785077522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boton_continuar_hover
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 0
+        width: 132
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4555afa9735d4ed0800000000000000
+      internalID: -2428192841979833009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boton_continuar_pressed
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 0
+        width: 132
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 449d0c207ba9b36d0800000000000000
+      internalID: -3009641815151158972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      boton_continuar_hover: -2428192841979833009
+      boton_continuar_normal: -9047000916785077522
+      boton_continuar_pressed: -3009641815151158972
+      boton_creditos_hover: 4357280752708774080
+      boton_creditos_normal: 8624805974347967916
+      boton_creditos_pressed: -7250860085685190601
+      boton_jugar_hover: 1467034350649591779
+      boton_jugar_normal: -4403902234618128463
+      boton_jugar_pressed: -6671851617712880801
+      boton_menu_hover: -5826903627202035657
+      boton_menu_normal: 2455118519069464871
+      boton_menu_pressed: -8730877542599713598
+      boton_reiniciar_hover: 5513491469504885499
+      boton_reiniciar_normal: 4396376430866769781
+      boton_reiniciar_pressed: -6013499788965943617
+      boton_salir_hover: -5552481399272813722
+      boton_salir_normal: -5930645470942979384
+      boton_salir_pressed: 6049626137717041742
+      botones_spritesheet_3x6_0: 754832674097332204
+      botones_spritesheet_3x6_1: 3792904145952142552
+      botones_spritesheet_3x6_10: 5201777321644533279
+      botones_spritesheet_3x6_11: 3883490171492070020
+      botones_spritesheet_3x6_12: 1215541587818777973
+      botones_spritesheet_3x6_13: 2278580024516976895
+      botones_spritesheet_3x6_14: -2857095797260496569
+      botones_spritesheet_3x6_15: 3122121777144495501
+      botones_spritesheet_3x6_16: 8869976932335340556
+      botones_spritesheet_3x6_17: -7983014672551613294
+      botones_spritesheet_3x6_2: -446709884108514589
+      botones_spritesheet_3x6_3: -8136295311952034950
+      botones_spritesheet_3x6_4: -411841985356882349
+      botones_spritesheet_3x6_5: 216749296421414545
+      botones_spritesheet_3x6_6: -6543162763124549293
+      botones_spritesheet_3x6_7: -3866639984550472675
+      botones_spritesheet_3x6_8: 8805326196385726490
+      botones_spritesheet_3x6_9: -2746013296816012412
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

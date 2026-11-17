@@ -1,0 +1,1965 @@
+fileFormatVersion: 2
+guid: 5c7be4e38247e444d89c9da639968037
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3722845002633400037
+    second: cooking_cachuy_titulo_anim-Sheet_0
+  - first:
+      213: 4318144899025084109
+    second: cooking_cachuy_titulo_anim-Sheet_1
+  - first:
+      213: 881921567067792820
+    second: cooking_cachuy_titulo_anim-Sheet_2
+  - first:
+      213: -878717609453903382
+    second: cooking_cachuy_titulo_anim-Sheet_3
+  - first:
+      213: -5742428422834949294
+    second: cooking_cachuy_titulo_anim-Sheet_4
+  - first:
+      213: 9068065880809478225
+    second: cooking_cachuy_titulo_anim-Sheet_5
+  - first:
+      213: -3035515678008551647
+    second: cooking_cachuy_titulo_anim-Sheet_6
+  - first:
+      213: 5347840314934329656
+    second: cooking_cachuy_titulo_anim-Sheet_7
+  - first:
+      213: -5967619254492000989
+    second: cooking_cachuy_titulo_anim-Sheet_8
+  - first:
+      213: 3272329805397948236
+    second: cooking_cachuy_titulo_anim-Sheet_9
+  - first:
+      213: -6145263461942357172
+    second: cooking_cachuy_titulo_anim-Sheet_10
+  - first:
+      213: 5614933712001307412
+    second: cooking_cachuy_titulo_anim-Sheet_11
+  - first:
+      213: -1210586476196687881
+    second: cooking_cachuy_titulo_anim-Sheet_12
+  - first:
+      213: -3542175574012848927
+    second: cooking_cachuy_titulo_anim-Sheet_13
+  - first:
+      213: 5871799207155275469
+    second: cooking_cachuy_titulo_anim-Sheet_14
+  - first:
+      213: -4767041650895292629
+    second: cooking_cachuy_titulo_anim-Sheet_15
+  - first:
+      213: 1381244140135986111
+    second: cooking_cachuy_titulo_anim-Sheet_16
+  - first:
+      213: 1647721178013267499
+    second: cooking_cachuy_titulo_anim-Sheet_17
+  - first:
+      213: 2388356938453276233
+    second: cooking_cachuy_titulo_anim-Sheet_18
+  - first:
+      213: -544036435409320928
+    second: cooking_cachuy_titulo_anim-Sheet_19
+  - first:
+      213: 5593398216099403187
+    second: cooking_cachuy_titulo_anim-Sheet_20
+  - first:
+      213: -6790922084124296984
+    second: cooking_cachuy_titulo_anim-Sheet_21
+  - first:
+      213: -6855828550318008412
+    second: cooking_cachuy_titulo_anim-Sheet_22
+  - first:
+      213: -8129890883478710896
+    second: cooking_cachuy_titulo_anim-Sheet_23
+  - first:
+      213: 333600816508256930
+    second: cooking_cachuy_titulo_anim-Sheet_24
+  - first:
+      213: 3787213540904458744
+    second: cooking_cachuy_titulo_anim-Sheet_25
+  - first:
+      213: -8073637293863644303
+    second: cooking_cachuy_titulo_anim-Sheet_26
+  - first:
+      213: -8909814280210610056
+    second: cooking_cachuy_titulo_anim-Sheet_27
+  - first:
+      213: 2197016964083847200
+    second: cooking_cachuy_titulo_anim-Sheet_28
+  - first:
+      213: 4140238631353028407
+    second: cooking_cachuy_titulo_anim-Sheet_29
+  - first:
+      213: 8392659278454226509
+    second: cooking_cachuy_titulo_anim-Sheet_30
+  - first:
+      213: -9049302831477187821
+    second: cooking_cachuy_titulo_anim-Sheet_31
+  - first:
+      213: 5749716551276321478
+    second: cooking_cachuy_titulo_anim-Sheet_32
+  - first:
+      213: -8399389437944067058
+    second: cooking_cachuy_titulo_anim-Sheet_33
+  - first:
+      213: -7639573410618684348
+    second: cooking_cachuy_titulo_anim-Sheet_34
+  - first:
+      213: -7079110970227519167
+    second: cooking_cachuy_titulo_anim-Sheet_35
+  - first:
+      213: 4670555326877044551
+    second: cooking_cachuy_titulo_anim-Sheet_36
+  - first:
+      213: -8082992728908017752
+    second: cooking_cachuy_titulo_anim-Sheet_37
+  - first:
+      213: 1429324875158507368
+    second: cooking_cachuy_titulo_anim-Sheet_38
+  - first:
+      213: 7241278254484655512
+    second: cooking_cachuy_titulo_anim-Sheet_39
+  - first:
+      213: -5464647139703434329
+    second: cooking_cachuy_titulo_anim-Sheet_40
+  - first:
+      213: -6645084380023220741
+    second: cooking_cachuy_titulo_anim-Sheet_41
+  - first:
+      213: 3945970950595860531
+    second: cooking_cachuy_titulo_anim-Sheet_42
+  - first:
+      213: 3643137367289607610
+    second: cooking_cachuy_titulo_anim-Sheet_43
+  - first:
+      213: 5544611580975896045
+    second: cooking_cachuy_titulo_anim-Sheet_44
+  - first:
+      213: -7166768652958111453
+    second: cooking_cachuy_titulo_anim-Sheet_45
+  - first:
+      213: 996122760267350764
+    second: cooking_cachuy_titulo_anim-Sheet_46
+  - first:
+      213: 1838345128425398900
+    second: cooking_cachuy_titulo_anim-Sheet_47
+  - first:
+      213: 5670708945741093658
+    second: cooking_cachuy_titulo_anim-Sheet_48
+  - first:
+      213: 3519354588669374511
+    second: cooking_cachuy_titulo_anim-Sheet_49
+  - first:
+      213: -4860711503463769577
+    second: cooking_cachuy_titulo_anim-Sheet_50
+  - first:
+      213: -1343178190616912018
+    second: cooking_cachuy_titulo_anim-Sheet_51
+  - first:
+      213: -7665556477640057545
+    second: cooking_cachuy_titulo_anim-Sheet_52
+  - first:
+      213: 4152083012464142550
+    second: cooking_cachuy_titulo_anim-Sheet_53
+  - first:
+      213: -4139492614269701255
+    second: cooking_cachuy_titulo_anim-Sheet_54
+  - first:
+      213: -9067465369813234332
+    second: cooking_cachuy_titulo_anim-Sheet_55
+  - first:
+      213: 8008559928796413092
+    second: cooking_cachuy_titulo_anim-Sheet_56
+  - first:
+      213: -903608519703674643
+    second: cooking_cachuy_titulo_anim-Sheet_57
+  - first:
+      213: -2378702211382584496
+    second: cooking_cachuy_titulo_anim-Sheet_58
+  - first:
+      213: -302881397209241796
+    second: cooking_cachuy_titulo_anim-Sheet_59
+  - first:
+      213: 1062384007467309945
+    second: cooking_cachuy_titulo_anim-Sheet_60
+  - first:
+      213: -3709279768214846874
+    second: cooking_cachuy_titulo_anim-Sheet_61
+  - first:
+      213: 27945109209316254
+    second: cooking_cachuy_titulo_anim-Sheet_62
+  - first:
+      213: -55804402349440858
+    second: cooking_cachuy_titulo_anim-Sheet_63
+  - first:
+      213: -7854299651646413118
+    second: cooking_cachuy_titulo_anim-Sheet_64
+  - first:
+      213: 993757941334390387
+    second: cooking_cachuy_titulo_anim-Sheet_65
+  - first:
+      213: 6103231678911421568
+    second: cooking_cachuy_titulo_anim-Sheet_66
+  - first:
+      213: 2317301930787470731
+    second: cooking_cachuy_titulo_anim-Sheet_67
+  - first:
+      213: 8643274104994682260
+    second: cooking_cachuy_titulo_anim-Sheet_68
+  - first:
+      213: -5174492108264685704
+    second: cooking_cachuy_titulo_anim-Sheet_69
+  - first:
+      213: 5693153880935151833
+    second: cooking_cachuy_titulo_anim-Sheet_70
+  - first:
+      213: 8387977131679647795
+    second: cooking_cachuy_titulo_anim-Sheet_71
+  - first:
+      213: -8080987884999764394
+    second: cooking_cachuy_titulo_anim-Sheet_72
+  - first:
+      213: -7076374278149278674
+    second: cooking_cachuy_titulo_anim-Sheet_73
+  - first:
+      213: -1438768059174622808
+    second: cooking_cachuy_titulo_anim-Sheet_74
+  - first:
+      213: -4992165420637163550
+    second: cooking_cachuy_titulo_anim-Sheet_75
+  - first:
+      213: -4649155138366455116
+    second: cooking_cachuy_titulo_anim-Sheet_76
+  - first:
+      213: -8880630884001743382
+    second: cooking_cachuy_titulo_anim-Sheet_77
+  - first:
+      213: -7026471420307267051
+    second: cooking_cachuy_titulo_anim-Sheet_78
+  - first:
+      213: -5687593094857858560
+    second: cooking_cachuy_titulo_anim-Sheet_79
+  - first:
+      213: -3063320574762519165
+    second: cooking_cachuy_titulo_anim-Sheet_80
+  - first:
+      213: 4798311990524642348
+    second: cooking_cachuy_titulo_anim-Sheet_81
+  - first:
+      213: 6723888740788249915
+    second: cooking_cachuy_titulo_anim-Sheet_82
+  - first:
+      213: 7185101436580951061
+    second: cooking_cachuy_titulo_anim-Sheet_83
+  - first:
+      213: -3594457699211795565
+    second: cooking_cachuy_titulo_anim-Sheet_84
+  - first:
+      213: -2657332786910295347
+    second: cooking_cachuy_titulo_anim-Sheet_85
+  - first:
+      213: -2602932160701118720
+    second: cooking_cachuy_titulo_anim-Sheet_86
+  - first:
+      213: 5762690983718353904
+    second: cooking_cachuy_titulo_anim-Sheet_87
+  - first:
+      213: 2068228542610548141
+    second: cooking_cachuy_titulo_anim-Sheet_88
+  - first:
+      213: 5879257834441671921
+    second: cooking_cachuy_titulo_anim-Sheet_89
+  - first:
+      213: 5913226433086159629
+    second: cooking_cachuy_titulo_anim-Sheet_90
+  - first:
+      213: 5530779799380748914
+    second: cooking_cachuy_titulo_anim-Sheet_91
+  - first:
+      213: 5359530211115195104
+    second: cooking_cachuy_titulo_anim-Sheet_92
+  - first:
+      213: 4438061484683784982
+    second: cooking_cachuy_titulo_anim-Sheet_93
+  - first:
+      213: -4871990508703828218
+    second: cooking_cachuy_titulo_anim-Sheet_94
+  - first:
+      213: -1252269913643112616
+    second: cooking_cachuy_titulo_anim-Sheet_95
+  - first:
+      213: -2769311051167531415
+    second: cooking_cachuy_titulo_anim-Sheet_96
+  - first:
+      213: 3481400911809420514
+    second: cooking_cachuy_titulo_anim-Sheet_97
+  - first:
+      213: -4835396123436852939
+    second: cooking_cachuy_titulo_anim-Sheet_98
+  - first:
+      213: -4551222387800437229
+    second: cooking_cachuy_titulo_anim-Sheet_99
+  - first:
+      213: 4529470117623419295
+    second: cooking_cachuy_titulo_anim-Sheet_100
+  - first:
+      213: -3016229840146827936
+    second: cooking_cachuy_titulo_anim-Sheet_101
+  - first:
+      213: 923490062456167230
+    second: cooking_cachuy_titulo_anim-Sheet_102
+  - first:
+      213: -3507571093915553848
+    second: cooking_cachuy_titulo_anim-Sheet_103
+  - first:
+      213: 7317987268899671107
+    second: cooking_cachuy_titulo_anim-Sheet_104
+  - first:
+      213: 4600404391445506018
+    second: cooking_cachuy_titulo_anim-Sheet_105
+  - first:
+      213: 4663804625294115004
+    second: cooking_cachuy_titulo_anim-Sheet_106
+  - first:
+      213: -5254280283037673110
+    second: cooking_cachuy_titulo_anim-Sheet_107
+  - first:
+      213: -1958266167274708005
+    second: cooking_cachuy_titulo_anim-Sheet_108
+  - first:
+      213: -8654309785414260992
+    second: cooking_cachuy_titulo_anim-Sheet_109
+  - first:
+      213: -3623328341715796912
+    second: cooking_cachuy_titulo_anim-Sheet_110
+  - first:
+      213: -3211391876013184732
+    second: cooking_cachuy_titulo_anim-Sheet_111
+  - first:
+      213: 1405245544816197637
+    second: cooking_cachuy_titulo_anim-Sheet_112
+  - first:
+      213: -2132223554700859883
+    second: cooking_cachuy_titulo_anim-Sheet_113
+  - first:
+      213: -5530748301309136357
+    second: cooking_cachuy_titulo_anim-Sheet_114
+  - first:
+      213: 1576497447835513088
+    second: cooking_cachuy_titulo_anim-Sheet_115
+  - first:
+      213: -5045032764121428693
+    second: cooking_cachuy_titulo_anim-Sheet_116
+  - first:
+      213: 5383720739113995381
+    second: cooking_cachuy_titulo_anim-Sheet_117
+  - first:
+      213: -8835816243987742985
+    second: cooking_cachuy_titulo_anim-Sheet_118
+  - first:
+      213: 7115395617930675897
+    second: cooking_cachuy_titulo_anim-Sheet_119
+  - first:
+      213: -138534966383219883
+    second: cooking_cachuy_titulo_anim-Sheet_120
+  - first:
+      213: -618029716051162619
+    second: cooking_cachuy_titulo_anim-Sheet_121
+  - first:
+      213: 8142840860253927082
+    second: cooking_cachuy_titulo_anim-Sheet_122
+  - first:
+      213: -9028945378437339920
+    second: cooking_cachuy_titulo_anim-Sheet_123
+  - first:
+      213: -2727791072598541573
+    second: cooking_cachuy_titulo_anim-Sheet_124
+  - first:
+      213: 3051764020984312925
+    second: cooking_cachuy_titulo_anim-Sheet_125
+  - first:
+      213: -2273272705526984136
+    second: cooking_cachuy_titulo_anim-Sheet_126
+  - first:
+      213: 6213428422862295870
+    second: cooking_cachuy_titulo_anim-Sheet_127
+  - first:
+      213: 4068002146444997506
+    second: cooking_cachuy_titulo_anim-Sheet_128
+  - first:
+      213: 7600730077432331631
+    second: cooking_cachuy_titulo_anim-Sheet_129
+  - first:
+      213: 3750355229295828956
+    second: cooking_cachuy_titulo_anim-Sheet_130
+  - first:
+      213: -8764985727564991331
+    second: cooking_cachuy_titulo_anim-Sheet_131
+  - first:
+      213: -435259372622403331
+    second: cooking_cachuy_titulo_anim-Sheet_132
+  - first:
+      213: 645333441046018503
+    second: cooking_cachuy_titulo_anim-Sheet_133
+  - first:
+      213: -2552132630968570906
+    second: cooking_cachuy_titulo_anim-Sheet_134
+  - first:
+      213: 4727311044396393084
+    second: cooking_cachuy_titulo_anim-Sheet_135
+  - first:
+      213: 6695606012930650492
+    second: cooking_cachuy_titulo_anim-Sheet_136
+  - first:
+      213: 573471153955601179
+    second: cooking_cachuy_titulo_anim-Sheet_137
+  - first:
+      213: -287867741697024146
+    second: cooking_cachuy_titulo_anim-Sheet_138
+  - first:
+      213: -7571107858237853125
+    second: cooking_cachuy_titulo_anim-Sheet_139
+  - first:
+      213: -1645394564913265232
+    second: cooking_cachuy_titulo_anim-Sheet_140
+  - first:
+      213: -2116215687082039453
+    second: cooking_cachuy_titulo_anim-Sheet_141
+  - first:
+      213: 576581475071609236
+    second: cooking_cachuy_titulo_anim-Sheet_142
+  - first:
+      213: -2023629860243423829
+    second: cooking_cachuy_titulo_anim-Sheet_143
+  - first:
+      213: -2738642916986369347
+    second: cooking_cachuy_titulo_anim-Sheet_144
+  - first:
+      213: 9149619883754442596
+    second: cooking_cachuy_titulo_anim-Sheet_145
+  - first:
+      213: -710580565417249204
+    second: cooking_cachuy_titulo_anim-Sheet_146
+  - first:
+      213: -1374659290694182646
+    second: cooking_cachuy_titulo_anim-Sheet_147
+  - first:
+      213: 555921864789022183
+    second: cooking_cachuy_titulo_anim-Sheet_148
+  - first:
+      213: 3897497930556481524
+    second: cooking_cachuy_titulo_anim-Sheet_149
+  - first:
+      213: -8737396627850834567
+    second: titulo_00
+  - first:
+      213: -1659025059905283949
+    second: titulo_01
+  - first:
+      213: 6567253483313098562
+    second: titulo_02
+  - first:
+      213: 2923340831046668173
+    second: titulo_03
+  - first:
+      213: -4749034148729665309
+    second: titulo_04
+  - first:
+      213: -5910140976636034720
+    second: titulo_05
+  - first:
+      213: -7733520455350855188
+    second: titulo_06
+  - first:
+      213: -2070451458255908040
+    second: titulo_07
+  - first:
+      213: 4189016863037795300
+    second: titulo_08
+  - first:
+      213: 124258175214048615
+    second: titulo_09
+  - first:
+      213: -7935527887555213715
+    second: titulo_10
+  - first:
+      213: 5543129251118095706
+    second: titulo_11
+  - first:
+      213: 5982860190197150824
+    second: titulo_12
+  - first:
+      213: -7002070172858055501
+    second: titulo_13
+  - first:
+      213: 724273149570341195
+    second: titulo_14
+  - first:
+      213: -4048569886884762111
+    second: titulo_15
+  - first:
+      213: -4834335373985508893
+    second: titulo_16
+  - first:
+      213: -7397745686654340280
+    second: titulo_17
+  - first:
+      213: -8388307260088378447
+    second: titulo_18
+  - first:
+      213: -8435195935120440443
+    second: titulo_19
+  - first:
+      213: 8851170649875207892
+    second: titulo_20
+  - first:
+      213: -8316364519512546644
+    second: titulo_21
+  - first:
+      213: 8601300194358117713
+    second: titulo_22
+  - first:
+      213: -7206144898059243989
+    second: titulo_23
+  - first:
+      213: 5989366277932503068
+    second: titulo_24
+  - first:
+      213: 5963093906995085302
+    second: titulo_25
+  - first:
+      213: 4544097520028335167
+    second: titulo_26
+  - first:
+      213: -5642862090527368697
+    second: titulo_27
+  - first:
+      213: 7656496334176546476
+    second: titulo_28
+  - first:
+      213: 6095723568854879895
+    second: titulo_29
+  - first:
+      213: -6135950010903832328
+    second: titulo_30
+  - first:
+      213: 4307647150528668056
+    second: titulo_31
+  - first:
+      213: 7056584713576842989
+    second: titulo_32
+  - first:
+      213: 2147290274711325878
+    second: titulo_33
+  - first:
+      213: 6598136268468717407
+    second: titulo_34
+  - first:
+      213: -9004521161661220174
+    second: titulo_35
+  - first:
+      213: 4527449405538734691
+    second: titulo_36
+  - first:
+      213: 5321145379114872827
+    second: titulo_37
+  - first:
+      213: 3036728591890077714
+    second: titulo_38
+  - first:
+      213: -8522232984520730800
+    second: titulo_39
+  - first:
+      213: -3264062283283154089
+    second: titulo_40
+  - first:
+      213: -4066823463076412890
+    second: titulo_41
+  - first:
+      213: -1714396081609945687
+    second: titulo_42
+  - first:
+      213: -22591045817736705
+    second: titulo_43
+  - first:
+      213: 7519394917707359767
+    second: titulo_44
+  - first:
+      213: 7162391329896161671
+    second: titulo_45
+  - first:
+      213: 7692281251925558620
+    second: titulo_46
+  - first:
+      213: 419199327789472574
+    second: titulo_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: titulo_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1158
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97d41474f088eb680800000000000000
+      internalID: -8737396627850834567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_01
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 1158
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 398dfd67f75f9f8e0800000000000000
+      internalID: -1659025059905283949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_02
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1158
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24fe2de8f32932b50800000000000000
+      internalID: 6567253483313098562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_03
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1158
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8f8eef4ffac19820800000000000000
+      internalID: 2923340831046668173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_04
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1158
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e8c4ca6a9a081eb0800000000000000
+      internalID: -4749034148729665309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_05
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 1158
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06101235816fafda0800000000000000
+      internalID: -5910140976636034720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_06
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 1158
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce9589bae140da490800000000000000
+      internalID: -7733520455350855188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_07
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 965
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83397f15e574443e0800000000000000
+      internalID: -2070451458255908040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_08
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 965
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eb2d7f74a0622a30800000000000000
+      internalID: 4189016863037795300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_09
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 965
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 765521ae62479b100800000000000000
+      internalID: 124258175214048615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_10
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 965
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d66c0153e675fd190800000000000000
+      internalID: -7935527887555213715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_11
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 965
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5d98f46fa62dec40800000000000000
+      internalID: 5543129251118095706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_12
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 965
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 864f689f4a3670350800000000000000
+      internalID: 5982860190197150824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_13
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 965
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b4007eb646a3de90800000000000000
+      internalID: -7002070172858055501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 772
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b495e7897922d0a00800000000000000
+      internalID: 724273149570341195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_15
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 772
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10ee3eb532790d7c0800000000000000
+      internalID: -4048569886884762111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_16
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 772
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e11d7c379df8ecb0800000000000000
+      internalID: -4834335373985508893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_17
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 772
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8433a403e7de55990800000000000000
+      internalID: -7397745686654340280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_18
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 772
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bb1a977dfeb69b80800000000000000
+      internalID: -8388307260088378447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_19
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 772
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 583c3541df920fa80800000000000000
+      internalID: -8435195935120440443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_20
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 772
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d6dc208fcca5da70800000000000000
+      internalID: 8851170649875207892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 579
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca2eacf0886569c80800000000000000
+      internalID: -8316364519512546644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_22
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 579
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 155c63384f4fd5770800000000000000
+      internalID: 8601300194358117713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_23
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 579
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2e6f2f1561aefb90800000000000000
+      internalID: -7206144898059243989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_24
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 579
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c10ded195e08e1350800000000000000
+      internalID: 5989366277932503068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_25
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 579
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fffcb8805a21c250800000000000000
+      internalID: 5963093906995085302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_26
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 579
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3cb50a6e90ef0f30800000000000000
+      internalID: 4544097520028335167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_27
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 579
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70a199963d680b1b0800000000000000
+      internalID: -5642862090527368697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 386
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cae6cae99d6514a60800000000000000
+      internalID: 7656496334176546476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_29
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 386
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79e42921a4c589450800000000000000
+      internalID: 6095723568854879895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_30
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 386
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f8d58889f9b8daa0800000000000000
+      internalID: -6135950010903832328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_31
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 386
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8912cf0b246d7cb30800000000000000
+      internalID: 4307647150528668056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_32
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 386
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de6033cd8660ee160800000000000000
+      internalID: 7056584713576842989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_33
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 386
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bcc1d5c025bccd10800000000000000
+      internalID: 2147290274711325878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_34
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 386
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5703bd4af9419b50800000000000000
+      internalID: 6598136268468717407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_35
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 193
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2baf1b226b3890380800000000000000
+      internalID: -9004521161661220174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_36
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 193
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36290b33f3bb4de30800000000000000
+      internalID: 4527449405538734691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 193
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bff6a58978188d940800000000000000
+      internalID: 5321145379114872827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_38
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 193
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21851e6a090a42a20800000000000000
+      internalID: 3036728591890077714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_39
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 193
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0575688d042fab980800000000000000
+      internalID: -8522232984520730800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_40
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 193
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75b3828a5a8b3b2d0800000000000000
+      internalID: -3264062283283154089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_41
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 193
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6224b177b9dbf87c0800000000000000
+      internalID: -4066823463076412890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_42
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ad4157d8dd3538e0800000000000000
+      internalID: -1714396081609945687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_43
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff1ede2409dbfaff0800000000000000
+      internalID: -22591045817736705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_44
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71623d396d14a5860800000000000000
+      internalID: 7519394917707359767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_45
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7816cc077fce56360800000000000000
+      internalID: 7162391329896161671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_46
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c558b6d0b0970ca60800000000000000
+      internalID: 7692281251925558620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: titulo_47
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 0
+        width: 320
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3b59fe419b41d500800000000000000
+      internalID: 419199327789472574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      cooking_cachuy_titulo_anim-Sheet_0: -3722845002633400037
+      cooking_cachuy_titulo_anim-Sheet_1: 4318144899025084109
+      cooking_cachuy_titulo_anim-Sheet_10: -6145263461942357172
+      cooking_cachuy_titulo_anim-Sheet_100: 4529470117623419295
+      cooking_cachuy_titulo_anim-Sheet_101: -3016229840146827936
+      cooking_cachuy_titulo_anim-Sheet_102: 923490062456167230
+      cooking_cachuy_titulo_anim-Sheet_103: -3507571093915553848
+      cooking_cachuy_titulo_anim-Sheet_104: 7317987268899671107
+      cooking_cachuy_titulo_anim-Sheet_105: 4600404391445506018
+      cooking_cachuy_titulo_anim-Sheet_106: 4663804625294115004
+      cooking_cachuy_titulo_anim-Sheet_107: -5254280283037673110
+      cooking_cachuy_titulo_anim-Sheet_108: -1958266167274708005
+      cooking_cachuy_titulo_anim-Sheet_109: -8654309785414260992
+      cooking_cachuy_titulo_anim-Sheet_11: 5614933712001307412
+      cooking_cachuy_titulo_anim-Sheet_110: -3623328341715796912
+      cooking_cachuy_titulo_anim-Sheet_111: -3211391876013184732
+      cooking_cachuy_titulo_anim-Sheet_112: 1405245544816197637
+      cooking_cachuy_titulo_anim-Sheet_113: -2132223554700859883
+      cooking_cachuy_titulo_anim-Sheet_114: -5530748301309136357
+      cooking_cachuy_titulo_anim-Sheet_115: 1576497447835513088
+      cooking_cachuy_titulo_anim-Sheet_116: -5045032764121428693
+      cooking_cachuy_titulo_anim-Sheet_117: 5383720739113995381
+      cooking_cachuy_titulo_anim-Sheet_118: -8835816243987742985
+      cooking_cachuy_titulo_anim-Sheet_119: 7115395617930675897
+      cooking_cachuy_titulo_anim-Sheet_12: -1210586476196687881
+      cooking_cachuy_titulo_anim-Sheet_120: -138534966383219883
+      cooking_cachuy_titulo_anim-Sheet_121: -618029716051162619
+      cooking_cachuy_titulo_anim-Sheet_122: 8142840860253927082
+      cooking_cachuy_titulo_anim-Sheet_123: -9028945378437339920
+      cooking_cachuy_titulo_anim-Sheet_124: -2727791072598541573
+      cooking_cachuy_titulo_anim-Sheet_125: 3051764020984312925
+      cooking_cachuy_titulo_anim-Sheet_126: -2273272705526984136
+      cooking_cachuy_titulo_anim-Sheet_127: 6213428422862295870
+      cooking_cachuy_titulo_anim-Sheet_128: 4068002146444997506
+      cooking_cachuy_titulo_anim-Sheet_129: 7600730077432331631
+      cooking_cachuy_titulo_anim-Sheet_13: -3542175574012848927
+      cooking_cachuy_titulo_anim-Sheet_130: 3750355229295828956
+      cooking_cachuy_titulo_anim-Sheet_131: -8764985727564991331
+      cooking_cachuy_titulo_anim-Sheet_132: -435259372622403331
+      cooking_cachuy_titulo_anim-Sheet_133: 645333441046018503
+      cooking_cachuy_titulo_anim-Sheet_134: -2552132630968570906
+      cooking_cachuy_titulo_anim-Sheet_135: 4727311044396393084
+      cooking_cachuy_titulo_anim-Sheet_136: 6695606012930650492
+      cooking_cachuy_titulo_anim-Sheet_137: 573471153955601179
+      cooking_cachuy_titulo_anim-Sheet_138: -287867741697024146
+      cooking_cachuy_titulo_anim-Sheet_139: -7571107858237853125
+      cooking_cachuy_titulo_anim-Sheet_14: 5871799207155275469
+      cooking_cachuy_titulo_anim-Sheet_140: -1645394564913265232
+      cooking_cachuy_titulo_anim-Sheet_141: -2116215687082039453
+      cooking_cachuy_titulo_anim-Sheet_142: 576581475071609236
+      cooking_cachuy_titulo_anim-Sheet_143: -2023629860243423829
+      cooking_cachuy_titulo_anim-Sheet_144: -2738642916986369347
+      cooking_cachuy_titulo_anim-Sheet_145: 9149619883754442596
+      cooking_cachuy_titulo_anim-Sheet_146: -710580565417249204
+      cooking_cachuy_titulo_anim-Sheet_147: -1374659290694182646
+      cooking_cachuy_titulo_anim-Sheet_148: 555921864789022183
+      cooking_cachuy_titulo_anim-Sheet_149: 3897497930556481524
+      cooking_cachuy_titulo_anim-Sheet_15: -4767041650895292629
+      cooking_cachuy_titulo_anim-Sheet_16: 1381244140135986111
+      cooking_cachuy_titulo_anim-Sheet_17: 1647721178013267499
+      cooking_cachuy_titulo_anim-Sheet_18: 2388356938453276233
+      cooking_cachuy_titulo_anim-Sheet_19: -544036435409320928
+      cooking_cachuy_titulo_anim-Sheet_2: 881921567067792820
+      cooking_cachuy_titulo_anim-Sheet_20: 5593398216099403187
+      cooking_cachuy_titulo_anim-Sheet_21: -6790922084124296984
+      cooking_cachuy_titulo_anim-Sheet_22: -6855828550318008412
+      cooking_cachuy_titulo_anim-Sheet_23: -8129890883478710896
+      cooking_cachuy_titulo_anim-Sheet_24: 333600816508256930
+      cooking_cachuy_titulo_anim-Sheet_25: 3787213540904458744
+      cooking_cachuy_titulo_anim-Sheet_26: -8073637293863644303
+      cooking_cachuy_titulo_anim-Sheet_27: -8909814280210610056
+      cooking_cachuy_titulo_anim-Sheet_28: 2197016964083847200
+      cooking_cachuy_titulo_anim-Sheet_29: 4140238631353028407
+      cooking_cachuy_titulo_anim-Sheet_3: -878717609453903382
+      cooking_cachuy_titulo_anim-Sheet_30: 8392659278454226509
+      cooking_cachuy_titulo_anim-Sheet_31: -9049302831477187821
+      cooking_cachuy_titulo_anim-Sheet_32: 5749716551276321478
+      cooking_cachuy_titulo_anim-Sheet_33: -8399389437944067058
+      cooking_cachuy_titulo_anim-Sheet_34: -7639573410618684348
+      cooking_cachuy_titulo_anim-Sheet_35: -7079110970227519167
+      cooking_cachuy_titulo_anim-Sheet_36: 4670555326877044551
+      cooking_cachuy_titulo_anim-Sheet_37: -8082992728908017752
+      cooking_cachuy_titulo_anim-Sheet_38: 1429324875158507368
+      cooking_cachuy_titulo_anim-Sheet_39: 7241278254484655512
+      cooking_cachuy_titulo_anim-Sheet_4: -5742428422834949294
+      cooking_cachuy_titulo_anim-Sheet_40: -5464647139703434329
+      cooking_cachuy_titulo_anim-Sheet_41: -6645084380023220741
+      cooking_cachuy_titulo_anim-Sheet_42: 3945970950595860531
+      cooking_cachuy_titulo_anim-Sheet_43: 3643137367289607610
+      cooking_cachuy_titulo_anim-Sheet_44: 5544611580975896045
+      cooking_cachuy_titulo_anim-Sheet_45: -7166768652958111453
+      cooking_cachuy_titulo_anim-Sheet_46: 996122760267350764
+      cooking_cachuy_titulo_anim-Sheet_47: 1838345128425398900
+      cooking_cachuy_titulo_anim-Sheet_48: 5670708945741093658
+      cooking_cachuy_titulo_anim-Sheet_49: 3519354588669374511
+      cooking_cachuy_titulo_anim-Sheet_5: 9068065880809478225
+      cooking_cachuy_titulo_anim-Sheet_50: -4860711503463769577
+      cooking_cachuy_titulo_anim-Sheet_51: -1343178190616912018
+      cooking_cachuy_titulo_anim-Sheet_52: -7665556477640057545
+      cooking_cachuy_titulo_anim-Sheet_53: 4152083012464142550
+      cooking_cachuy_titulo_anim-Sheet_54: -4139492614269701255
+      cooking_cachuy_titulo_anim-Sheet_55: -9067465369813234332
+      cooking_cachuy_titulo_anim-Sheet_56: 8008559928796413092
+      cooking_cachuy_titulo_anim-Sheet_57: -903608519703674643
+      cooking_cachuy_titulo_anim-Sheet_58: -2378702211382584496
+      cooking_cachuy_titulo_anim-Sheet_59: -302881397209241796
+      cooking_cachuy_titulo_anim-Sheet_6: -3035515678008551647
+      cooking_cachuy_titulo_anim-Sheet_60: 1062384007467309945
+      cooking_cachuy_titulo_anim-Sheet_61: -3709279768214846874
+      cooking_cachuy_titulo_anim-Sheet_62: 27945109209316254
+      cooking_cachuy_titulo_anim-Sheet_63: -55804402349440858
+      cooking_cachuy_titulo_anim-Sheet_64: -7854299651646413118
+      cooking_cachuy_titulo_anim-Sheet_65: 993757941334390387
+      cooking_cachuy_titulo_anim-Sheet_66: 6103231678911421568
+      cooking_cachuy_titulo_anim-Sheet_67: 2317301930787470731
+      cooking_cachuy_titulo_anim-Sheet_68: 8643274104994682260
+      cooking_cachuy_titulo_anim-Sheet_69: -5174492108264685704
+      cooking_cachuy_titulo_anim-Sheet_7: 5347840314934329656
+      cooking_cachuy_titulo_anim-Sheet_70: 5693153880935151833
+      cooking_cachuy_titulo_anim-Sheet_71: 8387977131679647795
+      cooking_cachuy_titulo_anim-Sheet_72: -8080987884999764394
+      cooking_cachuy_titulo_anim-Sheet_73: -7076374278149278674
+      cooking_cachuy_titulo_anim-Sheet_74: -1438768059174622808
+      cooking_cachuy_titulo_anim-Sheet_75: -4992165420637163550
+      cooking_cachuy_titulo_anim-Sheet_76: -4649155138366455116
+      cooking_cachuy_titulo_anim-Sheet_77: -8880630884001743382
+      cooking_cachuy_titulo_anim-Sheet_78: -7026471420307267051
+      cooking_cachuy_titulo_anim-Sheet_79: -5687593094857858560
+      cooking_cachuy_titulo_anim-Sheet_8: -5967619254492000989
+      cooking_cachuy_titulo_anim-Sheet_80: -3063320574762519165
+      cooking_cachuy_titulo_anim-Sheet_81: 4798311990524642348
+      cooking_cachuy_titulo_anim-Sheet_82: 6723888740788249915
+      cooking_cachuy_titulo_anim-Sheet_83: 7185101436580951061
+      cooking_cachuy_titulo_anim-Sheet_84: -3594457699211795565
+      cooking_cachuy_titulo_anim-Sheet_85: -2657332786910295347
+      cooking_cachuy_titulo_anim-Sheet_86: -2602932160701118720
+      cooking_cachuy_titulo_anim-Sheet_87: 5762690983718353904
+      cooking_cachuy_titulo_anim-Sheet_88: 2068228542610548141
+      cooking_cachuy_titulo_anim-Sheet_89: 5879257834441671921
+      cooking_cachuy_titulo_anim-Sheet_9: 3272329805397948236
+      cooking_cachuy_titulo_anim-Sheet_90: 5913226433086159629
+      cooking_cachuy_titulo_anim-Sheet_91: 5530779799380748914
+      cooking_cachuy_titulo_anim-Sheet_92: 5359530211115195104
+      cooking_cachuy_titulo_anim-Sheet_93: 4438061484683784982
+      cooking_cachuy_titulo_anim-Sheet_94: -4871990508703828218
+      cooking_cachuy_titulo_anim-Sheet_95: -1252269913643112616
+      cooking_cachuy_titulo_anim-Sheet_96: -2769311051167531415
+      cooking_cachuy_titulo_anim-Sheet_97: 3481400911809420514
+      cooking_cachuy_titulo_anim-Sheet_98: -4835396123436852939
+      cooking_cachuy_titulo_anim-Sheet_99: -4551222387800437229
+      titulo_00: -8737396627850834567
+      titulo_01: -1659025059905283949
+      titulo_02: 6567253483313098562
+      titulo_03: 2923340831046668173
+      titulo_04: -4749034148729665309
+      titulo_05: -5910140976636034720
+      titulo_06: -7733520455350855188
+      titulo_07: -2070451458255908040
+      titulo_08: 4189016863037795300
+      titulo_09: 124258175214048615
+      titulo_10: -7935527887555213715
+      titulo_11: 5543129251118095706
+      titulo_12: 5982860190197150824
+      titulo_13: -7002070172858055501
+      titulo_14: 724273149570341195
+      titulo_15: -4048569886884762111
+      titulo_16: -4834335373985508893
+      titulo_17: -7397745686654340280
+      titulo_18: -8388307260088378447
+      titulo_19: -8435195935120440443
+      titulo_20: 8851170649875207892
+      titulo_21: -8316364519512546644
+      titulo_22: 8601300194358117713
+      titulo_23: -7206144898059243989
+      titulo_24: 5989366277932503068
+      titulo_25: 5963093906995085302
+      titulo_26: 4544097520028335167
+      titulo_27: -5642862090527368697
+      titulo_28: 7656496334176546476
+      titulo_29: 6095723568854879895
+      titulo_30: -6135950010903832328
+      titulo_31: 4307647150528668056
+      titulo_32: 7056584713576842989
+      titulo_33: 2147290274711325878
+      titulo_34: 6598136268468717407
+      titulo_35: -9004521161661220174
+      titulo_36: 4527449405538734691
+      titulo_37: 5321145379114872827
+      titulo_38: 3036728591890077714
+      titulo_39: -8522232984520730800
+      titulo_40: -3264062283283154089
+      titulo_41: -4066823463076412890
+      titulo_42: -1714396081609945687
+      titulo_43: -22591045817736705
+      titulo_44: 7519394917707359767
+      titulo_45: 7162391329896161671
+      titulo_46: 7692281251925558620
+      titulo_47: 419199327789472574
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
