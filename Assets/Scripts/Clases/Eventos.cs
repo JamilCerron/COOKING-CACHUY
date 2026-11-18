@@ -14,10 +14,6 @@ public class Eventos : MonoBehaviour
         sistemaRecaudacion.OnRecaudacionActualizada += hud.ActualizarUIRecaudacionAcumulada;
         sistemaRecaudacion.OnCuotaActualizada += hud.ActualizarUIRecaudacionDiaria;
 
-        // EVENTOS GAME MANAGER
-        GameManager.Instancia.OnNivelSuperado += sistemaRecaudacion.ReiniciarDineroAcumulado;
-        GameManager.Instancia.OnNivelSuperado += ActualizarCuotaNivel2;
-
         // EVENTOS ECONOMÍA Y TIEMPO
         Cliente.OnPlatilloEntregado += sistemaRecaudacion.RecogerDinero;
         temporizador.OnTiempoAgotado += sistemaRecaudacion.CobrarCuotaDiaria;
@@ -30,17 +26,8 @@ public class Eventos : MonoBehaviour
         sistemaRecaudacion.OnRecaudacionActualizada -= hud.ActualizarUIRecaudacionAcumulada;
         sistemaRecaudacion.OnCuotaActualizada -= hud.ActualizarUIRecaudacionDiaria;
 
-        // EVENTOS GAME MANAGER
-        GameManager.Instancia.OnNivelSuperado -= sistemaRecaudacion.ReiniciarDineroAcumulado;
-        GameManager.Instancia.OnNivelSuperado -= ActualizarCuotaNivel2;
-
         // EVENTOS ECONOMÍA Y TIEMPO
         Cliente.OnPlatilloEntregado -= sistemaRecaudacion.RecogerDinero;
         temporizador.OnTiempoAgotado -= sistemaRecaudacion.CobrarCuotaDiaria;
-    }
-
-    private void ActualizarCuotaNivel2()
-    {
-        sistemaRecaudacion.ActualizarCuotaDiaria(sistemaRecaudacion.cuotaDiariaN2);
     }
 }

@@ -18,7 +18,7 @@ public class SistemaTemporizadorDeJuego : MonoBehaviour
     }
 
     // Tiempo total del nivel actual (lo asigna ConfiguracionNivel).
-    public float temporiadorALeer = 300;
+    [HideInInspector] public float temporiadorALeer;
     public float tiempoRestante;
     public bool ActivarTemporizador = false;
 

@@ -3,9 +3,8 @@ using UnityEngine;
 
 public class SistemaRecaudacion : MonoBehaviour
 {
-    [SerializeField] int cuotaDiaria = 50;
+    private int cuotaDiaria = 50;
     private int dineroAcumulado = 0;
-    public int cuotaDiariaN2 = 75;
     public event Action<int> OnRecaudacionActualizada;
     public event Action<int> OnCuotaActualizada;
 
@@ -27,12 +26,28 @@ public class SistemaRecaudacion : MonoBehaviour
         OnCuotaActualizada?.Invoke(cuotaDiaria);
     }
 
-    void Start()
+    private void Start()
     {
-        ActualizarCuotaDiaria(cuotaDiaria);
+        if (GameManager.Instancia != null)
+        {
+            GameManager.Instancia.OnNivelCargado += AplicarNivel;
+            ActualizarCuotaDiaria(GameManager.Instancia.NivelActual.cuotaDiaria);
+        }
+
         ReiniciarDineroAcumulado();
     }
-        
+    private void AplicarNivel(ConfiguracionNivel nivel)
+    {
+        ActualizarCuotaDiaria(nivel.cuotaDiaria);
+        ReiniciarDineroAcumulado();
+    }
+
+    private void OnDestroy()
+    {
+        if (GameManager.Instancia != null)
+            GameManager.Instancia.OnNivelCargado -= AplicarNivel;
+    }
+
     public void CobrarCuotaDiaria()
     {
         if(dineroAcumulado >= cuotaDiaria)
