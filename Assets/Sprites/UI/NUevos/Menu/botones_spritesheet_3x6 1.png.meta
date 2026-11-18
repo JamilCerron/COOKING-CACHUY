@@ -1,0 +1,585 @@
+fileFormatVersion: 2
+guid: df2a74eb8d474ee4c9e4be7c917d9629
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 649054567160760012
+    second: botones_spritesheet_3x6 1_0
+  - first:
+      213: -2404238390092982328
+    second: botones_spritesheet_3x6 1_1
+  - first:
+      213: -449668924264093922
+    second: botones_spritesheet_3x6 1_2
+  - first:
+      213: 2348612695268278589
+    second: botones_spritesheet_3x6 1_3
+  - first:
+      213: 3459199197053990371
+    second: botones_spritesheet_3x6 1_4
+  - first:
+      213: 4500753149096566023
+    second: botones_spritesheet_3x6 1_5
+  - first:
+      213: -9014299596005905423
+    second: botones_spritesheet_3x6 1_6
+  - first:
+      213: 4340860587816798003
+    second: botones_spritesheet_3x6 1_7
+  - first:
+      213: -1228586013530731892
+    second: botones_spritesheet_3x6 1_8
+  - first:
+      213: -6361370949586889382
+    second: botones_spritesheet_3x6 1_9
+  - first:
+      213: 62020132307392431
+    second: botones_spritesheet_3x6 1_10
+  - first:
+      213: -6374606077985810177
+    second: botones_spritesheet_3x6 1_11
+  - first:
+      213: 4565617953631941778
+    second: botones_spritesheet_3x6 1_12
+  - first:
+      213: -5847972170665418077
+    second: botones_spritesheet_3x6 1_13
+  - first:
+      213: -4264486923410167246
+    second: botones_spritesheet_3x6 1_14
+  - first:
+      213: 4257716223326668285
+    second: botones_spritesheet_3x6 1_15
+  - first:
+      213: -3531695963291990042
+    second: botones_spritesheet_3x6 1_16
+  - first:
+      213: -3239540349691004451
+    second: botones_spritesheet_3x6 1_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: botones_spritesheet_3x6 1_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 141
+        width: 130
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc64673a0b7e10900800000000000000
+      internalID: 649054567160760012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botones_spritesheet_3x6 1_1
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 141
+        width: 130
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c796232ced62aed0800000000000000
+      internalID: -2404238390092982328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botones_spritesheet_3x6 1_2
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 141
+        width: 130
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e17e4beee7472c9f0800000000000000
+      internalID: -449668924264093922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botones_spritesheet_3x6 1_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 113
+        width: 130
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3140788dc2f79020800000000000000
+      internalID: 2348612695268278589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botones_spritesheet_3x6 1_4
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 113
+        width: 130
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e538b3975b810030800000000000000
+      internalID: 3459199197053990371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botones_spritesheet_3x6 1_5
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 113
+        width: 130
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70d1f91a423e57e30800000000000000
+      internalID: 4500753149096566023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botones_spritesheet_3x6 1_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 85
+        width: 130
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fbee19f646c6e280800000000000000
+      internalID: -9014299596005905423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botones_spritesheet_3x6 1_7
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 85
+        width: 130
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 337405ca4b5dd3c30800000000000000
+      internalID: 4340860587816798003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botones_spritesheet_3x6 1_8
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 85
+        width: 130
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8acc7fa78f23fee0800000000000000
+      internalID: -1228586013530731892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botones_spritesheet_3x6 1_9
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 57
+        width: 130
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a55526943ded7b7a0800000000000000
+      internalID: -6361370949586889382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botones_spritesheet_3x6 1_10
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 57
+        width: 130
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa7da135bf65cd000800000000000000
+      internalID: 62020132307392431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botones_spritesheet_3x6 1_11
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 57
+        width: 130
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff81c92db89d887a0800000000000000
+      internalID: -6374606077985810177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botones_spritesheet_3x6 1_12
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 29
+        width: 130
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 294b062d6555c5f30800000000000000
+      internalID: 4565617953631941778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botones_spritesheet_3x6 1_13
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 29
+        width: 130
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a22e1f6b44d7dea0800000000000000
+      internalID: -5847972170665418077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botones_spritesheet_3x6 1_14
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 29
+        width: 130
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23aa6d4ccbf71d4c0800000000000000
+      internalID: -4264486923410167246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botones_spritesheet_3x6 1_15
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 130
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df5cdc5c852761b30800000000000000
+      internalID: 4257716223326668285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botones_spritesheet_3x6 1_16
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 1
+        width: 130
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e7cc4dab35ecfec0800000000000000
+      internalID: -3531695963291990042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botones_spritesheet_3x6 1_17
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 1
+        width: 130
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd97f1d3737da03d0800000000000000
+      internalID: -3239540349691004451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      botones_spritesheet_3x6 1_0: 649054567160760012
+      botones_spritesheet_3x6 1_1: -2404238390092982328
+      botones_spritesheet_3x6 1_10: 62020132307392431
+      botones_spritesheet_3x6 1_11: -6374606077985810177
+      botones_spritesheet_3x6 1_12: 4565617953631941778
+      botones_spritesheet_3x6 1_13: -5847972170665418077
+      botones_spritesheet_3x6 1_14: -4264486923410167246
+      botones_spritesheet_3x6 1_15: 4257716223326668285
+      botones_spritesheet_3x6 1_16: -3531695963291990042
+      botones_spritesheet_3x6 1_17: -3239540349691004451
+      botones_spritesheet_3x6 1_2: -449668924264093922
+      botones_spritesheet_3x6 1_3: 2348612695268278589
+      botones_spritesheet_3x6 1_4: 3459199197053990371
+      botones_spritesheet_3x6 1_5: 4500753149096566023
+      botones_spritesheet_3x6 1_6: -9014299596005905423
+      botones_spritesheet_3x6 1_7: 4340860587816798003
+      botones_spritesheet_3x6 1_8: -1228586013530731892
+      botones_spritesheet_3x6 1_9: -6361370949586889382
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
