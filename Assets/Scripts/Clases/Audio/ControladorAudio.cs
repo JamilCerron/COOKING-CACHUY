@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -6,20 +5,25 @@ public class ControladorAudio : MonoBehaviour
 {
     [SerializeField] private AudioMixer mezclador;
 
+    private const float VolumenNormal = 0f;
+    private const float VolumenPausa = -15f;
+    private const float VolumenSilencio = -80f;
+
     private bool musicaActiva = true;
     private bool sfxActivo = true;
     private bool enPausa = false;
 
     public void AlternarPausa()
     {
-        enPausa = !enPausa;
-        AlPausear();
+        EstablecerPausa(!enPausa);
     }
-    public void AlPausear()
+    public void EstablecerPausa(bool pausado)
     {
-        mezclador.SetFloat("VolumenSFX", enPausa ? -20f : 0);
-        mezclador.SetFloat("VolumenMusica", enPausa ? -20f : 0);
+        enPausa = pausado;
+        ActualizarMusica();
+        ActualizarSFX();
     }
+
     public void AlternarMusica()
     {
         musicaActiva = !musicaActiva;
@@ -34,11 +38,13 @@ public class ControladorAudio : MonoBehaviour
 
     private void ActualizarMusica()
     {
-        mezclador.SetFloat("VolumenMusica", musicaActiva ? 0f : -80f);
+        float volumen = !musicaActiva ? VolumenSilencio : (enPausa ? VolumenPausa : VolumenNormal);
+        mezclador.SetFloat("VolumenMusica", volumen);
     }
 
     private void ActualizarSFX()
     {
-        mezclador.SetFloat("VolumenSFX", sfxActivo ? 0f : -80f);
+        float volumen = !sfxActivo ? VolumenSilencio : (enPausa ? VolumenPausa : VolumenNormal);
+        mezclador.SetFloat("VolumenSFX", volumen);
     }
 }

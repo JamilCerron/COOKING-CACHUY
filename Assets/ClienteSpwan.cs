@@ -27,19 +27,23 @@ public class ClienteSpwan : MonoBehaviour
     public event Action<SpriteRenderer> OnPrimeraMesaActiva;
     private SortingGroup sortingGroup;
     private bool clienteTutorialSpawneado = false;
+    private int cantidadMaximaOriginal;
 
     #region CICLO DE VIDA
+
+    private void Awake()
+    {
+        cantidadMaximaOriginal = cantidadMaxima;
+    }
 
     private void Start()
     {
         if (GameManager.Instancia != null)
         {
-            // Prefab del nivel inicial, sin esperar a que se cargue.
             prefabClienteNivel = GameManager.Instancia.NivelActual.prefabCliente;
             GameManager.Instancia.OnNivelCargado += AplicarNivel;
+            GameManager.Instancia.OnLimpiarPartida += LimpiarPartida;
         }
-
-        EmpezarNivelActual();
     }
 
     private void OnEnable()
@@ -55,7 +59,10 @@ public class ClienteSpwan : MonoBehaviour
     private void OnDestroy()
     {
         if (GameManager.Instancia != null)
+        {
             GameManager.Instancia.OnNivelCargado -= AplicarNivel;
+            GameManager.Instancia.OnLimpiarPartida -= LimpiarPartida;
+        }
     }
 
     #endregion
@@ -180,7 +187,22 @@ public class ClienteSpwan : MonoBehaviour
         if (m != null && m.cliente != null && m.cliente.gameObject == cliente)
             m.cliente = null;
     }
+    private void LimpiarPartida()
+    {
+        StopAllCoroutines();
+        corrutinaSpawn = null;
 
+        EliminarTodosLosClientes();
+
+        clienteTutorialSpawneado = false;
+        cantidadMaxima = cantidadMaximaOriginal;
+
+        if (sortingGroup != null)
+        {
+            sortingGroup.sortingOrder = 4;
+            sortingGroup = null;
+        }
+    }
     #endregion
 
     #region TUTORIAL
@@ -188,10 +210,16 @@ public class ClienteSpwan : MonoBehaviour
     public IEnumerator CambiarLimite()
     {
         cantidadMaxima = 1;
+
+        if (corrutinaSpawn == null)
+            EmpezarNivelActual();
+
         yield return new WaitUntil(() => !TutorialManager.Instancia.enTutorial);
+
         if (sortingGroup != null)
             sortingGroup.sortingOrder = 4;
-        cantidadMaxima = 6;
+
+        cantidadMaxima = cantidadMaximaOriginal;
     }
 
     #endregion

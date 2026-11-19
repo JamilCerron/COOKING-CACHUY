@@ -65,7 +65,11 @@ public class ConectorTransicionDia : MonoBehaviour
     void Start()
     {
         if (!enabled) return;
-        if (GameManager.Instancia != null) GameManager.Instancia.OnNivelCargado += AlCargarNivel;
+        if (GameManager.Instancia != null)
+        {
+            GameManager.Instancia.OnNivelCargado += AlCargarNivel;
+            GameManager.Instancia.OnLimpiarPartida += AlLimpiarPartida;
+        }
         else Debug.LogError("ConectorTransicionDia: no hay GameManager en la escena.", this);
 
         if (SistemaTemporizadorDeJuego.Instancia != null) SistemaTemporizadorDeJuego.Instancia.OnTiempoAgotado += AlAgotarseTiempo;
@@ -77,8 +81,24 @@ public class ConectorTransicionDia : MonoBehaviour
 
     void OnDestroy()
     {
-        if (GameManager.Instancia != null) GameManager.Instancia.OnNivelCargado -= AlCargarNivel;
+        if (GameManager.Instancia != null)
+        {
+            GameManager.Instancia.OnNivelCargado -= AlCargarNivel;
+            GameManager.Instancia.OnLimpiarPartida -= AlLimpiarPartida;
+        }
         if (SistemaTemporizadorDeJuego.Instancia != null) SistemaTemporizadorDeJuego.Instancia.OnTiempoAgotado -= AlAgotarseTiempo;
+    }
+
+    void AlLimpiarPartida()
+    {
+        StopAllCoroutines();
+        esperandoCortina = false;
+        mostrandoFin = false;
+        inicioPendiente = false;
+        agotandoEsteFrame = false;
+
+        if (transicion != null)
+            transicion.gameObject.SetActive(false);
     }
 
     void Update()
@@ -89,13 +109,11 @@ public class ConectorTransicionDia : MonoBehaviour
 
         if (esperandoCortina)
         {
-            t.ActivarTemporizador = false;              // el reloj no corre con la cortina cerrada
-            if (mostrandoFin) Time.timeScale = 0;       // por si otro sistema lo volvió a 1
+            t.ActivarTemporizador = false;
+            Time.timeScale = 0; // Congela el local tanto en el cartel de inicio como en el de fin
         }
         else if (t.ActivarTemporizador && t.tiempoRestante - Time.deltaTime <= 0f)
         {
-            // en este frame el temporizador va a avisar que se acabó: guardamos los datos ANTES
-            // de que cualquier otro sistema recargue el nivel
             agotandoEsteFrame = true;
             TomarFoto();
         }
@@ -130,7 +148,10 @@ public class ConectorTransicionDia : MonoBehaviour
     {
         var gm = GameManager.Instancia;
         esperandoCortina = true;
-        if (SistemaTemporizadorDeJuego.Instancia != null) SistemaTemporizadorDeJuego.Instancia.ActivarTemporizador = false;
+        Time.timeScale = 0;
+        if (SistemaTemporizadorDeJuego.Instancia != null)
+            SistemaTemporizadorDeJuego.Instancia.ActivarTemporizador = false;
+
         transicion.gameObject.SetActive(true);
         transicion.MostrarInicio(gm.nivelActual, gm.NivelActual.cuotaDiaria);
     }
@@ -139,9 +160,10 @@ public class ConectorTransicionDia : MonoBehaviour
     {
         gananciaAlEmpezarDia = LeerGanancia();
         esperandoCortina = false;
+        Time.timeScale = 1; // Recién aquí empieza a correr el local
         var t = SistemaTemporizadorDeJuego.Instancia;
-        if (t != null) { t.tiempoRestante = t.temporiadorALeer; t.ActivarTemporizador = true; }  // el tiempo empieza completo
-        transicion.gameObject.SetActive(false);         // ya no tapa nada
+        if (t != null) { t.tiempoRestante = t.temporiadorALeer; t.ActivarTemporizador = true; }
+        transicion.gameObject.SetActive(false);
     }
 
     // ---------------- FIN DEL DÍA ----------------
@@ -177,9 +199,10 @@ public class ConectorTransicionDia : MonoBehaviour
 
         if (!cumplio && siNoCumple == AccionSiNoCumple.IrAlMenu)
         {
-            // recarga la escena: todo vuelve a empezar limpio en el menú principal
-            Time.timeScale = 1;
-            gm.RecargarEscena();
+            inicioPendiente = false;
+            esperandoCortina = false;
+            transicion.gameObject.SetActive(false);
+            gm.VolverAlMenuPrincipal();
             yield break;
         }
         if (!cumplio && siNoCumple == AccionSiNoCumple.MostrarPanelDerrota)
