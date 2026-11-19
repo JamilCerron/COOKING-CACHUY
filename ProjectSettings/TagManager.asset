@@ -58,5 +58,8 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: UI_MenuPrincipal
+    uniqueID: 4240598867
+    locked: 0
   m_RenderingLayers:
   - Default

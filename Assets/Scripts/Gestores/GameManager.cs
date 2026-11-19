@@ -1,20 +1,19 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
-    #region Singleton
+    #region Singleton y constantes
 
     public static GameManager Instancia;
+
+    private const string ClaveNivelGuardado = "NivelGuardado";
 
     #endregion
 
     #region Enums
-
-    // IMPORTANTE: no cambiar el orden de los valores (se usan por índice / serializados en el Inspector).
 
     public enum EstadoJuego
     {
@@ -71,11 +70,18 @@ public class GameManager : MonoBehaviour
     public bool pasoNivel = false;
 
     private EstadoJuego estadoPrevio = EstadoJuego.MenuPrincipal;
+    private bool forzarCargaNivel = false;
 
     public ConfiguracionNivel NivelActual => niveles[nivelActual - 1];
 
+    /// <summary>True si hay un nivel guardado (útil para habilitar el botón "Continuar").</summary>
+    public static bool HayPartidaGuardada => PlayerPrefs.HasKey(ClaveNivelGuardado);
+
     // Cada sistema se suscribe a este evento y se configura a sí mismo.
     public event Action<ConfiguracionNivel> OnNivelCargado;
+
+    // Se dispara antes de reiniciar nivel, continuar o volver al menú para limpiar objetos/estados en escena.
+    public event Action OnLimpiarPartida;
 
     // Se mantiene por compatibilidad con quien ya lo escuchaba.
     public event Action OnNivelSuperado;
@@ -144,6 +150,7 @@ public class GameManager : MonoBehaviour
         {
             case EstadoJuego.MenuPrincipal:
                 Time.timeScale = 0;
+                sistemaTemporizadorDeJuego.ActivarTemporizador = false;
                 navegadorDePaneles.CambiarPanel(0);
                 break;
 
@@ -161,9 +168,12 @@ public class GameManager : MonoBehaviour
                 sistemaTemporizadorDeJuego.ActivarTemporizador = true;
                 navegadorDePaneles.CambiarPanel(NavegadorDePaneles.TipoPanel.HUD);
 
-                // Si solo se reanuda desde la pausa, no se vuelve a cargar el nivel.
-                if (estadoPrevio != EstadoJuego.Pausado)
+                // Si solo se reanuda desde la pausa (sin reinicio forzado), no se vuelve a cargar el nivel.
+                if (forzarCargaNivel || estadoPrevio != EstadoJuego.Pausado)
+                {
+                    forzarCargaNivel = false;
                     VerificarSiPasoNivel(pasoNivel);
+                }
                 break;
 
             case EstadoJuego.Pausado:
@@ -174,11 +184,13 @@ public class GameManager : MonoBehaviour
 
             case EstadoJuego.Victoria:
                 Time.timeScale = 0;
+                sistemaTemporizadorDeJuego.ActivarTemporizador = false;
                 navegadorDePaneles.CambiarPanel(NavegadorDePaneles.TipoPanel.Victoria);
                 break;
 
             case EstadoJuego.Derrota:
                 Time.timeScale = 0;
+                sistemaTemporizadorDeJuego.ActivarTemporizador = false;
                 navegadorDePaneles.CambiarPanel(NavegadorDePaneles.TipoPanel.Derrota);
                 break;
         }
@@ -203,6 +215,7 @@ public class GameManager : MonoBehaviour
         if (nivelActual >= niveles.Count)
         {
             pasoNivel = false;
+            BorrarProgreso(); // El juego se completó: ya no hay nada que continuar.
             CambiarEstadoJuego(EstadoJuego.Victoria);
             Debug.Log("Se completaron todos los niveles configurados.");
             return;
@@ -228,18 +241,85 @@ public class GameManager : MonoBehaviour
             return;
         }
 
+        GuardarProgreso();
         OnNivelCargado?.Invoke(NivelActual);
         Time.timeScale = 1;
     }
 
     #endregion
 
-    #region Utilidades de escena
+    #region Reinicio, menú y continuación (para OnClick)
 
-    public void RecargarEscena()
+    /// <summary>OnClick: empieza de cero el nivel actual sin recargar la escena.</summary>
+    public void ReiniciarNivelActual()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        pasoNivel = false;
+        sistemaTemporizadorDeJuego.ActivarTemporizador = false;
+
+        OnLimpiarPartida?.Invoke();
+
+        forzarCargaNivel = true;
+        VerificarSiPasarEstadoTutorial();
     }
+
+    /// <summary>OnClick: limpia la partida actual y regresa al menú principal sin recargar la escena.</summary>
+    public void VolverAlMenuPrincipal()
+    {
+        pasoNivel = false;
+        forzarCargaNivel = false;
+        sistemaTemporizadorDeJuego.ActivarTemporizador = false;
+
+        if (TutorialManager.Instancia != null)
+            TutorialManager.Instancia.enTutorial = false;
+
+        OnLimpiarPartida?.Invoke();
+        CambiarEstadoJuego(EstadoJuego.MenuPrincipal);
+    }
+    public void IniciarNuevaPartida()
+    {
+        nivelActual = 1;
+        pasoNivel = false;
+        sistemaTemporizadorDeJuego.ActivarTemporizador = false;
+
+        OnLimpiarPartida?.Invoke();
+
+        forzarCargaNivel = true;
+        VerificarSiPasarEstadoTutorial();
+    }
+    /// <summary>
+    /// OnClick: continúa desde el último nivel guardado sin recargar la escena.
+    /// </summary>
+    public void ContinuarNivel()
+    {
+        nivelActual = Mathf.Clamp(PlayerPrefs.GetInt(ClaveNivelGuardado, 1), 1, Mathf.Max(1, niveles.Count));
+        pasoNivel = false;
+        sistemaTemporizadorDeJuego.ActivarTemporizador = false;
+
+        OnLimpiarPartida?.Invoke();
+
+        forzarCargaNivel = true;
+        VerificarSiPasarEstadoTutorial();
+    }
+
+    private void GuardarProgreso()
+    {
+        // El nivel 1 no se guarda: así "Continuar" solo está disponible con progreso real.
+        if (nivelActual <= 1)
+            return;
+
+        PlayerPrefs.SetInt(ClaveNivelGuardado, nivelActual);
+        PlayerPrefs.Save();
+    }
+
+    private void BorrarProgreso()
+    {
+        PlayerPrefs.DeleteKey(ClaveNivelGuardado);
+        PlayerPrefs.Save();
+    }
+
+    #endregion
+
+    #region Utilidades de aplicación
 
     public void SalirDelJuego()
     {
