@@ -1,0 +1,102 @@
+{
+ "sprites": [
+  {
+   "name": "estrella_oro",
+   "x": 486,
+   "y": 252,
+   "w": 102,
+   "h": 96
+  },
+  {
+   "name": "estrella_gris",
+   "x": 594,
+   "y": 252,
+   "w": 102,
+   "h": 96
+  },
+  {
+   "name": "dia_1",
+   "x": 366,
+   "y": 87,
+   "w": 228,
+   "h": 72
+  },
+  {
+   "name": "dia_2",
+   "x": 600,
+   "y": 87,
+   "w": 228,
+   "h": 72
+  },
+  {
+   "name": "dia_3",
+   "x": 6,
+   "y": 6,
+   "w": 228,
+   "h": 72
+  },
+  {
+   "name": "panel_cuota",
+   "x": 6,
+   "y": 246,
+   "w": 474,
+   "h": 102
+  },
+  {
+   "name": "panel_recaudado",
+   "x": 486,
+   "y": 435,
+   "w": 474,
+   "h": 105
+  },
+  {
+   "name": "panel_cuota_recaudado",
+   "x": 6,
+   "y": 354,
+   "w": 474,
+   "h": 186
+  },
+  {
+   "name": "boton_cocinar_normal",
+   "x": 6,
+   "y": 165,
+   "w": 354,
+   "h": 75
+  },
+  {
+   "name": "boton_cocinar_hover",
+   "x": 366,
+   "y": 165,
+   "w": 354,
+   "h": 75
+  },
+  {
+   "name": "boton_cocinar_presionado",
+   "x": 6,
+   "y": 84,
+   "w": 354,
+   "h": 75
+  },
+  {
+   "name": "candado",
+   "x": 240,
+   "y": 27,
+   "w": 39,
+   "h": 51
+  },
+  {
+   "name": "soga_argolla",
+   "x": 300,
+   "y": 63,
+   "w": 15,
+   "h": 15
+  },
+  {
+   "name": "soga",
+   "x": 285,
+   "y": 30,
+   "w": 9,
+   "h": 48
+  }
+ ]
+}
