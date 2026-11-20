@@ -1,4 +1,6 @@
+
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -22,27 +24,105 @@ public class NavegadorDePaneles : MonoBehaviour
     }
 
     [SerializeField] private List<PanelData> paneles;
+    [SerializeField] private CanvasGroup pantallaNegra;
+    [SerializeField] private float duracionFade = 0.3f;
 
-    public void CambiarPanel(TipoPanel tipoSeleccionado)
+    private Coroutine transicion;
+    private TipoPanel panelActual;
+
+    private void Awake()
     {
-        GameObject panelSeleccionado = null;
+        pantallaNegra.alpha = 0;
+        pantallaNegra.blocksRaycasts = false;
+        pantallaNegra.interactable = false;
 
         foreach (PanelData panel in paneles)
         {
-            if (panel.tipoPanel == tipoSeleccionado)
+            if (panel.objetoPanel.activeSelf)
             {
-                panelSeleccionado = panel.objetoPanel;
+                panelActual = panel.tipoPanel;
                 break;
             }
         }
-
-        foreach (PanelData panel in paneles)
-        {
-            panel.objetoPanel.SetActive(panel.objetoPanel == panelSeleccionado);
-        }
     }
+
+    public void CambiarPanel(TipoPanel tipoSeleccionado)
+    {
+        if (tipoActualEsPausa(tipoSeleccionado))
+        {
+            if (transicion != null)
+            {
+                StopCoroutine(transicion);
+                transicion = null;
+            }
+
+            pantallaNegra.alpha = 0;
+            pantallaNegra.blocksRaycasts = false;
+
+            AplicarCambio(tipoSeleccionado);
+            return;
+        }
+
+        if (transicion != null)
+            StopCoroutine(transicion);
+
+        transicion = StartCoroutine(RealizarTransicion(tipoSeleccionado));
+    }
+
     public void CambiarPanel(int indice)
     {
         CambiarPanel((TipoPanel)indice);
+    }
+
+    private bool tipoActualEsPausa(TipoPanel tipo)
+    {
+        return panelActual == TipoPanel.Pausa ||
+               tipo == TipoPanel.Pausa;
+    }
+
+    private IEnumerator RealizarTransicion(TipoPanel tipo)
+    {
+        pantallaNegra.blocksRaycasts = true;
+
+        if (pantallaNegra.alpha < 1)
+            yield return Fade(1);
+
+        AplicarCambio(tipo);
+
+        yield return Fade(0);
+
+        pantallaNegra.blocksRaycasts = false;
+        transicion = null;
+    }
+
+    private void AplicarCambio(TipoPanel tipo)
+    {
+        foreach (PanelData panel in paneles)
+        {
+            panel.objetoPanel.SetActive(panel.tipoPanel == tipo);
+        }
+
+        panelActual = tipo;
+    }
+
+    private IEnumerator Fade(float destino)
+    {
+        float inicio = pantallaNegra.alpha;
+        float tiempo = 0;
+
+        while (tiempo < duracionFade)
+        {
+            tiempo += Time.unscaledDeltaTime;
+
+            pantallaNegra.alpha = Mathf.Lerp(
+                inicio,
+                destino,
+                tiempo / duracionFade
+            );
+
+            yield return null;
+        }
+
+        pantallaNegra.alpha = destino;
     }
 }

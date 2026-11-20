@@ -177,6 +177,17 @@ public class TutorialManager : MonoBehaviour
                 spriteData.sortingOrderOriginal = spriteData.spriteRenderer.sortingOrder;
         }
     }
+    private void Start()
+    {
+        if (GameManager.Instancia != null)
+            GameManager.Instancia.OnLimpiarPartida += DetenerYLimpiar;
+    }
+
+    private void OnDestroy()
+    {
+        if (GameManager.Instancia != null)
+            GameManager.Instancia.OnLimpiarPartida -= DetenerYLimpiar;
+    }
 
     #endregion
 
@@ -236,7 +247,37 @@ public class TutorialManager : MonoBehaviour
         AsignarSprite(TipoSprite.Tiket2, spriteTicket);
         AsignarCanvas(TipoCanvas.TextoTiket2, canvasTicket);
     }
+    private void DetenerYLimpiar()
+    {
+        if (corrutinaTutorial != null)
+        {
+            StopCoroutine(corrutinaTutorial);
+            corrutinaTutorial = null;
+        }
 
+        continuar = false;
+        accionesEsperadas.Clear();
+
+        if (TMP != null)
+            TMP.text = "";
+
+        foreach (SpriteData data in sprites)
+        {
+            if (data.spriteRenderer != null)
+                data.spriteRenderer.sortingOrder = data.sortingOrderOriginal;
+        }
+
+        foreach (CanvasData data in canvases)
+        {
+            if (data.canvas != null)
+                data.canvas.sortingOrder = OrdenCanvasNormal;
+        }
+
+        if (portaComandas != null)
+            portaComandas.VaciarPortacomandas();
+
+        DesactivarGameObject(TipoGameObject.Bloqueador);
+    }
     #endregion
 
     #region Registros: sprites, canvas y game objects
