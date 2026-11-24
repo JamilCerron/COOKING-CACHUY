@@ -101,7 +101,6 @@ public abstract class Cocinador : Inventario<Ingrediente>
         Debug.Log("Se está ejecutando SegundaEvaluacion.");
         if (elementosAlmacenados[0].ObtenerEstado() == ObtenerEstadoFinal())
         {
-            // Solo se limpia el cocinador si el mezclador aceptó el ingrediente.
             if (MoverAlMezclador())
                 Limpiar();
 
@@ -110,22 +109,17 @@ public abstract class Cocinador : Inventario<Ingrediente>
 
         if (elementosAlmacenados[0].ObtenerEstado() == Ingrediente.Estado.Quemado)
         {
-            //MoverABasura();
-            //Limpiar();
             return;
         }
 
         if (temporizador == null)
         {
-            Debug.Log("A Cocinar");
             Cocinar();
         }
     }
 
     public override bool EvaluarAnadir(Ingrediente objeto)
     {
-        //Debug.Log($"Olla: intento de añadir {objeto.name}. " + $"Elementos actuales: {elementosAlmacenados.Count}");
-
         if (elementosAlmacenados.Count == 0)
         {
             Anadir(objeto);
@@ -148,7 +142,6 @@ public abstract class Cocinador : Inventario<Ingrediente>
     }
     public void Cocinar()
     {
-        //Debug.Log($"Cocinando {elementosAlmacenados[0].name}...");
         Tapar();
         temporizador = StartCoroutine(IniciarTemporizador(elementosAlmacenados[0]));
     }
@@ -176,7 +169,7 @@ public abstract class Cocinador : Inventario<Ingrediente>
     {
         cocinadorRenderer.color = Color.white;
     }
-    private IEnumerator IniciarTemporizador(Ingrediente ingrediente)
+    protected virtual IEnumerator IniciarTemporizador(Ingrediente ingrediente)
     {
         float tiempoCoccion = ingrediente.TiempoParaCocinarse;
         float tiempoTranscurrido = 0f;
@@ -192,8 +185,6 @@ public abstract class Cocinador : Inventario<Ingrediente>
         }
 
         barraDeCoccion.ActualizarProgreso(tiempoCoccion, tiempoCoccion);
-
-        //Debug.Log($"{ingrediente.name} se ha cocido/frito");
 
         IndicadorComidaCocidaFrita();
         ingrediente.CambiarEstado(ObtenerEstadoFinal());

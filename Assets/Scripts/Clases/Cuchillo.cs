@@ -5,16 +5,18 @@ public class Cuchillo : MonoBehaviour, IComportamientoArrastre
 {
     private Vector3 posicionInicial;
     public event Action OnCuchilloSoltado;
-    public void AlIniciarArrastre()
-    {
-        posicionInicial = transform.position;
-    }
 
+    [Header("AUDIO")]
+    [SerializeField] private ReproductorSFX reproductor;
+    [SerializeField] private AudioClip clip_Freir;
+    
+    public void AlIniciarArrastre()=> posicionInicial = transform.position;
     public void AlSoltar(IReceptorArrastre receptor)
     {
         if (receptor is TablaDePicar bandeja &&
             bandeja.Ingrediente != null)
         {
+            reproductor.ReproducirSFX_Corto(clip_Freir);
             bandeja.Cortar();
             OnCuchilloSoltado?.Invoke();
         }

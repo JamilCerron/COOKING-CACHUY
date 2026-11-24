@@ -76,7 +76,8 @@ public class ControladorVolumen : MonoBehaviour
 
         mezclador.SetFloat("VolumenSFX_UI", volumenUI);
         mezclador.SetFloat("VolumenSFX_Corto", volumen);
-        mezclador.SetFloat("VolumenSFX_Loop", volumen);
+        mezclador.SetFloat("VolumenSFX_Olla", volumen);
+        mezclador.SetFloat("VolumenSFX_Sarten", volumen);
     }
     public void AlternarPausa()
     {

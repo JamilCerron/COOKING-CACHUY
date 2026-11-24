@@ -85,6 +85,39 @@ AudioMixerGroupController:
   m_Mute: 0
   m_Solo: 0
   m_BypassEffects: 0
+--- !u!244 &-4984867223762467913
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Attenuation
+  m_EffectID: 342942fd6546eda468e6ce009739c47f
+  m_EffectName: Attenuation
+  m_MixLevel: 510113173ff4802429617c4cf2c07e8d
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!243 &-3158122675007348319
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: SFX_Loop_Sarten
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: 2ee5b93c22d27344e9c062894df8397f
+  m_Children: []
+  m_Volume: 908bfdae2d144e54a90aad7740c2403c
+  m_Pitch: a83f6b8da46a51746be912d0f30c470e
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: -4984867223762467913}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
 --- !u!241 &24100000
 AudioMixerController:
   m_ObjectHideFlags: 0
@@ -108,7 +141,9 @@ AudioMixerController:
   - guid: b30daf4b3f3292144821624370e5a3e3
     name: VolumenSFX_Exclusivo
   - guid: 59e3ca2c677e6a5458fd7050154aa42c
-    name: VolumenSFX_Loop
+    name: VolumenSFX_Olla
+  - guid: 908bfdae2d144e54a90aad7740c2403c
+    name: VolumenSFX_Sarten
   - guid: 41fc1f62926aaa249acbaa40ea509ff0
     name: VolumenSFX_UI
   m_AudioMixerGroupViews:
@@ -119,6 +154,7 @@ AudioMixerController:
     - 05b75f6b83cac804a95e66595b032a94
     - 02ed0859e160f13448acb034d4b1a94c
     - 1803d717e79eab346ba2a7146ef46795
+    - 2ee5b93c22d27344e9c062894df8397f
     name: View
   m_CurrentViewIndex: 0
   m_TargetSnapshot: {fileID: 24500006}
@@ -135,6 +171,7 @@ AudioMixerGroupController:
   - {fileID: -6649081041615455418}
   - {fileID: 8877635477046294181}
   - {fileID: 1637525887807286992}
+  - {fileID: -3158122675007348319}
   - {fileID: -7756969680743095660}
   - {fileID: -7437515424851446824}
   m_Volume: e337f18e86832e643ad6a3aacdd3bbee
@@ -191,7 +228,7 @@ AudioMixerGroupController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: SFX_Loop
+  m_Name: SFX_Loop_Olla
   m_AudioMixer: {fileID: 24100000}
   m_GroupID: 05b75f6b83cac804a95e66595b032a94
   m_Children: []
