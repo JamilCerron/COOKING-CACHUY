@@ -5,6 +5,8 @@ public class SistemaRecaudacion : MonoBehaviour
 {
     private int cuotaDiaria = 50;
     private int dineroAcumulado = 0;
+    public int DineroAcumulado => dineroAcumulado;
+    public bool CuotaCumplida => dineroAcumulado >= cuotaDiaria;
     public event Action<int> OnRecaudacionActualizada;
     public event Action<int> OnCuotaActualizada;
 
@@ -50,15 +52,6 @@ public class SistemaRecaudacion : MonoBehaviour
 
     public void CobrarCuotaDiaria()
     {
-        if(dineroAcumulado >= cuotaDiaria)
-        {
-            GameManager.Instancia.CambiarEstadoJuego(GameManager.EstadoJuego.Victoria);
-            GameManager.Instancia.pasoNivel = true;
-        }
-        else
-        {
-            GameManager.Instancia.CambiarEstadoJuego(GameManager.EstadoJuego.Derrota);
-            Debug.Log("No se pudo alcanzar la cuota diaria.");
-        }
+        Debug.Log(CuotaCumplida ? "Cuota diaria alcanzada." : "No se pudo alcanzar la cuota diaria.");
     }
 }

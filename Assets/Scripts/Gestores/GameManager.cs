@@ -86,8 +86,15 @@ public class GameManager : MonoBehaviour
     // Se mantiene por compatibilidad con quien ya lo escuchaba.
     public event Action OnNivelSuperado;
 
-    #endregion
+    public int TotalNiveles => niveles.Count;
 
+    #endregion
+    /// <summary>Terminó todos los niveles: borra el progreso y vuelve al menú.</summary>
+    public void TerminarJuego()
+    {
+        BorrarProgreso();
+        VolverAlMenuPrincipal();
+    }
     #region Ciclo de vida de Unity
 
     private void Awake()

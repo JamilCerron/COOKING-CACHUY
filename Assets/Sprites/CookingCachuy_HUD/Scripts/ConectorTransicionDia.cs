@@ -176,9 +176,10 @@ public class ConectorTransicionDia : MonoBehaviour
         recaudadoHoy = gananciaEsAcumulada ? Mathf.Max(0, fotoGanancia - gananciaAlEmpezarDia) : fotoGanancia;
 
         int estrellas = 0;
-        if (recaudadoHoy >= fotoCuota * unaEstrella) estrellas = 1;
-        if (recaudadoHoy >= fotoCuota * dosEstrellas) estrellas = 2;
-        if (recaudadoHoy >= fotoCuota * tresEstrellas) estrellas = 3;
+        float tercio = fotoCuota / 3f;
+        if (recaudadoHoy >= tercio) estrellas = 1;   
+        if (recaudadoHoy >= tercio * 2f) estrellas = 2;   
+        if (recaudadoHoy >= fotoCuota) estrellas = 3;  
 
         mostrandoFin = true;
         esperandoCortina = true;
@@ -213,7 +214,14 @@ public class ConectorTransicionDia : MonoBehaviour
             gm.CambiarEstadoJuego(GameManager.EstadoJuego.Derrota);
             yield break;
         }
-
+        if (cumplio && gm.nivelActual >= gm.TotalNiveles)
+        {
+            inicioPendiente = false;
+            esperandoCortina = false;
+            transicion.gameObject.SetActive(false);
+            gm.TerminarJuego();
+            yield break;
+        }
         if (inicioPendiente)
         {
             // otro sistema ya cargó el siguiente nivel (o repitió): solo mostramos su inicio

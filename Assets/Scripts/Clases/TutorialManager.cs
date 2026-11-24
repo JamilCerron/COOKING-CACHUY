@@ -277,6 +277,9 @@ public class TutorialManager : MonoBehaviour
             portaComandas.VaciarPortacomandas();
 
         DesactivarGameObject(TipoGameObject.Bloqueador);
+        ActivarGameObject(TipoGameObject.TMP_RecaudacionAcumulado);
+        ActivarGameObject(TipoGameObject.TMP_RecaudacionDiaria);
+        ActivarGameObject(TipoGameObject.TMP_Temporizador);
     }
     #endregion
 
