@@ -487,7 +487,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1779881270}
         m_TargetAssemblyTypeName: ReproductorSFX, Assembly-CSharp
-        m_MethodName: ReproducirSFX_Corto
+        m_MethodName: ReproducirSFX_UI
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 8300000, guid: 86567796cf4a8ff4598c6deea802f62c, type: 3}
@@ -1777,10 +1777,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1492540808}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 200, y: 50}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &167218844
 MonoBehaviour:
@@ -3483,10 +3483,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2097515170}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 200, y: 50}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &323345584
 MonoBehaviour:
@@ -5328,7 +5328,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1779881270}
         m_TargetAssemblyTypeName: ReproductorSFX, Assembly-CSharp
-        m_MethodName: ReproducirSFX_CasoExclusivo
+        m_MethodName: ReproducirSFX_UI
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 8300000, guid: 86567796cf4a8ff4598c6deea802f62c, type: 3}
@@ -7186,7 +7186,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1779881270}
         m_TargetAssemblyTypeName: ReproductorSFX, Assembly-CSharp
-        m_MethodName: ReproducirSFX_Corto
+        m_MethodName: ReproducirSFX_UI
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 8300000, guid: 86567796cf4a8ff4598c6deea802f62c, type: 3}
@@ -7922,10 +7922,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 879395862}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 200, y: 50}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &661841559
 MonoBehaviour:
@@ -10047,7 +10047,8 @@ GameObject:
   - component: {fileID: 879395862}
   - component: {fileID: 879395865}
   - component: {fileID: 879395864}
-  - component: {fileID: 879395863}
+  - component: {fileID: 879395867}
+  - component: {fileID: 879395866}
   m_Layer: 5
   m_Name: 'Button_Musica '
   m_TagString: Untagged
@@ -10075,74 +10076,6 @@ RectTransform:
   m_AnchoredPosition: {x: 85, y: -90.28}
   m_SizeDelta: {x: 85, y: 85}
   m_Pivot: {x: 1, y: 1}
---- !u!114 &879395863
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 879395861}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Navigation:
-    m_Mode: 3
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 2
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 2764209553958210603, guid: ee0208f459abe504e9b16a6e98a9ee28, type: 3}
-    m_PressedSprite: {fileID: 9207426996460423061, guid: ee0208f459abe504e9b16a6e98a9ee28, type: 3}
-    m_SelectedSprite: {fileID: -2401285697676331211, guid: ee0208f459abe504e9b16a6e98a9ee28, type: 3}
-    m_DisabledSprite: {fileID: -2401285697676331211, guid: ee0208f459abe504e9b16a6e98a9ee28, type: 3}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 879395864}
-  m_OnClick:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2086195549}
-        m_TargetAssemblyTypeName: ControladorAudio, Assembly-CSharp
-        m_MethodName: AlternarMusica
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1779881270}
-        m_TargetAssemblyTypeName: ReproductorSFX, Assembly-CSharp
-        m_MethodName: ReproducirSFX_Corto
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 8300000, guid: 86567796cf4a8ff4598c6deea802f62c, type: 3}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &879395864
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10181,6 +10114,97 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 879395861}
   m_CullTransparentMesh: 1
+--- !u!114 &879395866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 879395861}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7f7256da7b5a3745b01dfd6590cdeba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToggleSpriteSwapController
+  toggle: {fileID: 879395867}
+  normalOn: {fileID: -2401285697676331211, guid: ee0208f459abe504e9b16a6e98a9ee28, type: 3}
+  hoverOn: {fileID: 2764209553958210603, guid: ee0208f459abe504e9b16a6e98a9ee28, type: 3}
+  presionadoOn: {fileID: 9207426996460423061, guid: ee0208f459abe504e9b16a6e98a9ee28, type: 3}
+  normalOff: {fileID: 7242520770702566554, guid: ee0208f459abe504e9b16a6e98a9ee28, type: 3}
+  hoverOff: {fileID: 7103011554126000545, guid: ee0208f459abe504e9b16a6e98a9ee28, type: 3}
+  presionadoOff: {fileID: -5787779313376780912, guid: ee0208f459abe504e9b16a6e98a9ee28, type: 3}
+--- !u!114 &879395867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 879395861}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9085046f02f69544eb97fd06b6048fe2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Toggle
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 2
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 879395864}
+  toggleTransition: 1
+  graphic: {fileID: 0}
+  m_Group: {fileID: 0}
+  onValueChanged:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1779881270}
+        m_TargetAssemblyTypeName: ReproductorSFX, Assembly-CSharp
+        m_MethodName: ReproducirSFX_UI
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: 86567796cf4a8ff4598c6deea802f62c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2086195549}
+        m_TargetAssemblyTypeName: ControladorVolumen, Assembly-CSharp
+        m_MethodName: AlternarMusica
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  m_IsOn: 1
 --- !u!1 &895999487
 GameObject:
   m_ObjectHideFlags: 0
@@ -10626,7 +10650,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   version: 1
   data:
-    dataString: UEsDBBQAAAgIAACYn+sM774CXgIAABcFAAALACQAZ3JhcGgwLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQF1VE1z2jAQ/SuMzk3GJoSU3logpAcCE9rJxRchrbEGWfJIMp/Df+9KtrHrTk+I997uvl2tfCVC2QKY02ZhBF9qDuTbgPgz+TJoyTc40Z1WG3GBRvMpuMu8iAbNB3VCIx77MKtzcEaw72onvThCsFQi1Saf8x1MtXUW4ZRKC0gZ7Xy0Qug6ICf8eZj4kDOehi/+dMHTJBrc8MhAOTCttBE2skpVKiZpXgD3llvxcPj4XOvjSqiwnVoTPQ49ybSUwtZ2iDsXod1NkYEB3y8XFLsLFqKQLQOxy5zP3o1epakFVxsz9DwTBsdUpSU/dDW7nNp95e5AZekLjUfBVpVz+Q/9EAc6NTp/a8rGkS/hMsH2H/TMqHWd2XbhWes8DjM6UrmnWwmfGah3vTC6VBxJZ0ofWloYztq/986mGbB9i1dWe2BZ/P+GfA+30PxpKkW+DYMcVcBG6jDvcP9g8HJ+ouGwHbZOgah38dvCL7rrrlFNvApjHVJ1l8rb2+rSeCmZh5n5bko31UZBgGvTBSgq3XmNaVz/Bntcp2yPeaX+wdTFa655B72QALf6KOpRa328X5bN9HEJNluVTgoFrWlPvOOcplqpasG6M2nCNqVJKeuE7UrB/14tMqLj7RNLeRpvo6d09PzwMqajrxEbU+BpyuMJCbsnFPZJ5boyWo8Hb021yRXuWfMdGSwMLcKyc0OPC3HJdWfkQqV6wwyAWlUZ7sbBYBF8mHzOBQ5oA84JFe6bXBMiNdsDT+6JktDp/OQMTdosCSnEQTuPJGQaPhwJ8fB9l9cGDgKOvniT7EZufwBQSwMEFAAACAgAAJif6xP9nf9tAAAAeAAAAAkAJABtZXRhLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQGrVipLLSrOzM9TslIw0TPSMzTXUVBKL0osyCgGihiCOKWZKSB2tJJJolmScXJaSpphkoFxmomprrlZoomFQbJZYmpKWlqKoaVSLFB9SWVBql9ibipET0BiSUZaZl5KZl66nntRZoo7yGil2FoAUEsBAi0AFAAACAgAAJif6wzvvgJeAgAAFwUAAAsAJAAAAAAAAAAAAAAAAAAAAGdyYXBoMC5qc29uCgAgAAAAAAABABgAAIA+1d6xnQEAgD7V3rGdAQCAPtXesZ0BUEsBAi0AFAAACAgAAJif6xP9nf9tAAAAeAAAAAkAJAAAAAAAAAAAAAAAqwIAAG1ldGEuanNvbgoAIAAAAAAAAQAYAACAPtXesZ0BAIA+1d6xnQEAgD7V3rGdAVBLBQYAAAAAAgACALgAAABjAwAAAAA=
+    dataString: UEsDBBQAAAgIAACYn+vUG5ueawIAACMFAAALACQAZ3JhcGgwLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQFlVMty2jAU/RVG68LYxEDoriWEdJGECelk442QrrEGWfJIMo9k+PdeyTZ2iTeWz7mPcx/yFxHKlsCcNisj+LPmQH4OiD+TH4OOfIIT3Wm1EZ/Q2nwI7nJvRIPNG3VCIx57N6sLcEawX2onvXGEYKVEpk2x5DtYaOsswhmVFpAy2nlvhdDXgJzwNZx7lzOexjN/+sTTPBpc8MhAOTCdaWs4HI+SZI7Pfdw41PaVYpIWJXAvvnMbj0eTxnMymk2CqcLSGqtoNPY001IK20gj7lyG0jdlDgZ87VxQrDTIiUK8HMQudz5+3/s1yyy4Rqyh5wdhsGV1WPJb130sqN3X+g5UVj7RNAmy6pjP3+hhHOjM6OKpTRtHPoXLBdu/0TOj1vX63IcfOuVx6NKRyj3dSvjIQb3oldGV4kg6U3nXysL4ofu8VrbIge07vJZ6A1bl92m1Q/U1XELxp4UUxTY0MqmBjdSh32EXwOBw/qDgsCm2CYGoV/HXwjvd9VeqIR6FsQ6ppkrl5W11ZbwpWYae+Woqt9BGQYAb0SUoKt15jWHc7QRvuF7aG+aR+svTJG+49k7cuAS4s4+iG2qtj9dh2Vwfn8Hmr5WTQkEn2hMv2KeFVqpesH5PWrdNZTLKem67SvD/V4skdLq9YxnP4m10lyWT4WxKk/uITSnwLOPxnITdEwrrpHJdC23ag1NTXXCFe9b+UwYrQ8uw7NzQ40p8FrrXcqEyvWEGQL3WEa7CwWASvJh8yQU2aAPOCRXmTb5SIjXbA0+vgdJQ6fLkDE27KCkpxUE7j6RkEX4iKfHwdZfXBg4Cjj55G+xCLv8AUEsDBBQAAAgIAACYn+sT/Z3/bQAAAHgAAAAJACQAbWV0YS5qc29uCgAgAAAAAAABABgAAIA+1d6xnQEAgD7V3rGdAQCAPtXesZ0Bq1YqSy0qzszPU7JSMNEz0jM011FQSi9KLMgoBooYgjilmSkgdrSSSaJZknFyWkqaYZKBcZqJqa65WaKJhUGyWWJqSlpaiqGlUixQfUllQapfYm4qRE9AYklGWmZeSmZeup57UWaKO8hopdhaAFBLAQItABQAAAgIAACYn+vUG5ueawIAACMFAAALACQAAAAAAAAAAAAAAAAAAABncmFwaDAuanNvbgoAIAAAAAAAAQAYAACAPtXesZ0BAIA+1d6xnQEAgD7V3rGdAVBLAQItABQAAAgIAACYn+sT/Z3/bQAAAHgAAAAJACQAAAAAAAAAAAAAALgCAABtZXRhLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQFQSwUGAAAAAAIAAgC4AAAAcAMAAAAA
     upgradeData: 
     file_cachedStartup: {fileID: 0}
     data_cachedStartup: 
@@ -11560,7 +11584,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1779881270}
         m_TargetAssemblyTypeName: ReproductorSFX, Assembly-CSharp
-        m_MethodName: ReproducirSFX_Corto
+        m_MethodName: ReproducirSFX_UI
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 8300000, guid: 86567796cf4a8ff4598c6deea802f62c, type: 3}
@@ -12115,7 +12139,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1779881270}
         m_TargetAssemblyTypeName: ReproductorSFX, Assembly-CSharp
-        m_MethodName: ReproducirSFX_Corto
+        m_MethodName: ReproducirSFX_UI
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 8300000, guid: 86567796cf4a8ff4598c6deea802f62c, type: 3}
@@ -12302,7 +12326,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1779881270}
         m_TargetAssemblyTypeName: ReproductorSFX, Assembly-CSharp
-        m_MethodName: ReproducirSFX_CasoExclusivo
+        m_MethodName: ReproducirSFX_UI
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 8300000, guid: 86567796cf4a8ff4598c6deea802f62c, type: 3}
@@ -13309,23 +13333,11 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1779881270}
         m_TargetAssemblyTypeName: ReproductorSFX, Assembly-CSharp
-        m_MethodName: ReproducirSFX_Corto
+        m_MethodName: ReproducirSFX_UI
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 8300000, guid: 86567796cf4a8ff4598c6deea802f62c, type: 3}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1175534590}
-        m_TargetAssemblyTypeName: EstadoVisualBoton, Assembly-CSharp
-        m_MethodName: AlternarSeleccion
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -13979,7 +13991,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1779881270}
         m_TargetAssemblyTypeName: ReproductorSFX, Assembly-CSharp
-        m_MethodName: ReproducirSFX_Corto
+        m_MethodName: ReproducirSFX_UI
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 8300000, guid: 86567796cf4a8ff4598c6deea802f62c, type: 3}
@@ -14957,7 +14969,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1355014775
 RectTransform:
   m_ObjectHideFlags: 0
@@ -16196,7 +16208,8 @@ GameObject:
   - component: {fileID: 1492540808}
   - component: {fileID: 1492540811}
   - component: {fileID: 1492540810}
-  - component: {fileID: 1492540809}
+  - component: {fileID: 1492540813}
+  - component: {fileID: 1492540812}
   m_Layer: 5
   m_Name: 'Button_SFX '
   m_TagString: Untagged
@@ -16224,74 +16237,6 @@ RectTransform:
   m_AnchoredPosition: {x: 85, y: -180.56}
   m_SizeDelta: {x: 85, y: 85}
   m_Pivot: {x: 1, y: 1}
---- !u!114 &1492540809
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1492540807}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Navigation:
-    m_Mode: 3
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 2
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 7103011554126000545, guid: ee0208f459abe504e9b16a6e98a9ee28, type: 3}
-    m_PressedSprite: {fileID: 393437934978686968, guid: ee0208f459abe504e9b16a6e98a9ee28, type: 3}
-    m_SelectedSprite: {fileID: -6369655023577780025, guid: ee0208f459abe504e9b16a6e98a9ee28, type: 3}
-    m_DisabledSprite: {fileID: -6369655023577780025, guid: ee0208f459abe504e9b16a6e98a9ee28, type: 3}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 1492540810}
-  m_OnClick:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2086195549}
-        m_TargetAssemblyTypeName: ControladorAudio, Assembly-CSharp
-        m_MethodName: AlternarSFX
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1779881270}
-        m_TargetAssemblyTypeName: ReproductorSFX, Assembly-CSharp
-        m_MethodName: ReproducirSFX_CasoExclusivo
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 8300000, guid: 86567796cf4a8ff4598c6deea802f62c, type: 3}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &1492540810
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16330,6 +16275,97 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1492540807}
   m_CullTransparentMesh: 1
+--- !u!114 &1492540812
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1492540807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7f7256da7b5a3745b01dfd6590cdeba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToggleSpriteSwapController
+  toggle: {fileID: 1492540813}
+  normalOn: {fileID: -6369655023577780025, guid: ee0208f459abe504e9b16a6e98a9ee28, type: 3}
+  hoverOn: {fileID: -90475638434612604, guid: ee0208f459abe504e9b16a6e98a9ee28, type: 3}
+  presionadoOn: {fileID: 393437934978686968, guid: ee0208f459abe504e9b16a6e98a9ee28, type: 3}
+  normalOff: {fileID: 1728827091005247979, guid: ee0208f459abe504e9b16a6e98a9ee28, type: 3}
+  hoverOff: {fileID: -461581485192351013, guid: ee0208f459abe504e9b16a6e98a9ee28, type: 3}
+  presionadoOff: {fileID: 4135906826441920736, guid: ee0208f459abe504e9b16a6e98a9ee28, type: 3}
+--- !u!114 &1492540813
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1492540807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9085046f02f69544eb97fd06b6048fe2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Toggle
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 2
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 1492540810}
+  toggleTransition: 1
+  graphic: {fileID: 0}
+  m_Group: {fileID: 0}
+  onValueChanged:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1779881270}
+        m_TargetAssemblyTypeName: ReproductorSFX, Assembly-CSharp
+        m_MethodName: ReproducirSFX_CasoExclusivo
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: 86567796cf4a8ff4598c6deea802f62c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2086195549}
+        m_TargetAssemblyTypeName: ControladorVolumen, Assembly-CSharp
+        m_MethodName: AlternarSFX
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  m_IsOn: 1
 --- !u!1 &1495170820
 GameObject:
   m_ObjectHideFlags: 0
@@ -18406,7 +18442,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1779881270}
         m_TargetAssemblyTypeName: ReproductorSFX, Assembly-CSharp
-        m_MethodName: ReproducirSFX_Corto
+        m_MethodName: ReproducirSFX_UI
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 8300000, guid: 86567796cf4a8ff4598c6deea802f62c, type: 3}
@@ -18719,7 +18755,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1779881270}
         m_TargetAssemblyTypeName: ReproductorSFX, Assembly-CSharp
-        m_MethodName: ReproducirSFX_Corto
+        m_MethodName: ReproducirSFX_UI
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 8300000, guid: 86567796cf4a8ff4598c6deea802f62c, type: 3}
@@ -19323,7 +19359,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1779881270}
         m_TargetAssemblyTypeName: ReproductorSFX, Assembly-CSharp
-        m_MethodName: ReproducirSFX_CasoExclusivo
+        m_MethodName: ReproducirSFX_UI
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 8300000, guid: 86567796cf4a8ff4598c6deea802f62c, type: 3}
@@ -19384,6 +19420,7 @@ GameObject:
   - component: {fileID: 1779881269}
   - component: {fileID: 1779881272}
   - component: {fileID: 1779881273}
+  - component: {fileID: 1779881274}
   m_Layer: 0
   m_Name: ReproductorSFX
   m_TagString: Untagged
@@ -19500,9 +19537,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56cd314860de8754fa477af1cc45fd06, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReproductorSFX
-  fuenteSFX: {fileID: 1779881269}
-  fuenteBotonSFX: {fileID: 1779881273}
-  fuenteLoop: {fileID: 1779881272}
+  fuenteSFX_Corto: {fileID: 1779881269}
+  fuenteSFX_Loop: {fileID: 1779881272}
+  fuenteSFX_UI: {fileID: 1779881273}
+  fuenteExclusiva: {fileID: 1779881274}
 --- !u!4 &1779881271
 Transform:
   m_ObjectHideFlags: 0
@@ -19527,10 +19565,10 @@ AudioSource:
   m_GameObject: {fileID: 1779881268}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 8877635477046294181, guid: 70a5cb59cc4076c4b86ebb1f7da19bcf, type: 2}
+  OutputAudioMixerGroup: {fileID: 1637525887807286992, guid: 70a5cb59cc4076c4b86ebb1f7da19bcf, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -19624,10 +19662,107 @@ AudioSource:
   m_GameObject: {fileID: 1779881268}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 1637525887807286992, guid: 70a5cb59cc4076c4b86ebb1f7da19bcf, type: 2}
+  OutputAudioMixerGroup: {fileID: -7756969680743095660, guid: 70a5cb59cc4076c4b86ebb1f7da19bcf, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!82 &1779881274
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1779881268}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: -7437515424851446824, guid: 70a5cb59cc4076c4b86ebb1f7da19bcf, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -22754,6 +22889,60 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ControladorAudio
   mezclador: {fileID: 24100000, guid: 70a5cb59cc4076c4b86ebb1f7da19bcf, type: 2}
+  OnMusicaCambiada:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1175534590}
+        m_TargetAssemblyTypeName: EstadoVisualBoton, Assembly-CSharp
+        m_MethodName: EstablecerActivo
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 879395866}
+        m_TargetAssemblyTypeName: ToggleSpriteSwapController, Assembly-CSharp
+        m_MethodName: EstablecerEstado
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnSFXCambiado:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2105675228}
+        m_TargetAssemblyTypeName: EstadoVisualBoton, Assembly-CSharp
+        m_MethodName: EstablecerActivo
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1492540812}
+        m_TargetAssemblyTypeName: ToggleSpriteSwapController, Assembly-CSharp
+        m_MethodName: EstablecerEstado
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &2088415878
 GameObject:
   m_ObjectHideFlags: 0
@@ -22882,7 +23071,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 1779881270}
         m_TargetAssemblyTypeName: ReproductorSFX, Assembly-CSharp
-        m_MethodName: ReproducirSFX_CasoExclusivo
+        m_MethodName: ReproducirSFX_UI
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 8300000, guid: 86567796cf4a8ff4598c6deea802f62c, type: 3}
@@ -23136,18 +23325,6 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 8300000, guid: 86567796cf4a8ff4598c6deea802f62c, type: 3}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2105675228}
-        m_TargetAssemblyTypeName: EstadoVisualBoton, Assembly-CSharp
-        m_MethodName: AlternarSeleccion
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 

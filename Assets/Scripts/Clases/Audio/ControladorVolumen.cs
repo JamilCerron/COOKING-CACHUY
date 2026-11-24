@@ -1,9 +1,14 @@
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.Events;
 
 public class ControladorVolumen : MonoBehaviour
 {
     [SerializeField] private AudioMixer mezclador;
+
+    [Header("Eventos visuales")]
+    public UnityEvent<bool> OnMusicaCambiada; 
+    public UnityEvent<bool> OnSFXCambiado;    
 
     private const float VolumenNormal = 0f;
     private const float VolumenPausa = -15f;
@@ -13,38 +18,64 @@ public class ControladorVolumen : MonoBehaviour
     private bool sfxActivo = true;
     private bool enPausa = false;
 
-    public void AlternarPausa()
+    private void Start()
     {
-        EstablecerPausa(!enPausa);
-    }
-    public void EstablecerPausa(bool pausado)
-    {
-        enPausa = pausado;
-        ActualizarMusica();
-        ActualizarSFX();
+        OnMusicaCambiada.Invoke(musicaActiva);
+        OnSFXCambiado.Invoke(sfxActivo);
     }
 
     public void AlternarMusica()
     {
         musicaActiva = !musicaActiva;
         ActualizarMusica();
+        OnMusicaCambiada.Invoke(musicaActiva);
     }
 
     public void AlternarSFX()
     {
         sfxActivo = !sfxActivo;
         ActualizarSFX();
+        OnSFXCambiado.Invoke(sfxActivo);
     }
 
     private void ActualizarMusica()
     {
-        float volumen = !musicaActiva ? VolumenSilencio : (enPausa ? VolumenPausa : VolumenNormal);
+        float volumen = VolumenNormal;
+
+        if (!musicaActiva)
+        {
+            volumen = VolumenSilencio;
+        }
+        else if (enPausa)
+        {
+            volumen = VolumenPausa;
+        }
+
         mezclador.SetFloat("VolumenMusica", volumen);
     }
 
     private void ActualizarSFX()
     {
-        float volumen = !sfxActivo ? VolumenSilencio : (enPausa ? VolumenPausa : VolumenNormal);
-        mezclador.SetFloat("VolumenSFX", volumen);
+        float volumen = VolumenNormal;
+
+        if (!sfxActivo)
+        {
+            volumen = VolumenSilencio;
+        }
+        else if (enPausa)
+        {
+            volumen = VolumenPausa;
+        }
+
+        float volumenUI = VolumenNormal;
+
+        if (!sfxActivo)
+        {
+            volumenUI = VolumenSilencio;
+        }
+
+        mezclador.SetFloat("VolumenSFX_UI", volumenUI);
+        mezclador.SetFloat("VolumenSFX_Corto", volumen);
+        mezclador.SetFloat("VolumenSFX_Loop", volumen);
     }
 }

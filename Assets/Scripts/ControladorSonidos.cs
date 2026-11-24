@@ -2,54 +2,69 @@ using UnityEngine;
 
 public class ReproductorSFX : MonoBehaviour
 {
-    [Header("Componentes")]
-    [SerializeField] private AudioSource fuenteSFX;
-    
-    [Tooltip("Caso exclusivo: Boton que no es afectado por bajar volumen al alternar SFX")]
-    [SerializeField] private AudioSource fuenteBotonSFX;
-    
-    [SerializeField] private AudioSource fuenteLoop;
+    [Header("Gameplay")]
+    [SerializeField] private AudioSource fuenteSFX_Corto;
+    [SerializeField] private AudioSource fuenteSFX_Loop;
 
-    //USEN ESTA FUNCIÓN PARA TODO TIPO DE SFX CORTOS, BOTONES, ETC.
+    [Header("UI")]
+    [SerializeField] private AudioSource fuenteSFX_UI;
+
+    [Header("BOTON SFX")]
+    [Tooltip("Caso exclusivo: Boton que no es afectado por bajar volumen al alternar SFX")]
+    [SerializeField] private AudioSource fuenteExclusiva;
+
+
+    //GAMEPLAY
     public void ReproducirSFX_Corto(AudioClip clip)
     {
-        if (fuenteSFX == null || clip == null)
+        if (fuenteSFX_Corto == null || clip == null)
         {
             return;
         }
-        fuenteSFX.PlayOneShot(clip);
-    }
-    public void ReproducirSFX_CasoExclusivo(AudioClip clip)
-    {
-        if (fuenteBotonSFX == null || clip == null) return;
-        fuenteBotonSFX.PlayOneShot(clip);
+        fuenteSFX_Corto.PlayOneShot(clip);
     }
     public void ReproducirSFX_Loop(AudioClip clip)
     {
-        if (fuenteLoop == null || clip == null)
+        if (fuenteSFX_Loop == null || clip == null)
         {
             return;
         }
 
-        if (fuenteLoop.isPlaying && fuenteLoop.clip == clip)
+        if (fuenteSFX_Loop.isPlaying && fuenteSFX_Loop.clip == clip)
         {
             return;
         }
 
-        fuenteLoop.Stop();
-        fuenteLoop.clip = clip;
-        fuenteLoop.loop = true;
-        fuenteLoop.Play();
+        fuenteSFX_Loop.Stop();
+        fuenteSFX_Loop.clip = clip;
+        fuenteSFX_Loop.loop = true;
+        fuenteSFX_Loop.Play();
     }
-
     public void DetenerLoop()
     {
-        if (fuenteLoop == null)
+        if (fuenteSFX_Loop == null)
         {
             return;
         }
 
-        fuenteLoop.Stop();
-        fuenteLoop.clip = null;
+        fuenteSFX_Loop.Stop();
+        fuenteSFX_Loop.clip = null;
+    }
+
+    //UI
+    public void ReproducirSFX_UI(AudioClip clip)
+    {
+        if (fuenteSFX_UI == null || clip == null)
+        {
+            return;
+        }
+        fuenteSFX_UI.PlayOneShot(clip);
+    }
+
+    //FUENTE EXCLUSIVA
+    public void ReproducirSFX_CasoExclusivo(AudioClip clip)
+    {
+        if (fuenteExclusiva == null || clip == null) return;
+        fuenteExclusiva.PlayOneShot(clip);
     }
 }

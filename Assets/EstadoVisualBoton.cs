@@ -7,17 +7,15 @@ public class EstadoVisualBoton : MonoBehaviour
     [SerializeField] private Color colorOscuro = new Color(0.6f, 0.6f, 0.6f);
 
     private Color colorOriginal;
-    private bool seleccionado = false;
+    private bool colorCapturado;
 
-    private void Awake()
+    public void EstablecerActivo(bool activo)
     {
-        colorOriginal = imagenBoton.color;
-    }
-
-    public void AlternarSeleccion()
-    {
-        seleccionado = !seleccionado;
-
-        imagenBoton.color = seleccionado ? colorOscuro : colorOriginal;
+        if (!colorCapturado)
+        {
+            colorOriginal = imagenBoton.color;
+            colorCapturado = true;
+        }
+        imagenBoton.color = activo ? colorOriginal : colorOscuro;
     }
 }
