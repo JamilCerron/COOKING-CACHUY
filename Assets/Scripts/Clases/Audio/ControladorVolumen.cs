@@ -11,7 +11,7 @@ public class ControladorVolumen : MonoBehaviour
     public UnityEvent<bool> OnSFXCambiado;    
 
     private const float VolumenNormal = 0f;
-    private const float VolumenPausa = -15f;
+    private const float VolumenPausa = -8f;
     private const float VolumenSilencio = -80f;
 
     private bool musicaActiva = true;
@@ -77,5 +77,16 @@ public class ControladorVolumen : MonoBehaviour
         mezclador.SetFloat("VolumenSFX_UI", volumenUI);
         mezclador.SetFloat("VolumenSFX_Corto", volumen);
         mezclador.SetFloat("VolumenSFX_Loop", volumen);
+    }
+    public void AlternarPausa()
+    {
+        EstablecerPausa(!enPausa);
+    }
+
+    public void EstablecerPausa(bool pausado)
+    {
+        enPausa = pausado;
+        ActualizarMusica();
+        ActualizarSFX();
     }
 }
