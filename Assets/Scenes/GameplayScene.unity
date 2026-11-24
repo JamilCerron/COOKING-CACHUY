@@ -15143,27 +15143,27 @@ MonoBehaviour:
   niveles:
   - nombre: Nivel 1
     tiempoDelNivel: 200
-    cuotaDiaria: 0
+    cuotaDiaria: 25
     prefabCliente: {fileID: 2132050488988563772, guid: 401ddef683bf5cd4a981c8800943a65f, type: 3}
   - nombre: Nivel 2
     tiempoDelNivel: 195
-    cuotaDiaria: 0
+    cuotaDiaria: 30
     prefabCliente: {fileID: 2132050488988563772, guid: e5c5a2299a1acbb49a179100d2413efc, type: 3}
   - nombre: Nivel 3
     tiempoDelNivel: 190
-    cuotaDiaria: 0
+    cuotaDiaria: 35
     prefabCliente: {fileID: 2132050488988563772, guid: e5c5a2299a1acbb49a179100d2413efc, type: 3}
   - nombre: Nivel 4
     tiempoDelNivel: 185
-    cuotaDiaria: 0
+    cuotaDiaria: 40
     prefabCliente: {fileID: 2132050488988563772, guid: 37f5fb458275a5c4c850d16d5ca407cb, type: 3}
   - nombre: Nivel 5
     tiempoDelNivel: 180
-    cuotaDiaria: 0
+    cuotaDiaria: 45
     prefabCliente: {fileID: 2132050488988563772, guid: 37f5fb458275a5c4c850d16d5ca407cb, type: 3}
   - nombre: Nivel 6
     tiempoDelNivel: 175
-    cuotaDiaria: 0
+    cuotaDiaria: 50
     prefabCliente: {fileID: 2132050488988563772, guid: c41cab256ae375c499d1f81095dfc886, type: 3}
   buttons:
   - tipoBoton: 0
