@@ -85,6 +85,12 @@ public class Cliente : MonoBehaviour
     public static event Action OnOrdenado;
     public static event Action OnEntregado;
 
+    [Header("AUDIO")]
+    private ReproductorSFX reproductor;
+    private AudioClip clip_pedidoEntregado;
+    private AudioClip clip_cobrandoPedido;
+    private AudioClip clip_tomandoPedido;
+
     void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -99,11 +105,15 @@ public class Cliente : MonoBehaviour
         if (!Autoiniciable) return;
     }
 
-    public void Configurar(Transform mesa, int numero)
+    public void Configurar(Transform mesa, int numero, ReproductorSFX reproductorSFX, AudioClip pedidoEntregado, AudioClip cobrandoPedido, AudioClip tomarPedido)
     {
         posicionInicial = transform.position;
         mesaObjetivo = mesa;
         numeroMesa = numero;
+        reproductor = reproductorSFX;
+        clip_pedidoEntregado= pedidoEntregado;
+        clip_cobrandoPedido = cobrandoPedido;
+        clip_tomandoPedido = tomarPedido;
 
         animator.runtimeAnimatorController = personajes[UnityEngine.Random.Range(0, personajes.Length)];
     }
@@ -247,6 +257,7 @@ public class Cliente : MonoBehaviour
         // Evita pedidos (y tickets) duplicados por doble clic
         if (estadoDeEsperaActual != EstadoEspera.ListoParaOrdenar) return;
 
+        reproductor.ReproducirSFX_Corto(clip_tomandoPedido);
         OnOrdenado?.Invoke();
 
         platilloElegido = ElegirAleatorio(platillosPedibles);
@@ -289,14 +300,33 @@ public class Cliente : MonoBehaviour
             OnPlatilloEntregado?.Invoke((int)platilloElegido.precio);
             OnEntregado?.Invoke();
             spriteRenderer.color = Color.white;
-            CambiarEstado(EstadoEspera.Saliendo);
+
+            CambiarEstado(EstadoEspera.Comiendo);
+            StartCoroutine(EsperarEntregaYRetirarse());
         }
         else
         {
             Debug.Log("¡Este no es mi pedido!");
         }
     }
+    private IEnumerator EsperarEntregaYRetirarse()
+    {
+        if (reproductor != null && clip_pedidoEntregado != null)
+        {
+            reproductor.ReproducirSFX_Corto(clip_pedidoEntregado);
+            if (clip_pedidoEntregado.length > 0f)
+            {
+                yield return new WaitForSeconds(clip_pedidoEntregado.length);
+            }
+        }
 
+        if (reproductor != null && clip_cobrandoPedido != null)
+        {
+            reproductor.ReproducirSFX_Corto(clip_cobrandoPedido);
+        }
+
+        CambiarEstado(EstadoEspera.Saliendo);
+    }
     public void CopiarDatosPrefab(Cliente clientePrefab_NuevoNivel)
     {
         this.tiempoEsperaPlatillo = clientePrefab_NuevoNivel.tiempoEsperaPlatillo;

@@ -21,6 +21,7 @@ TagManager:
   - InventarioReceptivo
   - Tacho
   - Bloqueador
+  - Cliente
   layers:
   - Default
   - TransparentFX

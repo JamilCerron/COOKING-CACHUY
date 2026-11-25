@@ -28,6 +28,11 @@ public abstract class Cocinador : Inventario<Ingrediente>
     public event Action OnCocinadorPresionado;
     public event Action OnIngredienteQuemado;
 
+    [Header("AUDIO")]
+    [SerializeField] private ReproductorSFX reproductor;
+    [SerializeField] private AudioClip clip_cocinar;
+    [SerializeField] private AudioClip clip_tapar;
+    [SerializeField] private AudioClip clip_destapar;
 
     private void Awake()
     {
@@ -148,10 +153,14 @@ public abstract class Cocinador : Inventario<Ingrediente>
 
     private void Tapar()
     {
+        Debug.Log("Tapando");
+        reproductor.ReproducirSFX_Corto(clip_tapar);
         cocinadorRenderer.sprite = sprites[1];
     }
     private void Destapar()
     {
+        Debug.Log("Destapando");
+        reproductor.ReproducirSFX_Corto(clip_destapar);
         cocinadorRenderer.sprite = sprites[0];
     }
 
@@ -169,8 +178,10 @@ public abstract class Cocinador : Inventario<Ingrediente>
     {
         cocinadorRenderer.color = Color.white;
     }
-    protected virtual IEnumerator IniciarTemporizador(Ingrediente ingrediente)
+    private IEnumerator IniciarTemporizador(Ingrediente ingrediente)
     {
+        if(clip_cocinar!=null) reproductor.ReproducirLoop_Sarten(clip_cocinar);
+
         float tiempoCoccion = ingrediente.TiempoParaCocinarse;
         float tiempoTranscurrido = 0f;
 
@@ -200,15 +211,9 @@ public abstract class Cocinador : Inventario<Ingrediente>
         ingrediente.CambiarEstado(Ingrediente.Estado.Quemado);
 
         temporizador = null;
-    }
-    void MoverABasura()
-    {
-        elementosAlmacenados[0].GetComponent<SpriteRenderer>().enabled = true;
-        SistemaColocarIngredientesOEntradas.Instancia.ColocarIngredienteEnBasura(elementosAlmacenados[0].transform);
 
-        Debug.Log($"Ingrediente {elementosAlmacenados[0].name} movido a la basura");
+        reproductor.DetenerLoop_Sarten();
     }
-
     private bool MoverAlMezclador()
     {
         Ingrediente ingrediente = elementosAlmacenados[0];
@@ -226,6 +231,9 @@ public abstract class Cocinador : Inventario<Ingrediente>
     }
     public override void Limpiar()
     {
+        if (elementosAlmacenados.Count == 0) return;
+        reproductor.DetenerLoop_Sarten();
+
         Destapar();
         CambiarColorOriginal();
         barraDeCoccion.ReiniciarProgreso();

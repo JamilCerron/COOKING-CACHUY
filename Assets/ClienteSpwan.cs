@@ -29,6 +29,12 @@ public class ClienteSpwan : MonoBehaviour
     private bool clienteTutorialSpawneado = false;
     private int cantidadMaximaOriginal;
 
+    [Header("AUDIO")]
+    [SerializeField] private ReproductorSFX reproductor;
+    [SerializeField] private AudioClip clip_pedidoEntregado;
+    [SerializeField] private AudioClip clip_cobrandoPedido;
+    [SerializeField] private AudioClip clip_tomandoPedido;
+
     #region CICLO DE VIDA
 
     private void Awake()
@@ -156,7 +162,7 @@ public class ClienteSpwan : MonoBehaviour
                 : prefabClienteNivel;
 
             GameObject cliente = Instantiate(prefabAInstanciar, spawn.position, spawn.rotation);
-            cliente.GetComponent<Cliente>().Configurar(mesaTrf, numeroMesa);
+            cliente.GetComponent<Cliente>().Configurar(mesaTrf, numeroMesa, reproductor, clip_pedidoEntregado, clip_cobrandoPedido, clip_tomandoPedido);
 
             mesasAsignadas.Add(mesaTrf);
             activos.Add(cliente);
