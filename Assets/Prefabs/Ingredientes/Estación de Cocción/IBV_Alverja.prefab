@@ -82,11 +82,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7164563594610321060, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
       propertyPath: tiempoParaQuemarse
-      value: 10
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7164563594610321060, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
       propertyPath: tiempoParaCocinarse
-      value: 5
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: 9072913337004256450, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
       propertyPath: m_SpriteTilingProperty.pivot.y

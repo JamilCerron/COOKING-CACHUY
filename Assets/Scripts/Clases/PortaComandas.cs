@@ -6,7 +6,6 @@ public class PortaComandas : InventarioConColocaciones
 {
     public static PortaComandas Instancia;
 
-
     #region REFERENCIAS
 
     [SerializeField] private Transform casillaEspecial;
@@ -24,10 +23,12 @@ public class PortaComandas : InventarioConColocaciones
 
     private void Awake()
     {
-        if (Instancia == null)
-            Instancia = this;
-        else
+        if (Instancia != null && Instancia != this)
+        {
             Destroy(gameObject);
+            return;
+        }
+        Instancia = this;
     }
 
     private void OnEnable()
@@ -43,6 +44,22 @@ public class PortaComandas : InventarioConColocaciones
     #endregion
 
     #region COLOCACIÓN
+
+    public override bool EvaluarAnadir(Transform objeto)
+    {
+        // Si la casilla especial está libre, el ticket entra ahí aunque los demás puntos estén llenos
+        if (casillaEspecial != null && casillaEspecial.childCount == 0)
+        {
+            elementosAlmacenados.RemoveAll(e => e == null);
+
+            Anadir(objeto);
+            Colocar(objeto, casillaEspecial);
+            NotificarAnadido(objeto);
+            return true;
+        }
+
+        return base.EvaluarAnadir(objeto);
+    }
 
     protected override void Colocar(Transform objeto, Transform transform)
     {
@@ -102,7 +119,6 @@ public class PortaComandas : InventarioConColocaciones
 
     #region GESTIÓN DE TICKETS
 
-    // Reemplaza la lista "tickets" del GestorInventario.
     public IEnumerable<Ticket> ObtenerTickets()
     {
         foreach (Transform elemento in ElementosAlmacenados)
@@ -129,18 +145,33 @@ public class PortaComandas : InventarioConColocaciones
         Destroy(ticketAEliminar.gameObject);
     }
 
+    // Borra TODOS los tickets de esa mesa (por si hubiera duplicados)
     public void EliminarTicket(int mesaAsignada)
     {
-        foreach (Ticket ticket in ObtenerTickets())
+        List<Ticket> aEliminar = ObtenerTickets()
+            .Where(t => t.mesaAsignada == mesaAsignada)
+            .ToList();
+
+        foreach (Ticket ticket in aEliminar)
+            EliminarTicket(ticket);
+    }
+
+    public void VaciarPortacomandas() => VaciarYDestruir();
+
+    public override void VaciarYDestruir()
+    {
+        base.VaciarYDestruir();
+
+        if (casillaEspecial != null)
         {
-            if (ticket.mesaAsignada == mesaAsignada)
+            for (int i = casillaEspecial.childCount - 1; i >= 0; i--)
             {
-                EliminarTicket(ticket);
-                break;
+                Transform hijo = casillaEspecial.GetChild(i);
+                hijo.SetParent(null);
+                Destroy(hijo.gameObject);
             }
         }
     }
 
-    public void VaciarPortacomandas() => VaciarYDestruir();
     #endregion
 }

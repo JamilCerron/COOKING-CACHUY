@@ -123,14 +123,14 @@ public class Cliente : MonoBehaviour
             case EstadoEspera.BuscandoAsiento:
                 if (corrutinaMovimiento == null)
                     corrutinaMovimiento = StartCoroutine(BuscarAsiento());
-                    break;
-            
+                break;
+
             case EstadoEspera.EsperandoPlatillo: EsperarPlatillo(); break;
-           
+
             case EstadoEspera.Saliendo:
                 if (corrutinaSaliendo == null)
                     corrutinaSaliendo = StartCoroutine(Salir());
-                    break;
+                break;
         }
     }
 
@@ -224,15 +224,8 @@ public class Cliente : MonoBehaviour
     }
     IEnumerator Salir()
     {
-        if (platilloElegido != null)
-        {
-            GestorDePlatillos.Instancia.platillosActivos.Remove(platilloElegido);
-        }
-
-        if (entradaElegida != null)
-        {
-            GestorDePlatillos.Instancia.entradasActivas.Remove(entradaElegida);
-        }
+        // Libera el pedido; si ya nadie pide lo que hay en el emplatado, se descarta
+        GestorDePlatillos.Instancia.LiberarPedido(platilloElegido, entradaElegida);
 
         PortaComandas.Instancia.EliminarTicket(numeroMesa);
 
@@ -251,6 +244,9 @@ public class Cliente : MonoBehaviour
     }
     public void Ordenar()
     {
+        // Evita pedidos (y tickets) duplicados por doble clic
+        if (estadoDeEsperaActual != EstadoEspera.ListoParaOrdenar) return;
+
         OnOrdenado?.Invoke();
 
         platilloElegido = ElegirAleatorio(platillosPedibles);
@@ -262,6 +258,9 @@ public class Cliente : MonoBehaviour
 
         GestorDePlatillos.Instancia.AnadirPlatillo(platilloElegido);
 
+        if (entradaElegida != null)
+            GestorDePlatillos.Instancia.AnadirEntrada(entradaElegida);
+
         string textoPedido = entradaElegida != null
             ? $"{platilloElegido.name}\ncon {entradaElegida.name}\nS/{platilloElegido.precio}"
             : $"{platilloElegido.name}\nS/{platilloElegido.precio}";
@@ -272,6 +271,8 @@ public class Cliente : MonoBehaviour
     }
     public void IntentarRecibirPedido()
     {
+        if (estadoDeEsperaActual != EstadoEspera.EsperandoPlatillo) return;
+
         Platillo platilloQueLlevaElJugador = GestorDePlatillos.Instancia.platilloEnMano;
 
         if (platilloQueLlevaElJugador == null)

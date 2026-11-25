@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Adobo de Pollo
   m_EditorClassIdentifier: 
   idPlatillo: 2
-  precio: 18
+  precio: 22
   receta:
   - ingredienteRequerido: 0
     estadoRequerido: 3

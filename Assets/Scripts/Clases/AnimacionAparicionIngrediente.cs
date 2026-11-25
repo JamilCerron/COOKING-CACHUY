@@ -17,6 +17,17 @@ public class AnimacionAparicionIngrediente : MonoBehaviour, IPointerDownHandler
         escalaOriginal = transform.localScale;
     }
 
+    private void OnDisable()
+    {
+        // Si se desactiva a mitad de animación, no dejarlo pequeño.
+        if (animacionEscala != null)
+        {
+            StopCoroutine(animacionEscala);
+            animacionEscala = null;
+            transform.localScale = escalaOriginal;
+        }
+    }
+
     public void OnPointerDown(PointerEventData eventData)
     {
         if (ingredienteRenderer.enabled)
@@ -35,18 +46,13 @@ public class AnimacionAparicionIngrediente : MonoBehaviour, IPointerDownHandler
         Vector3 escalaInicial = escalaOriginal * ESCALA_INICIAL;
         transform.localScale = escalaInicial;
 
-        float tiempoTranscurrido = 0f;
+        float tiempo = 0f;
 
-        while (tiempoTranscurrido < DURACION_ANIMACION)
+        while (tiempo < DURACION_ANIMACION)
         {
-            tiempoTranscurrido += Time.deltaTime;
-
-            float progreso = Mathf.Clamp01(tiempoTranscurrido / DURACION_ANIMACION);
-
-            progreso = Mathf.SmoothStep(0f, 1f, progreso);
-
+            tiempo += Time.unscaledDeltaTime;
+            float progreso = Mathf.SmoothStep(0f, 1f, tiempo / DURACION_ANIMACION);
             transform.localScale = Vector3.Lerp(escalaInicial, escalaOriginal, progreso);
-
             yield return null;
         }
 

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: "Pollo al Or\xE9gano"
   m_EditorClassIdentifier: 
   idPlatillo: 8
-  precio: 18
+  precio: 20
   receta:
   - ingredienteRequerido: 0
     estadoRequerido: 3

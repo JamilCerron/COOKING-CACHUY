@@ -1,9 +1,10 @@
-using System;
 using UnityEngine;
+
 public class SistemaPedidos : MonoBehaviour
 {
     [SerializeField] private PortaComandas portaComandas;
     [SerializeField] private Ticket prefabTicket;
+
     private void OnEnable()
     {
         Cliente.OnSeHaOrdenado += GenerarTicket;
@@ -13,16 +14,19 @@ public class SistemaPedidos : MonoBehaviour
     {
         Cliente.OnSeHaOrdenado -= GenerarTicket;
     }
+
     private void GenerarTicket(int idPlatilloElegido, int? idEntradaElegida, int numeroMesa)
     {
+        // Por si quedó un ticket viejo de esta mesa
+        portaComandas.EliminarTicket(numeroMesa);
+
         Ticket nuevoTicket = Instantiate(prefabTicket);
         nuevoTicket.Inicializar(idPlatilloElegido, idEntradaElegida, numeroMesa);
 
-        IniciarEvaluacion(nuevoTicket.transform);
-    }
-
-    void IniciarEvaluacion(Transform ticket)
-    {
-        portaComandas.EvaluarAnadir(ticket);     
+        if (!portaComandas.EvaluarAnadir(nuevoTicket.transform))
+        {
+            Debug.LogWarning($"Portacomandas lleno. Ticket de mesa {numeroMesa} descartado.", portaComandas);
+            Destroy(nuevoTicket.gameObject);
+        }
     }
 }

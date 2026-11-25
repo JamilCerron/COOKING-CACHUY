@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Adobo de Carne
   m_EditorClassIdentifier: 
   idPlatillo: 1
-  precio: 18
+  precio: 22
   receta:
   - ingredienteRequerido: 0
     estadoRequerido: 3

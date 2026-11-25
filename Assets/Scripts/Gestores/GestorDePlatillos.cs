@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class GestorDePlatillos : MonoBehaviour
@@ -57,6 +58,7 @@ public class GestorDePlatillos : MonoBehaviour
             Destroy(gameObject);
         }
     }
+
     private void Start()
     {
         if (GameManager.Instancia != null)
@@ -79,9 +81,12 @@ public class GestorDePlatillos : MonoBehaviour
         platilloEnMano = null;
         entradaEnMano = null;
 
-        if (entradaFisicaEnEmplatado != null)
-            Destroy(entradaFisicaEnEmplatado);
+        DescartarEntradaEnEmplatado();
+
+        if (emplatado != null)
+            emplatado.VaciarPlato();
     }
+
     private void OnEnable()
     {
         if (mezclador != null)
@@ -107,6 +112,51 @@ public class GestorDePlatillos : MonoBehaviour
     public void AnadirPlatillo(Platillo platilloNuevo)
     {
         platillosActivos.Add(platilloNuevo);
+    }
+
+    public void AnadirEntrada(Entrada entradaNueva)
+    {
+        entradasActivas.Add(entradaNueva);
+    }
+
+    // Se llama cuando un cliente se va (sin pedido entregado o tras recibirlo).
+    // Si ya nadie pide lo que hay en el emplatado, se descarta.
+    public void LiberarPedido(Platillo platillo, Entrada entrada)
+    {
+        if (platillo != null)
+            platillosActivos.Remove(platillo);
+
+        if (entrada != null)
+            entradasActivas.Remove(entrada);
+
+        // ¿Sigue alguien pidiendo el plato que está en el emplatado?
+        if (platilloEnEmplatado != null &&
+            !platillosActivos.Any(p => p != null && p.idPlatillo == platilloEnEmplatado.idPlatillo))
+        {
+            platilloEnEmplatado = null;
+
+            if (emplatado != null)
+                emplatado.VaciarPlato();
+
+            DescartarEntradaEnEmplatado();
+            return;
+        }
+
+        // El plato sigue siendo necesario, pero quizá la entrada ya no
+        if (entradaEnEmplatado != null &&
+            !entradasActivas.Any(e => e != null && e.idEntrada == entradaEnEmplatado.idEntrada))
+        {
+            DescartarEntradaEnEmplatado();
+        }
+    }
+
+    private void DescartarEntradaEnEmplatado()
+    {
+        if (entradaFisicaEnEmplatado != null)
+            Destroy(entradaFisicaEnEmplatado);
+
+        entradaFisicaEnEmplatado = null;
+        entradaEnEmplatado = null;
     }
 
     public bool AnadirEntradaAEmplatado(GameObject objetoSoltado)
@@ -218,12 +268,15 @@ public class GestorDePlatillos : MonoBehaviour
             entradaEnEmplatado = null;
 
             emplatado.VaciarPlato();
-            Destroy(entradaFisicaEnEmplatado);
+
+            if (entradaFisicaEnEmplatado != null)
+                Destroy(entradaFisicaEnEmplatado);
+            entradaFisicaEnEmplatado = null;
         }
         else
         {
             Debug.Log("El ticket no corresponde al platillo o entrada emplatada.");
-            Destroy(entradaFisicaEnEmplatado);
+            DescartarEntradaEnEmplatado();
         }
     }
 

@@ -497,18 +497,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 2086195549}
-        m_TargetAssemblyTypeName: ControladorAudio, Assembly-CSharp
-        m_MethodName: AlternarPausa
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &49351350
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -704,7 +692,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2347231517264753024, guid: 6379602d6b955394ca7a56b19eda3876, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2480581844887183921, guid: 6379602d6b955394ca7a56b19eda3876, type: 3}
       propertyPath: m_SizeDelta.x
@@ -785,6 +773,10 @@ PrefabInstance:
     - target: {fileID: 8782005167407425050, guid: 6379602d6b955394ca7a56b19eda3876, type: 3}
       propertyPath: m_Color.r
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8782005167407425050, guid: 6379602d6b955394ca7a56b19eda3876, type: 3}
+      propertyPath: m_SortingOrder
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5174015200475076471, guid: e4089e50538ed044e840abb4136b67f5, type: 3}
       propertyPath: tipoIngrediente
@@ -6424,7 +6416,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 6
+  m_SortingOrder: 7
   m_TargetDisplay: 0
 --- !u!1 &553510386
 GameObject:
@@ -9370,7 +9362,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2347231517264753024, guid: 324fbfe19165af14f90fbb4582039efa, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2927924561436834696, guid: 324fbfe19165af14f90fbb4582039efa, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9443,6 +9435,10 @@ PrefabInstance:
     - target: {fileID: 8782005167407425050, guid: 324fbfe19165af14f90fbb4582039efa, type: 3}
       propertyPath: m_Color.r
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8782005167407425050, guid: 324fbfe19165af14f90fbb4582039efa, type: 3}
+      propertyPath: m_SortingOrder
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5174015200475076471, guid: f48b43750dd7e2a4dbe0271d34455efb, type: 3}
       propertyPath: tipoIngrediente
@@ -13077,7 +13073,7 @@ Transform:
   m_GameObject: {fileID: 1137136908}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.8, y: 1.15, z: 0}
+  m_LocalPosition: {x: 7.4, y: 1.15, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -13637,7 +13633,7 @@ Transform:
   m_GameObject: {fileID: 1205590051}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.59, y: 3.27, z: 0}
+  m_LocalPosition: {x: -6, y: 3.27, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -13787,7 +13783,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2347231517264753024, guid: 47e7d75ec58984845bb316ce2e658d3f, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2927924561436834696, guid: 47e7d75ec58984845bb316ce2e658d3f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -13864,6 +13860,10 @@ PrefabInstance:
     - target: {fileID: 8782005167407425050, guid: 47e7d75ec58984845bb316ce2e658d3f, type: 3}
       propertyPath: m_Color.r
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8782005167407425050, guid: 47e7d75ec58984845bb316ce2e658d3f, type: 3}
+      propertyPath: m_SortingOrder
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5174015200475076471, guid: f2c345dd5f19ce14cb8536f9a8195bb8, type: 3}
       propertyPath: tipoIngrediente
@@ -15139,28 +15139,28 @@ MonoBehaviour:
   transicionDeEstaciones: {fileID: 1508393246}
   niveles:
   - nombre: Nivel 1
-    tiempoDelNivel: 200
+    tiempoDelNivel: 90
     cuotaDiaria: 25
     prefabCliente: {fileID: 2132050488988563772, guid: 401ddef683bf5cd4a981c8800943a65f, type: 3}
   - nombre: Nivel 2
-    tiempoDelNivel: 195
-    cuotaDiaria: 30
-    prefabCliente: {fileID: 2132050488988563772, guid: e5c5a2299a1acbb49a179100d2413efc, type: 3}
-  - nombre: Nivel 3
-    tiempoDelNivel: 190
+    tiempoDelNivel: 130
     cuotaDiaria: 35
     prefabCliente: {fileID: 2132050488988563772, guid: e5c5a2299a1acbb49a179100d2413efc, type: 3}
+  - nombre: Nivel 3
+    tiempoDelNivel: 160
+    cuotaDiaria: 45
+    prefabCliente: {fileID: 2132050488988563772, guid: e5c5a2299a1acbb49a179100d2413efc, type: 3}
   - nombre: Nivel 4
-    tiempoDelNivel: 185
-    cuotaDiaria: 40
+    tiempoDelNivel: 160
+    cuotaDiaria: 55
     prefabCliente: {fileID: 2132050488988563772, guid: 37f5fb458275a5c4c850d16d5ca407cb, type: 3}
   - nombre: Nivel 5
-    tiempoDelNivel: 180
-    cuotaDiaria: 45
+    tiempoDelNivel: 190
+    cuotaDiaria: 65
     prefabCliente: {fileID: 2132050488988563772, guid: 37f5fb458275a5c4c850d16d5ca407cb, type: 3}
   - nombre: Nivel 6
-    tiempoDelNivel: 175
-    cuotaDiaria: 50
+    tiempoDelNivel: 215
+    cuotaDiaria: 75
     prefabCliente: {fileID: 2132050488988563772, guid: c41cab256ae375c499d1f81095dfc886, type: 3}
   buttons:
   - tipoBoton: 0
@@ -17267,7 +17267,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2347231517264753024, guid: 202aa34e48412ae44b99fe3c76a5737b, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2927924561436834696, guid: 202aa34e48412ae44b99fe3c76a5737b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -17344,6 +17344,10 @@ PrefabInstance:
     - target: {fileID: 8782005167407425050, guid: 202aa34e48412ae44b99fe3c76a5737b, type: 3}
       propertyPath: m_Color.r
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8782005167407425050, guid: 202aa34e48412ae44b99fe3c76a5737b, type: 3}
+      propertyPath: m_SortingOrder
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5174015200475076471, guid: 198cc06787d297b41824c00cb87517be, type: 3}
       propertyPath: tipoIngrediente
@@ -18637,7 +18641,7 @@ Transform:
   m_GameObject: {fileID: 1704860969}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.24, y: 1.4, z: 0}
+  m_LocalPosition: {x: -7, y: 1.4, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

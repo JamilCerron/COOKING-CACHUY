@@ -9,8 +9,12 @@ public abstract class InventarioConColocaciones : Inventario<Transform>
     // Evento genérico: avisa a cualquier sistema externo que algo entró
     public event Action<Transform> OnObjetoAnadido;
 
+    // Las clases hijas no pueden invocar un event directamente, por eso este método
+    protected void NotificarAnadido(Transform objeto) => OnObjetoAnadido?.Invoke(objeto);
+
     // Propiedad de solo lectura: permite a scripts externos consultar la lista sin modificarla
     public IReadOnlyList<Transform> ElementosAlmacenados => elementosAlmacenados;
+
     protected virtual void Start()
     {
         if (GameManager.Instancia != null)
@@ -37,6 +41,7 @@ public abstract class InventarioConColocaciones : Inventario<Transform>
 
         Limpiar();
     }
+
     public override bool EvaluarAnadir(Transform objeto)
     {
         elementosAlmacenados.RemoveAll(e => e == null);
@@ -48,12 +53,13 @@ public abstract class InventarioConColocaciones : Inventario<Transform>
                 Anadir(objeto);
                 Colocar(objeto, posicion);
 
-                OnObjetoAnadido?.Invoke(objeto);
+                NotificarAnadido(objeto);
                 return true;
             }
         }
         return false;
     }
+
     protected virtual bool PuntoDisponible(Transform posicion)
     {
         return posicion.childCount == 0;
@@ -71,11 +77,14 @@ public abstract class InventarioConColocaciones : Inventario<Transform>
     {
         base.Limpiar();
 
+        // Se destruye (no solo se desemparenta) para no dejar objetos sueltos en la escena
         foreach (Transform posicion in puntosDeColocacion)
         {
-            if (posicion.childCount != 0)
+            for (int i = posicion.childCount - 1; i >= 0; i--)
             {
-                posicion.GetChild(0).SetParent(null);
+                Transform hijo = posicion.GetChild(i);
+                hijo.SetParent(null);
+                Destroy(hijo.gameObject);
             }
         }
     }
