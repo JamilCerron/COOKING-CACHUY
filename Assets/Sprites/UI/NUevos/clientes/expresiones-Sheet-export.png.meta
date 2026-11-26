@@ -1,58 +1,43 @@
 fileFormatVersion: 2
-guid: 3d54940b85f3a984fb6e189548911496
+guid: 6c8c2c052cfe62843afe2d44adb10af6
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1749930513790211474
-    second: hud_atlas_0
+      213: -6478169178505453448
+    second: expresiones-Sheet-export_0
   - first:
-      213: -3386045888953211535
-    second: hud_atlas_1
+      213: 1776842044923955942
+    second: expresiones-Sheet-export_1
   - first:
-      213: -8781348152191258160
-    second: hud_atlas_2
+      213: -2774366563067360720
+    second: expresiones-Sheet-export_2
   - first:
-      213: 9041241487982698673
-    second: hud_atlas_3
+      213: 7001917897428787735
+    second: expresiones-Sheet-export_3
   - first:
-      213: -7975783730161187503
-    second: hud_atlas_4
+      213: -7150169061263782039
+    second: expresiones-Sheet-export_4
   - first:
-      213: -4113098785958631102
-    second: hud_atlas_5
+      213: -2853329907408989964
+    second: expresiones-Sheet-export_5
   - first:
-      213: 527423018313407041
-    second: hud_atlas_6
+      213: 5641058203748916638
+    second: expresiones-Sheet-export_6
   - first:
-      213: -3428543681184567274
-    second: hud_atlas_7
+      213: -4858468782070192859
+    second: expresiones-Sheet-export_7
   - first:
-      213: -4384595149287430589
-    second: hud_atlas_8
+      213: -5837070262342419632
+    second: expresiones-Sheet-export_8
   - first:
-      213: 8312078151147367370
-    second: hud_atlas_9
+      213: -2548018564349974302
+    second: expresiones-Sheet-export_9
   - first:
-      213: -4346683028966607498
-    second: hud_atlas_10
+      213: 990307410374668412
+    second: expresiones-Sheet-export_10
   - first:
-      213: -6585110866887508981
-    second: hud_atlas_11
-  - first:
-      213: -3270421951585134111
-    second: hud_atlas_12
-  - first:
-      213: -4544464816342983380
-    second: hud_atlas_13
-  - first:
-      213: -5277007096462566920
-    second: hud_atlas_14
-  - first:
-      213: -1488580911532918108
-    second: hud_atlas_15
-  - first:
-      213: 5604491283911269032
-    second: hud_atlas_16
+      213: -5231787360163650679
+    second: expresiones-Sheet-export_11
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,12 +81,12 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 0
+  spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -123,7 +108,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -148,309 +133,265 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: estrella_oro
+      name: expresiones-Sheet-export_0
       rect:
         serializedVersion: 2
-        x: 486
-        y: 252
-        width: 102
-        height: 96
+        x: 0
+        y: 0
+        width: 111
+        height: 123
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: e703f70356da0ce4b8ced8d32d0cf414
-      internalID: 730673902
+      spriteID: 8706c48747be816a0800000000000000
+      internalID: -6478169178505453448
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: estrella_gris
+      name: expresiones-Sheet-export_1
       rect:
         serializedVersion: 2
-        x: 594
-        y: 252
-        width: 102
-        height: 96
+        x: 111
+        y: 0
+        width: 111
+        height: 123
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 63341ac18b8d8974c94f92dfa8703eb3
-      internalID: -1746086112
+      spriteID: 6eacbadfc6c98a810800000000000000
+      internalID: 1776842044923955942
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dia_1
+      name: expresiones-Sheet-export_2
       rect:
         serializedVersion: 2
-        x: 366
-        y: 87
-        width: 228
-        height: 72
+        x: 222
+        y: 0
+        width: 111
+        height: 123
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: b3022673554082e44b56f9753789fa32
-      internalID: 1713479149
+      spriteID: 03a06a36f487f79d0800000000000000
+      internalID: -2774366563067360720
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dia_2
+      name: expresiones-Sheet-export_3
       rect:
         serializedVersion: 2
-        x: 600
-        y: 87
-        width: 228
-        height: 72
+        x: 333
+        y: 0
+        width: 111
+        height: 123
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 31c83d8fd999c6c4c841b27d1c07fe0f
-      internalID: -1117470633
+      spriteID: 71261beda3fcb2160800000000000000
+      internalID: 7001917897428787735
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dia_3
+      name: expresiones-Sheet-export_4
       rect:
         serializedVersion: 2
-        x: 6
-        y: 6
-        width: 228
-        height: 72
+        x: 444
+        y: 0
+        width: 111
+        height: 123
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: e7fadbbb0208d1b458c4a77c2f75d7cf
-      internalID: 113703165
+      spriteID: 96f426b3f1f75cc90800000000000000
+      internalID: -7150169061263782039
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: panel_cuota
+      name: expresiones-Sheet-export_5
       rect:
         serializedVersion: 2
-        x: 6
-        y: 246
-        width: 474
-        height: 102
+        x: 555
+        y: 0
+        width: 111
+        height: 123
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: c42ae249b1b8b574bbb6feb3ff78a909
-      internalID: -213434529
+      spriteID: 4f093e9119fe668d0800000000000000
+      internalID: -2853329907408989964
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: panel_recaudado
+      name: expresiones-Sheet-export_6
       rect:
         serializedVersion: 2
-        x: 486
-        y: 435
-        width: 474
-        height: 105
+        x: 666
+        y: 0
+        width: 111
+        height: 123
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: a2d1b04b90705244ba0e7d2f2b6296fe
-      internalID: -136928378
+      spriteID: e9dd1c77c80194e40800000000000000
+      internalID: 5641058203748916638
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: panel_cuota_recaudado
+      name: expresiones-Sheet-export_7
       rect:
         serializedVersion: 2
-        x: 6
-        y: 354
-        width: 474
-        height: 186
+        x: 777
+        y: 0
+        width: 111
+        height: 123
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: f6650f3e700490b41adeee37a0c9beba
-      internalID: 1216685435
+      spriteID: 525a16c4260439cb0800000000000000
+      internalID: -4858468782070192859
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: boton_cocinar_normal
+      name: expresiones-Sheet-export_8
       rect:
         serializedVersion: 2
-        x: 6
-        y: 165
-        width: 354
-        height: 75
+        x: 888
+        y: 0
+        width: 111
+        height: 123
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: aef98ec99491cfd428e2b3798bc43e94
-      internalID: -553390095
+      spriteID: 05b7514c58f8efea0800000000000000
+      internalID: -5837070262342419632
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: boton_cocinar_hover
+      name: expresiones-Sheet-export_9
       rect:
         serializedVersion: 2
-        x: 366
-        y: 165
-        width: 354
-        height: 75
+        x: 999
+        y: 0
+        width: 111
+        height: 123
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: ee8c17b55881dcc4f91a97f2ee62ef05
-      internalID: 1320949926
+      spriteID: 2e8a1de9d9e93acd0800000000000000
+      internalID: -2548018564349974302
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: boton_cocinar_presionado
+      name: expresiones-Sheet-export_10
       rect:
         serializedVersion: 2
-        x: 6
-        y: 84
-        width: 354
-        height: 75
+        x: 1110
+        y: 0
+        width: 111
+        height: 123
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 71e12ad1445a8d440898a364d98d8867
-      internalID: 226445786
+      spriteID: c70b1d5c7574ebd00800000000000000
+      internalID: 990307410374668412
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: candado
+      name: expresiones-Sheet-export_11
       rect:
         serializedVersion: 2
-        x: 240
-        y: 27
-        width: 39
-        height: 51
+        x: 1221
+        y: 0
+        width: 111
+        height: 123
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 310fb0f4bcbce0542a711e9e3c128f28
-      internalID: 98882709
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: soga_argolla
-      rect:
-        serializedVersion: 2
-        x: 300
-        y: 63
-        width: 15
-        height: 15
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 60283c36ee1abda4ea2053b2f1711635
-      internalID: -1329153239
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: soga
-      rect:
-        serializedVersion: 2
-        x: 285
-        y: 30
-        width: 9
-        height: 48
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d5df87353ffc5614aae8e6256dd97e04
-      internalID: -623255266
+      spriteID: 98321197d15f467b0800000000000000
+      internalID: -5231787360163650679
       vertices: []
       indices: 
       edges: []
@@ -459,7 +400,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 3facc9382c8638b4180571b9cd29a4ca
+    spriteID: b8f69708955b6014c8594a64f37fe17e
     internalID: 0
     vertices: []
     indices: 
@@ -467,22 +408,22 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":12.0,"y":1.0},"gridSpriteSize":{"x":111.0,"y":123.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      boton_cocinar_hover: 1320949926
-      boton_cocinar_normal: -553390095
-      boton_cocinar_presionado: 226445786
-      candado: 98882709
-      dia_1: 1713479149
-      dia_2: -1117470633
-      dia_3: 113703165
-      estrella_gris: -1746086112
-      estrella_oro: 730673902
-      panel_cuota: -213434529
-      panel_cuota_recaudado: 1216685435
-      panel_recaudado: -136928378
-      soga: -623255266
-      soga_argolla: -1329153239
+      expresiones-Sheet-export_0: -6478169178505453448
+      expresiones-Sheet-export_1: 1776842044923955942
+      expresiones-Sheet-export_10: 990307410374668412
+      expresiones-Sheet-export_11: -5231787360163650679
+      expresiones-Sheet-export_2: -2774366563067360720
+      expresiones-Sheet-export_3: 7001917897428787735
+      expresiones-Sheet-export_4: -7150169061263782039
+      expresiones-Sheet-export_5: -2853329907408989964
+      expresiones-Sheet-export_6: 5641058203748916638
+      expresiones-Sheet-export_7: -4858468782070192859
+      expresiones-Sheet-export_8: -5837070262342419632
+      expresiones-Sheet-export_9: -2548018564349974302
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
