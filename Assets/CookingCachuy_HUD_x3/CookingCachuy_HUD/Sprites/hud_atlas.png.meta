@@ -1,0 +1,490 @@
+fileFormatVersion: 2
+guid: c0544443075515b45bcc5be971b805cc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1749930513790211474
+    second: hud_atlas_0
+  - first:
+      213: -3386045888953211535
+    second: hud_atlas_1
+  - first:
+      213: -8781348152191258160
+    second: hud_atlas_2
+  - first:
+      213: 9041241487982698673
+    second: hud_atlas_3
+  - first:
+      213: -7975783730161187503
+    second: hud_atlas_4
+  - first:
+      213: -4113098785958631102
+    second: hud_atlas_5
+  - first:
+      213: 527423018313407041
+    second: hud_atlas_6
+  - first:
+      213: -3428543681184567274
+    second: hud_atlas_7
+  - first:
+      213: -4384595149287430589
+    second: hud_atlas_8
+  - first:
+      213: 8312078151147367370
+    second: hud_atlas_9
+  - first:
+      213: -4346683028966607498
+    second: hud_atlas_10
+  - first:
+      213: -6585110866887508981
+    second: hud_atlas_11
+  - first:
+      213: -3270421951585134111
+    second: hud_atlas_12
+  - first:
+      213: -4544464816342983380
+    second: hud_atlas_13
+  - first:
+      213: -5277007096462566920
+    second: hud_atlas_14
+  - first:
+      213: -1488580911532918108
+    second: hud_atlas_15
+  - first:
+      213: 5604491283911269032
+    second: hud_atlas_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: estrella_oro
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 252
+        width: 102
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dacbb219de3a97c4a9b0443cc5166ff2
+      internalID: 1323064362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: estrella_gris
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 252
+        width: 102
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea2a68960b868c648a3f161be674a8ec
+      internalID: -868098400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dia_1
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 87
+        width: 228
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5ef59a9c222e23468f09c97f56b412f
+      internalID: 1401974271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dia_2
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 87
+        width: 228
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75339548c48308f47b0667371e6378e6
+      internalID: 1800579645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dia_3
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 6
+        width: 228
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5041f407ee4378418abea7aec1717f9
+      internalID: 1824539832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_cuota
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 246
+        width: 474
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d1633b9c9ed25d4d9cb5bfaacc98bfd
+      internalID: 1487577169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_recaudado
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 435
+        width: 474
+        height: 105
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab708aaf36634c64399295d9d6381ee6
+      internalID: 1611915803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_cuota_recaudado
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 354
+        width: 474
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: deab616aa5f387c4dbd93637e403929d
+      internalID: -1678928308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boton_cocinar_normal
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 165
+        width: 354
+        height: 75
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99fcf8082a884cf46aa178687606667d
+      internalID: 68052766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boton_cocinar_hover
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 165
+        width: 354
+        height: 75
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d8d2d2ca478fd64d978922f3aee16a1
+      internalID: -1010549155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boton_cocinar_presionado
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 84
+        width: 354
+        height: 75
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4c0c5d4af26651418450d5d383e675a
+      internalID: -2098475360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: candado
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 27
+        width: 39
+        height: 51
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24989e52da88a484fa6cfaa6883a9120
+      internalID: 872058332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soga_argolla
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 63
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0e1e99b8deb8dd41a325b8a8c9c8877
+      internalID: -1280555868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soga
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 30
+        width: 9
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7664a0c80c500c4f8617821184c7358
+      internalID: 1837743473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: faae5738056dd374398bb91c2fc1ca15
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      boton_cocinar_hover: -1010549155
+      boton_cocinar_normal: 68052766
+      boton_cocinar_presionado: -2098475360
+      candado: 872058332
+      dia_1: 1401974271
+      dia_2: 1800579645
+      dia_3: 1824539832
+      estrella_gris: -868098400
+      estrella_oro: 1323064362
+      panel_cuota: 1487577169
+      panel_cuota_recaudado: -1678928308
+      panel_recaudado: 1611915803
+      soga: 1837743473
+      soga_argolla: -1280555868
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

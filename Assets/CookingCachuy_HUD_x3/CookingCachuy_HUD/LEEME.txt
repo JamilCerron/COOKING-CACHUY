@@ -1,0 +1,33 @@
+COOKING CACHUY - HUD inicio / fin del día (sprites x3)
+
+INSTALAR
+1. Arrastra la carpeta CookingCachuy_HUD dentro de Assets/.
+2. Menú Tools > Cooking Cachuy > 1. Configurar sprites
+   (los pone en Point, sin compresión y corta el atlas solo).
+3. Abre tu escena y usa Tools > Cooking Cachuy > 2. Armar en la escena
+   (crea el Canvas "HUD_TransicionDia" con la cortina, los dos carteles y el script).
+4. Pon tu botón CONTINUAR dentro de CartelFin/BotonContinuar_Slot y arrástralo
+   al campo "Boton Continuar" del componente DiaTransicion.
+5. A los textos (TxtCuota, TxtRecaudado) ponles tu fuente pixel de TextMeshPro.
+
+Requisitos: TextMeshPro y el paquete "2D Sprite" (vienen en los proyectos 2D).
+
+USARLO DESDE TU CÓDIGO
+    public DiaTransicion transicion;
+    transicion.MostrarInicio(dia, cuota);                       // al empezar el día
+    transicion.MostrarFin(dia, cuota, recaudado, estrellas);    // al terminar el día
+Eventos en el Inspector:
+    Al Abrir Local  -> se llama cuando la cortina terminó de subir (empieza el juego)
+    Al Continuar    -> se llama al presionar CONTINUAR en el fin
+Para probar sin código: en Play Mode, clic derecho al componente > "Probar inicio" / "Probar fin".
+Usa tiempo sin escala, así que funciona aunque pongas Time.timeScale = 0.
+
+ANIMACIONES (todas por código, se ajustan en el Inspector)
+Inicio: el cartel cae con rebote > clic en ¡A COCINAR! > el cartel sube >
+        se quita el candado, tiembla y la cortina sube.
+Fin:    la cortina baja de golpe y tiembla > cae el cartel > el recaudado cuenta
+        desde 0 > las estrellas aparecen una por una (oro las ganadas, gris las demás).
+
+ESCALA
+Canvas de referencia 1032 x 504 (= 344 x 168 de arte, x3). 1 px de arte = 3 unidades.
+Sprites a 100 PPU. El atlas está cortado según hud_atlas.json.
