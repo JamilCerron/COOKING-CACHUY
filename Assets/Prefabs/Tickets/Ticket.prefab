@@ -115,6 +115,7 @@ GameObject:
   - component: {fileID: 6879733584686453438}
   - component: {fileID: 586109577092491768}
   - component: {fileID: -4619817492570651677}
+  - component: {fileID: 1194282425845811267}
   m_Layer: 0
   m_Name: Ticket
   m_TagString: Tickect
@@ -153,6 +154,7 @@ MonoBehaviour:
   prioridadAlArrastrar: 100
   posicionInicial: {x: 0, y: 0, z: 0}
   estadoBloqueoActual: 0
+  posicionEntrada: {fileID: 0}
 --- !u!114 &6879733584686453438
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -170,12 +172,13 @@ MonoBehaviour:
   textTMP: {fileID: 3529137007913137217}
 --- !u!212 &586109577092491768
 SpriteRenderer:
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8204947495693309524}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -188,6 +191,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -209,9 +214,11 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 4
+  m_MaskInteraction: 0
   m_Sprite: {fileID: -1980113003017686694, guid: f6b7334a1877abf45a51b653f07d3271, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -221,7 +228,6 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!61 &-4619817492570651677
 BoxCollider2D:
@@ -257,7 +263,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -0.82599974}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -267,8 +273,53 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 5.44, y: 8.14}
+  m_Size: {x: 5.44, y: 9.792}
   m_EdgeRadius: 0
+--- !u!114 &1194282425845811267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8204947495693309524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4cef8a5612b6b0640a9b69cf3f417087, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TicketVisual
+  inicio: {fileID: 21300000, guid: 3e8fbb10420a11f46b65d781863f00bb, type: 3}
+  final: {fileID: 21300000, guid: 45e5007a173fae740806be80d73eac90, type: 3}
+  ingredientes:
+  - {fileID: 21300000, guid: 0f7c6add69e7be44e8efabeb234ed5ea, type: 3}
+  - {fileID: 21300000, guid: 117cc636fb31c214b9ae2c45a7731855, type: 3}
+  - {fileID: 21300000, guid: dec21d6389788c648a930a07fa51f821, type: 3}
+  - {fileID: 21300000, guid: 91ec5d237bda4e14b8fb83971a647d62, type: 3}
+  - {fileID: 21300000, guid: 4a1ad1f06cb68fc4fa9d97fcdddf9bbc, type: 3}
+  - {fileID: 21300000, guid: 6be7cdd98a0df654caaa588eb2309f0c, type: 3}
+  - {fileID: 21300000, guid: 3dc3c1e8092640049be23afeeb6035ec, type: 3}
+  - {fileID: 21300000, guid: ea54db5878b508e4484ceab61e551a8c, type: 3}
+  - {fileID: 21300000, guid: 7344f8964370f644d8d5491b61a88501, type: 3}
+  acompanamientos:
+  - {fileID: 21300000, guid: e0b5553ac040a3641822003450699ae0, type: 3}
+  - {fileID: 21300000, guid: 1efd2629029709b4084e40ce2a6b9abc, type: 3}
+  - {fileID: 21300000, guid: 6c9dd8b99e3dcbc458fa63fb1455164b, type: 3}
+  - {fileID: 21300000, guid: e2baea94a9ecf364d9e700ebb3b8837f, type: 3}
+  mesas:
+  - {fileID: 21300000, guid: 0e0502e37ecc4354aa6db610083549ad, type: 3}
+  - {fileID: 21300000, guid: 1109b2d68a80a234085751b2ec89764a, type: 3}
+  - {fileID: 21300000, guid: 8df821479b9ffab4e89bda2c84f9ea30, type: 3}
+  - {fileID: 21300000, guid: 180f70f24cac83648ba6aabc692aa644, type: 3}
+  - {fileID: 21300000, guid: c9ac14d82aa07bd4ca5acdeda20e6bb8, type: 3}
+  - {fileID: 21300000, guid: 499e649f1f00c4d40a33b0a19ee234e6, type: 3}
+  igualarTicketOriginal: 1
+  escala: 1
+  desplazamiento: {x: 0, y: 0}
+  ocultarOriginal: 1
+  ajustarCollider: 0
+  posicionMesa: {x: 469, y: 49}
+  pedidoDePrueba: "Carne\nPapa\nCebolla\nTomate\nArroz\nTeque\xF1os"
+  mesaDePrueba: 3
+  carpetaSprites: Assets/Sprites/UI/NUevos/Ticket/Tickets
 --- !u!1 &8264172228104487195
 GameObject:
   m_ObjectHideFlags: 0
@@ -286,7 +337,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7413188023473671132
 RectTransform:
   m_ObjectHideFlags: 0
@@ -321,7 +372,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8264172228104487195}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
@@ -372,6 +423,7 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
