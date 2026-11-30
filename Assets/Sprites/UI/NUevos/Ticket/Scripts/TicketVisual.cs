@@ -24,6 +24,24 @@ public class TicketVisual : MonoBehaviour
     public Sprite[] acompanamientos;   // ticket_acomp_ceviche...
     public Sprite[] mesas;             // mesa_1 ... mesa_6
 
+    [Header("Versión MINI para el riel (nítida a tamaño chico)")]
+    [Tooltip("Los tickets colgados en el riel usan la versión mini; el ticket activo (casilla especial) usa la grande.")]
+    public bool usarMiniEnRiel = true;
+    public Sprite inicioMini;
+    public Sprite finalMini;
+    public Sprite[] ingredientesMini;
+    public Sprite[] acompanamientosMini;
+    public Sprite[] mesasMini;
+    public Vector2Int posicionMesaMini = new Vector2Int(52, 6);
+    [Tooltip("Mueve los tickets mini (en el riel). Y positivo = más arriba.")]
+    public Vector2 desplazamientoMini = new Vector2(0f, 0.1f);
+    [Tooltip("Ver la versión mini en el prefab sin darle Play (para ajustar Desplazamiento Mini).")]
+    public bool previsualizarMini = false;
+    [Tooltip("Corrige el estirado si el punto donde cuelga el ticket tiene escala X distinta de Y.")]
+    public bool corregirEstirado = true;
+    [Tooltip("Ajusta el tamaño del mini para que cada píxel del dibujo ocupe 1, 2, 3... píxeles enteros de pantalla.")]
+    public bool pixelPerfect = true;
+
     [Header("Ajustes")]
     [Tooltip("Usa el ancho y la posición del sprite viejo del ticket (queda colgado en el mismo lugar).")]
     public bool igualarTicketOriginal = true;
@@ -44,7 +62,8 @@ public class TicketVisual : MonoBehaviour
     [Range(1, 6)] public int mesaDePrueba = 3;
 
 #if UNITY_EDITOR
-    public string carpetaSprites = "Assets/CookingCachuy/UI/Tickets";
+    public string carpetaSprites = "Assets/Sprites/UI/NUevos/Ticket/Tickets";
+    public string carpetaSpritesMini = "Assets/Sprites/UI/NUevos/Ticket/TicketsMini";
 #endif
 
     static readonly Dictionary<string, string> NombreIngrediente = new Dictionary<string, string>
@@ -69,6 +88,13 @@ public class TicketVisual : MonoBehaviour
     Transform dibujo;
     string ultimoTexto;
     int ultimaMesa = -1;
+    bool ultimoMini;
+    int ultimoAltoPantalla;
+    float ultimaEscalaX;
+    bool EsMini => usarMiniEnRiel && inicioMini != null &&
+                   (Application.isPlaying
+                       ? !(PortaComandas.Instancia != null && PortaComandas.Instancia.EsTicketActivo(ticket))
+                       : previsualizarMini);
     readonly List<KeyValuePair<SpriteRenderer, int>> partes = new List<KeyValuePair<SpriteRenderer, int>>();
 
     void Awake()
@@ -98,7 +124,8 @@ public class TicketVisual : MonoBehaviour
         if (ticket == null) Awake();
         // se vuelve a armar solo cuando Ticket.cs cambia el texto o la mesa
         string actual = TextoActual;
-        if (actual != ultimoTexto || MesaActual != ultimaMesa)
+        if (actual != ultimoTexto || MesaActual != ultimaMesa || EsMini != ultimoMini || Screen.height != ultimoAltoPantalla
+            || !Mathf.Approximately(transform.lossyScale.x, ultimaEscalaX))
         {
             ultimoTexto = actual;
             ultimaMesa = MesaActual;
@@ -125,20 +152,30 @@ public class TicketVisual : MonoBehaviour
 #endif
         if (ticket == null) Awake();
 
+        // 0. grande (ticket activo) o mini (colgado en el riel)
+        bool mini = EsMini;
+        ultimoMini = mini; ultimoAltoPantalla = Screen.height; ultimaEscalaX = transform.lossyScale.x;
+        Sprite pInicio = mini ? inicioMini : inicio;
+        Sprite pFinal = mini ? finalMini : final;
+        Sprite[] pIng = mini ? ingredientesMini : ingredientes;
+        Sprite[] pAcomp = mini ? acompanamientosMini : acompanamientos;
+        Sprite[] pMesas = mini ? mesasMini : mesas;
+        Vector2Int pPosMesa = mini ? posicionMesaMini : posicionMesa;
+
         // 1. qué piezas lleva este pedido (los emojis del texto se ignoran)
         var piezas = new List<Sprite>();
-        if (inicio != null) piezas.Add(inicio);
+        if (pInicio != null) piezas.Add(pInicio);
         Sprite acomp = null;
         foreach (var linea in TextoActual.Split('\n'))
         {
             string clave = Normalizar(linea);
             if (clave.Length == 0) continue;
-            if (NombreIngrediente.TryGetValue(clave, out var nIng)) Agregar(piezas, Buscar(ingredientes, nIng), linea);
-            else if (NombreAcomp.TryGetValue(clave, out var nAc)) acomp = Buscar(acompanamientos, nAc);
+            if (NombreIngrediente.TryGetValue(clave, out var nIng)) Agregar(piezas, Buscar(pIng, nIng), linea);
+            else if (NombreAcomp.TryGetValue(clave, out var nAc)) acomp = Buscar(pAcomp, nAc);
             else Debug.LogWarning($"TicketVisual: no reconozco \"{linea.Trim()}\". Agrégalo al diccionario.", this);
         }
         if (acomp != null) piezas.Add(acomp);
-        if (final != null) piezas.Add(final);
+        if (pFinal != null) piezas.Add(pFinal);
 
         // 2. limpiar lo anterior
         partes.Clear();
@@ -166,8 +203,12 @@ public class TicketVisual : MonoBehaviour
             y += p.rect.height;
         }
         int mesa = MesaActual;
-        if (mesas != null && mesa >= 1 && mesa <= mesas.Length)
-            Poner(mesas[mesa - 1], posicionMesa.x, posicionMesa.y, ancho, alto, ppu, 2);
+        if (pMesas != null && mesa >= 1 && mesa <= pMesas.Length)
+            Poner(pMesas[mesa - 1], pPosMesa.x, pPosMesa.y, ancho, alto, ppu, 2);
+
+        // si el padre (Posición_1..6) está estirado en Y, se compensa para que el dibujo no se deforme
+        float lx = Mathf.Abs(transform.lossyScale.x), ly = Mathf.Abs(transform.lossyScale.y);
+        float corr = (corregirEstirado && ly > 0f) ? lx / ly : 1f;
 
         // tamaño y posición: igual al sprite viejo (mismo ancho, mismo borde de arriba) o centrado
         float s = escala;
@@ -176,10 +217,21 @@ public class TicketVisual : MonoBehaviour
         {
             Bounds b = srPropio.sprite.bounds;                 // en espacio local del ticket
             s = b.size.x / (ancho / ppu) * escala;
-            centro = new Vector2(b.center.x, b.max.y - (alto / ppu) * s / 2f);
+            centro = new Vector2(b.center.x, b.max.y - (alto / ppu) * s * corr / 2f);
         }
-        centro += desplazamiento;
-        dibujo.localScale = Vector3.one * s;
+        // pixel perfect para el mini: redondea a 1x, 2x, 3x... píxeles de pantalla
+        var cam = Camera.main;
+        float padre = Mathf.Abs(transform.lossyScale.x);
+        if (mini && pixelPerfect && cam != null && cam.orthographic && padre > 0f)
+        {
+            float mundoPorPixel = 2f * cam.orthographicSize / Screen.height;
+            float k = Mathf.Max(1f, Mathf.Round((s * padre / ppu) / mundoPorPixel));
+            float sNuevo = k * mundoPorPixel * ppu / padre;
+            centro.y += (alto / ppu) * (s - sNuevo) * corr / 2f;     // mantiene el borde de arriba en su sitio
+            s = sNuevo;
+        }
+        centro += mini ? desplazamientoMini : desplazamiento;
+        dibujo.localScale = new Vector3(s, s * corr, 1f);
         dibujo.localPosition = new Vector3(centro.x, centro.y, 0f);
 
         if (ocultarOriginal)
@@ -190,7 +242,7 @@ public class TicketVisual : MonoBehaviour
         if (ajustarCollider)
         {
             var col = GetComponent<BoxCollider2D>();
-            if (col != null) { col.size = new Vector2(ancho / ppu, alto / ppu) * s; col.offset = centro; }
+            if (col != null) { col.size = new Vector2(ancho / ppu * s, alto / ppu * s * corr); col.offset = centro; }
         }
         LateUpdate();
     }
@@ -254,6 +306,24 @@ public class TicketVisual : MonoBehaviour
         var m = new List<Sprite>();
         for (int i = 1; i <= 6; i++) { var s = todos.Find(x => x.name == "mesa_" + i); if (s != null) m.Add(s); }
         mesas = m.ToArray();
+
+        // versión mini
+        var mini = new List<Sprite>();
+        foreach (var guid in UnityEditor.AssetDatabase.FindAssets("t:Sprite", new[] { carpetaSpritesMini }))
+        {
+            string ruta = UnityEditor.AssetDatabase.GUIDToAssetPath(guid);
+            foreach (var o in UnityEditor.AssetDatabase.LoadAllAssetsAtPath(ruta))
+                if (o is Sprite sp) mini.Add(sp);
+        }
+        inicioMini = mini.Find(s => s.name == "ticket_inicio");
+        finalMini = mini.Find(s => s.name == "ticket_final");
+        ingredientesMini = mini.FindAll(s => s.name.StartsWith("ticket_ing_")).ToArray();
+        acompanamientosMini = mini.FindAll(s => s.name.StartsWith("ticket_acomp_")).ToArray();
+        var mm = new List<Sprite>();
+        for (int i = 1; i <= 6; i++) { var s = mini.Find(x => x.name == "mesa_" + i); if (s != null) mm.Add(s); }
+        mesasMini = mm.ToArray();
+        Debug.Log($"TicketVisual MINI: inicio {(inicioMini ? "ok" : "FALTA")}, final {(finalMini ? "ok" : "FALTA")}, " +
+                  $"{ingredientesMini.Length} ingredientes, {acompanamientosMini.Length} acompañamientos, {mesasMini.Length} mesas.", this);
         UnityEditor.EditorUtility.SetDirty(this);
         Debug.Log($"TicketVisual: inicio {(inicio ? "ok" : "FALTA")}, final {(final ? "ok" : "FALTA")}, " +
                   $"{ingredientes.Length} ingredientes, {acompanamientos.Length} acompañamientos, {mesas.Length} mesas.", this);

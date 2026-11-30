@@ -311,6 +311,36 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 180f70f24cac83648ba6aabc692aa644, type: 3}
   - {fileID: 21300000, guid: c9ac14d82aa07bd4ca5acdeda20e6bb8, type: 3}
   - {fileID: 21300000, guid: 499e649f1f00c4d40a33b0a19ee234e6, type: 3}
+  usarMiniEnRiel: 1
+  inicioMini: {fileID: 21300000, guid: 5824c4bb71e851e4c9621aacb44ff577, type: 3}
+  finalMini: {fileID: 21300000, guid: 2e946262128c39f45b5011d1b8faebd2, type: 3}
+  ingredientesMini:
+  - {fileID: 21300000, guid: e6a4f3aeb3f432446a52a9fdf8919d53, type: 3}
+  - {fileID: 21300000, guid: 387a89321480d734fa0da23834a38279, type: 3}
+  - {fileID: 21300000, guid: a01e3b6a25aca1f44b2b1e75b1c75163, type: 3}
+  - {fileID: 21300000, guid: bcf4d2fbd845e8e49be30dd32b3afbb8, type: 3}
+  - {fileID: 21300000, guid: 4b8cf80b42426034c9178f930d8e099e, type: 3}
+  - {fileID: 21300000, guid: b4939d6882ed39c44b12b45a9686ea03, type: 3}
+  - {fileID: 21300000, guid: 087aa18fa08157a46a8d5b1840d05575, type: 3}
+  - {fileID: 21300000, guid: 4d84ff0ec16f35d4494ce3b9ebe341ad, type: 3}
+  - {fileID: 21300000, guid: 3273b4025dbb8fd40af3a7f1cd9d28c2, type: 3}
+  acompanamientosMini:
+  - {fileID: 21300000, guid: 76413cb2faa850f4494448a87ead4f3b, type: 3}
+  - {fileID: 21300000, guid: 00a330f51d320244383c7fc137946a7a, type: 3}
+  - {fileID: 21300000, guid: 8ac71e38f64f9144c9dd713cedbc7d27, type: 3}
+  - {fileID: 21300000, guid: 4bd125f7870757f48bfb95a529f78e05, type: 3}
+  mesasMini:
+  - {fileID: 21300000, guid: c14f8c40873ac0c41af7d2f96c5b9fd7, type: 3}
+  - {fileID: 21300000, guid: 9ff5d1a2d93c2064fa48d2a2467f491d, type: 3}
+  - {fileID: 21300000, guid: 2bc7b45ce6036374e81c75ac4d0ed2ef, type: 3}
+  - {fileID: 21300000, guid: e72dc1cc213ea9d45b8f04f4298ccd28, type: 3}
+  - {fileID: 21300000, guid: f2eefd0010c07c441a33d3548e0ecce9, type: 3}
+  - {fileID: 21300000, guid: ad724e36b3ea5324381223470aca7f07, type: 3}
+  posicionMesaMini: {x: -144, y: 6}
+  desplazamientoMini: {x: -2.29, y: 0.1}
+  previsualizarMini: 1
+  corregirEstirado: 1
+  pixelPerfect: 1
   igualarTicketOriginal: 1
   escala: 1
   desplazamiento: {x: 0, y: 0}
@@ -320,6 +350,7 @@ MonoBehaviour:
   pedidoDePrueba: "Carne\nPapa\nCebolla\nTomate\nArroz\nTeque\xF1os"
   mesaDePrueba: 3
   carpetaSprites: Assets/Sprites/UI/NUevos/Ticket/Tickets
+  carpetaSpritesMini: Assets/Sprites/UI/NUevos/Ticket/TicketsMini
 --- !u!1 &8264172228104487195
 GameObject:
   m_ObjectHideFlags: 0

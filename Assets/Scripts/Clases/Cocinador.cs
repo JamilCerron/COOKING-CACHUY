@@ -13,6 +13,8 @@ public abstract class Cocinador : Inventario<Ingrediente>
     [SerializeField] private List<Sprite> sprites;
     [SerializeField] private BarraDeCoccion barraDeCoccion;
     [SerializeField] private Mezclador mezclador;
+    [Tooltip("Opcional. Si esta vacio se busca el tacho cuyo nombre contiene 'Coccion'.")]
+    [SerializeField] private Tacho tachoCoccion;
     private SpriteRenderer cocinadorRenderer;
     private Coroutine temporizador;
     private Vector3 posicionInicial;
@@ -115,6 +117,7 @@ public abstract class Cocinador : Inventario<Ingrediente>
 
         if (elementosAlmacenados[0].ObtenerEstado() == Ingrediente.Estado.Quemado)
         {
+            BotarComidaQuemada();
             return;
         }
 
@@ -150,6 +153,29 @@ public abstract class Cocinador : Inventario<Ingrediente>
     {
         Tapar();
         temporizador = StartCoroutine(IniciarTemporizador(elementosAlmacenados[0]));
+    }
+
+    // Tocar la olla/sarten con comida quemada la bota al tacho de coccion.
+    // (Arrastrarla al tacho sigue funcionando igual.)
+    private void BotarComidaQuemada()
+    {
+        if (elementosAlmacenados.Count == 0) return;
+        Transform ingrediente = elementosAlmacenados[0].transform;
+
+        if (tachoCoccion == null) tachoCoccion = BuscarTachoCoccion();
+
+        if (tachoCoccion != null) tachoCoccion.ProcesarObjeto(ingrediente); // avisa al tutorial (VaciarCocinador)
+        else Destroy(ingrediente.gameObject);
+
+        Limpiar();
+    }
+
+    private static Tacho BuscarTachoCoccion()
+    {
+        Tacho[] tachos = FindObjectsByType<Tacho>(FindObjectsSortMode.None);
+        foreach (Tacho t in tachos)
+            if (t.name.Contains("Coccion")) return t;
+        return tachos.Length > 0 ? tachos[0] : null;
     }
 
     private void Tapar()
@@ -204,12 +230,20 @@ public abstract class Cocinador : Inventario<Ingrediente>
 
         float tiempoRestante = Mathf.Max(0f, ingrediente.TiempoParaQuemarse - tiempoCoccion);
 
-        yield return new WaitForSeconds(tiempoRestante);
+        // La comida esta lista: el cursor recorre la zona verde hasta que se quema
+        float tiempoEnEspera = 0f;
+        while (tiempoEnEspera < tiempoRestante)
+        {
+            tiempoEnEspera += Time.deltaTime;
+            barraDeCoccion.ActualizarEspera(tiempoEnEspera, tiempoRestante);
+            yield return null;
+        }
 
         Debug.Log($"{ingrediente.name} se ha quemado");
         OnIngredienteQuemado?.Invoke();
 
         IndicadorComidaQuemada();
+        barraDeCoccion.MarcarQuemado();
         ingrediente.CambiarEstado(Ingrediente.Estado.Quemado);
 
         temporizador = null;

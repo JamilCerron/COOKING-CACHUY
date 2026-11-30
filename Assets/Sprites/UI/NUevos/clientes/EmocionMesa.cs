@@ -111,7 +111,9 @@ public class EmocionMesa : MonoBehaviour
 
         var estado = clienteActual.ObtenerEstadoEspera();
         bool mostrar = estado == Cliente.EstadoEspera.EsperandoPlatillo
-                    || estado == Cliente.EstadoEspera.Comiendo;
+                    || estado == Cliente.EstadoEspera.Comiendo
+                    // esperando que le tomen el pedido: solo si ya se impacientó
+                    || (estado == Cliente.EstadoEspera.ListoParaOrdenar && EmocionDe(clienteActual) != Cliente.EstadoEmocional.Feliz);
 
         if (!mostrar)
         {

@@ -91,6 +91,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6102956431648876537, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
       insertIndex: -1
       addedObject: {fileID: -5347590136372607254}
+    - targetCorrespondingSourceObject: {fileID: 6102956431648876537, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5447312034279930454}
   m_SourcePrefab: {fileID: 100100000, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
 --- !u!1 &7453889536339930097 stripped
 GameObject:
@@ -109,3 +112,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e3c67a91de27004f84c00b86cc0f08b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &5447312034279930454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7453889536339930097}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 783db1c4ad6b6714194ec8bcafeab9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpritesPorEstado
+  alArrastrar: {fileID: 0}
+  cortado: {fileID: 21300000, guid: 9cea526f9f6ffd0469905c7f330a0379, type: 3}
+  cocido: {fileID: 0}
+  frito: {fileID: 21300000, guid: b9ec94eb4d7c5414797d84f121b9497c, type: 3}
+  quemado: {fileID: 21300000, guid: f0809a3e900690b43b148cfb6a09e436, type: 3}
