@@ -1,12 +1,23 @@
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class Rejilla : InventarioReceptivo
 {
+    [Header("Audio")]
+    [SerializeField] private ReproductorSFX reproductor;
+    [SerializeField] private AudioClip clip_rejillaLlena;
+
     public override bool EvaluarAnadir(Transform objeto)
     {
         Ingrediente ingrediente = objeto.GetComponent<Ingrediente>();
-        if (ingrediente.ObtenerEstado() != Ingrediente.Estado.Cortado) return false;
-        return base.EvaluarAnadir(objeto);
+
+        if (ingrediente.ObtenerEstado() != Ingrediente.Estado.Cortado)
+            return false;
+
+        bool anadido = base.EvaluarAnadir(objeto);
+
+        if (!anadido && ElementosAlmacenados.Count >= puntosDeColocacion.Count)
+            reproductor.ReproducirSFX_Corto(clip_rejillaLlena);
+
+        return anadido;
     }
 }

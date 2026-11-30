@@ -28,11 +28,12 @@ public abstract class Cocinador : Inventario<Ingrediente>
     public event Action OnCocinadorPresionado;
     public event Action OnIngredienteQuemado;
 
-    [Header("AUDIO")]
-    [SerializeField] private ReproductorSFX reproductor;
+    [Header("AUDIO GENERAL")]
+    [SerializeField] protected ReproductorSFX reproductor;
     [SerializeField] private AudioClip clip_cocinar;
     [SerializeField] private AudioClip clip_tapar;
     [SerializeField] private AudioClip clip_destapar;
+    [SerializeField] private AudioClip clip_comidaLista;
 
     private void Awake()
     {
@@ -194,6 +195,7 @@ public abstract class Cocinador : Inventario<Ingrediente>
             barraDeCoccion.ActualizarProgreso(tiempoTranscurrido, tiempoCoccion);
             yield return null;
         }
+        reproductor.ReproducirSFX_Corto(clip_comidaLista);
 
         barraDeCoccion.ActualizarProgreso(tiempoCoccion, tiempoCoccion);
 

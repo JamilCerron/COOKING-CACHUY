@@ -423,6 +423,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31b7c22d68fa07645b09ef9d5d3a3b4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DiaTransicion
+  contenido: {fileID: 0}
+  movil: {fileID: 0}
+  candado: {fileID: 0}
+  cartelInicio: {fileID: 0}
+  cartelFin: {fileID: 0}
+  diaImagen: {fileID: 0}
+  diaSprites: []
+  txtCuotaInicio: {fileID: 0}
+  txtCuotaFin: {fileID: 0}
+  txtRecaudado: {fileID: 0}
+  botonCocinar: {fileID: 0}
+  botonContinuar: {fileID: 0}
+  estrellas: []
+  estrellaOro: {fileID: 0}
+  estrellaGris: {fileID: 0}
+  tCaidaCartel: 0.55
+  tSubidaCartel: 0.35
+  tAbrir: 0.75
+  tCerrar: 0.45
+  tTemblor: 0.25
+  tConteo: 0.9
+  tEstrella: 0.28
+  recorridoCortina: 411
+  alturaOculto: 700
+  prefijoMoneda: 
+  mostrarInicioAlEmpezar: 1
+  diaDePrueba: 1
+  cuotaDePrueba: 500
+  alAbrirLocal:
+    m_PersistentCalls:
+      m_Calls: []
+  alContinuar:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &39447062
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6324,6 +6358,7 @@ MonoBehaviour:
   clip_cocinar: {fileID: 8300000, guid: daefcfe075b7f9e449fb8a47567bfa89, type: 3}
   clip_tapar: {fileID: 8300000, guid: 7a4523598784fa34db773fc1a16fa0c3, type: 3}
   clip_destapar: {fileID: 8300000, guid: 364f75e263796c241b8f7f2ab95db57a, type: 3}
+  clip_comidaLista: {fileID: 8300000, guid: abde421bd041a0448870600778076237, type: 3}
 --- !u!114 &468462691
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9871,7 +9906,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -16.000305, y: 59}
+  m_AnchoredPosition: {x: -16.000244, y: 59}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &795469742
@@ -10637,6 +10672,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31b7c22d68fa07645b09ef9d5d3a3b4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DiaTransicion
+  contenido: {fileID: 0}
+  movil: {fileID: 0}
+  candado: {fileID: 0}
+  cartelInicio: {fileID: 0}
+  cartelFin: {fileID: 0}
+  diaImagen: {fileID: 0}
+  diaSprites: []
+  txtCuotaInicio: {fileID: 0}
+  txtCuotaFin: {fileID: 0}
+  txtRecaudado: {fileID: 0}
+  botonCocinar: {fileID: 0}
+  botonContinuar: {fileID: 0}
+  estrellas: []
+  estrellaOro: {fileID: 0}
+  estrellaGris: {fileID: 0}
+  tCaidaCartel: 0.55
+  tSubidaCartel: 0.35
+  tAbrir: 0.75
+  tCerrar: 0.45
+  tTemblor: 0.25
+  tConteo: 0.9
+  tEstrella: 0.28
+  recorridoCortina: 411
+  alturaOculto: 700
+  prefijoMoneda: 
+  mostrarInicioAlEmpezar: 1
+  diaDePrueba: 1
+  cuotaDePrueba: 500
+  alAbrirLocal:
+    m_PersistentCalls:
+      m_Calls: []
+  alContinuar:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &852053598
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12324,7 +12393,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   reproductor: {fileID: 1779881270}
-  clip_Freir: {fileID: 8300000, guid: 596b2e5f7cec16545b13b3ccc11abf55, type: 3}
+  clip_Cortar: {fileID: 8300000, guid: 596b2e5f7cec16545b13b3ccc11abf55, type: 3}
 --- !u!114 &957149176
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19463,6 +19532,8 @@ MonoBehaviour:
   - {fileID: 1782452993}
   - {fileID: 423060425}
   - {fileID: 377570962}
+  reproductor: {fileID: 1779881270}
+  clip_rejillaLlena: {fileID: 8300000, guid: cf61ad0607e885b4cac45c8b7975d921, type: 3}
 --- !u!212 &1691931587
 SpriteRenderer:
   serializedVersion: 2
@@ -22264,6 +22335,8 @@ MonoBehaviour:
   clip_cocinar: {fileID: 0}
   clip_tapar: {fileID: 8300000, guid: 7a4523598784fa34db773fc1a16fa0c3, type: 3}
   clip_destapar: {fileID: 8300000, guid: 364f75e263796c241b8f7f2ab95db57a, type: 3}
+  clip_comidaLista: {fileID: 8300000, guid: abde421bd041a0448870600778076237, type: 3}
+  clip_echarIngrediente: {fileID: 8300000, guid: 661b3c84c6ff2ea4c9abc995c1ee8f6a, type: 3}
 --- !u!212 &1827034693
 SpriteRenderer:
   serializedVersion: 2
@@ -22555,7 +22628,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 200, y: -10}
+  m_AnchoredPosition: {x: 199.99994, y: -10}
   m_SizeDelta: {x: 305, y: 85}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &1848490378

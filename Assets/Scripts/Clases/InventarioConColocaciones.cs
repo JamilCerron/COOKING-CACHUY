@@ -4,7 +4,7 @@ using UnityEngine;
 
 public abstract class InventarioConColocaciones : Inventario<Transform>
 {
-    [SerializeField] private List<Transform> puntosDeColocacion;
+    [SerializeField] protected List<Transform> puntosDeColocacion;
 
     // Evento genérico: avisa a cualquier sistema externo que algo entró
     public event Action<Transform> OnObjetoAnadido;
