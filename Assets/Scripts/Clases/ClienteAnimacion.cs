@@ -106,6 +106,13 @@ public class ClienteAnimacion : MonoBehaviour
         elevacionSillaPx = silla != null ? silla.ElevacionAsientoPx : 0;
         spriteRenderer.flipX = silla != null && silla.MiraIzquierda;
 
+        // Queda exacto en su silla (con su escala real); si no hay silla, en su punto
+        Vector3? destino = null;
+        if (silla != null && silla.TieneSilla) destino = silla.CalcularPuntoDePies(transform.lossyScale.y);
+        else if (puntoDeAsiento != null) destino = puntoDeAsiento.position;
+        if (destino.HasValue)
+            transform.position = new Vector3(destino.Value.x, destino.Value.y, transform.position.z);
+
         animator.SetBool(ParamCaminando, false);
         animator.SetBool(ParamSentado, true);
 

@@ -345,14 +345,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 8623944537913962821}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 117eb5aef2fe4368bf2de5d28dad6599, type: 3}
+  m_Script: {fileID: 11500000, guid: 0f189ad5985315d42aca7c8e88b7aef1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  silla: {fileID: 0}
+  radioBusqueda: 3
+  miraIzquierda: 0
+  crearSiNoHay: 1
   sillaMiraDerecha: {fileID: 4371258530886759480, guid: aa1354a476aa4fc5a51f0e31579fbf92, type: 3}
   sillaMiraIzquierda: {fileID: 1820803088879848759, guid: aa1354a476aa4fc5a51f0e31579fbf92, type: 3}
-  miraIzquierda: 0
+  ordenEnCapa: 0
   puntoDeAsiento: {fileID: 8806587564336498645}
-  pixelesPorUnidad: 86
-  desplazamientoSillaPx: {x: -38, y: 0}
+  respaldoX: -16
+  asientoY: 68
+  pixelesPorUnidadCliente: 86
+  espaldaX: -54
+  traseroY: 44
   elevacionAsientoPx: 24
-  ordenEnCapa: 1
+  escalaClienteEsperada: 1.4782033

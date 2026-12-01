@@ -199,6 +199,23 @@ public class Cliente : MonoBehaviour
             transform.position = posicionFinal;
         }
 
+        // Si el A* no llegó exacto (punto dentro de un obstáculo), termina el tramo en línea recta
+        float restante = Vector2.Distance(transform.position, destino);
+        if (restante > 0.01f)
+        {
+            Vector3 desde = transform.position;
+            Vector3 hasta = new Vector3(destino.x, destino.y, desde.z);
+            float duracionTramo = restante / 2f;
+            float t = 0f;
+            while (t < duracionTramo)
+            {
+                t += Time.deltaTime;
+                transform.position = Vector3.Lerp(desde, hasta, t / duracionTramo);
+                yield return null;
+            }
+            transform.position = hasta;
+        }
+
 
         animacion.Caminar(false);
     }
