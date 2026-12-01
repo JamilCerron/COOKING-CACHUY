@@ -1,0 +1,42 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+/// Ingrediente cocinado: se arrastra de la rejilla al plato. En el plato, tocarlo lo devuelve a la rejilla.
+public class ArrastreCocido : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
+{
+    [HideInInspector] public Vector3 escalaOriginal = Vector3.one;
+    [HideInInspector] public Transform lugar;
+    [HideInInspector] public bool enPlato;
+    bool arrastrando;
+
+    public void OnBeginDrag(PointerEventData e)
+    {
+        if (enPlato) return;
+        arrastrando = true;
+        transform.SetParent(null, true);
+        foreach (var r in GetComponentsInChildren<SpriteRenderer>()) r.sortingOrder = 100;
+    }
+
+    public void OnDrag(PointerEventData e)
+    {
+        if (!arrastrando) return;
+        var p = Camera.main.ScreenToWorldPoint(e.position); p.z = 0;
+        transform.position = p;
+    }
+
+    public void OnEndDrag(PointerEventData e)
+    {
+        if (!arrastrando) return;
+        arrastrando = false;
+        var p = Camera.main.ScreenToWorldPoint(e.position);
+        var plato = PlatoArmado.Instancia;
+        if (plato != null && plato.EstaSobre(p) && plato.Agregar(this)) return;
+        if (RejillaCocidos.Instancia != null) RejillaCocidos.Instancia.VolverASuLugar(this);
+    }
+
+    public void OnPointerClick(PointerEventData e)
+    {
+        if (e.dragging || !enPlato) return;
+        if (PlatoArmado.Instancia != null) PlatoArmado.Instancia.Quitar(this);
+    }
+}
