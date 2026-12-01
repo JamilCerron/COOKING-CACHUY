@@ -26,6 +26,12 @@ public class PedidosUI : MonoBehaviour
     public Sprite[] acompanamientos;
     public Sprite[] mesas;
     public Vector2Int posicionMesa = new Vector2Int(156, 16);
+    public Sprite cremasTitulo;
+    public Sprite[] cremas;
+    [Tooltip("Iconito de olla / sartén en cada ingrediente (para saber si se hierve o se fríe).")]
+    public Sprite metodoOlla;
+    public Sprite metodoSarten;
+    public Vector2Int posicionMetodo = new Vector2Int(186, 4);
 
     [Header("Piezas del ticket MINI (los del riel)")]
     public Sprite inicioMini;
@@ -34,6 +40,11 @@ public class PedidosUI : MonoBehaviour
     public Sprite[] acompanamientosMini;
     public Sprite[] mesasMini;
     public Vector2Int posicionMesaMini = new Vector2Int(52, 6);
+    public Sprite cremasTituloMini;
+    public Sprite[] cremasMini;
+    public Sprite metodoOllaMini;
+    public Sprite metodoSartenMini;
+    public Vector2Int posicionMetodoMini = new Vector2Int(74, 0);
 
     [Header("Posición (en píxeles de pantalla, se suman al lugar del riel)")]
     [Tooltip("Mueve todos los tickets chicos. Y positivo = más arriba.")]
@@ -70,6 +81,14 @@ public class PedidosUI : MonoBehaviour
     {
         { "ceviche", "ticket_acomp_ceviche" }, { "ensalada", "ticket_acomp_ensalada" },
         { "menestron", "ticket_acomp_menestron" }, { "tequenos", "ticket_acomp_tequenos" },
+    };
+
+    static readonly Dictionary<string, string> NombreCrema = new Dictionary<string, string>
+    {
+        { "mayonesa", "ticket_crema_mayonesa" }, { "mayo", "ticket_crema_mayonesa" },
+        { "mostaza", "ticket_crema_mostaza" },
+        { "aji", "ticket_crema_aji" },
+        { "ketchup", "ticket_crema_ketchup" }, { "kechup", "ticket_crema_ketchup" },
     };
 
     class Tarjeta
@@ -197,6 +216,13 @@ public class PedidosUI : MonoBehaviour
         Sprite[] pAcomp = mini ? acompanamientosMini : acompanamientos;
         Sprite[] pMesas = mini ? mesasMini : mesas;
         Vector2Int pPosMesa = mini ? posicionMesaMini : posicionMesa;
+        Sprite pCremasTitulo = mini ? cremasTituloMini : cremasTitulo;
+        Sprite[] pCremas = mini ? cremasMini : cremas;
+        var listaCremas = new List<Sprite>();
+        Sprite pOlla = mini ? metodoOllaMini : metodoOlla;
+        Sprite pSarten = mini ? metodoSartenMini : metodoSarten;
+        Vector2Int pPosMetodo = mini ? posicionMetodoMini : posicionMetodo;
+        var metodos = new Dictionary<int, Sprite>();   // índice de pieza -> icono
 
         var piezas = new List<Sprite>();
         if (pInicio != null) piezas.Add(pInicio);
@@ -205,11 +231,26 @@ public class PedidosUI : MonoBehaviour
         {
             string clave = Normalizar(linea);
             if (clave.Length == 0) continue;
-            if (NombreIngrediente.TryGetValue(clave, out var nIng)) { var s = Buscar(pIng, nIng); if (s != null) piezas.Add(s); }
+            if (NombreIngrediente.TryGetValue(clave, out var nIng))
+            {
+                var s = Buscar(pIng, nIng);
+                if (s != null)
+                {
+                    piezas.Add(s);
+                    if (linea.Contains("\U0001F373")) metodos[piezas.Count - 1] = pSarten;      // 🍳 freír
+                    else if (linea.Contains("\U0001F372")) metodos[piezas.Count - 1] = pOlla;   // 🍲 hervir
+                }
+            }
             else if (NombreAcomp.TryGetValue(clave, out var nAc)) acomp = Buscar(pAcomp, nAc);
+            else if (NombreCrema.TryGetValue(clave, out var nCr)) { var s = Buscar(pCremas, nCr); if (s != null) listaCremas.Add(s); }
             else Debug.LogWarning($"PedidosUI: no reconozco \"{linea.Trim()}\".", this);
         }
         if (acomp != null) piezas.Add(acomp);
+        if (listaCremas.Count > 0)
+        {
+            if (pCremasTitulo != null) piezas.Add(pCremasTitulo);
+            piezas.AddRange(listaCremas);
+        }
         if (pFinal != null) piezas.Add(pFinal);
 
         float ancho = 0, alto = 0;
@@ -230,7 +271,13 @@ public class PedidosUI : MonoBehaviour
         clic.ui = this; clic.ticket = t;
 
         float y = 0;
-        foreach (var p in piezas) { Poner(rt, p, 0, y); y += p.rect.height; }
+        for (int i = 0; i < piezas.Count; i++)
+        {
+            var p = piezas[i];
+            Poner(rt, p, 0, y);
+            if (metodos.TryGetValue(i, out var ic) && ic != null) Poner(rt, ic, pPosMetodo.x, y + pPosMetodo.y);
+            y += p.rect.height;
+        }
         int mesa = t.mesaAsignada;
         if (pMesas != null && mesa >= 1 && mesa <= pMesas.Length && pMesas[mesa - 1] != null)
             Poner(rt, pMesas[mesa - 1], pPosMesa.x, pPosMesa.y);
@@ -278,6 +325,8 @@ public class PedidosUI : MonoBehaviour
         void Aplicar(Sprite sp) { if (sp != null && sp.texture != null) sp.texture.filterMode = modo; }
         void AplicarLista(Sprite[] l) { if (l != null) foreach (var sp in l) Aplicar(sp); }
         Aplicar(inicio); Aplicar(final); AplicarLista(ingredientes); AplicarLista(acompanamientos); AplicarLista(mesas);
+        Aplicar(metodoOlla); Aplicar(metodoSarten); Aplicar(metodoOllaMini); Aplicar(metodoSartenMini);
+        Aplicar(cremasTitulo); AplicarLista(cremas); Aplicar(cremasTituloMini); AplicarLista(cremasMini);
         Aplicar(inicioMini); Aplicar(finalMini); AplicarLista(ingredientesMini); AplicarLista(acompanamientosMini); AplicarLista(mesasMini);
     }
 
@@ -292,6 +341,12 @@ public class PedidosUI : MonoBehaviour
 
         if (GestorDePlatillos.Instancia != null)
             GestorDePlatillos.Instancia.IntentarAprobarEmplatado(t);
+        // si se aprobó, el ticket ya salió del portacomandas (queda sin padre)
+        if (t != null && t.transform.parent == null)
+        {
+            var gc = FindFirstObjectByType<GestorCremas>();
+            if (gc != null) gc.TicketEntregado(t);
+        }
         StartCoroutine(RevisarEntrega(t));
     }
 
@@ -365,6 +420,10 @@ public class PedidosUI : MonoBehaviour
         ingredientes = g.FindAll(s => s.name.StartsWith("ticket_ing_")).ToArray();
         acompanamientos = g.FindAll(s => s.name.StartsWith("ticket_acomp_")).ToArray();
         mesas = Mesas(g);
+        cremasTitulo = g.Find(s => s.name == "ticket_cremas_titulo");
+        cremas = g.FindAll(s => s.name.StartsWith("ticket_crema_")).ToArray();
+        metodoOlla = g.Find(s => s.name == "ticket_metodo_olla");
+        metodoSarten = g.Find(s => s.name == "ticket_metodo_sarten");
 
         var m = Cargar("Assets/Sprites/UI/NUevos/Ticket/TicketsUI/Mini");
         inicioMini = m.Find(s => s.name == "ticket_inicio");
@@ -372,10 +431,14 @@ public class PedidosUI : MonoBehaviour
         ingredientesMini = m.FindAll(s => s.name.StartsWith("ticket_ing_")).ToArray();
         acompanamientosMini = m.FindAll(s => s.name.StartsWith("ticket_acomp_")).ToArray();
         mesasMini = Mesas(m);
+        cremasTituloMini = m.Find(s => s.name == "ticket_cremas_titulo");
+        cremasMini = m.FindAll(s => s.name.StartsWith("ticket_crema_")).ToArray();
+        metodoOllaMini = m.Find(s => s.name == "ticket_metodo_olla");
+        metodoSartenMini = m.Find(s => s.name == "ticket_metodo_sarten");
 
         UnityEditor.EditorUtility.SetDirty(this);
         Debug.Log($"PedidosUI: GRANDE {ingredientes.Length} ingredientes, {acompanamientos.Length} acomp., {mesas.Length} mesas | " +
-                  $"MINI {ingredientesMini.Length} ingredientes, {acompanamientosMini.Length} acomp., {mesasMini.Length} mesas.", this);
+                  $"MINI {ingredientesMini.Length} ingredientes, {acompanamientosMini.Length} acomp., {mesasMini.Length} mesas | cremas {cremas.Length}/{cremasMini.Length} | olla/sartén {(metodoOlla && metodoSarten && metodoOllaMini && metodoSartenMini ? "ok" : "FALTA")}.", this);
     }
 
     static List<Sprite> Cargar(string carpeta)

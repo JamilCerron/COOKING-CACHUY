@@ -161,11 +161,7 @@ public class GestorDePlatillos : MonoBehaviour
 
     public bool AnadirEntradaAEmplatado(GameObject objetoSoltado)
     {
-        if (platilloEnEmplatado == null)
-        {
-            Debug.Log("No puedes poner una entrada si todavía no hay un plato principal aquí.");
-            return false;
-        }
+        // (Antes no dejaba poner la entrada sin el plato principal. Ahora se puede en cualquier orden.)
 
         // Evita que una segunda entrada deje huérfana a la primera.
         if (entradaEnEmplatado != null)
