@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 9168770480530435850}
   - component: {fileID: -4062209254871019827}
   - component: {fileID: -3132384565441948948}
+  - component: {fileID: 7310582946130775421}
   m_Layer: 0
   m_Name: Cliente_Base
   m_TagString: Cliente
@@ -86,7 +87,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4661072026912122271, guid: ae01cfd917d48954086411efe4b742c7, type: 3}
+  m_Sprite: {fileID: -2327156896759009283, guid: 622fc7130b124da595eede71e2cc2257, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -117,10 +118,6 @@ MonoBehaviour:
   tiempoEsperaPlatillo: 60
   Autoiniciable: 1
   clientesSpr: []
-  animator: {fileID: 9168770480530435850}
-  personajes:
-  - {fileID: 9100000, guid: 8606b2b10ddd7a641a623f6322c8d0e0, type: 2}
-  - {fileID: 22100000, guid: 2bc09b53b5e84c845ad826fe6c89056d, type: 2}
   estadoDeEsperaActual: 0
   estadoEmocionalActual: 0
 --- !u!95 &9168770480530435850
@@ -133,7 +130,7 @@ Animator:
   m_GameObject: {fileID: 595751842989141756}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 8606b2b10ddd7a641a623f6322c8d0e0, type: 2}
+  m_Controller: {fileID: 9100000, guid: f3eda73ad60140b9a74563625151c5ec, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -219,6 +216,35 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 2.6799998}
   m_EdgeRadius: 0
+--- !u!114 &7310582946130775421
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 595751842989141756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad3c0a36e8a44b25838876df0169a5f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animator: {fileID: 9168770480530435850}
+  personajes:
+  - {fileID: 9100000, guid: f3eda73ad60140b9a74563625151c5ec, type: 2}
+  - {fileID: 22100000, guid: 9a2f9b2d17254c9ca5c8047a8dc0e011, type: 2}
+  - {fileID: 22100000, guid: cd0bbf8693354717982f62649c1a8c8e, type: 2}
+  colorearPorEmocion: 1
+  colorImpaciente: {r: 1, g: 0.27, b: 0, a: 1}
+  colorEnojado: {r: 1, g: 0, b: 0, a: 1}
+  pixelesPorUnidad: 86
+  respiracionFeliz: 0.9
+  respiracionImpaciente: 0.3
+  temblorEnojado: 0.06
+  ritmoMasticar: 0.22
+  alturaSaltito: 4
+  duracionSaltito: 0.25
+  rabietaAlIrse: 0.4
+  duracionRespaldo: 0.7
 --- !u!1 &3074072247364879647
 GameObject:
   m_ObjectHideFlags: 0

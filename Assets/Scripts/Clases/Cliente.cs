@@ -5,6 +5,7 @@ using Pathfinding;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
+[RequireComponent(typeof(ClienteAnimacion))]
 public class Cliente : MonoBehaviour
 {
     public enum EstadoEspera
@@ -48,8 +49,8 @@ public class Cliente : MonoBehaviour
     [Space(10)]
     [Header("VISUALIZACIÓN")]
     [SerializeField] private List<Sprite> clientesSpr;
-    [SerializeField] private Animator animator;
-    [SerializeField] private RuntimeAnimatorController[] personajes;
+    // Lo visual (personaje, sentarse, emociones...) está en ClienteAnimacion
+    private ClienteAnimacion animacion;
 
     [Header("A*")]
     private Seeker seeker;
@@ -59,9 +60,6 @@ public class Cliente : MonoBehaviour
     [SerializeField] private EstadoEspera estadoDeEsperaActual = EstadoEspera.BuscandoAsiento;
     [SerializeField] private EstadoEmocional estadoEmocionalActual = EstadoEmocional.Feliz;
 
-
-    private SpriteRenderer spriteRenderer;
-    private Color colorBase;
 
     private Camera miCamara;
 
@@ -93,8 +91,7 @@ public class Cliente : MonoBehaviour
 
     void Awake()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
-        colorBase = spriteRenderer.color;
+        animacion = GetComponent<ClienteAnimacion>();
 
         miCamara = Camera.main;
         seeker = GetComponent<Seeker>();
@@ -115,7 +112,7 @@ public class Cliente : MonoBehaviour
         clip_cobrandoPedido = cobrandoPedido;
         clip_tomandoPedido = tomarPedido;
 
-        animator.runtimeAnimatorController = personajes[UnityEngine.Random.Range(0, personajes.Length)];
+        animacion.ElegirPersonajeAleatorio();
     }
     public void ActivarAutoiniciable()
     {
@@ -149,6 +146,8 @@ public class Cliente : MonoBehaviour
     {
         yield return StartCoroutine(MoverAMesa(mesaObjetivo.position));
 
+        animacion.Sentarse(mesaObjetivo);
+
         CambiarEstado(EstadoEspera.ListoParaOrdenar);
         OnDialogoClienteActualizado?.Invoke(numeroMesa, "¡Listo para\npedir!");
 
@@ -157,7 +156,7 @@ public class Cliente : MonoBehaviour
 
     private IEnumerator MoverAMesa(Vector3 destino)
     {
-        animator.SetBool("Caminando", true);
+        animacion.Caminar(true);
 
         Path rutaCalculada = null;
 
@@ -167,7 +166,7 @@ public class Cliente : MonoBehaviour
         if (rutaCalculada.error)
         {
             Debug.LogError("No se pudo encontrar una ruta hacia la mesa.");
-            animator.SetBool("Caminando", false);
+            animacion.Caminar(false);
             yield break;
         }
 
@@ -201,7 +200,7 @@ public class Cliente : MonoBehaviour
         }
 
 
-        animator.SetBool("Caminando", false);
+        animacion.Caminar(false);
     }
 
     private void OnDestroy()
@@ -223,13 +222,13 @@ public class Cliente : MonoBehaviour
 
         if (tiempoRestante <= 10 && estadoEmocionalActual != EstadoEmocional.Enojado)
         {
-            spriteRenderer.color = Color.red;
             estadoEmocionalActual = EstadoEmocional.Enojado;
+            animacion.CambiarEmocion(estadoEmocionalActual);
         }
         else if (tiempoRestante <= 30 && estadoEmocionalActual == EstadoEmocional.Feliz)
         {
-            spriteRenderer.color = Color.orangeRed;
             estadoEmocionalActual = EstadoEmocional.Impaciente;
+            animacion.CambiarEmocion(estadoEmocionalActual);
         }
     }
     IEnumerator Salir()
@@ -239,8 +238,11 @@ public class Cliente : MonoBehaviour
 
         PortaComandas.Instancia.EliminarTicket(numeroMesa);
 
-        spriteRenderer.flipX = true;
         OnDialogoClienteActualizado?.Invoke(numeroMesa, TextoMesaDisponible);
+
+        // Se levanta (con rabieta si se va enojado) y se voltea hacia la salida
+        yield return StartCoroutine(animacion.Levantarse());
+        animacion.MirarIzquierda(true);
         yield return StartCoroutine(MoverAMesa(posicionInicial));
         corrutinaSaliendo = null;
         Destroy(gameObject);
@@ -299,9 +301,8 @@ public class Cliente : MonoBehaviour
             GestorDePlatillos.Instancia.platilloEnMano = null;
             OnPlatilloEntregado?.Invoke((int)platilloElegido.precio);
             OnEntregado?.Invoke();
-            spriteRenderer.color = Color.white;
-
             CambiarEstado(EstadoEspera.Comiendo);
+            animacion.EmpezarAComer();
             StartCoroutine(EsperarEntregaYRetirarse());
         }
         else
@@ -354,7 +355,7 @@ public class Cliente : MonoBehaviour
         estadoEmocionalActual = EstadoEmocional.Feliz;
         tiempoBusquedaAsiento = UnityEngine.Random.Range(4, 11);
 
-        spriteRenderer.color = colorBase;
+        animacion.Reiniciar();
         corrutinaSaliendo = null;
         CambiarEstado(EstadoEspera.BuscandoAsiento);
     }

@@ -2,8 +2,14 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+/// Reglas para meter ingredientes a la olla o la sartén.
+/// Cualquier ingrediente se puede freír o sancochar: si el jugador elige mal, el plato no coincide al final.
+/// Solo se rechaza lo que no tiene sentido: algo que ya está cocinado o algo que falta cortar.
 public static class ReglasCoccion
 {
+    /// true = solo acepta los tipos de la lista de la olla/sartén (como antes).
+    public static bool LimitarTipos = false;
+
     static readonly Ingrediente.TipoIngrediente[] SinCortar =
     {
         Ingrediente.TipoIngrediente.Arroz,
@@ -14,7 +20,7 @@ public static class ReglasCoccion
     {
         if (ing == null) return false;
 
-        if (permitidos != null && permitidos.Count > 0 && !permitidos.Contains(ing.tipoIngrediente))
+        if (LimitarTipos && permitidos != null && permitidos.Count > 0 && !permitidos.Contains(ing.tipoIngrediente))
             return Rechazar(ing, $"{ing.tipoIngrediente} no se puede poner en la {donde}.");
 
         var estado = ing.ObtenerEstado();

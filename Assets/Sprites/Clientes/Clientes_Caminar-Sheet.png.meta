@@ -1,0 +1,624 @@
+fileFormatVersion: 2
+guid: 29201c89d0224da0ae4108b9b78a178a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4163268223330864842
+    second: Clientes_Caminar-Sheet_Chico_0
+  - first:
+      213: 1077352251457909204
+    second: Clientes_Caminar-Sheet_Chico_1
+  - first:
+      213: 4598123422211617554
+    second: Clientes_Caminar-Sheet_Chico_2
+  - first:
+      213: 393103792062987909
+    second: Clientes_Caminar-Sheet_Chico_3
+  - first:
+      213: -4407040569142939140
+    second: Clientes_Caminar-Sheet_Chico_4
+  - first:
+      213: -2094203070419430516
+    second: Clientes_Caminar-Sheet_Chico_5
+  - first:
+      213: 3049404324459535027
+    second: Clientes_Caminar-Sheet_Senor_0
+  - first:
+      213: -758165922714577293
+    second: Clientes_Caminar-Sheet_Senor_1
+  - first:
+      213: -2567206709672294718
+    second: Clientes_Caminar-Sheet_Senor_2
+  - first:
+      213: -2756482464067480378
+    second: Clientes_Caminar-Sheet_Senor_3
+  - first:
+      213: 3314845175576557761
+    second: Clientes_Caminar-Sheet_Senor_4
+  - first:
+      213: -2154013518370068360
+    second: Clientes_Caminar-Sheet_Senor_5
+  - first:
+      213: -488335366006134222
+    second: Clientes_Caminar-Sheet_Chica_0
+  - first:
+      213: 2029642057138536752
+    second: Clientes_Caminar-Sheet_Chica_1
+  - first:
+      213: 1225609267975120436
+    second: Clientes_Caminar-Sheet_Chica_2
+  - first:
+      213: -838368256860915335
+    second: Clientes_Caminar-Sheet_Chica_3
+  - first:
+      213: -1844888448932356469
+    second: Clientes_Caminar-Sheet_Chica_4
+  - first:
+      213: 1412142864951547779
+    second: Clientes_Caminar-Sheet_Chica_5
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 86
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Clientes_Caminar-Sheet_Chico_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 392
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57a459ef53dd4b7198e107421fbc3e0e
+      internalID: -4163268223330864842
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Caminar-Sheet_Chico_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 392
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5a1cb63cfe942d28644ad80503e1272
+      internalID: 1077352251457909204
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Caminar-Sheet_Chico_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 392
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc36efe802a941299d6aeea1ddf39e38
+      internalID: 4598123422211617554
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Caminar-Sheet_Chico_3
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 392
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a38536c8414d46cda41a5ecc51926188
+      internalID: 393103792062987909
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Caminar-Sheet_Chico_4
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 392
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e259d3f2bd2403591da9e77e64a2488
+      internalID: -4407040569142939140
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Caminar-Sheet_Chico_5
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 392
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 846b8b9fb516401686c7d9637c960c38
+      internalID: -2094203070419430516
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Caminar-Sheet_Senor_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 196
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d7ae7bfa7b742b78d64382396853a78
+      internalID: 3049404324459535027
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Caminar-Sheet_Senor_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 196
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8f680f8af6a4fedb728af1200cb67dc
+      internalID: -758165922714577293
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Caminar-Sheet_Senor_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 196
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0042247d652f475cbe56248bd8000154
+      internalID: -2567206709672294718
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Caminar-Sheet_Senor_3
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 196
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a29f30af9df847b18cdd5589ad7db8ba
+      internalID: -2756482464067480378
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Caminar-Sheet_Senor_4
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 196
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8afe5dd4a8094005b8a2d43411757932
+      internalID: 3314845175576557761
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Caminar-Sheet_Senor_5
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 196
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3eca1b5316654fc29d5dde9b7aadaddb
+      internalID: -2154013518370068360
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Caminar-Sheet_Chica_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4939a0b839114b3ba252efda7ca652e0
+      internalID: -488335366006134222
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Caminar-Sheet_Chica_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7c642f975b042af8ad924cd23e0cd5a
+      internalID: 2029642057138536752
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Caminar-Sheet_Chica_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfa53655895545f29fbf7ebca162787d
+      internalID: 1225609267975120436
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Caminar-Sheet_Chica_3
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0d024356c8a42c7979cfb7030b1d49b
+      internalID: -838368256860915335
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Caminar-Sheet_Chica_4
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f7861d37ae346958c99a0a7959418d6
+      internalID: -1844888448932356469
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Caminar-Sheet_Chica_5
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd39d6e6a4a4406288b9102ea5d26859
+      internalID: 1412142864951547779
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: e3b71d53dbd54a16adf4014ca6a81db4
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Clientes_Caminar-Sheet_Chico_0: -4163268223330864842
+      Clientes_Caminar-Sheet_Chico_1: 1077352251457909204
+      Clientes_Caminar-Sheet_Chico_2: 4598123422211617554
+      Clientes_Caminar-Sheet_Chico_3: 393103792062987909
+      Clientes_Caminar-Sheet_Chico_4: -4407040569142939140
+      Clientes_Caminar-Sheet_Chico_5: -2094203070419430516
+      Clientes_Caminar-Sheet_Senor_0: 3049404324459535027
+      Clientes_Caminar-Sheet_Senor_1: -758165922714577293
+      Clientes_Caminar-Sheet_Senor_2: -2567206709672294718
+      Clientes_Caminar-Sheet_Senor_3: -2756482464067480378
+      Clientes_Caminar-Sheet_Senor_4: 3314845175576557761
+      Clientes_Caminar-Sheet_Senor_5: -2154013518370068360
+      Clientes_Caminar-Sheet_Chica_0: -488335366006134222
+      Clientes_Caminar-Sheet_Chica_1: 2029642057138536752
+      Clientes_Caminar-Sheet_Chica_2: 1225609267975120436
+      Clientes_Caminar-Sheet_Chica_3: -838368256860915335
+      Clientes_Caminar-Sheet_Chica_4: -1844888448932356469
+      Clientes_Caminar-Sheet_Chica_5: 1412142864951547779
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

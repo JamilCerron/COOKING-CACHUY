@@ -193,6 +193,7 @@ GameObject:
   - component: {fileID: 2827588118869441580}
   - component: {fileID: 2443679376730356797}
   - component: {fileID: 1161192908500649544}
+  - component: {fileID: 5527183940266017342}
   m_Layer: 6
   m_Name: Mesa
   m_TagString: Untagged
@@ -335,3 +336,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cliente: {fileID: 0}
+--- !u!114 &5527183940266017342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8623944537913962821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 117eb5aef2fe4368bf2de5d28dad6599, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sillaMiraDerecha: {fileID: 4371258530886759480, guid: aa1354a476aa4fc5a51f0e31579fbf92, type: 3}
+  sillaMiraIzquierda: {fileID: 1820803088879848759, guid: aa1354a476aa4fc5a51f0e31579fbf92, type: 3}
+  miraIzquierda: 0
+  puntoDeAsiento: {fileID: 8806587564336498645}
+  pixelesPorUnidad: 86
+  desplazamientoSillaPx: {x: -38, y: 0}
+  elevacionAsientoPx: 24
+  ordenEnCapa: 1
