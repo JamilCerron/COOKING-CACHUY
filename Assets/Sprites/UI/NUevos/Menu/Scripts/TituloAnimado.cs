@@ -1,13 +1,10 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// Reproduce una lista de sprites en loop. Funciona con Image (UI) o SpriteRenderer.
 public class TituloAnimado : MonoBehaviour
 {
     public Sprite[] frames;
-    [Tooltip("60 ms por frame, igual que en Aseprite")]
     public float segundosPorFrame = 0.06f;
-    [Tooltip("Sigue animando aunque el juego esté en pausa (Time.timeScale = 0)")]
     public bool tiempoSinEscala = true;
 
     Image img;

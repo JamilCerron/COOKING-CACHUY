@@ -7,16 +7,6 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-/// Muestra los pedidos como UI (Canvas) en vez de sprites del mundo.
-///
-/// - Los tickets del equipo (Ticket.cs, PortaComandas.cs) siguen existiendo y funcionando igual:
-///   este script solo los ESCONDE y dibuja una copia en la UI, en el mismo lugar del riel.
-/// - Tocar un ticket chico  -> pasa a ser el ticket activo (el grande).
-/// - Tocar el ticket grande -> intenta entregar el pedido (GestorDePlatillos.IntentarAprobarEmplatado).
-///   Si no corresponde, el ticket tiembla.
-///
-/// Ponlo en cualquier objeto de la escena (por ejemplo en Portacomandas).
-/// Luego: clic derecho en el título del componente > "Cargar sprites automáticamente".
 public class PedidosUI : MonoBehaviour
 {
     [Header("Piezas del ticket GRANDE (el activo)")]
@@ -28,7 +18,6 @@ public class PedidosUI : MonoBehaviour
     public Vector2Int posicionMesa = new Vector2Int(156, 16);
     public Sprite cremasTitulo;
     public Sprite[] cremas;
-    [Tooltip("Iconito de olla / sartén en cada ingrediente (para saber si se hierve o se fríe).")]
     public Sprite metodoOlla;
     public Sprite metodoSarten;
     public Vector2Int posicionMetodo = new Vector2Int(186, 4);
@@ -47,25 +36,18 @@ public class PedidosUI : MonoBehaviour
     public Vector2Int posicionMetodoMini = new Vector2Int(74, 0);
 
     [Header("Posición (en píxeles de pantalla, se suman al lugar del riel)")]
-    [Tooltip("Mueve todos los tickets chicos. Y positivo = más arriba.")]
     public Vector2 ajusteMini = new Vector2(0, 8);
-    [Tooltip("Mueve el ticket grande. Y positivo = más arriba.")]
     public Vector2 ajusteGrande = new Vector2(0, 0);
 
     [Header("Tamaño")]
-    [Tooltip("Las piezas están dibujadas para una pantalla de esta altura. En pantallas más grandes se agranda x2, x3... (siempre entero, así no se ve borroso).")]
     public float altoReferencia = 1080f;
 
     [Header("Orden de dibujo")]
-    [Tooltip("Si está activado, se dibuja justo debajo del HUD principal (pausa, menús), y encima del juego.")]
     public bool ordenAutomatico = true;
     public int ordenManual = 150;
 
     [Header("Entregar")]
-    [Tooltip("Tocar el ticket grande intenta entregar el pedido.")]
     public bool tocarGrandeParaEntregar = true;
-
-    // ---------------------------------------------------------------------
 
     static readonly Dictionary<string, string> NombreIngrediente = new Dictionary<string, string>
     {
@@ -129,14 +111,13 @@ public class PedidosUI : MonoBehaviour
 
     void OnDestroy()
     {
-        if (filtroSuave) CambiarFiltro(false);   // deja las texturas como estaban (Point)
+        if (filtroSuave) CambiarFiltro(false);
         if (canvas != null) Destroy(canvas.gameObject);
     }
 
     void AjustarOrden()
     {
         if (!ordenAutomatico) { canvas.sortingOrder = ordenManual; return; }
-        // busca el HUD principal (el canvas de cámara con mayor orden) y se pone justo debajo
         Canvas hud = null;
         foreach (var c in FindObjectsByType<Canvas>(FindObjectsSortMode.None))
         {
@@ -154,21 +135,17 @@ public class PedidosUI : MonoBehaviour
         if (pc == null || cam == null) return;
         if (canvas.worldCamera != cam) canvas.worldCamera = cam;
 
-        // pantalla grande: x1, x2, x3 enteros (nítido, nunca más grande que el riel)
-        // pantalla chica (celulares baratos, ventana Game pequeña): se achica igual que el juego
         float f = Screen.height / Mathf.Max(1f, altoReferencia);
         float k = f >= 1f ? Mathf.Floor(f) : f;
         scaler.scaleFactor = k;
         bool suave = k < 1f;
         if (suave != filtroSuave) { filtroSuave = suave; CambiarFiltro(suave); }
 
-        // tickets que existen ahora (los del riel + el activo)
         lista.Clear();
         foreach (var t in pc.ObtenerTickets()) if (t != null && !lista.Contains(t)) lista.Add(t);
         var activo = pc.TicketActivo;
         if (activo != null && !lista.Contains(activo)) lista.Add(activo);
 
-        // borrar tarjetas de tickets que ya no están
         var muertos = new List<Ticket>();
         foreach (var par in tarjetas) if (par.Key == null || !lista.Contains(par.Key)) muertos.Add(par.Key);
         foreach (var m in muertos) { if (tarjetas[m].rt != null) Destroy(tarjetas[m].rt.gameObject); tarjetas.Remove(m); }
@@ -188,7 +165,6 @@ public class PedidosUI : MonoBehaviour
         }
     }
 
-    // ---------- esconder el ticket del mundo (sigue existiendo, solo no se ve ni se arrastra) ----------
     void EsconderEnMundo(Ticket t)
     {
         var tv = t.GetComponent("TicketVisual") as Behaviour;
@@ -207,7 +183,6 @@ public class PedidosUI : MonoBehaviour
         return tmp != null ? tmp.text : "";
     }
 
-    // ---------- armar la tarjeta con las piezas ----------
     Tarjeta Construir(Ticket t, bool mini, string texto)
     {
         Sprite pInicio = mini ? inicioMini : inicio;
@@ -222,7 +197,7 @@ public class PedidosUI : MonoBehaviour
         Sprite pOlla = mini ? metodoOllaMini : metodoOlla;
         Sprite pSarten = mini ? metodoSartenMini : metodoSarten;
         Vector2Int pPosMetodo = mini ? posicionMetodoMini : posicionMetodo;
-        var metodos = new Dictionary<int, Sprite>();   // índice de pieza -> icono
+        var metodos = new Dictionary<int, Sprite>();
 
         var piezas = new List<Sprite>();
         if (pInicio != null) piezas.Add(pInicio);
@@ -237,8 +212,8 @@ public class PedidosUI : MonoBehaviour
                 if (s != null)
                 {
                     piezas.Add(s);
-                    if (linea.Contains("\U0001F373")) metodos[piezas.Count - 1] = pSarten;      // 🍳 freír
-                    else if (linea.Contains("\U0001F372")) metodos[piezas.Count - 1] = pOlla;   // 🍲 hervir
+                    if (linea.Contains("\U0001F373")) metodos[piezas.Count - 1] = pSarten;
+                    else if (linea.Contains("\U0001F372")) metodos[piezas.Count - 1] = pOlla;
                 }
             }
             else if (NombreAcomp.TryGetValue(clave, out var nAc)) acomp = Buscar(pAcomp, nAc);
@@ -264,7 +239,6 @@ public class PedidosUI : MonoBehaviour
         rt.sizeDelta = new Vector2(ancho, alto);
         if (!mini) rt.SetAsLastSibling(); else rt.SetAsFirstSibling();
 
-        // zona para tocar (invisible)
         var toque = go.AddComponent<Image>();
         toque.color = new Color(1, 1, 1, 0);
         var clic = go.AddComponent<PedidosUITarjeta>();
@@ -299,10 +273,8 @@ public class PedidosUI : MonoBehaviour
         rt.sizeDelta = new Vector2(sp.rect.width, sp.rect.height);
     }
 
-    // ---------- ubicar la tarjeta donde está el ticket en el riel ----------
     void Posicionar(Ticket t, Tarjeta tj, Camera cam, float k)
     {
-        // borde de arriba del ticket del mundo (aunque esté escondido)
         Vector3 arribaMundo = t.transform.position;
         var sr = t.GetComponent<SpriteRenderer>();
         if (sr != null && sr.sprite != null)
@@ -317,7 +289,6 @@ public class PedidosUI : MonoBehaviour
         tj.rt.anchoredPosition = new Vector2(x, y);
     }
 
-    // al achicar (k < 1) se usa filtro suave para que no se rompan las letras
     bool filtroSuave;
     void CambiarFiltro(bool suave)
     {
@@ -330,7 +301,6 @@ public class PedidosUI : MonoBehaviour
         Aplicar(inicioMini); Aplicar(finalMini); AplicarLista(ingredientesMini); AplicarLista(acompanamientosMini); AplicarLista(mesasMini);
     }
 
-    // ---------- toques ----------
     internal void Tocado(Ticket t)
     {
         var pc = PortaComandas.Instancia;
@@ -341,7 +311,6 @@ public class PedidosUI : MonoBehaviour
 
         if (GestorDePlatillos.Instancia != null)
             GestorDePlatillos.Instancia.IntentarAprobarEmplatado(t);
-        // si se aprobó, el ticket ya salió del portacomandas (queda sin padre)
         if (t != null && t.transform.parent == null)
         {
             var gc = FindFirstObjectByType<GestorCremas>();
@@ -350,7 +319,6 @@ public class PedidosUI : MonoBehaviour
         StartCoroutine(RevisarEntrega(t));
     }
 
-    // igual que PortaComandas.IntercambiarPorCasillaEspecial, pero con un toque
     void HacerActivo(Ticket t)
     {
         var pc = PortaComandas.Instancia;
@@ -375,7 +343,6 @@ public class PedidosUI : MonoBehaviour
             TutorialManager.Instancia.VerificarContinuar(TutorialManager.AccionEsperada.CambiarEntreTikets);
     }
 
-    // si después de intentar entregar el ticket sigue ahí, no correspondía: tiembla
     IEnumerator RevisarEntrega(Ticket t)
     {
         yield return null;
@@ -390,7 +357,6 @@ public class PedidosUI : MonoBehaviour
         tj.sacudida = Vector2.zero;
     }
 
-    // ---------- utilidades ----------
     static Sprite Buscar(Sprite[] lista, string nombre)
     {
         if (lista == null) return null;
@@ -462,7 +428,6 @@ public class PedidosUI : MonoBehaviour
 #endif
 }
 
-/// Recibe el toque de cada tarjeta y avisa a PedidosUI.
 public class PedidosUITarjeta : MonoBehaviour, IPointerClickHandler
 {
     internal PedidosUI ui;

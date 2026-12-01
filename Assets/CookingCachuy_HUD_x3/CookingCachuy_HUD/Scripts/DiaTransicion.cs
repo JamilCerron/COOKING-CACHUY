@@ -5,27 +5,20 @@ using UnityEngine.Events;
 using UnityEngine.UI;
 using TMPro;
 
-/// <summary>
-/// Transición de inicio / fin del día de Cooking Cachuy.
-/// Llamar desde tu GameManager:
-///   transicion.MostrarInicio(dia, cuota);
-///   transicion.MostrarFin(dia, cuota, recaudado, estrellasGanadas);
-/// </summary>
 public class DiaTransicion : MonoBehaviour
 {
     [Header("Referencias (las llena el armador automático)")]
     public RectTransform contenido;
-    public RectTransform movil;            // láminas + barra + candado
+    public RectTransform movil;
     public GameObject candado;
     public RectTransform cartelInicio;
     public RectTransform cartelFin;
     public Image diaImagen;
-    public Sprite[] diaSprites;            // DÍA 1, DÍA 2, DÍA 3...
+    public Sprite[] diaSprites;
     public TMP_Text txtCuotaInicio;
     public TMP_Text txtCuotaFin;
     public TMP_Text txtRecaudado;
     public Button botonCocinar;
-    [Tooltip("Arrastra aquí tu botón CONTINUAR (ponlo dentro de CartelFin/BotonContinuar_Slot)")]
     public Button botonContinuar;
     public Image[] estrellas;
     public Sprite estrellaOro, estrellaGris;
@@ -40,19 +33,18 @@ public class DiaTransicion : MonoBehaviour
     public float tEstrella = 0.28f;
 
     [Header("Medidas (unidades de canvas, arte x3)")]
-    public float recorridoCortina = 411f;  // 137 px de arte * 3
+    public float recorridoCortina = 411f;
     public float alturaOculto = 700f;
     public string prefijoMoneda = "";
 
     [Header("Arranque")]
-    [Tooltip("Muestra el cartel de inicio solo al darle Play. ConectorTransicionDia lo apaga porque lo controla el GameManager.")]
     public bool mostrarInicioAlEmpezar = true;
     public int diaDePrueba = 1;
     public int cuotaDePrueba = 500;
 
     [Header("Eventos")]
-    public UnityEvent alAbrirLocal;        // cuando la cortina terminó de subir
-    public UnityEvent alContinuar;         // cuando presionan CONTINUAR en el fin
+    public UnityEvent alAbrirLocal;
+    public UnityEvent alContinuar;
 
     float yInicio, yFin;
     bool presionado;
@@ -72,7 +64,6 @@ public class DiaTransicion : MonoBehaviour
         if (mostrarInicioAlEmpezar) MostrarInicio(diaDePrueba, cuotaDePrueba);
     }
 
-    // ---------------- API ----------------
     public void MostrarInicio(int dia, int cuota)
     {
         Reiniciar(); actual = StartCoroutine(Inicio(dia, cuota));
@@ -92,7 +83,6 @@ public class DiaTransicion : MonoBehaviour
         contenido.anchoredPosition = Vector2.zero;
     }
 
-    // ---------------- secuencias ----------------
     IEnumerator Inicio(int dia, int cuota)
     {
         gameObject.SetActive(true);
@@ -118,7 +108,7 @@ public class DiaTransicion : MonoBehaviour
         cartelInicio.gameObject.SetActive(false);
 
         candado.SetActive(false);
-        yield return Temblor(0.15f, 6f);                 // destraba
+        yield return Temblor(0.15f, 6f);
         yield return Anim(tAbrir, t => SetCortina(EaseInOut(t)));
         alAbrirLocal?.Invoke();
     }
@@ -133,7 +123,7 @@ public class DiaTransicion : MonoBehaviour
 
         yield return Anim(tCerrar, t => SetCortina(1f - EaseIn(t)));
         candado.SetActive(true);
-        yield return Temblor(tTemblor, 9f);              // golpe al cerrar
+        yield return Temblor(tTemblor, 9f);
 
         txtCuotaFin.text = prefijoMoneda + cuota;
         txtRecaudado.text = prefijoMoneda + "0";
@@ -167,8 +157,7 @@ public class DiaTransicion : MonoBehaviour
         alContinuar?.Invoke();
     }
 
-    // ---------------- utilidades ----------------
-    void SetCortina(float abierta) => SetY(movil, recorridoCortina * abierta);   // 0 cerrada, 1 abierta
+    void SetCortina(float abierta) => SetY(movil, recorridoCortina * abierta);
     static void SetY(RectTransform rt, float y) { var p = rt.anchoredPosition; p.y = y; rt.anchoredPosition = p; }
 
     IEnumerator Anim(float dur, Action<float> paso)
@@ -184,7 +173,6 @@ public class DiaTransicion : MonoBehaviour
         while (t < dur)
         {
             float k = 1f - t / dur;
-            // pasos de 3 unidades = 1 pixel de arte, para que no se vea borroso
             float x = Mathf.Round(UnityEngine.Random.Range(-fuerza, fuerza) * k / 3f) * 3f;
             float y = Mathf.Round(UnityEngine.Random.Range(-fuerza, fuerza) * 0.4f * k / 3f) * 3f;
             contenido.anchoredPosition = new Vector2(x, y);

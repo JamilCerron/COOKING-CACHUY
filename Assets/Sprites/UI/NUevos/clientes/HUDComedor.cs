@@ -7,10 +7,6 @@ using UnityEngine.UI;
 using UnityEngine.InputSystem;
 #endif
 
-/// HUD de la zona de clientes: cuota, ganancia y tiempo (con TextMeshPro),
-/// y la animación de la moneda que vuela hasta la ganancia cuando un cliente paga.
-/// No modifica ningún script del equipo: solo escucha Cliente.OnPlatilloEntregado
-/// y lee el tiempo de SistemaTemporizadorDeJuego.
 [RequireComponent(typeof(CanvasGroup))]
 public class HUDComedor : MonoBehaviour
 {
@@ -22,29 +18,22 @@ public class HUDComedor : MonoBehaviour
     public TMP_Text textoTiempo;
 
     [Header("Cuota")]
-    [Tooltip("Se usa si no se encuentra la cuota en ConfiguracionNivel.")]
     public int cuota = 100;
-    [Tooltip("Busca sola un campo con 'cuota' o 'meta' en el nombre dentro de ConfiguracionNivel.")]
     public bool leerCuotaDelNivel = true;
 
     [Header("Moneda que vuela")]
-    [Tooltip("A dónde llega la moneda (la moneda dibujada en el panel de ganancia).")]
     public RectTransform destinoMoneda;
     public Sprite spriteMoneda;
-    [Tooltip("Opcional: billete que aparece y sube donde se cobró.")]
     public Sprite spriteBillete;
     public float tamanoMoneda = 56f;
     public float duracionVuelo = 0.9f;
-    [Tooltip("Qué tan alto sube el arco del vuelo (en píxeles del Canvas).")]
     public float alturaArco = 160f;
-    [Tooltip("Velocidad con la que suben los números de la ganancia (soles por segundo).")]
     public float velocidadConteo = 60f;
 
     [Header("Colores")]
     public Color colorTexto = new Color32(90, 46, 26, 255);
     public Color colorCuotaCumplida = new Color32(47, 138, 42, 255);
     public Color colorTiempoUrgente = new Color32(210, 58, 42, 255);
-    [Tooltip("El reloj parpadea en rojo cuando quedan estos segundos.")]
     public float segundosUrgente = 15f;
 
     [Header("Zona de clientes")]
@@ -55,7 +44,6 @@ public class HUDComedor : MonoBehaviour
     public float velocidadMostrar = 8f;
     public float desplazamientoAlOcultar = 80f;
 
-    // Estado
     private int ganancia;
     private float gananciaMostrada;
     private bool cuotaCumplida;
@@ -68,8 +56,6 @@ public class HUDComedor : MonoBehaviour
     private Vector2 posicionOriginal;
     private Bounds zonaBounds;
     private bool tieneZonaBounds;
-
-    // ---------------- Ciclo de vida ----------------
 
     private void Awake()
     {
@@ -99,7 +85,6 @@ public class HUDComedor : MonoBehaviour
 
     private void Update()
     {
-        // Ganancia que sube de a pocos
         if (gananciaMostrada < ganancia)
             gananciaMostrada = Mathf.MoveTowards(gananciaMostrada, ganancia, velocidadConteo * Time.deltaTime);
 
@@ -107,9 +92,6 @@ public class HUDComedor : MonoBehaviour
         ActualizarVisibilidad();
     }
 
-    // ---------------- Métodos públicos ----------------
-
-    /// Para el modo Manual (o para llamarlo desde otro script al cambiar de estación).
     public void MostrarHUD(bool mostrar) { visibleManual = mostrar; }
 
     public void EstablecerCuota(int nuevaCuota)
@@ -125,8 +107,6 @@ public class HUDComedor : MonoBehaviour
         cuotaCumplida = false;
     }
 
-    // ---------------- Eventos ----------------
-
     private void AlCargarNivel(ConfiguracionNivel nivel)
     {
         ReiniciarGanancia();
@@ -139,11 +119,8 @@ public class HUDComedor : MonoBehaviour
 
     private void AlCobrar(int precio)
     {
-        // El cobro pasa al hacer clic en la mesa, así que la moneda sale de donde está el puntero.
         StartCoroutine(VueloMoneda(PosicionPuntero(), precio));
     }
-
-    // ---------------- Animación de la moneda ----------------
 
     private IEnumerator VueloMoneda(Vector2 pantallaInicio, int precio)
     {
@@ -162,7 +139,6 @@ public class HUDComedor : MonoBehaviour
 
         RectTransform moneda = CrearImagen("MonedaVolando", raiz, spriteMoneda, tamanoMoneda);
 
-        // 1) Saltito en la mesa
         float t = 0f, duracionSalto = 0.18f;
         while (t < duracionSalto)
         {
@@ -173,16 +149,15 @@ public class HUDComedor : MonoBehaviour
             yield return null;
         }
 
-        // 2) Vuelo en arco hasta la moneda del panel
         Vector2 desde = moneda.anchoredPosition;
         t = 0f;
         while (t < duracionVuelo)
         {
             t += Time.deltaTime;
             float q = Mathf.Clamp01(t / duracionVuelo);
-            q = q < 0.5f ? 4f * q * q * q : 1f - Mathf.Pow(-2f * q + 2f, 3f) / 2f; // suave al salir y al llegar
+            q = q < 0.5f ? 4f * q * q * q : 1f - Mathf.Pow(-2f * q + 2f, 3f) / 2f;
 
-            Vector2 hasta = PosicionLocal(raiz, destinoMoneda, camUI); // se recalcula por si el HUD se mueve
+            Vector2 hasta = PosicionLocal(raiz, destinoMoneda, camUI);
             Vector2 control = (desde + hasta) * 0.5f + Vector2.up * alturaArco;
             Vector2 p = (1 - q) * (1 - q) * desde + 2 * (1 - q) * q * control + q * q * hasta;
 
@@ -231,7 +206,7 @@ public class HUDComedor : MonoBehaviour
 
     private void Girar(RectTransform moneda, float escala)
     {
-        float giro = Mathf.Abs(Mathf.Cos(Time.time * 13f)) * 0.85f + 0.15f; // efecto de moneda girando
+        float giro = Mathf.Abs(Mathf.Cos(Time.time * 13f)) * 0.85f + 0.15f;
         moneda.localScale = new Vector3(giro * escala, escala, 1f);
     }
 
@@ -244,8 +219,6 @@ public class HUDComedor : MonoBehaviour
             if (textoCuota != null) StartCoroutine(Rebote(textoCuota.rectTransform));
         }
     }
-
-    // ---------------- Textos ----------------
 
     private void ActualizarTextos(bool forzar)
     {
@@ -270,8 +243,6 @@ public class HUDComedor : MonoBehaviour
             textoTiempo.color = parpadeo ? colorTiempoUrgente : colorTexto;
         }
     }
-
-    // ---------------- Visibilidad por zona ----------------
 
     private void ActualizarVisibilidad()
     {
@@ -319,8 +290,6 @@ public class HUDComedor : MonoBehaviour
         }
     }
 
-    // ---------------- Ayudantes ----------------
-
     private RectTransform CrearImagen(string nombre, RectTransform padre, Sprite sprite, float alto)
     {
         var go = new GameObject(nombre, typeof(RectTransform), typeof(Image));
@@ -357,7 +326,6 @@ public class HUDComedor : MonoBehaviour
 #endif
     }
 
-    // Busca en ConfiguracionNivel un número cuyo nombre tenga "cuota" o "meta".
     private static int? LeerCuota(object nivel)
     {
         if (nivel == null) return null;

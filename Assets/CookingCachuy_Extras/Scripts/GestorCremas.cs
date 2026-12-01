@@ -7,35 +7,23 @@ using UnityEngine.EventSystems;
 
 public enum TipoCrema { Ketchup = 0, Mostaza = 1, Mayonesa = 2 }
 
-/// Cremas opcionales en los pedidos.
-///  - Algunos pedidos piden cremas: se agregan al ticket como "+Mayonesa", etc.
-///  - El jugador arrastra los potes (FuenteCrema) a la bandeja; tocando un pote en la bandeja, se quita.
-///  - Al entregar el ticket se comparan: si están bien, propina extra; si no, se descuenta un poco.
-///    (No se rechaza el pedido por las cremas.)
-/// No modifica los scripts del equipo: PedidosUI le avisa al entregar, y escucha Cliente.OnPlatilloEntregado para cobrar.
 public class GestorCremas : MonoBehaviour
 {
     public static GestorCremas Instancia;
 
     [Header("Pedidos")]
-    [Range(0f, 1f)] [Tooltip("Probabilidad de que un pedido lleve cremas.")]
+    [Range(0f, 1f)] 
     public float probabilidadCremas = 0.4f;
     [Range(1, 3)] public int maxCremasPorPedido = 2;
-    [Tooltip("En el tutorial no se piden cremas.")]
     public bool sinCremasEnTutorial = true;
 
     [Header("Pago")]
-    [Tooltip("Propina por cada crema bien puesta (si TODAS están bien).")]
     public int propinaPorCrema = 1;
-    [Tooltip("Se descuenta si faltan, sobran o están mal las cremas.")]
     public int descuentoSiFalla = 2;
 
     [Header("Bandeja")]
-    [Tooltip("Zona donde se sueltan los potes (el collider de la Bandeja).")]
     public Collider2D zonaBandeja;
-    [Tooltip("Dónde aparece cada crema en la bandeja: 0 Kétchup, 1 Mostaza, 2 Mayonesa.")]
     public Transform[] puntosBandeja = new Transform[3];
-    [Tooltip("Sprite del pote servido: 0 Kétchup, 1 Mostaza, 2 Mayonesa.")]
     public Sprite[] spritesPote = new Sprite[3];
     public float escalaPoteEnBandeja = 0.55f;
     public int ordenDibujo = 4;
@@ -63,7 +51,6 @@ public class GestorCremas : MonoBehaviour
     {
         if (recaudacion == null) recaudacion = FindFirstObjectByType<SistemaRecaudacion>();
 
-        // la entrada servida en la bandeja se puede quitar tocándola
         if (campoEntradaFisica != null && GestorDePlatillos.Instancia != null)
         {
             var ent = campoEntradaFisica.GetValue(GestorDePlatillos.Instancia) as GameObject;
@@ -80,12 +67,11 @@ public class GestorCremas : MonoBehaviour
         if (pc.TicketActivo != null) RevisarTicketNuevo(pc.TicketActivo);
     }
 
-    // ---------- 1. decidir las cremas de cada ticket nuevo ----------
     void RevisarTicketNuevo(Ticket t)
     {
         if (t == null || revisados.Contains(t)) return;
         var tmp = t.GetComponentInChildren<TextMeshProUGUI>(true);
-        if (tmp == null || string.IsNullOrWhiteSpace(tmp.text)) return;   // todavía no tiene su pedido
+        if (tmp == null || string.IsNullOrWhiteSpace(tmp.text)) return;
         revisados.Add(t);
 
         bool tutorial = TutorialManager.Instancia != null && TutorialManager.Instancia.enTutorial;
@@ -104,7 +90,6 @@ public class GestorCremas : MonoBehaviour
         foreach (var c in lista) tmp.text += "\n+" + Nombres[(int)c];
     }
 
-    // ---------- 2. bandeja ----------
     public bool Tiene(TipoCrema c) => enBandeja.Contains(c);
 
     public bool EstaSobreBandeja(Vector2 puntoMundo) => zonaBandeja != null && zonaBandeja.OverlapPoint(puntoMundo);
@@ -141,7 +126,6 @@ public class GestorCremas : MonoBehaviour
         for (int i = 0; i < visuales.Length; i++) if (visuales[i] != null) { Destroy(visuales[i]); visuales[i] = null; }
     }
 
-    // ---------- 3. al entregar el ticket: comparar (lo llama PedidosUI cuando el pedido se aprueba) ----------
     public void TicketEntregado(Ticket t)
     {
         var pedido = (t != null && pedidas.TryGetValue(t, out var l)) ? l : new List<TipoCrema>();
@@ -160,16 +144,14 @@ public class GestorCremas : MonoBehaviour
         VaciarBandeja();
     }
 
-    // el dinero se cobra al entregar el plato en la mesa: ahí se suma o resta el ajuste
     void AplicarAjuste(int precio)
     {
         if (ajustesPendientes.Count == 0) return;
         int ajuste = ajustesPendientes.Dequeue();
-        if (ajuste < 0) ajuste = Mathf.Max(ajuste, -precio);   // nunca más que el precio del plato
+        if (ajuste < 0) ajuste = Mathf.Max(ajuste, -precio);
         if (ajuste != 0 && recaudacion != null) recaudacion.RecogerDinero(ajuste);
     }
 
-    // ---------- aviso flotante ----------
     void MostrarAviso(string texto, bool bien)
     {
         Vector3 pos = zonaBandeja != null ? zonaBandeja.bounds.center + Vector3.up * 1.6f : transform.position;
@@ -199,4 +181,3 @@ public class GestorCremas : MonoBehaviour
         if (tmp != null) Destroy(tmp.gameObject);
     }
 }
-

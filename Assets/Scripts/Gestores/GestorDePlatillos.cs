@@ -161,8 +161,6 @@ public class GestorDePlatillos : MonoBehaviour
 
     public bool AnadirEntradaAEmplatado(GameObject objetoSoltado)
     {
-        // (Antes no dejaba poner la entrada sin el plato principal. Ahora se puede en cualquier orden.)
-
         // Evita que una segunda entrada deje huérfana a la primera.
         if (entradaEnEmplatado != null)
         {

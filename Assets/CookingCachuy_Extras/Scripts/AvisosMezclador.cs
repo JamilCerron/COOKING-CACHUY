@@ -3,10 +3,6 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-/// Avisa qué pasó al usar el mezclador (antes los ingredientes solo "desaparecían").
-///  - Verde: "¡Plato listo! → Emplatado"
-///  - Rojo:  "No coincide con ningún pedido" (y en la Consola dice qué ingredientes había y en qué estado)
-/// No modifica Mezclador.cs: escucha sus eventos.
 [RequireComponent(typeof(Mezclador))]
 public class AvisosMezclador : MonoBehaviour
 {
@@ -20,7 +16,6 @@ public class AvisosMezclador : MonoBehaviour
     void OnEnable() { mezclador.OnMezclaAprobada += Bien; mezclador.OnMezclaFallida += Mal; }
     void OnDisable() { mezclador.OnMezclaAprobada -= Bien; mezclador.OnMezclaFallida -= Mal; }
 
-    // guarda qué hay adentro antes de que se borre
     void LateUpdate()
     {
         contenido.Clear();

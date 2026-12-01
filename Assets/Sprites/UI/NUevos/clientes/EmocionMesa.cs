@@ -2,17 +2,9 @@ using System.Reflection;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// Burbuja de emoción encima de una mesa.
-/// NO modifica Cliente.cs: busca solo al cliente de esta mesa
-/// y lee cómo se siente (feliz, impaciente o enojado).
-/// Con Numero Mesa = -1 detecta la mesa sola: el cliente es de esta mesa
-/// si el punto al que camina (mesaObjetivo) está más cerca de esta mesa que de las otras.
-///
-/// Ponlo en un objeto hijo de la mesa, con un SpriteRenderer (o una Image si es UI).
 public class EmocionMesa : MonoBehaviour
 {
     [Header("Mesa")]
-    [Tooltip("-1 = automático (por cercanía). O pon el mismo número de mesa que tiene el Cliente.")]
     public int numeroMesa = -1;
 
     [Header("Animaciones (4 cuadros cada una)")]
@@ -24,7 +16,6 @@ public class EmocionMesa : MonoBehaviour
     public Sprite[] impaciente;
     public Sprite[] enojado;
 
-    [Tooltip("Cuadros por segundo.")]
     public float fps = 6f;
 
     [Header("Efecto al aparecer o cambiar")]
@@ -34,7 +25,6 @@ public class EmocionMesa : MonoBehaviour
     [Header("Solo lectura")]
     [SerializeField] private Cliente clienteActual;
 
-    // Acceso a los campos privados de Cliente sin tener que modificarlo
     private static readonly FieldInfo campoNumeroMesa =
         typeof(Cliente).GetField("numeroMesa", BindingFlags.Instance | BindingFlags.NonPublic);
     private static readonly FieldInfo campoMesaObjetivo =
@@ -55,7 +45,6 @@ public class EmocionMesa : MonoBehaviour
     private Transform mesaRaiz;
     private Mesa mesa;
 
-    // Todas las burbujas activas, para decidir cuál mesa está más cerca de cada cliente
     private static readonly System.Collections.Generic.List<EmocionMesa> todas =
         new System.Collections.Generic.List<EmocionMesa>();
 
@@ -84,7 +73,6 @@ public class EmocionMesa : MonoBehaviour
         RepartirHoja();
     }
 
-    // Si llenaste "hojaCompleta", reparte los 12 cuadros en las tres animaciones.
     private void RepartirHoja()
     {
         if (hojaCompleta == null || hojaCompleta.Length < 12) return;
@@ -95,14 +83,12 @@ public class EmocionMesa : MonoBehaviour
 
     private void Update()
     {
-        // 1. ¿Quién está en esta mesa? (se revisa 5 veces por segundo, no cada frame)
         if (Time.time >= proximaBusqueda)
         {
             proximaBusqueda = Time.time + 0.2f;
             clienteActual = BuscarCliente();
         }
 
-        // 2. ¿Se muestra la burbuja?
         if (clienteActual == null)
         {
             if (visible) Mostrar(false);
@@ -112,7 +98,6 @@ public class EmocionMesa : MonoBehaviour
         var estado = clienteActual.ObtenerEstadoEspera();
         bool mostrar = estado == Cliente.EstadoEspera.EsperandoPlatillo
                     || estado == Cliente.EstadoEspera.Comiendo
-                    // esperando que le tomen el pedido: solo si ya se impacientó
                     || (estado == Cliente.EstadoEspera.ListoParaOrdenar && EmocionDe(clienteActual) != Cliente.EstadoEmocional.Feliz);
 
         if (!mostrar)
@@ -121,7 +106,6 @@ public class EmocionMesa : MonoBehaviour
             return;
         }
 
-        // 3. ¿Qué emoción? (al comer siempre está feliz)
         var emocion = estado == Cliente.EstadoEspera.Comiendo
             ? Cliente.EstadoEmocional.Feliz
             : EmocionDe(clienteActual);
@@ -132,7 +116,7 @@ public class EmocionMesa : MonoBehaviour
             framesActuales = FramesDe(emocion);
             Mostrar(true);
             tiempoAnimacion = 0f;
-            tiempoPop = 0f; // saltito al aparecer o cambiar
+            tiempoPop = 0f;
         }
 
         Animar();
@@ -145,14 +129,12 @@ public class EmocionMesa : MonoBehaviour
 #else
         var clientes = Object.FindObjectsOfType<Cliente>();
 #endif
-        // Si otro script ya le asignó el cliente a la Mesa, usar ese
         if (mesa != null && mesa.cliente != null) return mesa.cliente;
 
         Cliente elegido = null;
         foreach (var c in clientes)
         {
             if (!EsDeEstaMesa(c)) continue;
-            // Si hay dos (uno se va y otro llega), preferir el que está esperando o comiendo
             var e = c.ObtenerEstadoEspera();
             if (e == Cliente.EstadoEspera.EsperandoPlatillo || e == Cliente.EstadoEspera.Comiendo) return c;
             if (elegido == null) elegido = c;
@@ -164,7 +146,6 @@ public class EmocionMesa : MonoBehaviour
     {
         if (numeroMesa >= 0) return NumeroDe(c) == numeroMesa;
 
-        // Automático: ¿esta es la mesa más cercana al lugar donde se sienta el cliente?
         Transform destino = campoMesaObjetivo != null ? campoMesaObjetivo.GetValue(c) as Transform : null;
         if (destino == null) return false;
 

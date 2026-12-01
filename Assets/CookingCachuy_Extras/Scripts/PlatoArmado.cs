@@ -1,13 +1,9 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
 
-/// El plato de la bandeja donde se arma el platillo.
-/// Arrastras los ingredientes cocinados aquí; cuando coinciden con la receta de un plato pedido,
-/// se transforma en el platillo terminado (lo crea Emplatado, igual que antes lo hacía el mezclador).
-/// Tocar un ingrediente del plato lo devuelve a la rejilla.
-/// NO modifica los scripts del equipo: usa los mismos eventos del Mezclador.
 [RequireComponent(typeof(Collider2D))]
 public class PlatoArmado : MonoBehaviour
 {
@@ -17,28 +13,48 @@ public class PlatoArmado : MonoBehaviour
     public int maximo = 6;
     public float escalaEnPlato = 0.35f;
     public int ordenIngredientes = 8;
-    [Tooltip("Dónde se acomoda cada ingrediente sobre el plato.")]
     public Vector2[] acomodo =
     {
         new Vector2(-0.45f, 0.12f), new Vector2(0.45f, 0.12f), new Vector2(0f, -0.2f),
         new Vector2(-0.55f, -0.3f), new Vector2(0.55f, -0.3f), new Vector2(0f, 0.3f),
     };
 
+    [Header("Campana")]
+    public bool crearCampana = true;
+    public Vector2 posicionCampana = new Vector2(4.4f, -1.0f);
+
     readonly List<ArrastreCocido> items = new List<ArrastreCocido>();
     Collider2D zona;
+    TapaPlato tapa;
+
+    public bool Ocupado { get; set; }
+    public int Cantidad => items.Count;
+    public Bounds Limites => zona != null ? zona.bounds : new Bounds(transform.position, Vector3.one);
 
     void Awake()
     {
         if (Instancia == null) Instancia = this; else { Destroy(this); return; }
         zona = GetComponent<Collider2D>();
         if (mezclador == null) mezclador = FindFirstObjectByType<Mezclador>();
+        tapa = GetComponent<TapaPlato>();
+        if (tapa == null) tapa = gameObject.AddComponent<TapaPlato>();
+        if (GetComponent<ToqueEnPlato>() == null) gameObject.AddComponent<ToqueEnPlato>();
+    }
+
+    void Start()
+    {
+        if (crearCampana && FindFirstObjectByType<CampanaServicio>() == null)
+            CampanaServicio.Crear(this, transform.position + (Vector3)posicionCampana);
     }
 
     public bool EstaSobre(Vector2 p) => zona != null && zona.OverlapPoint(p);
 
+    bool HayPlatoListo => GestorDePlatillos.Instancia != null && GestorDePlatillos.Instancia.platilloEnEmplatado != null;
+
     public bool Agregar(ArrastreCocido a)
     {
-        if (GestorDePlatillos.Instancia != null && GestorDePlatillos.Instancia.platilloEnEmplatado != null)
+        if (Ocupado) return false;
+        if (HayPlatoListo)
         {
             AvisoFlotante.Mostrar("Ya hay un plato listo", transform.position + Vector3.up, new Color(0.9f, 0.2f, 0.2f));
             return false;
@@ -49,13 +65,20 @@ public class PlatoArmado : MonoBehaviour
         a.enPlato = true; a.lugar = null;
         a.transform.SetParent(transform, true);
         Acomodar();
-        Revisar();
         return true;
+    }
+
+    public void Sacar(ArrastreCocido a)
+    {
+        if (!items.Remove(a)) return;
+        a.enPlato = false;
+        Acomodar();
     }
 
     public void Quitar(ArrastreCocido a)
     {
-        if (!items.Remove(a)) return;
+        if (Ocupado || !items.Remove(a)) return;
+        a.enPlato = false;
         Acomodar();
         if (RejillaCocidos.Instancia != null) RejillaCocidos.Instancia.Devolver(a.transform);
         else Destroy(a.gameObject);
@@ -73,13 +96,23 @@ public class PlatoArmado : MonoBehaviour
         }
     }
 
-    // ---------- ¿coincide con algún plato pedido? (misma regla que el mezclador) ----------
-    void Revisar()
+    public void Tocar()
+    {
+        if (Ocupado) return;
+        Vector3 aviso = transform.position + Vector3.up * 1.2f;
+        if (HayPlatoListo) { AvisoFlotante.Mostrar("Ya hay un plato listo", aviso, new Color(0.9f, 0.2f, 0.2f)); return; }
+        if (items.Count == 0) { AvisoFlotante.Mostrar("Pon ingredientes en el plato", aviso, new Color(0.9f, 0.6f, 0.1f)); return; }
+        tapa.Tapar(this);
+    }
+
+    public bool Mezclar() { Tocar(); return true; }
+
+    public Platillo BuscarReceta()
     {
         var g = GestorDePlatillos.Instancia;
-        if (g == null) return;
+        if (g == null) return null;
         var ings = new List<Ingrediente>();
-        foreach (var it in items) { var i = it.GetComponent<Ingrediente>(); if (i != null) ings.Add(i); }
+        foreach (var it in items) { if (it == null) continue; var i = it.GetComponent<Ingrediente>(); if (i != null) ings.Add(i); }
 
         g.platillosActivos.RemoveAll(p => p == null);
         foreach (var platillo in g.platillosActivos)
@@ -93,18 +126,34 @@ public class PlatoArmado : MonoBehaviour
                 if (req == null) { ok = false; break; }
                 resta.Remove(req);
             }
-            if (ok && resta.Count == 0) { Completar(platillo); return; }
+            if (ok && resta.Count == 0) return platillo;
         }
+        return null;
     }
 
-    void Completar(Platillo platillo)
+    public Transform Completar(Platillo platillo)
     {
         foreach (var it in items) if (it != null) Destroy(it.gameObject);
         items.Clear();
-        // los mismos avisos que mandaba el mezclador: Emplatado crea el plato y GestorDePlatillos lo registra
         Disparar("OnPlatilloPreparado", platillo);
         Disparar("OnMezclaAprobada");
-        AvisoFlotante.Mostrar("¡Plato listo!", transform.position + Vector3.up * 1.2f, new Color(0.2f, 0.75f, 0.25f));
+
+        var emp = FindFirstObjectByType<Emplatado>();
+        if (emp == null) return null;
+        var lista = emp.ElementosAlmacenados;
+        for (int i = lista.Count - 1; i >= 0; i--) if (lista[i] != null) return lista[i];
+        return null;
+    }
+
+    public IEnumerator Temblar()
+    {
+        Vector3 o = transform.position;
+        for (float t = 0; t < 0.3f; t += Time.deltaTime)
+        {
+            transform.position = o + Vector3.right * Mathf.Sin(t * 60f) * 0.08f;
+            yield return null;
+        }
+        transform.position = o;
     }
 
     void Disparar(string evento, params object[] args)

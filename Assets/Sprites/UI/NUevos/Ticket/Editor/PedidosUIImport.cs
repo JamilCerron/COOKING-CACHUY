@@ -2,7 +2,6 @@
 using UnityEditor;
 using UnityEngine;
 
-/// Los PNG de TicketsUI (Grande y Mini) se importan como pixel art a su tamaño real.
 public class PedidosUIImport : AssetPostprocessor
 {
     const string Carpeta = "Assets/Sprites/UI/NUevos/Ticket/TicketsUI/";

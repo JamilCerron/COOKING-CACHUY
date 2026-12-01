@@ -6673,13 +6673,9 @@ MonoBehaviour:
   - {fileID: 878754134}
   escalaIngrediente: 0.45
   ordenIngredientes: 6
-  puntoCoccion: {fileID: 0}
-  puntoEmplatado: {fileID: 0}
+  dibujoCoccion: {fileID: 0}
+  dibujoEmplatado: {fileID: 0}
   escalaBaseDibujo: 0.8
-  enCoccion: {x: 6.85, y: -1.47}
-  enEmplatado: {x: -6.6, y: -2.4}
-  voltearEnEmplatado: 1
-  dibujo: {fileID: 0}
 --- !u!4 &463599567
 Transform:
   m_ObjectHideFlags: 0
@@ -9486,7 +9482,7 @@ Transform:
   m_GameObject: {fileID: 697243627}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.380001, y: -0.25000143, z: 0}
+  m_LocalPosition: {x: 8.23, y: -0.25000143, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -17790,7 +17786,7 @@ Transform:
   m_GameObject: {fileID: 1395715633}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -13.94, y: 14.54, z: 0}
+  m_LocalPosition: {x: -12.69, y: 14.54, z: 0}
   m_LocalScale: {x: 1.0746404, y: 1.0746404, z: 1.0746404}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19044,7 +19040,7 @@ Transform:
   m_GameObject: {fileID: 1496382002}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.360001, y: -0.22000098, z: 0}
+  m_LocalPosition: {x: 7.23, y: -0.22000098, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -24423,7 +24419,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 200, y: -10}
+  m_AnchoredPosition: {x: 200.00003, y: -10}
   m_SizeDelta: {x: 305, y: 85}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &1848490378
@@ -27494,7 +27490,7 @@ Transform:
   m_GameObject: {fileID: 2098749415}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.39, y: -0.27, z: 0}
+  m_LocalPosition: {x: -2.22, y: -0.27, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

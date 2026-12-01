@@ -4,36 +4,24 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-/// <summary>
-/// Conecta DiaTransicion (cortina + carteles) con el GameManager SIN modificar los scripts del equipo.
-/// - Cuando el GameManager carga un nivel  -> cartel de INICIO, el reloj espera hasta que se abra la cortina.
-/// - Cuando el temporizador llega a 0       -> cortina baja y cartel de FIN.
-/// - Al presionar CONTINUAR                 -> recién ahí se muestra el inicio del siguiente día.
-/// Si otro sistema del juego ya recarga el nivel cuando se acaba el tiempo, se respeta lo que hizo
-/// y solo se espera a que el jugador cierre el cartel de fin.
-/// </summary>
-[DefaultExecutionOrder(-100)]   // corre antes que el temporizador para adelantarse a su fin
+[DefaultExecutionOrder(-100)]
 public class ConectorTransicionDia : MonoBehaviour
 {
     [Header("REFERENCIAS")]
-    [Tooltip("El objeto HUD_TransicionDia que creó el armador")]
     public DiaTransicion transicion;
-    [Tooltip("El texto de GANANCIA del HUD (de ahí se lee cuánto se recaudó)")]
     public TextMeshProUGUI textoGanancia;
 
     [Header("RECAUDACIÓN")]
-    [Tooltip("Actívalo si GANANCIA suma todos los días. Así se cuenta solo lo de este día.")]
     public bool gananciaEsAcumulada = true;
 
     public enum AccionSiNoCumple { IrAlMenu, MostrarPanelDerrota, RepetirDia }
     [Header("SI NO CUMPLE LA CUOTA")]
-    [Tooltip("Qué pasa al darle CONTINUAR cuando no se llegó a la cuota")]
     public AccionSiNoCumple siNoCumple = AccionSiNoCumple.IrAlMenu;
 
     [Header("ESTRELLAS (multiplicador de la cuota)")]
-    [Tooltip("1 estrella si recauda >= cuota x este valor")] public float unaEstrella = 1f;
-    [Tooltip("2 estrellas")] public float dosEstrellas = 1.25f;
-    [Tooltip("3 estrellas")] public float tresEstrellas = 1.5f;
+    public float unaEstrella = 1f;
+    public float dosEstrellas = 1.25f;
+    public float tresEstrellas = 1.5f;
 
     [Header("SOLO LECTURA")]
     [SerializeField] private bool esperandoCortina;
@@ -42,7 +30,6 @@ public class ConectorTransicionDia : MonoBehaviour
     [SerializeField] private int gananciaAlEmpezarDia;
     [SerializeField] private int recaudadoHoy;
 
-    // foto del estado justo antes de que se acabe el tiempo
     bool agotandoEsteFrame;
     int fotoNivel, fotoCuota, fotoGanancia;
     GameManager.EstadoJuego fotoEstado;
@@ -59,8 +46,8 @@ public class ConectorTransicionDia : MonoBehaviour
         }
         if (transicion == null) { Debug.LogError("ConectorTransicionDia: no encuentro DiaTransicion en la escena.", this); enabled = false; return; }
 
-        transicion.mostrarInicioAlEmpezar = false;      // ahora lo controla el GameManager
-        transicion.gameObject.SetActive(false);         // no se ve en el menú principal
+        transicion.mostrarInicioAlEmpezar = false;
+        transicion.gameObject.SetActive(false);
     }
 
     void Start()
@@ -90,13 +77,11 @@ public class ConectorTransicionDia : MonoBehaviour
 
         if (esperandoCortina)
         {
-            t.ActivarTemporizador = false;              // el reloj no corre con la cortina cerrada
-            if (mostrandoFin) Time.timeScale = 0;       // por si otro sistema lo volvió a 1
+            t.ActivarTemporizador = false;
+            if (mostrandoFin) Time.timeScale = 0;
         }
         else if (t.ActivarTemporizador && t.tiempoRestante - Time.deltaTime <= 0f)
         {
-            // en este frame el temporizador va a avisar que se acabó: guardamos los datos ANTES
-            // de que cualquier otro sistema recargue el nivel
             agotandoEsteFrame = true;
             TomarFoto();
         }
@@ -113,10 +98,8 @@ public class ConectorTransicionDia : MonoBehaviour
         fotoEstado = gm.estadoJuegoActual;
     }
 
-    // ---------------- INICIO DEL DÍA ----------------
     void AlCargarNivel(ConfiguracionNivel nivel)
     {
-        // si el nivel se recargó porque se acabó el tiempo, primero va el cartel de fin
         if (agotandoEsteFrame || mostrandoFin)
         {
             inicioPendiente = true;
@@ -141,15 +124,14 @@ public class ConectorTransicionDia : MonoBehaviour
         gananciaAlEmpezarDia = LeerGanancia();
         esperandoCortina = false;
         var t = SistemaTemporizadorDeJuego.Instancia;
-        if (t != null) { t.tiempoRestante = t.temporiadorALeer; t.ActivarTemporizador = true; }  // el tiempo empieza completo
-        transicion.gameObject.SetActive(false);         // ya no tapa nada
+        if (t != null) { t.tiempoRestante = t.temporiadorALeer; t.ActivarTemporizador = true; }
+        transicion.gameObject.SetActive(false);
     }
 
-    // ---------------- FIN DEL DÍA ----------------
     void AlAgotarseTiempo()
     {
-        if (!agotandoEsteFrame) TomarFoto();            // por si acaso
-        if (fotoEstado != GameManager.EstadoJuego.EnJuego) return;   // ignora tutorial
+        if (!agotandoEsteFrame) TomarFoto();
+        if (fotoEstado != GameManager.EstadoJuego.EnJuego) return;
         if (mostrandoFin) return;
 
         recaudadoHoy = gananciaEsAcumulada ? Mathf.Max(0, fotoGanancia - gananciaAlEmpezarDia) : fotoGanancia;
@@ -161,7 +143,7 @@ public class ConectorTransicionDia : MonoBehaviour
 
         mostrandoFin = true;
         esperandoCortina = true;
-        Time.timeScale = 0;                             // congela el local detrás de la cortina
+        Time.timeScale = 0;
         transicion.gameObject.SetActive(true);
         transicion.MostrarFin(fotoNivel, fotoCuota, recaudadoHoy, estrellas);
         Debug.Log($"[Conector] Fin del día {fotoNivel}: cuota {fotoCuota}, recaudado {recaudadoHoy}, estrellas {estrellas}");
@@ -178,7 +160,6 @@ public class ConectorTransicionDia : MonoBehaviour
 
         if (!cumplio && siNoCumple == AccionSiNoCumple.IrAlMenu)
         {
-            // recarga la escena: todo vuelve a empezar limpio en el menú principal
             Time.timeScale = 1;
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
             yield break;
@@ -194,7 +175,6 @@ public class ConectorTransicionDia : MonoBehaviour
 
         if (inicioPendiente)
         {
-            // otro sistema ya cargó el siguiente nivel (o repitió): solo mostramos su inicio
             inicioPendiente = false;
             if (gm.estadoJuegoActual == GameManager.EstadoJuego.EnJuego)
             {
@@ -205,18 +185,15 @@ public class ConectorTransicionDia : MonoBehaviour
         }
         else if (gm.estadoJuegoActual == GameManager.EstadoJuego.EnJuego)
         {
-            // nadie recargó nada: lo hacemos nosotros según la cuota
             if (cumplio) gm.CargarCondicionesSiguienteNivel();
             else gm.RecargarCondicionesNivelActual();
-            if (gm.estadoJuegoActual == GameManager.EstadoJuego.EnJuego) yield break;   // AlCargarNivel ya muestra el inicio
+            if (gm.estadoJuegoActual == GameManager.EstadoJuego.EnJuego) yield break;
         }
 
-        // el GameManager está en otra pantalla (Victoria, Derrota...): quitamos la cortina para verla
         esperandoCortina = false;
         transicion.gameObject.SetActive(false);
     }
 
-    // ---------------- utilidades ----------------
     int LeerGanancia()
     {
         if (textoGanancia == null) { Debug.LogWarning("ConectorTransicionDia: falta asignar 'Texto Ganancia'. Se usará 0.", this); return 0; }

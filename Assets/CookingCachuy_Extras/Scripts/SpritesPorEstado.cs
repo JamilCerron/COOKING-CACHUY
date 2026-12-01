@@ -1,26 +1,19 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-/// Cambia el sprite del ingrediente según su estado (cortado, cocido, frito, quemado)
-/// y mientras lo arrastras (por ejemplo: arroz en bowl en vez del saco).
-/// NO modifica Ingrediente.cs: solo lee ObtenerEstado().
-///
-/// Lo que dejes vacío no se toca (por ejemplo, las verduras ya tienen su sprite cortado en Ingrediente).
-/// Los sprites rojos "FALTA" son temporales: reemplázalos cuando tengas el dibujo.
 [RequireComponent(typeof(Ingrediente))]
 public class SpritesPorEstado : MonoBehaviour, IBeginDragHandler, IEndDragHandler
 {
-    [Tooltip("Mientras lo arrastras (ej. arroz en un bowl en vez del saco).")]
     public Sprite alArrastrar;
-    [Tooltip("Solo si Ingrediente no tiene su propio sprite cortado.")]
     public Sprite cortado;
     public Sprite cocido;
     public Sprite frito;
     public Sprite quemado;
 
+    [SerializeField, HideInInspector] Sprite spriteBase;
+
     Ingrediente ingrediente;
     SpriteRenderer sr;
-    Sprite original;
     Sprite aplicado;
     bool arrastrando;
 
@@ -28,7 +21,9 @@ public class SpritesPorEstado : MonoBehaviour, IBeginDragHandler, IEndDragHandle
     {
         ingrediente = GetComponent<Ingrediente>();
         sr = GetComponent<SpriteRenderer>();
-        original = sr != null ? sr.sprite : null;
+        if (sr == null) return;
+        if (spriteBase == null) spriteBase = sr.sprite;
+        if (EsCrudo() && sr.sprite != spriteBase && EsDeEstado(sr.sprite)) sr.sprite = spriteBase;
     }
 
     public void OnBeginDrag(PointerEventData e) { arrastrando = true; }
@@ -55,10 +50,14 @@ public class SpritesPorEstado : MonoBehaviour, IBeginDragHandler, IEndDragHandle
         }
         else if (aplicado != null)
         {
-            // ya no toca un sprite nuestro: vuelve al de antes (el saco, la verdura entera…)
-            if (sr.sprite == aplicado) sr.sprite = original;
+            if (sr.sprite == aplicado) sr.sprite = spriteBase;
             aplicado = null;
         }
+    }
+
+    bool EsDeEstado(Sprite s)
+    {
+        return s != null && (s == alArrastrar || s == cortado || s == cocido || s == frito || s == quemado);
     }
 
     bool EsCrudo()

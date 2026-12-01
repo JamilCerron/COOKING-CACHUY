@@ -2,11 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// Reglas para saber si un ingrediente puede entrar a la olla o a la sartén.
-/// Las usan Olla.cs y Sarten.cs.
 public static class ReglasCoccion
 {
-    // Estos no se cortan: van directo a cocinar
     static readonly Ingrediente.TipoIngrediente[] SinCortar =
     {
         Ingrediente.TipoIngrediente.Arroz,
@@ -45,7 +42,6 @@ public static class ReglasCoccion
     }
 }
 
-/// Parpadeo rojo cuando un ingrediente es rechazado.
 public class ParpadeoRechazo : MonoBehaviour
 {
     Coroutine c;

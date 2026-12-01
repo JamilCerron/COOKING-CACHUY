@@ -13,7 +13,6 @@ public abstract class Cocinador : Inventario<Ingrediente>
     [SerializeField] private List<Sprite> sprites;
     [SerializeField] private BarraDeCoccion barraDeCoccion;
     [SerializeField] private Mezclador mezclador;
-    [Tooltip("Opcional. Si esta vacio se busca el tacho cuyo nombre contiene 'Coccion'.")]
     [SerializeField] private Tacho tachoCoccion;
     private SpriteRenderer cocinadorRenderer;
     private Coroutine temporizador;
@@ -155,8 +154,6 @@ public abstract class Cocinador : Inventario<Ingrediente>
         temporizador = StartCoroutine(IniciarTemporizador(elementosAlmacenados[0]));
     }
 
-    // Tocar la olla/sarten con comida quemada la bota al tacho de coccion.
-    // (Arrastrarla al tacho sigue funcionando igual.)
     private void BotarComidaQuemada()
     {
         if (elementosAlmacenados.Count == 0) return;
@@ -164,7 +161,7 @@ public abstract class Cocinador : Inventario<Ingrediente>
 
         if (tachoCoccion == null) tachoCoccion = BuscarTachoCoccion();
 
-        if (tachoCoccion != null) tachoCoccion.ProcesarObjeto(ingrediente); // avisa al tutorial (VaciarCocinador)
+        if (tachoCoccion != null) tachoCoccion.ProcesarObjeto(ingrediente);
         else Destroy(ingrediente.gameObject);
 
         Limpiar();
@@ -230,7 +227,6 @@ public abstract class Cocinador : Inventario<Ingrediente>
 
         float tiempoRestante = Mathf.Max(0f, ingrediente.TiempoParaQuemarse - tiempoCoccion);
 
-        // La comida esta lista: el cursor recorre la zona verde hasta que se quema
         float tiempoEnEspera = 0f;
         while (tiempoEnEspera < tiempoRestante)
         {

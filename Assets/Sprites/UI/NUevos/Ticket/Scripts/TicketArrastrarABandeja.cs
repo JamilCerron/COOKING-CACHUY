@@ -1,23 +1,12 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-/// Ayuda a soltar el ticket en la zona de emplatado ("Bandeja Ticket").
-/// Mientras lo arrastras, si el ticket toca la bandeja, se "pega" encima de su PuntoColocacion.
-/// Así, al soltarlo, ArrastrarYSoltar.cs lo detecta siempre y valida el pedido como siempre.
-/// No cambia ningún script del equipo.
-///
-/// IMPORTANTE: este componente tiene que estar DEBAJO de "Arrastrar Y Soltar" en el Inspector
-/// (Unity llama a los componentes en ese orden: primero mueve el ticket, luego este lo pega).
 [RequireComponent(typeof(ArrastrarYSoltar))]
 public class TicketArrastrarABandeja : MonoBehaviour, IBeginDragHandler, IDragHandler
 {
-    [Tooltip("Tag de la zona donde se suelta el ticket.")]
     public string tagZona = "ZonaDeTickect";
-    [Tooltip("Nombre del punto dentro de la zona donde se coloca el ticket.")]
     public string nombrePunto = "PuntoColocacion";
-    [Tooltip("Solo el ticket activo (el grande) se pega, porque es el único que puede validar el pedido.")]
     public bool soloTicketActivo = true;
-    [Tooltip("Qué tan cerca tiene que estar (unidades extra alrededor de la bandeja).")]
     public float margen = 0.3f;
 
     ArrastrarYSoltar arrastre;
@@ -57,7 +46,7 @@ public class TicketArrastrarABandeja : MonoBehaviour, IBeginDragHandler, IDragHa
             Transform punto = zona.transform.Find(nombrePunto);
             Vector3 destino = punto != null ? punto.position : zona.bounds.center;
             destino.z = transform.position.z;
-            transform.position = destino;   // ArrastrarYSoltar usa esta posición al soltar
+            transform.position = destino;
             return;
         }
     }

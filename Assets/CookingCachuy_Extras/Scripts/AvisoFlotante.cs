@@ -1,7 +1,6 @@
 using TMPro;
 using UnityEngine;
 
-/// Texto que sube y se desvanece (avisos cortos del juego).
 public class AvisoFlotante : MonoBehaviour
 {
     TextMeshPro tmp; float t; Vector3 ini; Color c;

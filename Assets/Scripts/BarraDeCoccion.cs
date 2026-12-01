@@ -1,26 +1,19 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// Barra de coccion en pixel art: perilla + cursor que avanza hacia la zona verde.
-// Estados: Apagado -> Cocinando -> Listo -> Quemado.
-// Los sprites se cargan solos desde Assets/Resources/BarraCoccion.
-// Mantiene la API anterior (ReiniciarProgreso / ActualizarProgreso) para no romper Cocinador.
 public class BarraDeCoccion : MonoBehaviour
 {
     public enum Estado { Apagado, Cocinando, Listo, Quemado }
 
-    [SerializeField] private Slider sliderCoccion;          // el slider viejo: se oculta su grafica
-    [Tooltip("Multiplica el tamano de la barra. 1 = cabe justo dentro del RectTransform.")]
+    [SerializeField] private Slider sliderCoccion;
     [SerializeField, Range(0.5f, 3f)] private float tamano = 1.35f;
     [SerializeField] private bool escalaEnteraPixelPerfect = false;
 
-    // Medidas del sprite (en pixeles del arte)
     const float AnchoArte = 128f, AltoArte = 22f;
     const float PistaX0 = 22f, ZonaVerdeX0 = 84f, ZonaVerdeX1 = 100f, PistaX1 = 116f;
     const float CursorInicio = 25f, CursorFinCoccion = 82f, CursorQuemado = 108f;
     const float RellenoAncho = 61f;
 
-    // Tiempos de animacion (segundos por cuadro)
     const float TRelleno = 0.11f, TListo = 0.14f, TQuemado = 0.09f, TEncender = 0.09f;
 
     public Estado EstadoActual { get; private set; } = Estado.Apagado;
@@ -42,7 +35,6 @@ public class BarraDeCoccion : MonoBehaviour
 
     void Awake() { Construir(); }
 
-    // ---------------- API publica ----------------
 
     public void ReiniciarProgreso()
     {
@@ -53,7 +45,6 @@ public class BarraDeCoccion : MonoBehaviour
         Refrescar();
     }
 
-    // Fase de coccion: el cursor va del inicio hasta justo antes de la zona verde.
     public void ActualizarProgreso(float tiempoTranscurrido, float tiempoTotal)
     {
         Construir();
@@ -66,7 +57,6 @@ public class BarraDeCoccion : MonoBehaviour
         Refrescar();
     }
 
-    // Comida lista: el cursor recorre la zona verde mientras falta para quemarse.
     public void ActualizarEspera(float tiempoTranscurrido, float tiempoHastaQuemarse)
     {
         Construir();
@@ -92,7 +82,6 @@ public class BarraDeCoccion : MonoBehaviour
         Refrescar();
     }
 
-    // ---------------- Construccion ----------------
 
     void Construir()
     {
@@ -101,7 +90,6 @@ public class BarraDeCoccion : MonoBehaviour
         raiz = (RectTransform)transform;
         if (sliderCoccion == null) sliderCoccion = GetComponent<Slider>();
 
-        // ocultar la grafica vieja del slider (Background, Handle Slide Area, etc.)
         foreach (Transform hijo in transform) hijo.gameObject.SetActive(false);
 
         string r = "BarraCoccion/";
@@ -142,14 +130,13 @@ public class BarraDeCoccion : MonoBehaviour
         var go = new GameObject(nombre, typeof(RectTransform), typeof(Image));
         var rt = go.GetComponent<RectTransform>();
         rt.SetParent(contenedor, false);
-        rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0f, 1f);   // origen arriba-izquierda, como en Aseprite
+        rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0f, 1f);
         var img = go.GetComponent<Image>();
         img.sprite = sprite;
         img.raycastTarget = false;
         return img;
     }
 
-    // Coloca una imagen en coordenadas de pixel del arte (x,y desde arriba-izquierda)
     void Colocar(Image img, float x, float y, float w, float h)
     {
         var rt = img.rectTransform;
@@ -180,7 +167,6 @@ public class BarraDeCoccion : MonoBehaviour
         if (construida && contenedor != null) { AjustarTamano(); Refrescar(); }
     }
 
-    // ---------------- Animacion ----------------
 
     void CambiarEstado(Estado nuevo)
     {
@@ -206,25 +192,20 @@ public class BarraDeCoccion : MonoBehaviour
         if (contenedor == null) return;
         bool par = cuadro % 2 == 0;
 
-        // base
         imgBase.sprite = EstadoActual == Estado.Listo && !par ? sBaseVerde
                        : EstadoActual == Estado.Quemado && par ? sBaseRoja : sBase;
 
-        // perilla
         imgPerilla.sprite = EstadoActual == Estado.Apagado ? sPerOff
                           : EstadoActual == Estado.Quemado ? sPerBurn
                           : (EstadoActual == Estado.Cocinando && tiempoEncendido < TEncender) ? sPerEnc : sPerOn;
 
-        // relleno naranja
         imgRelleno.enabled = EstadoActual != Estado.Apagado;
         imgRelleno.sprite = EstadoActual == Estado.Cocinando ? sRelleno[cuadro % sRelleno.Length] : sRellenoQuieto;
         imgRelleno.fillAmount = EstadoActual == Estado.Cocinando ? Mathf.Clamp01((cursorX - PistaX0) / RellenoAncho) : 1f;
 
-        // cursor (sprite de 7x19, centro en x=3)
         imgCursor.sprite = EstadoActual == Estado.Listo && !par ? sCursorBrillo : sCursor;
         Colocar(imgCursor, Mathf.Round(cursorX) - 3, 0, 7, 19);
 
-        // chispas (listo)
         for (int i = 0; i < imgChispas.Length; i++)
         {
             int s = EstadoActual == Estado.Listo ? secuenciaChispa[(cuadro + i * 2) % secuenciaChispa.Length] : -1;
@@ -236,7 +217,6 @@ public class BarraDeCoccion : MonoBehaviour
             }
         }
 
-        // humo (quemado). Sprite de 17x21, su borde inferior queda en y=7 de la barra
         imgHumo.enabled = EstadoActual == Estado.Quemado;
         if (imgHumo.enabled)
         {
@@ -244,7 +224,6 @@ public class BarraDeCoccion : MonoBehaviour
             Colocar(imgHumo, Mathf.Round(cursorX) - 8, 7 - 21, 17, 21);
         }
 
-        // temblor (quemado)
         float temblor = EstadoActual == Estado.Quemado ? secuenciaTemblor[cuadro % 3] : 0f;
         contenedor.anchoredPosition = new Vector2(temblor * unidad, 0f);
     }

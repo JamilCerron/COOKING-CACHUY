@@ -2,22 +2,12 @@ using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
 
-/// Si nadie atiende a un cliente que está "¡Listo para pedir!", se impacienta,
-/// se enoja y al final se va.
-/// NO modifica Cliente.cs: lee y cambia su estado igual que EmocionMesa.
-///
-/// Ponlo UNA vez en cualquier objeto de la escena (por ejemplo en el GameManager).
 public class PacienciaClientes : MonoBehaviour
 {
-    [Tooltip("Segundos que espera para que le tomen el pedido antes de irse.")]
     public float tiempoMaximo = 25f;
-    [Tooltip("A los cuántos segundos se pone impaciente.")]
     public float impacienteDesde = 10f;
-    [Tooltip("A los cuántos segundos se enoja.")]
     public float enojadoDesde = 18f;
-    [Tooltip("Al tomarle el pedido vuelve a estar feliz (la espera del plato empieza de cero).")]
     public bool felizAlOrdenar = true;
-    [Tooltip("Durante el tutorial los clientes esperan sin irse.")]
     public bool pausarEnTutorial = true;
 
     static readonly FieldInfo campoEmocion =
@@ -55,7 +45,7 @@ public class PacienciaClientes : MonoBehaviour
             {
                 if (esperando.ContainsKey(c))
                 {
-                    esperando.Remove(c);   // ya ordenó (o se fue)
+                    esperando.Remove(c);
                     if (felizAlOrdenar && c.ObtenerEstadoEspera() == Cliente.EstadoEspera.EsperandoPlatillo)
                         PonerEmocion(c, Cliente.EstadoEmocional.Feliz);
                 }
@@ -69,13 +59,12 @@ public class PacienciaClientes : MonoBehaviour
             if (t >= tiempoMaximo)
             {
                 esperando.Remove(c);
-                metodoCambiarEstado?.Invoke(c, new object[] { Cliente.EstadoEspera.Saliendo });   // Cliente.Salir() hace el resto
+                metodoCambiarEstado?.Invoke(c, new object[] { Cliente.EstadoEspera.Saliendo });
             }
             else if (t >= enojadoDesde) PonerEmocion(c, Cliente.EstadoEmocional.Enojado);
             else if (t >= impacienteDesde) PonerEmocion(c, Cliente.EstadoEmocional.Impaciente);
         }
 
-        // limpiar clientes destruidos
         borrar.Clear();
         foreach (var k in esperando.Keys) if (k == null) borrar.Add(k);
         foreach (var k in borrar) esperando.Remove(k);

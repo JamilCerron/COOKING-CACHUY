@@ -1,12 +1,9 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-/// Botella de crema en el mostrador: se arrastra con el dedo hasta la bandeja.
-/// Al soltarla vuelve a su lugar (como si se rellenara) y, si cayó en la bandeja, se sirve la crema.
 public class FuenteCrema : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     public TipoCrema tipo;
-    [Tooltip("Orden de dibujo mientras se arrastra (para que pase por encima de todo).")]
     public int ordenAlArrastrar = 100;
 
     Vector3 origen;
