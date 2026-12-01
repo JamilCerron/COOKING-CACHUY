@@ -4,6 +4,11 @@ using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
 
+/// El plato de la bandeja donde se arma el platillo.
+/// 1) Arrastras los ingredientes cocinados aquí.
+/// 2) Tocas el plato: baja la tapa (TapaPlato), se cocina y, si coincide con un pedido, sale el platillo terminado.
+/// Para sacar un ingrediente del plato, arrástralo fuera (vuelve a la rejilla).
+/// NO modifica los scripts del equipo: usa los mismos eventos del Mezclador.
 [RequireComponent(typeof(Collider2D))]
 public class PlatoArmado : MonoBehaviour
 {
@@ -13,20 +18,18 @@ public class PlatoArmado : MonoBehaviour
     public int maximo = 6;
     public float escalaEnPlato = 0.35f;
     public int ordenIngredientes = 8;
+    [Tooltip("Dónde se acomoda cada ingrediente sobre el plato.")]
     public Vector2[] acomodo =
     {
         new Vector2(-0.45f, 0.12f), new Vector2(0.45f, 0.12f), new Vector2(0f, -0.2f),
         new Vector2(-0.55f, -0.3f), new Vector2(0.55f, -0.3f), new Vector2(0f, 0.3f),
     };
 
-    [Header("Campana")]
-    public bool crearCampana = true;
-    public Vector2 posicionCampana = new Vector2(4.4f, -1.0f);
-
     readonly List<ArrastreCocido> items = new List<ArrastreCocido>();
     Collider2D zona;
     TapaPlato tapa;
 
+    /// Mientras la tapa está abajo no se puede poner ni sacar nada.
     public bool Ocupado { get; set; }
     public int Cantidad => items.Count;
     public Bounds Limites => zona != null ? zona.bounds : new Bounds(transform.position, Vector3.one);
@@ -39,12 +42,6 @@ public class PlatoArmado : MonoBehaviour
         tapa = GetComponent<TapaPlato>();
         if (tapa == null) tapa = gameObject.AddComponent<TapaPlato>();
         if (GetComponent<ToqueEnPlato>() == null) gameObject.AddComponent<ToqueEnPlato>();
-    }
-
-    void Start()
-    {
-        if (crearCampana && FindFirstObjectByType<CampanaServicio>() == null)
-            CampanaServicio.Crear(this, transform.position + (Vector3)posicionCampana);
     }
 
     public bool EstaSobre(Vector2 p) => zona != null && zona.OverlapPoint(p);
@@ -68,6 +65,7 @@ public class PlatoArmado : MonoBehaviour
         return true;
     }
 
+    /// Saca un ingrediente del plato sin devolverlo (lo está arrastrando el jugador).
     public void Sacar(ArrastreCocido a)
     {
         if (!items.Remove(a)) return;
@@ -75,6 +73,7 @@ public class PlatoArmado : MonoBehaviour
         Acomodar();
     }
 
+    /// Saca un ingrediente y lo devuelve a la rejilla.
     public void Quitar(ArrastreCocido a)
     {
         if (Ocupado || !items.Remove(a)) return;
@@ -96,6 +95,7 @@ public class PlatoArmado : MonoBehaviour
         }
     }
 
+    // ---------- tocar el plato = tapar y cocinar ----------
     public void Tocar()
     {
         if (Ocupado) return;
@@ -105,8 +105,10 @@ public class PlatoArmado : MonoBehaviour
         tapa.Tapar(this);
     }
 
+    /// Por compatibilidad con el botón MEZCLAR.
     public bool Mezclar() { Tocar(); return true; }
 
+    /// ¿Lo que hay en el plato coincide con algún pedido? (misma regla que el mezclador)
     public Platillo BuscarReceta()
     {
         var g = GestorDePlatillos.Instancia;
@@ -131,10 +133,12 @@ public class PlatoArmado : MonoBehaviour
         return null;
     }
 
+    /// Cambia los ingredientes por el platillo terminado. Devuelve el plato físico que creó Emplatado.
     public Transform Completar(Platillo platillo)
     {
         foreach (var it in items) if (it != null) Destroy(it.gameObject);
         items.Clear();
+        // los mismos avisos que mandaba el mezclador: Emplatado crea el plato y GestorDePlatillos lo registra
         Disparar("OnPlatilloPreparado", platillo);
         Disparar("OnMezclaAprobada");
 

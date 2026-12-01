@@ -1,0 +1,692 @@
+fileFormatVersion: 2
+guid: c40071bc7a91a804a92ea3b5f3a97c2f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6903590667700480115
+    second: timbre_sheet_0
+  - first:
+      213: 175002840013933942
+    second: timbre_sheet_1
+  - first:
+      213: -7805457611334306588
+    second: timbre_sheet_2
+  - first:
+      213: -109392627441287868
+    second: timbre_sheet_3
+  - first:
+      213: 44812984102423003
+    second: timbre_sheet_4
+  - first:
+      213: 3366284927911621219
+    second: timbre_sheet_5
+  - first:
+      213: 7579072830387009860
+    second: timbre_sheet_6
+  - first:
+      213: -6803075475089666822
+    second: timbre_sheet_7
+  - first:
+      213: -7704857318767097133
+    second: timbre_sheet_8
+  - first:
+      213: 1816405580322707484
+    second: timbre_sheet_9
+  - first:
+      213: -3959738166671349803
+    second: timbre_sheet_10
+  - first:
+      213: 6205787371960249140
+    second: timbre_sheet_11
+  - first:
+      213: 113790895989125384
+    second: timbre_sheet_12
+  - first:
+      213: -7411542444140520036
+    second: timbre_sheet_13
+  - first:
+      213: 698192719236851811
+    second: timbre_sheet_14
+  - first:
+      213: 6654925508508430747
+    second: timbre_sheet_15
+  - first:
+      213: 7675160472929558300
+    second: timbre_sheet_16
+  - first:
+      213: -2644209273670895502
+    second: timbre_sheet_17
+  - first:
+      213: 52864794301911431
+    second: timbre_sheet_18
+  - first:
+      213: -7687549085152062568
+    second: timbre_sheet_19
+  - first:
+      213: -6575307061625380985
+    second: timbre_sheet_20
+  - first:
+      213: 1130380592735894695
+    second: timbre_sheet_21
+  - first:
+      213: -2742695993787300864
+    second: timbre_sheet_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: timbre_sheet_0
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 9
+        width: 154
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d87d2015dd48130a0800000000000000
+      internalID: -6903590667700480115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: timbre_sheet_1
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 9
+        width: 154
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67d07b1e72cbd6200800000000000000
+      internalID: 175002840013933942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: timbre_sheet_2
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 77
+        width: 8
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e4bc0758a17da390800000000000000
+      internalID: -7805457611334306588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: timbre_sheet_3
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 73
+        width: 8
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44db0542cfb5b7ef0800000000000000
+      internalID: -109392627441287868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: timbre_sheet_4
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 9
+        width: 154
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd900ceeb253f9000800000000000000
+      internalID: 44812984102423003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: timbre_sheet_5
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 73
+        width: 8
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3627cec7e4277be20800000000000000
+      internalID: 3366284927911621219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: timbre_sheet_6
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 77
+        width: 8
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 449380665964e2960800000000000000
+      internalID: 7579072830387009860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: timbre_sheet_7
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 77
+        width: 8
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afccb1f46ee9691a0800000000000000
+      internalID: -6803075475089666822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: timbre_sheet_8
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 73
+        width: 8
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3da81d53719d21590800000000000000
+      internalID: -7704857318767097133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: timbre_sheet_9
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 9
+        width: 154
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c181c27604b253910800000000000000
+      internalID: 1816405580322707484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: timbre_sheet_10
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 73
+        width: 8
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d76ff3fd1f2c09c0800000000000000
+      internalID: -3959738166671349803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: timbre_sheet_11
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 77
+        width: 8
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43bab413cb26f1650800000000000000
+      internalID: 6205787371960249140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: timbre_sheet_12
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 77
+        width: 8
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 801fa1e8734449100800000000000000
+      internalID: 113790895989125384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: timbre_sheet_13
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 73
+        width: 8
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9d16434a69e42990800000000000000
+      internalID: -7411542444140520036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: timbre_sheet_14
+      rect:
+        serializedVersion: 2
+        x: 893
+        y: 9
+        width: 154
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36860e6349a70b900800000000000000
+      internalID: 698192719236851811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: timbre_sheet_15
+      rect:
+        serializedVersion: 2
+        x: 1051
+        y: 73
+        width: 8
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b91b45d9d7b0b5c50800000000000000
+      internalID: 6654925508508430747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: timbre_sheet_16
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 77
+        width: 8
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1fd51f09c5a38a60800000000000000
+      internalID: 7675160472929558300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: timbre_sheet_17
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 77
+        width: 8
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2787d0bdca1ed4bd0800000000000000
+      internalID: -2644209273670895502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: timbre_sheet_18
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 73
+        width: 8
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7815d751040dbb000800000000000000
+      internalID: 52864794301911431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: timbre_sheet_19
+      rect:
+        serializedVersion: 2
+        x: 1113
+        y: 9
+        width: 154
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 893d12266d6505590800000000000000
+      internalID: -7687549085152062568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: timbre_sheet_20
+      rect:
+        serializedVersion: 2
+        x: 1271
+        y: 73
+        width: 8
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78f93be9011dfb4a0800000000000000
+      internalID: -6575307061625380985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: timbre_sheet_21
+      rect:
+        serializedVersion: 2
+        x: 1279
+        y: 77
+        width: 8
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7acb40bf82befaf00800000000000000
+      internalID: 1130380592735894695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: timbre_sheet_22
+      rect:
+        serializedVersion: 2
+        x: 1327
+        y: 9
+        width: 154
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 004cb6b668cffe9d0800000000000000
+      internalID: -2742695993787300864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

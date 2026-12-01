@@ -2,6 +2,8 @@
 using UnityEditor;
 using UnityEngine;
 
+/// Importa como pixel art (sin suavizado ni compresión) las imágenes nuevas del proyecto:
+/// paredes/piezas/cremas de emplatado, sprites "FALTA" e ingredientes nuevos.
 public class ImportPixelArtNuevos : AssetPostprocessor
 {
     static readonly string[] Carpetas =
