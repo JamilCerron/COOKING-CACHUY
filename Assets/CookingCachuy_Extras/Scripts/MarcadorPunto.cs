@@ -21,7 +21,7 @@ public class MarcadorPunto : MonoBehaviour
             case QueVigila.EntradaServida:
                 ocupado = GestorDePlatillos.Instancia != null && GestorDePlatillos.Instancia.entradaEnEmplatado != null; break;
             case QueVigila.Crema:
-                ocupado = GestorCremas.Instancia != null && GestorCremas.Instancia.Tiene(crema); break;
+                ocupado = GestorCremas.Instancia != null && (GestorCremas.Instancia.lugarLibre || GestorCremas.Instancia.Tiene(crema)); break;
         }
         if (sr.enabled == ocupado) sr.enabled = !ocupado;
     }

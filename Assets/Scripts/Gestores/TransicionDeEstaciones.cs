@@ -17,6 +17,9 @@ public class TransicionDeEstaciones : MonoBehaviour
     
     private Transform camara;
 
+    public Transform AnclaComedor => anclaComedor;
+    public Transform AnclaEnsamblado => anclaEnsamblado;
+
     private void Start()
     {
         camara = Camera.main.transform;

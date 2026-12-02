@@ -172,21 +172,6 @@ public class GestorDePlatillos : MonoBehaviour
         if (entrada == null)
             return false;
 
-        Ticket ticketActivo = portaComandas.TicketActivo;
-
-        if (ticketActivo == null)
-        {
-            Debug.Log("Primero coloca un ticket en la casilla activa.");
-            return false;
-        }
-
-        if (ticketActivo.idTicketEntrada == null ||
-            ticketActivo.idTicketEntrada != entrada.idEntrada)
-        {
-            Debug.Log("Esta entrada no corresponde al ticket activo.");
-            return false;
-        }
-
         entradaFisicaEnEmplatado = objetoSoltado;
         entradaEnEmplatado = entrada;
 
@@ -216,6 +201,9 @@ public class GestorDePlatillos : MonoBehaviour
 
     public void IntentarAprobarEmplatado(Ticket ticket)
     {
+        if (VentanillaPase.Activa)
+            return;
+
         if (portaComandas == null)
         {
             Debug.LogError("No se ha asignado PortaComandas en GestorDePlatillos.", this);
@@ -225,6 +213,7 @@ public class GestorDePlatillos : MonoBehaviour
         if (!portaComandas.EsTicketActivo(ticket))
         {
             Debug.Log("Solo el ticket de la casilla especial puede validar el pedido.");
+            Avisar(ticket, "Usa el ticket de la casilla activa");
             return;
         }
 
@@ -241,6 +230,7 @@ public class GestorDePlatillos : MonoBehaviour
         }
 
         Debug.Log("No hay ningun platillo emplatado");
+        Avisar(ticket, "Falta el plato principal", false);
     }
 
     private void AprobarPlatilloConEntrada(Ticket ticket)
@@ -270,6 +260,9 @@ public class GestorDePlatillos : MonoBehaviour
         else
         {
             Debug.Log("El ticket no corresponde al platillo o entrada emplatada.");
+            if (!platilloCorrecto) Avisar(ticket, "El plato no es el del ticket");
+            else if (ticket.idTicketEntrada == null) Avisar(ticket, "Este pedido no lleva entrada");
+            else Avisar(ticket, "La entrada no es la del ticket");
             DescartarEntradaEnEmplatado();
         }
     }
@@ -295,7 +288,32 @@ public class GestorDePlatillos : MonoBehaviour
         else
         {
             Debug.Log("El ticket no corresponde al platillo emplatado o TE FALTA COLOCAR LA ENTRADA que exige el ticket.");
+            Avisar(ticket, !platilloCorrecto ? "El plato no es el del ticket" : "Falta la entrada");
         }
+    }
+
+    public GameObject EntradaFisica => entradaFisicaEnEmplatado;
+
+    public void DespacharBandeja()
+    {
+        platilloEnEmplatado = null;
+
+        if (entradaFisicaEnEmplatado != null)
+            Destroy(entradaFisicaEnEmplatado);
+        entradaFisicaEnEmplatado = null;
+        entradaEnEmplatado = null;
+
+        if (emplatado != null)
+            emplatado.VaciarPlato();
+    }
+
+    private void Avisar(Ticket ticket, string texto, bool soloEnTutorial = true)
+    {
+        bool enTutorial = TutorialManager.Instancia != null && TutorialManager.Instancia.enTutorial;
+        if (soloEnTutorial && !enTutorial) return;
+
+        Vector3 posicion = ticket != null ? ticket.transform.position + Vector3.up : transform.position;
+        AvisoFlotante.Mostrar(texto, posicion, new Color(0.9f, 0.2f, 0.2f));
     }
 
     #endregion

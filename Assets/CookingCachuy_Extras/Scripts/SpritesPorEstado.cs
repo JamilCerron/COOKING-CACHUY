@@ -16,6 +16,7 @@ public class SpritesPorEstado : MonoBehaviour, IBeginDragHandler, IEndDragHandle
     SpriteRenderer sr;
     Sprite aplicado;
     bool arrastrando;
+    ArrastreCocido cocinado;
 
     void Awake()
     {
@@ -32,6 +33,13 @@ public class SpritesPorEstado : MonoBehaviour, IBeginDragHandler, IEndDragHandle
     void LateUpdate()
     {
         if (sr == null || ingrediente == null) return;
+
+        if (cocinado == null) cocinado = GetComponent<ArrastreCocido>();
+        if (cocinado != null && cocinado.enPlato)
+        {
+            Sprite refPixeles = cocido != null ? cocido : (frito != null ? frito : quemado);
+            if (SpritesEnPlato.Obtener(ingrediente, refPixeles) != null) return;
+        }
 
         Sprite deseado = null;
         switch (ingrediente.ObtenerEstado())

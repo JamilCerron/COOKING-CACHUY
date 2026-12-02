@@ -25,6 +25,7 @@ public class ArrastrarYSoltar : MonoBehaviour,
     [SerializeField] private ReproductorSFX reproductor;
     [SerializeField] private AudioClip clip_SoltarEntradaEnBandeja;
 
+    [SerializeField] private int ordenEntradaServida = 55;
     public static event Action<Transform, Transform> OnHaCaidoEnCasillaEspecial; //AGREGADO DE MANERA TEMPORAL
 
     private void Awake()
@@ -100,9 +101,12 @@ public class ArrastrarYSoltar : MonoBehaviour,
 
                     transform.SetParent(null);
 
-                    transform.position = posicionEntrada.position;
-                    gameObject.GetComponent<BoxCollider2D>().enabled = false;
+                    transform.position = DestinoEntrada();
+                    PonerEntradaEncimaDelPlatillo();
                     CambiarEstadoDeBloqueo(EstadoBloqueado.Bloqueado);
+                    boxCollider.enabled = true;
+                    if (GetComponent<QuitarEntradaServida>() == null)
+                        gameObject.AddComponent<QuitarEntradaServida>();
                     return;
                 }
 
@@ -125,6 +129,30 @@ public class ArrastrarYSoltar : MonoBehaviour,
         }
 
         transform.position = posicionInicial;
+    }
+
+    private Vector3 DestinoEntrada()
+    {
+        foreach (MarcadorPunto marca in FindObjectsByType<MarcadorPunto>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (marca.vigila != MarcadorPunto.QueVigila.EntradaServida) continue;
+            Vector3 p = marca.transform.position;
+            p.z = transform.position.z;
+            return p;
+        }
+        return posicionEntrada.position;
+    }
+
+    private void PonerEntradaEncimaDelPlatillo()
+    {
+        foreach (SpriteRenderer sr in GetComponentsInChildren<SpriteRenderer>(true))
+            sr.sortingOrder = ordenEntradaServida;
+
+        foreach (Canvas canvas in GetComponentsInChildren<Canvas>(true))
+        {
+            canvas.overrideSorting = true;
+            canvas.sortingOrder = ordenEntradaServida + 1;
+        }
     }
 
     public void SoltarCorrectamente()

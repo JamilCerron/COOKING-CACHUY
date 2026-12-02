@@ -6,6 +6,7 @@ public class ArrastreCocido : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
     [HideInInspector] public Vector3 escalaOriginal = Vector3.one;
     [HideInInspector] public Transform lugar;
     [HideInInspector] public bool enPlato;
+    [HideInInspector] public Sprite spriteAntesDelPlato;
     bool arrastrando;
 
     public void OnBeginDrag(PointerEventData e)
@@ -37,7 +38,21 @@ public class ArrastreCocido : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
         var p = Camera.main.ScreenToWorldPoint(e.position);
         var plato = PlatoArmado.Instancia;
         if (plato != null && plato.EstaSobre(p) && plato.Agregar(this)) return;
+
+        Tacho tacho = TachoEn(p);
+        if (tacho != null && tacho.ProcesarObjeto(transform)) return;
+
         if (RejillaCocidos.Instancia != null) RejillaCocidos.Instancia.VolverASuLugar(this);
+    }
+
+    static Tacho TachoEn(Vector2 punto)
+    {
+        foreach (var col in Physics2D.OverlapPointAll(punto))
+        {
+            var tacho = col.GetComponentInParent<Tacho>();
+            if (tacho != null) return tacho;
+        }
+        return null;
     }
 
     public void OnPointerClick(PointerEventData e)

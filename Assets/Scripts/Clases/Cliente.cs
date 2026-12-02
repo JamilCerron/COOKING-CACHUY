@@ -39,6 +39,7 @@ public class Cliente : MonoBehaviour
     [Header("TIEMPOS DE ESPERA")]
     [SerializeField] private int tiempoBusquedaAsiento;
     [SerializeField] private int tiempoEsperaPlatillo;
+    [SerializeField] private float penalizacionPedidoEquivocado = 8f;
 
 
     [Space(10)]
@@ -65,6 +66,11 @@ public class Cliente : MonoBehaviour
 
     private Platillo platilloElegido;
     private Entrada entradaElegida;
+    [HideInInspector] public int ajusteDePago;
+
+    public int NumeroMesa => numeroMesa;
+    public Platillo PlatilloPedido => platilloElegido;
+    public Entrada EntradaPedida => entradaElegida;
 
     private Coroutine corrutinaMovimiento;
     private Coroutine corrutinaSaliendo;
@@ -319,7 +325,7 @@ public class Cliente : MonoBehaviour
             Debug.Log($"¡Excelente! Entregaste {platilloElegido.name} a la mesa {numeroMesa}");
 
             GestorDePlatillos.Instancia.platilloEnMano = null;
-            OnPlatilloEntregado?.Invoke((int)platilloElegido.precio);
+            OnPlatilloEntregado?.Invoke(Mathf.Max(0, (int)platilloElegido.precio + ajusteDePago));
             OnEntregado?.Invoke();
             CambiarEstado(EstadoEspera.Comiendo);
             animacion.EmpezarAComer();
@@ -328,6 +334,8 @@ public class Cliente : MonoBehaviour
         else
         {
             Debug.Log("¡Este no es mi pedido!");
+            tiempoTranscurrido += penalizacionPedidoEquivocado;
+            AvisoFlotante.Mostrar("¡Esto no es lo que pedí!", transform.position + Vector3.up * 1.2f, new Color(0.9f, 0.2f, 0.2f));
         }
     }
     private IEnumerator EsperarEntregaYRetirarse()
