@@ -26,6 +26,7 @@ public class EntregaVisual : MonoBehaviour
     [Header("Flecha sobre la mesa")]
     public float alturaFlecha = 0.4f;
     public float escalaFlecha = 1f;
+    public bool flechaSoloEnTutorial = true;
     public int ordenDibujo = 200;
 
     static readonly FieldInfo campoPlatillo = typeof(Cliente).GetField("platilloElegido", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
@@ -94,7 +95,8 @@ public class EntregaVisual : MonoBehaviour
                 StartCoroutine(Monedas(Arriba(mesa), Capa(mesa)));
             if (espera) esperando.Add(mesa); else esperando.Remove(mesa);
 
-            bool marcar = espera && enMano != null && campoPlatillo != null && (Platillo)campoPlatillo.GetValue(cl) == enMano;
+            bool flechaActiva = !flechaSoloEnTutorial || (TutorialManager.Instancia != null && TutorialManager.Instancia.enTutorial);
+            bool marcar = flechaActiva && espera && enMano != null && campoPlatillo != null && (Platillo)campoPlatillo.GetValue(cl) == enMano;
             if (!marcar) continue;
             vistas.Add(mesa);
             if (!flechas.TryGetValue(mesa, out var f) || f == null) flechas[mesa] = f = CrearFlecha(Capa(mesa));

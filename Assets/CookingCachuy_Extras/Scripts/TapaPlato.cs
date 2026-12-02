@@ -45,6 +45,7 @@ public class TapaPlato : MonoBehaviour
 
     int capa; // misma capa de dibujo que los ingredientes del plato
     static readonly Color Gris = new Color(0.55f, 0.55f, 0.58f, 1f);
+    readonly System.Collections.Generic.List<GameObject> creados = new System.Collections.Generic.List<GameObject>();
 
     void Awake()
     {
@@ -57,6 +58,21 @@ public class TapaPlato : MonoBehaviour
 
     public void Tapar(PlatoArmado plato) => StartCoroutine(Secuencia(plato));
 
+    public void Cancelar()
+    {
+        StopAllCoroutines();
+        foreach (var go in creados) if (go != null) Destroy(go);
+        creados.Clear();
+    }
+
+    GameObject Crear(string nombre)
+    {
+        creados.RemoveAll(g => g == null);
+        var go = new GameObject(nombre);
+        creados.Add(go);
+        return go;
+    }
+
     IEnumerator Secuencia(PlatoArmado plato)
     {
         plato.Ocupado = true;
@@ -66,7 +82,7 @@ public class TapaPlato : MonoBehaviour
         float z = transform.position.z - 0.5f;
 
         // ---- crear la tapa ----
-        var go = new GameObject("Tapa (cloche)");
+        var go = Crear("Tapa (cloche)");
         var sr = go.AddComponent<SpriteRenderer>();
         sr.sprite = spriteTapa;
         sr.sortingLayerID = capa; sr.sortingOrder = ordenDibujo;
@@ -195,7 +211,7 @@ public class TapaPlato : MonoBehaviour
     IEnumerator PuffRutina(Vector3 pos, float tam, Color color, Vector2 dir)
     {
         if (spritePuff == null) yield break;
-        var go = new GameObject("Puff");
+        var go = Crear("Puff");
         var sr = go.AddComponent<SpriteRenderer>();
         sr.sprite = spritePuff; sr.sortingLayerID = capa; sr.sortingOrder = ordenDibujo + 1; sr.color = color;
         go.transform.position = pos;
@@ -217,7 +233,7 @@ public class TapaPlato : MonoBehaviour
         bool anim = framesChispa != null && framesChispa.Length > 0;
         if (!anim && spriteChispa == null) yield break;
         yield return new WaitForSeconds(espera);
-        var go = new GameObject("Chispa");
+        var go = Crear("Chispa");
         var sr = go.AddComponent<SpriteRenderer>();
         sr.sprite = anim ? framesChispa[0] : spriteChispa; sr.sortingLayerID = capa; sr.sortingOrder = ordenDibujo + 2;
         go.transform.position = pos;

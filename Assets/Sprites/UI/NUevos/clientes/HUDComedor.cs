@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Reflection;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -110,11 +109,16 @@ public class HUDComedor : MonoBehaviour
     private void AlCargarNivel(ConfiguracionNivel nivel)
     {
         ReiniciarGanancia();
-        if (leerCuotaDelNivel)
-        {
-            int? leida = LeerCuota(nivel);
-            if (leida.HasValue) cuota = leida.Value;
-        }
+        if (leerCuotaDelNivel && nivel != null) EstablecerCuota(nivel.cuotaDiaria);
+    }
+
+    private void SincronizarCuotaConGameManager()
+    {
+        if (!leerCuotaDelNivel) return;
+        var gm = GameManager.Instancia;
+        if (gm == null || gm.TotalNiveles == 0) return;
+        int oficial = gm.NivelActual.cuotaDiaria;
+        if (oficial != cuota) EstablecerCuota(oficial);
     }
 
     private void AlCobrar(int precio)
@@ -222,6 +226,7 @@ public class HUDComedor : MonoBehaviour
 
     private void ActualizarTextos(bool forzar)
     {
+        SincronizarCuotaConGameManager();
         if (textoCuota != null) textoCuota.text = "S/" + cuota;
 
         if (textoGanancia != null)
@@ -324,28 +329,5 @@ public class HUDComedor : MonoBehaviour
 #else
         return new Vector2(Screen.width * 0.5f, Screen.height * 0.5f);
 #endif
-    }
-
-    private static int? LeerCuota(object nivel)
-    {
-        if (nivel == null) return null;
-        const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
-        foreach (var f in nivel.GetType().GetFields(flags))
-        {
-            string n = f.Name.ToLowerInvariant();
-            if (!n.Contains("cuota") && !n.Contains("meta")) continue;
-            object v = f.GetValue(nivel);
-            if (v is int i) return i;
-            if (v is float fl) return Mathf.RoundToInt(fl);
-        }
-        foreach (var p in nivel.GetType().GetProperties(flags))
-        {
-            string n = p.Name.ToLowerInvariant();
-            if ((!n.Contains("cuota") && !n.Contains("meta")) || !p.CanRead || p.GetIndexParameters().Length > 0) continue;
-            object v = p.GetValue(nivel);
-            if (v is int i) return i;
-            if (v is float fl) return Mathf.RoundToInt(fl);
-        }
-        return null;
     }
 }

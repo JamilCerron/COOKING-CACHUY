@@ -41,6 +41,42 @@ public class RejillaCocidos : MonoBehaviour
         if (lugaresComoRejillaDeCorte) LeerRejillaDeCorte();
     }
 
+    void Start()
+    {
+        if (GameManager.Instancia == null) return;
+        GameManager.Instancia.OnNivelCargado += AlCargarNivel;
+        GameManager.Instancia.OnLimpiarPartida += Vaciar;
+    }
+
+    void OnDestroy()
+    {
+        if (Instancia != this || GameManager.Instancia == null) return;
+        GameManager.Instancia.OnNivelCargado -= AlCargarNivel;
+        GameManager.Instancia.OnLimpiarPartida -= Vaciar;
+    }
+
+    void AlCargarNivel(ConfiguracionNivel nivel) => Vaciar();
+
+    public void Vaciar()
+    {
+        foreach (var t in pendientes) if (t != null) Destroy(t.gameObject);
+        pendientes.Clear();
+
+        foreach (var p in puntos)
+        {
+            if (p == null) continue;
+            for (int i = p.childCount - 1; i >= 0; i--)
+            {
+                var hijo = p.GetChild(i);
+                hijo.SetParent(null);
+                Destroy(hijo.gameObject);
+            }
+        }
+
+        foreach (var suelto in FindObjectsByType<ArrastreCocido>(FindObjectsSortMode.None))
+            if (suelto.transform.parent == null) Destroy(suelto.gameObject);
+    }
+
     void LeerRejillaDeCorte()
     {
         var inv = FindFirstObjectByType<GestorInventario>();

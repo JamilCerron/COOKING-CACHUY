@@ -116,7 +116,8 @@ public abstract class Cocinador : Inventario<Ingrediente>
 
         if (elementosAlmacenados[0].ObtenerEstado() == Ingrediente.Estado.Quemado)
         {
-            BotarComidaQuemada();
+            if (MoverAlMezclador())
+                Limpiar();
             return;
         }
 
@@ -250,7 +251,13 @@ public abstract class Cocinador : Inventario<Ingrediente>
     {
         Ingrediente ingrediente = elementosAlmacenados[0];
 
-        if (!mezclador.EvaluarAnadir(ingrediente.transform))    
+        if (RejillaCocidos.Instancia != null && !RejillaCocidos.Instancia.HayLugar)
+        {
+            AvisoFlotante.Mostrar("¡Rejilla llena!", transform.position + Vector3.up, new Color(0.9f, 0.2f, 0.2f));
+            return false;
+        }
+
+        if (!mezclador.EvaluarAnadir(ingrediente.transform))
         {
             Debug.LogWarning("El mezclador no tiene espacio libre.");
             return false;

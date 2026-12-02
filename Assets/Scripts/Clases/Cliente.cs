@@ -39,6 +39,7 @@ public class Cliente : MonoBehaviour
     [Header("TIEMPOS DE ESPERA")]
     [SerializeField] private int tiempoBusquedaAsiento;
     [SerializeField] private int tiempoEsperaPlatillo;
+    [SerializeField] private float penalizacionPedidoEquivocado = 8f;
 
 
     [Space(10)]
@@ -325,6 +326,8 @@ public class Cliente : MonoBehaviour
         else
         {
             Debug.Log("¡Este no es mi pedido!");
+            tiempoTranscurrido += penalizacionPedidoEquivocado;
+            AvisoFlotante.Mostrar("¡Esto no es lo que pedí!", transform.position + Vector3.up * 1.2f, new Color(0.9f, 0.2f, 0.2f));
         }
     }
     private IEnumerator EsperarEntregaYRetirarse()

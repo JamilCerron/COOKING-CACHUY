@@ -17,6 +17,7 @@ public class PlatoArmado : MonoBehaviour
     public Mezclador mezclador;
     public int maximo = 6;
     public float escalaEnPlato = 0.35f;
+    [Range(0.2f, 1f)] public float anchoComidaEnPlato = 0.6f;
     public int ordenIngredientes = 8;
     [Tooltip("Dónde se acomoda cada ingrediente sobre el plato.")]
     public Vector2[] acomodo =
@@ -28,6 +29,7 @@ public class PlatoArmado : MonoBehaviour
     readonly List<ArrastreCocido> items = new List<ArrastreCocido>();
     Collider2D zona;
     TapaPlato tapa;
+    Vector3 posicionBase;
 
     /// Mientras la tapa está abajo no se puede poner ni sacar nada.
     public bool Ocupado { get; set; }
@@ -38,10 +40,37 @@ public class PlatoArmado : MonoBehaviour
     {
         if (Instancia == null) Instancia = this; else { Destroy(this); return; }
         zona = GetComponent<Collider2D>();
+        posicionBase = transform.localPosition;
         if (mezclador == null) mezclador = FindFirstObjectByType<Mezclador>();
         tapa = GetComponent<TapaPlato>();
         if (tapa == null) tapa = gameObject.AddComponent<TapaPlato>();
         if (GetComponent<ToqueEnPlato>() == null) gameObject.AddComponent<ToqueEnPlato>();
+    }
+
+    void Start()
+    {
+        if (GameManager.Instancia == null) return;
+        GameManager.Instancia.OnNivelCargado += AlCargarNivel;
+        GameManager.Instancia.OnLimpiarPartida += Vaciar;
+    }
+
+    void OnDestroy()
+    {
+        if (GameManager.Instancia == null) return;
+        GameManager.Instancia.OnNivelCargado -= AlCargarNivel;
+        GameManager.Instancia.OnLimpiarPartida -= Vaciar;
+    }
+
+    void AlCargarNivel(ConfiguracionNivel nivel) => Vaciar();
+
+    public void Vaciar()
+    {
+        if (tapa != null) tapa.Cancelar();
+        StopAllCoroutines();
+        transform.localPosition = posicionBase;
+        foreach (var it in items) if (it != null) Destroy(it.gameObject);
+        items.Clear();
+        Ocupado = false;
     }
 
     public bool EstaSobre(Vector2 p) => zona != null && zona.OverlapPoint(p);
@@ -70,6 +99,7 @@ public class PlatoArmado : MonoBehaviour
     {
         if (!items.Remove(a)) return;
         a.enPlato = false;
+        QuitarSpriteSuelto(a);
         Acomodar();
     }
 
@@ -78,6 +108,7 @@ public class PlatoArmado : MonoBehaviour
     {
         if (Ocupado || !items.Remove(a)) return;
         a.enPlato = false;
+        QuitarSpriteSuelto(a);
         Acomodar();
         if (RejillaCocidos.Instancia != null) RejillaCocidos.Instancia.Devolver(a.transform);
         else Destroy(a.gameObject);
@@ -90,9 +121,58 @@ public class PlatoArmado : MonoBehaviour
             var t = items[i].transform;
             Vector2 o = acomodo[i % acomodo.Length];
             t.position = transform.position + new Vector3(o.x, o.y, 0f);
-            t.localScale = items[i].escalaOriginal * escalaEnPlato;
+            bool suelto = PonerSpriteSuelto(items[i]);
+            t.localScale = suelto ? EscalaSegunPlato(items[i]) : items[i].escalaOriginal * escalaEnPlato;
             foreach (var r in t.GetComponentsInChildren<SpriteRenderer>()) r.sortingOrder = ordenIngredientes + i;
         }
+    }
+
+    bool PonerSpriteSuelto(ArrastreCocido a)
+    {
+        var sr = a.GetComponent<SpriteRenderer>();
+        var ing = a.GetComponent<Ingrediente>();
+        if (sr == null || ing == null) return false;
+
+        var suelto = SpritesEnPlato.Obtener(ing, ReferenciaDePixeles(a, sr));
+        if (suelto == null) return false;
+
+        if (sr.sprite != suelto)
+        {
+            if (a.spriteAntesDelPlato == null) a.spriteAntesDelPlato = sr.sprite;
+            sr.sprite = suelto;
+        }
+        return true;
+    }
+
+    Vector3 EscalaSegunPlato(ArrastreCocido a)
+    {
+        var sr = a.GetComponent<SpriteRenderer>();
+        var visual = tapa != null ? tapa.platoVisual : null;
+        float anchoPlato = visual != null ? visual.bounds.size.x : Limites.size.x;
+        float anchoSprite = sr != null && sr.sprite != null ? sr.sprite.bounds.size.x : 1f;
+        Vector3 padre = a.transform.parent != null ? a.transform.parent.lossyScale : Vector3.one;
+        float k = anchoPlato * anchoComidaEnPlato / Mathf.Max(0.0001f, anchoSprite * Mathf.Abs(padre.x));
+        return new Vector3(k, k * Mathf.Abs(padre.x) / Mathf.Max(0.0001f, Mathf.Abs(padre.y)), 1f);
+    }
+
+    void QuitarSpriteSuelto(ArrastreCocido a)
+    {
+        if (a.spriteAntesDelPlato == null) return;
+        var sr = a.GetComponent<SpriteRenderer>();
+        if (sr != null) sr.sprite = a.spriteAntesDelPlato;
+        a.spriteAntesDelPlato = null;
+    }
+
+    static Sprite ReferenciaDePixeles(ArrastreCocido a, SpriteRenderer sr)
+    {
+        var estados = a.GetComponent<SpritesPorEstado>();
+        if (estados != null)
+        {
+            if (estados.cocido != null) return estados.cocido;
+            if (estados.frito != null) return estados.frito;
+            if (estados.quemado != null) return estados.quemado;
+        }
+        return a.spriteAntesDelPlato != null ? a.spriteAntesDelPlato : sr.sprite;
     }
 
     // ---------- tocar el plato = tapar y cocinar ----------

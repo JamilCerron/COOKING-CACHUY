@@ -4,6 +4,9 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 using TMPro;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
 
 public class DiaTransicion : MonoBehaviour
 {
@@ -32,6 +35,9 @@ public class DiaTransicion : MonoBehaviour
     public float tConteo = 0.9f;
     public float tEstrella = 0.28f;
 
+    [Header("Saltar animación del cartel final")]
+    public bool permitirSaltarFin = true;
+
     [Header("Medidas (unidades de canvas, arte x3)")]
     public float recorridoCortina = 411f;
     public float alturaOculto = 700f;
@@ -49,6 +55,8 @@ public class DiaTransicion : MonoBehaviour
     float yInicio, yFin;
     bool presionado;
     Coroutine actual;
+    bool animandoFin;
+    bool saltar;
 
     void Awake()
     {
@@ -56,7 +64,30 @@ public class DiaTransicion : MonoBehaviour
         yFin = cartelFin.anchoredPosition.y;
         if (botonCocinar) botonCocinar.onClick.AddListener(() => presionado = true);
         if (botonContinuar == null && cartelFin) botonContinuar = cartelFin.GetComponentInChildren<Button>(true);
-        if (botonContinuar) botonContinuar.onClick.AddListener(() => presionado = true);
+        if (botonContinuar) botonContinuar.onClick.AddListener(() => { if (!animandoFin) presionado = true; });
+    }
+
+    void Update()
+    {
+        if (animandoFin && permitirSaltarFin && ToqueEsteFrame()) saltar = true;
+    }
+
+    static bool ToqueEsteFrame()
+    {
+#if ENABLE_INPUT_SYSTEM
+        return Pointer.current != null && Pointer.current.press.wasPressedThisFrame;
+#else
+        return Input.GetMouseButtonDown(0);
+#endif
+    }
+
+    static bool DedoAbajo()
+    {
+#if ENABLE_INPUT_SYSTEM
+        return Pointer.current != null && Pointer.current.press.isPressed;
+#else
+        return Input.GetMouseButton(0);
+#endif
     }
 
     void Start()
@@ -80,6 +111,8 @@ public class DiaTransicion : MonoBehaviour
     void Reiniciar()
     {
         if (actual != null) StopCoroutine(actual);
+        animandoFin = false;
+        saltar = false;
         contenido.anchoredPosition = Vector2.zero;
     }
 
@@ -131,6 +164,8 @@ public class DiaTransicion : MonoBehaviour
         if (botonContinuar) botonContinuar.interactable = false;
 
         cartelFin.gameObject.SetActive(true);
+        saltar = false;
+        animandoFin = true;
         yield return Anim(tCaidaCartel, t => SetY(cartelFin, Mathf.LerpUnclamped(yFin + alturaOculto, yFin, EaseOutBack(t))));
 
         yield return Anim(tConteo, t => txtRecaudado.text = prefijoMoneda + Mathf.RoundToInt(recaudado * EaseOut(t)));
@@ -146,6 +181,10 @@ public class DiaTransicion : MonoBehaviour
             });
             yield return Esperar(0.08f);
         }
+
+        if (saltar) while (DedoAbajo()) yield return null;
+        animandoFin = false;
+        saltar = false;
 
         if (botonContinuar)
         {
@@ -163,7 +202,7 @@ public class DiaTransicion : MonoBehaviour
     IEnumerator Anim(float dur, Action<float> paso)
     {
         float t = 0f;
-        while (t < dur) { paso(t / dur); t += Time.unscaledDeltaTime; yield return null; }
+        while (t < dur && !(animandoFin && saltar)) { paso(t / dur); t += Time.unscaledDeltaTime; yield return null; }
         paso(1f);
     }
 
@@ -181,7 +220,7 @@ public class DiaTransicion : MonoBehaviour
         contenido.anchoredPosition = Vector2.zero;
     }
 
-    IEnumerator Esperar(float s) { float t = 0; while (t < s) { t += Time.unscaledDeltaTime; yield return null; } }
+    IEnumerator Esperar(float s) { float t = 0; while (t < s && !(animandoFin && saltar)) { t += Time.unscaledDeltaTime; yield return null; } }
 
     static float EaseIn(float t) => t * t * t;
     static float EaseOut(float t) => 1f - Mathf.Pow(1f - t, 3f);

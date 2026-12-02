@@ -27,6 +27,11 @@ public class GestorCremas : MonoBehaviour
     public Sprite[] spritesPote = new Sprite[3];
     public float escalaPoteEnBandeja = 0.55f;
     public int ordenDibujo = 4;
+    public bool lugarLibre = true;
+    public int ordenDibujoLibre = 56;
+    public float margenBorde = 0.15f;
+    public float holguraZona = 0.3f;
+    public float radioPote = 0.25f;
 
     static readonly string[] Nombres = { "Kétchup", "Mostaza", "Mayonesa" };
 
@@ -94,7 +99,59 @@ public class GestorCremas : MonoBehaviour
 
     public bool EstaSobreBandeja(Vector2 puntoMundo) => zonaBandeja != null && zonaBandeja.OverlapPoint(puntoMundo);
 
-    public bool Agregar(TipoCrema c)
+    public bool Agregar(TipoCrema c) => Agregar(c, null);
+
+    public Vector3 AjustarALaBandeja(Vector3 p)
+    {
+        Bounds z = ZonaCremas();
+        p.x = Mathf.Clamp(p.x, z.min.x, z.max.x);
+        p.y = Mathf.Clamp(p.y, z.min.y, z.max.y);
+
+        var plato = PlatoArmado.Instancia;
+        if (plato != null)
+        {
+            Bounds l = plato.Limites;
+            l.Expand(new Vector3(radioPote * 2f, radioPote * 2f, 0f));
+            if (p.x > l.min.x && p.x < l.max.x && p.y > l.min.y && p.y < l.max.y)
+            {
+                float derecha = l.max.x - p.x, arriba = l.max.y - p.y;
+                if (derecha <= arriba && l.max.x <= z.max.x) p.x = l.max.x;
+                else p.y = Mathf.Min(l.max.y, z.max.y);
+            }
+        }
+        return p;
+    }
+
+    Bounds ZonaCremas()
+    {
+        Bounds bandeja = zonaBandeja != null ? zonaBandeja.bounds : new Bounds(transform.position, Vector3.one * 2f);
+        float mx = Mathf.Min(margenBorde, bandeja.extents.x), my = Mathf.Min(margenBorde, bandeja.extents.y);
+        Vector2 bMin = new Vector2(bandeja.min.x + mx, bandeja.min.y + my);
+        Vector2 bMax = new Vector2(bandeja.max.x - mx, bandeja.max.y - my);
+
+        bool hay = false;
+        Bounds zona = new Bounds();
+        foreach (var punto in puntosBandeja)
+        {
+            if (punto == null) continue;
+            if (!hay) { zona = new Bounds(punto.position, Vector3.zero); hay = true; }
+            else zona.Encapsulate(punto.position);
+        }
+        if (!hay) return new Bounds((bMin + bMax) * 0.5f, bMax - bMin);
+
+        Vector2 zMin = new Vector2(Mathf.Max(zona.min.x - holguraZona, bMin.x), Mathf.Max(zona.min.y - holguraZona, bMin.y));
+        Vector2 zMax = new Vector2(Mathf.Min(zona.max.x + holguraZona, bMax.x), Mathf.Min(zona.max.y + holguraZona, bMax.y));
+        return new Bounds((zMin + zMax) * 0.5f, zMax - zMin);
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        Bounds z = ZonaCremas();
+        Gizmos.color = new Color(1f, 0.8f, 0.1f, 0.8f);
+        Gizmos.DrawWireCube(z.center, z.size);
+    }
+
+    public bool Agregar(TipoCrema c, Vector3? posicion)
     {
         if (enBandeja.Contains(c)) return false;
         enBandeja.Add(c);
@@ -105,9 +162,15 @@ public class GestorCremas : MonoBehaviour
             go.transform.SetParent(puntosBandeja[i], false);
             go.transform.localScale = Vector3.one * escalaPoteEnBandeja;
             var sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = spritesPote[i]; sr.sortingOrder = ordenDibujo;
+            sr.sprite = spritesPote[i]; sr.sortingOrder = lugarLibre ? ordenDibujoLibre : ordenDibujo;
             go.AddComponent<BoxCollider2D>();
             go.AddComponent<CremaEnBandeja>().tipo = c;
+            if (lugarLibre && posicion.HasValue)
+            {
+                Vector3 p = AjustarALaBandeja(posicion.Value);
+                p.z = go.transform.position.z;
+                go.transform.position = p;
+            }
             visuales[i] = go;
         }
         return true;
