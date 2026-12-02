@@ -20,6 +20,10 @@ public class PacienciaClientes : MonoBehaviour
     float proximaBusqueda;
     Cliente[] clientes = new Cliente[0];
 
+    [Header("AUDIO")]
+    [SerializeField] private ReproductorSFX reproductor;
+    [SerializeField] private AudioClip clip_impaciente;
+
     void Awake()
     {
         if (campoEmocion == null || metodoCambiarEstado == null)
@@ -70,9 +74,14 @@ public class PacienciaClientes : MonoBehaviour
         foreach (var k in borrar) esperando.Remove(k);
     }
 
-    static void PonerEmocion(Cliente c, Cliente.EstadoEmocional e)
+    void PonerEmocion(Cliente c, Cliente.EstadoEmocional e)
     {
         if (campoEmocion == null) return;
-        if ((Cliente.EstadoEmocional)campoEmocion.GetValue(c) != e) campoEmocion.SetValue(c, e);
+        if ((Cliente.EstadoEmocional)campoEmocion.GetValue(c) != e)
+        {
+            campoEmocion.SetValue(c, e);
+            if (e == Cliente.EstadoEmocional.Impaciente && reproductor != null && clip_impaciente != null)
+                reproductor.ReproducirSFX_Corto(clip_impaciente);
+        }
     }
 }

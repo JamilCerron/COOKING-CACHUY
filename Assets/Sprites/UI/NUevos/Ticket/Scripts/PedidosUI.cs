@@ -322,6 +322,8 @@ public class PedidosUI : MonoBehaviour
     void HacerActivo(Ticket t)
     {
         var pc = PortaComandas.Instancia;
+        pc.ReproducirSonidoMoverTicket();
+
         Transform slot = t.transform.parent;
         Ticket activo = pc.TicketActivo;
         Transform casilla = activo != null ? activo.transform.parent : null;

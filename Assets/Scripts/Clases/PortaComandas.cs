@@ -17,6 +17,9 @@ public class PortaComandas : InventarioConColocaciones
         ? casillaEspecial.GetChild(0).GetComponent<Ticket>()
         : null;
 
+    [Header("AUDIO")]
+    [SerializeField] private ReproductorSFX reproductor;
+    [SerializeField] private AudioClip clip_moverTicket;
     #endregion
 
     #region CICLO DE VIDA
@@ -65,6 +68,7 @@ public class PortaComandas : InventarioConColocaciones
     {
         if (AnadirACasillaEspecial())
         {
+            //ReproducirSonidoMoverTicket();
             objeto.SetParent(casillaEspecial, false);
         }
         else
@@ -89,6 +93,8 @@ public class PortaComandas : InventarioConColocaciones
 
     private void IntercambiarPorCasillaEspecial(Transform ticket, Transform padreOriginal)
     {
+        ReproducirSonidoMoverTicket();
+
         if (casillaEspecial.childCount == 0)
         {
             ticket.SetParent(casillaEspecial, false);
@@ -106,7 +112,11 @@ public class PortaComandas : InventarioConColocaciones
 
         TutorialManager.Instancia.VerificarContinuar(TutorialManager.AccionEsperada.CambiarEntreTikets);
     }
-
+    public void ReproducirSonidoMoverTicket()
+    {
+        if (reproductor != null && clip_moverTicket != null)
+            reproductor.ReproducirSFX_Corto(clip_moverTicket);
+    }
     #endregion
 
     #region MOVIMIENTO ENTRE ESTACIONES

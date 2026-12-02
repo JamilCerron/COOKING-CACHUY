@@ -5,6 +5,7 @@ public class Rejilla : InventarioReceptivo
     [Header("Audio")]
     [SerializeField] private ReproductorSFX reproductor;
     [SerializeField] private AudioClip clip_rejillaLlena;
+    [SerializeField] private AudioClip clip_soltarEnRejilla;
 
     public override bool EvaluarAnadir(Transform objeto)
     {
@@ -17,6 +18,9 @@ public class Rejilla : InventarioReceptivo
 
         if (!anadido && ElementosAlmacenados.Count >= puntosDeColocacion.Count)
             reproductor.ReproducirSFX_Corto(clip_rejillaLlena);
+        
+        if (anadido)
+            reproductor.ReproducirSFX_Corto(clip_soltarEnRejilla);
 
         return anadido;
     }

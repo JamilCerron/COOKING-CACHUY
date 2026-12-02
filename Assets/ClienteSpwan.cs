@@ -34,6 +34,11 @@ public class ClienteSpwan : MonoBehaviour
     [SerializeField] private AudioClip clip_pedidoEntregado;
     [SerializeField] private AudioClip clip_cobrandoPedido;
     [SerializeField] private AudioClip clip_tomandoPedido;
+    [SerializeField] private AudioClip clip_impaciente;
+
+    [Header("AMBIENTE")]
+    [SerializeField] private ReproductorMusica reproductorMusica;
+    [SerializeField] private int clientesMinimosParaAmbiente = 3; // más de 2 clientes
 
     #region CICLO DE VIDA
 
@@ -95,6 +100,7 @@ public class ClienteSpwan : MonoBehaviour
 
         activos.Clear();
         mesasAsignadas.Clear();
+        ActualizarAmbiente();
 
         for (int i = 0; i < mesasObjetivo.Count; i++)
         {
@@ -162,10 +168,13 @@ public class ClienteSpwan : MonoBehaviour
                 : prefabClienteNivel;
 
             GameObject cliente = Instantiate(prefabAInstanciar, spawn.position, spawn.rotation);
-            cliente.GetComponent<Cliente>().Configurar(mesaTrf, numeroMesa, reproductor, clip_pedidoEntregado, clip_cobrandoPedido, clip_tomandoPedido);
+            cliente.GetComponent<Cliente>().Configurar(mesaTrf, numeroMesa, reproductor, clip_pedidoEntregado,
+                clip_cobrandoPedido, clip_tomandoPedido, clip_impaciente);
 
             mesasAsignadas.Add(mesaTrf);
             activos.Add(cliente);
+            ActualizarAmbiente();
+
             GameObject mesaObject = mesaTrf.parent.gameObject;
             Mesa mesa = mesaObject.GetComponent<Mesa>();
             mesa.cliente = cliente.GetComponent<Cliente>();
@@ -188,11 +197,13 @@ public class ClienteSpwan : MonoBehaviour
     {
         activos.Remove(cliente);
         mesasAsignadas.Remove(mesa);
+        ActualizarAmbiente();
 
         Mesa m = mesa.parent.GetComponent<Mesa>();
         if (m != null && m.cliente != null && m.cliente.gameObject == cliente)
             m.cliente = null;
     }
+
     private void LimpiarPartida()
     {
         StopAllCoroutines();
@@ -209,6 +220,22 @@ public class ClienteSpwan : MonoBehaviour
             sortingGroup = null;
         }
     }
+
+    #endregion
+
+    #region AMBIENTE
+
+    private void ActualizarAmbiente()
+    {
+        if (reproductorMusica == null)
+            return;
+
+        if (activos.Count >= clientesMinimosParaAmbiente)
+            reproductorMusica.ReproducirAmbiente();
+        else
+            reproductorMusica.DetenerAmbiente();
+    }
+
     #endregion
 
     #region TUTORIAL

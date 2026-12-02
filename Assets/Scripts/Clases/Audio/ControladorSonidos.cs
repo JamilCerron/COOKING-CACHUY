@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class ReproductorSFX : MonoBehaviour
@@ -9,6 +8,7 @@ public class ReproductorSFX : MonoBehaviour
     [Header("Loops")]
     [SerializeField] private AudioSource fuenteLoop_Olla;
     [SerializeField] private AudioSource fuenteLoop_Sarten;
+    [SerializeField] private AudioSource fuenteLoop_Temporizador;
 
     [Header("UI")]
     [SerializeField] private AudioSource fuenteSFX_UI;
@@ -44,6 +44,9 @@ public class ReproductorSFX : MonoBehaviour
 
     public void DetenerLoop_Sarten()
     {
+        if (fuenteLoop_Sarten == null)
+            return;
+
         fuenteLoop_Sarten.Stop();
         fuenteLoop_Sarten.clip = null;
     }
@@ -63,8 +66,33 @@ public class ReproductorSFX : MonoBehaviour
 
     public void DetenerLoop_Olla()
     {
+        if (fuenteLoop_Olla == null)
+            return;
+
         fuenteLoop_Olla.Stop();
         fuenteLoop_Olla.clip = null;
+    }
+
+    public void ReproducirLoop_Temporizador(AudioClip clip)
+    {
+        if (fuenteLoop_Temporizador == null || clip == null)
+            return;
+
+        if (fuenteLoop_Temporizador.clip == clip && fuenteLoop_Temporizador.isPlaying)
+            return;
+
+        fuenteLoop_Temporizador.clip = clip;
+        fuenteLoop_Temporizador.loop = true;
+        fuenteLoop_Temporizador.Play();
+    }
+
+    public void DetenerLoop_Temporizador()
+    {
+        if (fuenteLoop_Temporizador == null)
+            return;
+
+        fuenteLoop_Temporizador.Stop();
+        fuenteLoop_Temporizador.clip = null;
     }
 
 
@@ -85,5 +113,18 @@ public class ReproductorSFX : MonoBehaviour
             return;
 
         fuenteExclusiva.PlayOneShot(clip);
+    }
+
+
+    // CANCELAR TODO
+    // Corta los SFX de gameplay (cortos y loops). No toca UI ni la fuente exclusiva.
+    public void DetenerTodosLosSFX()
+    {
+        if (fuenteSFX_Corto != null)
+            fuenteSFX_Corto.Stop();
+
+        DetenerLoop_Olla();
+        DetenerLoop_Sarten();
+        DetenerLoop_Temporizador();
     }
 }

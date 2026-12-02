@@ -3,6 +3,12 @@ using UnityEngine;
 
 public class SistemaRecaudacion : MonoBehaviour
 {
+    [Header("AUDIO")]
+    [SerializeField] private ReproductorMusica reproductorMusica;
+    [SerializeField] private ReproductorSFX reproductorSFX;
+    [SerializeField] private AudioClip clip_derrota;
+    [SerializeField] private AudioClip clip_victoria;
+
     private int cuotaDiaria = 50;
     private int dineroAcumulado = 0;
     public int DineroAcumulado => dineroAcumulado;
@@ -38,6 +44,7 @@ public class SistemaRecaudacion : MonoBehaviour
 
         ReiniciarDineroAcumulado();
     }
+
     private void AplicarNivel(ConfiguracionNivel nivel)
     {
         ActualizarCuotaDiaria(nivel.cuotaDiaria);
@@ -52,6 +59,39 @@ public class SistemaRecaudacion : MonoBehaviour
 
     public void CobrarCuotaDiaria()
     {
-        Debug.Log(CuotaCumplida ? "Cuota diaria alcanzada." : "No se pudo alcanzar la cuota diaria.");
+        if (CuotaCumplida)
+        {
+            Debug.Log("Cuota diaria alcanzada.");
+            ReproducirVictoria();
+            return;
+        }
+
+        Debug.Log("No se pudo alcanzar la cuota diaria.");
+        ReproducirDerrota();
+    }
+
+    private void ReproducirDerrota()
+    {
+        DetenerAudioDeJuego();
+
+        if (reproductorSFX != null)
+            reproductorSFX.ReproducirSFX_Corto(clip_derrota);
+    }
+
+    private void ReproducirVictoria()
+    {
+        DetenerAudioDeJuego();
+
+        if (reproductorSFX != null)
+            reproductorSFX.ReproducirSFX_Corto(clip_victoria);
+    }
+
+    private void DetenerAudioDeJuego()
+    {
+        if (reproductorMusica != null)
+            reproductorMusica.DetenerMusica();
+
+        if (reproductorSFX != null)
+            reproductorSFX.DetenerTodosLosSFX();
     }
 }

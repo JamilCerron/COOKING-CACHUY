@@ -11,6 +11,10 @@ public class TransicionDeEstaciones : MonoBehaviour
     [Header("TRANSICIONABLES")]
     [SerializeField] private PortaComandas portaComandas;
 
+    [Header("AUDIO")]
+    [SerializeField] private ReproductorSFX reproductor;
+    [SerializeField] private AudioClip clip_trasladarEstacion;
+    
     private Transform camara;
 
     public Transform AnclaComedor => anclaComedor;
@@ -32,12 +36,12 @@ public class TransicionDeEstaciones : MonoBehaviour
 
     private void VolverAlComedor(ConfiguracionNivel nivel)
     {
-        IrAComedor();
+        IrAComedor(false);
     }
 
-    public void IrAComedor()
+    public void IrAComedor(bool reproducirSFX)
     {
-        MoverCamaraA(anclaComedor);
+        MoverCamaraA(anclaComedor,reproducirSFX);
     }
     public void IrECorte()
     {
@@ -59,8 +63,9 @@ public class TransicionDeEstaciones : MonoBehaviour
         portaComandas.MoverAEmplatado();
     }
 
-    private void MoverCamaraA(Transform anclaDestino)
+    private void MoverCamaraA(Transform anclaDestino, bool reproducirSFX = true)
     {
+        if(reproducirSFX) reproductor.ReproducirSFX_Corto(clip_trasladarEstacion);
         camara.position = new Vector3(anclaDestino.position.x, anclaDestino.position.y, camara.position.z);
     }
 }

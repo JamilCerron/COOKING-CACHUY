@@ -43,7 +43,6 @@ public class PlatoArmado : MonoBehaviour
         posicionBase = transform.localPosition;
         if (mezclador == null) mezclador = FindFirstObjectByType<Mezclador>();
         tapa = GetComponent<TapaPlato>();
-        if (tapa == null) tapa = gameObject.AddComponent<TapaPlato>();
         if (GetComponent<ToqueEnPlato>() == null) gameObject.AddComponent<ToqueEnPlato>();
     }
 

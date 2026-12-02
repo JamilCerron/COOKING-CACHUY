@@ -35,6 +35,7 @@ public abstract class Cocinador : Inventario<Ingrediente>
     [SerializeField] private AudioClip clip_tapar;
     [SerializeField] private AudioClip clip_destapar;
     [SerializeField] private AudioClip clip_comidaLista;
+    [SerializeField] private AudioClip clip_comidaSeQuema;
 
     private void Awake()
     {
@@ -236,6 +237,7 @@ public abstract class Cocinador : Inventario<Ingrediente>
             yield return null;
         }
 
+        reproductor.ReproducirSFX_Corto(clip_comidaSeQuema);
         Debug.Log($"{ingrediente.name} se ha quemado");
         OnIngredienteQuemado?.Invoke();
 
