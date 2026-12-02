@@ -20,7 +20,13 @@ public class ArrastrarYSoltar : MonoBehaviour,
     public EstadoBloqueado estadoBloqueoActual = EstadoBloqueado.SinBloqueo;
 
     [SerializeField] Transform posicionEntrada;
+
+    [Header("AUDIO: SOLO PARA ENTRADAS")]
+    [SerializeField] private ReproductorSFX reproductor;
+    [SerializeField] private AudioClip clip_SoltarEntradaEnBandeja;
+
     public static event Action<Transform, Transform> OnHaCaidoEnCasillaEspecial; //AGREGADO DE MANERA TEMPORAL
+
     private void Awake()
     {
         boxCollider = GetComponent<BoxCollider2D>();
@@ -89,6 +95,7 @@ public class ArrastrarYSoltar : MonoBehaviour,
             {
                 if (GestorDePlatillos.Instancia.AnadirEntradaAEmplatado(gameObject))
                 {
+                    reproductor.ReproducirSFX_Corto(clip_SoltarEntradaEnBandeja);
                     GestorInventario.Instancia.ReponerEntradaInfinita(gameObject, padreInicial, posicionInicial);
 
                     transform.SetParent(null);

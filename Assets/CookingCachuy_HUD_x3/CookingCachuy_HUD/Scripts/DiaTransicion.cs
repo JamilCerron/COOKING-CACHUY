@@ -23,6 +23,9 @@ public class DiaTransicion : MonoBehaviour
     public Image[] estrellas;
     public Sprite estrellaOro, estrellaGris;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip sfxEstrella;
+
     [Header("Tiempos (segundos)")]
     public float tCaidaCartel = 0.55f;
     public float tSubidaCartel = 0.35f;
@@ -138,12 +141,21 @@ public class DiaTransicion : MonoBehaviour
         for (int i = 0; i < estrellas.Length; i++)
         {
             estrellas[i].sprite = i < ganadas ? estrellaOro : estrellaGris;
+
+            if (i < ganadas && sfxEstrella != null)
+                AudioSource.PlayClipAtPoint(sfxEstrella, Camera.main.transform.position);
+
             var rt = estrellas[i].rectTransform;
+
             yield return Anim(tEstrella, t =>
             {
-                float s = t < 0.6f ? Mathf.Lerp(0f, 1.3f, t / 0.6f) : Mathf.Lerp(1.3f, 1f, (t - 0.6f) / 0.4f);
+                float s = t < 0.6f
+                    ? Mathf.Lerp(0f, 1.3f, t / 0.6f)
+                    : Mathf.Lerp(1.3f, 1f, (t - 0.6f) / 0.4f);
+
                 rt.localScale = Vector3.one * s;
             });
+
             yield return Esperar(0.08f);
         }
 

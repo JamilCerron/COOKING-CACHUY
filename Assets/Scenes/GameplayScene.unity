@@ -376,6 +376,8 @@ MonoBehaviour:
   temporiadorALeer: 30
   tiempoRestante: 200
   ActivarTemporizador: 0
+  reproductorSFX: {fileID: 1779881270}
+  clip_ultimoCuarto: {fileID: 8300000, guid: 2a13932217c911e43b1fe601cc1ee3dd, type: 3}
 --- !u!4 &36714516
 Transform:
   m_ObjectHideFlags: 0
@@ -438,6 +440,7 @@ MonoBehaviour:
   estrellas: []
   estrellaOro: {fileID: 0}
   estrellaGris: {fileID: 0}
+  sfxEstrella: {fileID: 0}
   tCaidaCartel: 0.55
   tSubidaCartel: 0.35
   tAbrir: 0.75
@@ -1012,9 +1015,21 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3989626463784542012, guid: 6379602d6b955394ca7a56b19eda3876, type: 3}
+      propertyPath: reproductor
+      value: 
+      objectReference: {fileID: 1779881270}
+    - target: {fileID: 3989626463784542012, guid: 6379602d6b955394ca7a56b19eda3876, type: 3}
       propertyPath: posicionEntrada
       value: 
       objectReference: {fileID: 979433073}
+    - target: {fileID: 3989626463784542012, guid: 6379602d6b955394ca7a56b19eda3876, type: 3}
+      propertyPath: clip_SoltarEntrada
+      value: 
+      objectReference: {fileID: 8300000, guid: ddfc3db7f6ca41d43838f1ae40b1f451, type: 3}
+    - target: {fileID: 3989626463784542012, guid: 6379602d6b955394ca7a56b19eda3876, type: 3}
+      propertyPath: clip_SoltarEntradaEnBandeja
+      value: 
+      objectReference: {fileID: 8300000, guid: ddfc3db7f6ca41d43838f1ae40b1f451, type: 3}
     - target: {fileID: 4286905218443630275, guid: 6379602d6b955394ca7a56b19eda3876, type: 3}
       propertyPath: m_Name
       value: EV_Menestron
@@ -3204,7 +3219,7 @@ MonoBehaviour:
   - 0.07
   - 0.07
   - 0.1
-  sonido: {fileID: 0}
+  sonido: {fileID: 8300000, guid: 15e35bd6db8c8d446b81e888e237e72d, type: 3}
   ordenDibujo: 20
   cocinarAlTocar: 1
 --- !u!61 &260132881
@@ -3327,7 +3342,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &263896112
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4537,6 +4552,7 @@ MonoBehaviour:
   - {fileID: 684513097}
   estrellaOro: {fileID: 1323064362, guid: c0544443075515b45bcc5be971b805cc, type: 3}
   estrellaGris: {fileID: -868098400, guid: c0544443075515b45bcc5be971b805cc, type: 3}
+  sfxEstrella: {fileID: 8300000, guid: afe8bb6dae6f9354ba91dc8ed8780953, type: 3}
   tCaidaCartel: 0.55
   tSubidaCartel: 0.35
   tAbrir: 0.75
@@ -5817,6 +5833,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3c18c718eb56564695b6bb1f4ce74dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  reproductor: {fileID: 1779881270}
+  clip_botar: {fileID: 8300000, guid: 9925cf4776ea31e4abaa8300975a72b1, type: 3}
 --- !u!1 &402287109
 GameObject:
   m_ObjectHideFlags: 0
@@ -6517,6 +6535,7 @@ GameObject:
   - component: {fileID: 436524257}
   - component: {fileID: 436524259}
   - component: {fileID: 436524258}
+  - component: {fileID: 436524260}
   m_Layer: 0
   m_Name: ArmadoDePlato
   m_TagString: Untagged
@@ -6608,6 +6627,37 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2.8, y: 1.8}
   m_EdgeRadius: 0
+--- !u!114 &436524260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 436524256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 102faefd47a4df842ae3f8f6b34435b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TapaPlato
+  spriteTapa: {fileID: 0}
+  spritePuff: {fileID: 0}
+  spriteChispa: {fileID: 0}
+  hojaChispa: {fileID: 0}
+  duracionChispa: 0.45
+  platoVisual: {fileID: 0}
+  anchoRelativo: 1.06
+  alturaBorde: 0.1
+  ajusteTapa: {x: 0, y: 0}
+  platilloEnElPlato: 1
+  ajustePlatillo: {x: 0, y: 0}
+  ordenDibujo: 60
+  tiempoBajar: 0.3
+  tiempoCocinar: 0.7
+  tiempoSubir: 0.35
+  sonidoTapa: {fileID: 0}
+  sonidoPuff: {fileID: 0}
+  sonidoListo: {fileID: 0}
+  sonidoError: {fileID: 8300000, guid: 3b7300fd6b32cd141ba370ed1c256332, type: 3}
 --- !u!1 &440742721
 GameObject:
   m_ObjectHideFlags: 0
@@ -6721,6 +6771,18 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 8300000, guid: 816bacbe43807d143ad65ef2dae61912, type: 3}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1122200957}
+        m_TargetAssemblyTypeName: ReproductorMusica, Assembly-CSharp
+        m_MethodName: ReproducirMusicaMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -7222,6 +7284,7 @@ MonoBehaviour:
   clip_tapar: {fileID: 8300000, guid: 7a4523598784fa34db773fc1a16fa0c3, type: 3}
   clip_destapar: {fileID: 8300000, guid: 364f75e263796c241b8f7f2ab95db57a, type: 3}
   clip_comidaLista: {fileID: 8300000, guid: abde421bd041a0448870600778076237, type: 3}
+  clip_comidaSeQuema: {fileID: 8300000, guid: 4620e5932ded65a41894fbd4d5411dff, type: 3}
   tiposPermitidos: 040000000500000006000000000000000200000003000000
 --- !u!114 &468462691
 MonoBehaviour:
@@ -9110,6 +9173,14 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -8410214138193242979, guid: 16f8f855cbde5c642b4cc03e6844b62f, type: 3}
+    - target: {fileID: 3964652665804759804, guid: 355e790567d6bfd47ad5a4e439293fbf, type: 3}
+      propertyPath: reproductor
+      value: 
+      objectReference: {fileID: 1779881270}
+    - target: {fileID: 3964652665804759804, guid: 355e790567d6bfd47ad5a4e439293fbf, type: 3}
+      propertyPath: clip_AlMoverDeSuRecipienteBase
+      value: 
+      objectReference: {fileID: 8300000, guid: 2126e68306d169c4cbc3687cca406526, type: 3}
     - target: {fileID: 5597966034508005580, guid: 355e790567d6bfd47ad5a4e439293fbf, type: 3}
       propertyPath: m_SpriteTilingProperty.newSize.x
       value: 3.04
@@ -10640,7 +10711,31 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 775373709}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1779881270}
+        m_TargetAssemblyTypeName: ReproductorSFX, Assembly-CSharp
+        m_MethodName: ReproducirSFX_UI
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: 816bacbe43807d143ad65ef2dae61912, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1122200957}
+        m_TargetAssemblyTypeName: ReproductorMusica, Assembly-CSharp
+        m_MethodName: ReproducirMusicaJuego
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &775373709
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11170,6 +11265,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: IBV_Camote
       objectReference: {fileID: 0}
+    - target: {fileID: 7349782941983068062, guid: b06856678a46b2a40a13e259b7327a3e, type: 3}
+      propertyPath: reproductor
+      value: 
+      objectReference: {fileID: 1779881270}
+    - target: {fileID: 7349782941983068062, guid: b06856678a46b2a40a13e259b7327a3e, type: 3}
+      propertyPath: clip_AlMoverDeSuRecipienteBase
+      value: 
+      objectReference: {fileID: 8300000, guid: 1884572c56df5d74d8ba2502b9f3fc83, type: 3}
     - target: {fileID: 8408146730222884428, guid: b06856678a46b2a40a13e259b7327a3e, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -11244,9 +11347,21 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3989626463784542012, guid: 324fbfe19165af14f90fbb4582039efa, type: 3}
+      propertyPath: reproductor
+      value: 
+      objectReference: {fileID: 1779881270}
+    - target: {fileID: 3989626463784542012, guid: 324fbfe19165af14f90fbb4582039efa, type: 3}
       propertyPath: posicionEntrada
       value: 
       objectReference: {fileID: 979433073}
+    - target: {fileID: 3989626463784542012, guid: 324fbfe19165af14f90fbb4582039efa, type: 3}
+      propertyPath: clip_SoltarEntrada
+      value: 
+      objectReference: {fileID: 8300000, guid: ddfc3db7f6ca41d43838f1ae40b1f451, type: 3}
+    - target: {fileID: 3989626463784542012, guid: 324fbfe19165af14f90fbb4582039efa, type: 3}
+      propertyPath: clip_SoltarEntradaEnBandeja
+      value: 
+      objectReference: {fileID: 8300000, guid: ddfc3db7f6ca41d43838f1ae40b1f451, type: 3}
     - target: {fileID: 4286905218443630275, guid: 324fbfe19165af14f90fbb4582039efa, type: 3}
       propertyPath: m_Name
       value: EV_Ceviche
@@ -11828,6 +11943,7 @@ MonoBehaviour:
   estrellas: []
   estrellaOro: {fileID: 0}
   estrellaGris: {fileID: 0}
+  sfxEstrella: {fileID: 0}
   tCaidaCartel: 0.55
   tSubidaCartel: 0.35
   tAbrir: 0.75
@@ -12048,6 +12164,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2012150593}
     m_Modifications:
+    - target: {fileID: 3210946571480493907, guid: 3eb678d168e525147b2f42f52c6c3e65, type: 3}
+      propertyPath: reproductor
+      value: 
+      objectReference: {fileID: 1779881270}
+    - target: {fileID: 3210946571480493907, guid: 3eb678d168e525147b2f42f52c6c3e65, type: 3}
+      propertyPath: clip_AlMoverDeSuRecipienteBase
+      value: 
+      objectReference: {fileID: 8300000, guid: 2126e68306d169c4cbc3687cca406526, type: 3}
     - target: {fileID: 4458425808862983809, guid: 3eb678d168e525147b2f42f52c6c3e65, type: 3}
       propertyPath: m_Size.x
       value: 3.03
@@ -12192,6 +12316,8 @@ MonoBehaviour:
   - {fileID: 1135216641}
   - {fileID: 124753598}
   - {fileID: 1912941864}
+  reproductor: {fileID: 1779881270}
+  clip_moverTicket: {fileID: 8300000, guid: 6fbede6ac50d766449425b68756c463b, type: 3}
 --- !u!114 &877861333
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14336,6 +14462,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3c18c718eb56564695b6bb1f4ce74dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  reproductor: {fileID: 1779881270}
+  clip_botar: {fileID: 8300000, guid: 9925cf4776ea31e4abaa8300975a72b1, type: 3}
 --- !u!1 &974203669
 GameObject:
   m_ObjectHideFlags: 0
@@ -15278,9 +15406,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1122200955}
+  - component: {fileID: 1122200957}
   - component: {fileID: 1122200956}
+  - component: {fileID: 1122200958}
   m_Layer: 0
-  m_Name: Musica
+  m_Name: ReproductorMusica
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15312,8 +15442,8 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -6649081041615455418, guid: 70a5cb59cc4076c4b86ebb1f7da19bcf, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 600502523ec3fdb48852aa9135f604fd, type: 3}
-  m_PlayOnAwake: 1
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 1
@@ -15388,7 +15518,122 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &1122200957
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1122200954}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03584b0719b7c514083e7d9b3540a960, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReproductorMusica
+  fuenteMusica: {fileID: 1122200956}
+  fuenteAmbiente: {fileID: 1122200958}
+  musicaMenu: {fileID: 8300000, guid: f7e705c2b711dd34d84b5ea8d8f18ee9, type: 3}
+  musicaJuego: {fileID: 8300000, guid: 217e13655f601da4c8f3917c17ac34cc, type: 3}
+  musicaJuegoAcelerada: {fileID: 8300000, guid: 5f5a6f8dbdbea6f4cb1a6bae9bf8758e, type: 3}
+  ambiente: {fileID: 8300000, guid: ab76b88840db9b148a35426ac6036ae6, type: 3}
+--- !u!82 &1122200958
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1122200954}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: -6649081041615455418, guid: 70a5cb59cc4076c4b86ebb1f7da19bcf, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
       value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -15896,7 +16141,31 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1162999208}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1779881270}
+        m_TargetAssemblyTypeName: ReproductorSFX, Assembly-CSharp
+        m_MethodName: ReproducirSFX_UI
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: 816bacbe43807d143ad65ef2dae61912, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1122200957}
+        m_TargetAssemblyTypeName: ReproductorMusica, Assembly-CSharp
+        m_MethodName: ReproducirMusicaMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1162999208
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16620,9 +16889,21 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3989626463784542012, guid: 47e7d75ec58984845bb316ce2e658d3f, type: 3}
+      propertyPath: reproductor
+      value: 
+      objectReference: {fileID: 1779881270}
+    - target: {fileID: 3989626463784542012, guid: 47e7d75ec58984845bb316ce2e658d3f, type: 3}
       propertyPath: posicionEntrada
       value: 
       objectReference: {fileID: 979433073}
+    - target: {fileID: 3989626463784542012, guid: 47e7d75ec58984845bb316ce2e658d3f, type: 3}
+      propertyPath: clip_SoltarEntrada
+      value: 
+      objectReference: {fileID: 8300000, guid: ddfc3db7f6ca41d43838f1ae40b1f451, type: 3}
+    - target: {fileID: 3989626463784542012, guid: 47e7d75ec58984845bb316ce2e658d3f, type: 3}
+      propertyPath: clip_SoltarEntradaEnBandeja
+      value: 
+      objectReference: {fileID: 8300000, guid: ddfc3db7f6ca41d43838f1ae40b1f451, type: 3}
     - target: {fileID: 4286905218443630275, guid: 47e7d75ec58984845bb316ce2e658d3f, type: 3}
       propertyPath: m_Name
       value: "EV_Teque\xF1os"
@@ -18156,7 +18437,7 @@ MonoBehaviour:
     prefabCliente: {fileID: 2132050488988563772, guid: e5c5a2299a1acbb49a179100d2413efc, type: 3}
   - nombre: Nivel 3
     tiempoDelNivel: 160
-    cuotaDiaria: 45
+    cuotaDiaria: 10
     prefabCliente: {fileID: 2132050488988563772, guid: e5c5a2299a1acbb49a179100d2413efc, type: 3}
   - nombre: Nivel 4
     tiempoDelNivel: 160
@@ -18238,6 +18519,8 @@ MonoBehaviour:
   enojadoDesde: 18
   felizAlOrdenar: 1
   pausarEnTutorial: 1
+  reproductor: {fileID: 1779881270}
+  clip_impaciente: {fileID: 8300000, guid: d64ef4307ccd04a44a6b881fdd1d70ac, type: 3}
 --- !u!1 &1380986238
 GameObject:
   m_ObjectHideFlags: 0
@@ -18305,6 +18588,9 @@ MonoBehaviour:
   clip_pedidoEntregado: {fileID: 8300000, guid: 98e0a8ca833e3354aaa63df073090b66, type: 3}
   clip_cobrandoPedido: {fileID: 8300000, guid: 3c9182e65aada954e923b9e2666aef7d, type: 3}
   clip_tomandoPedido: {fileID: 8300000, guid: f514530f9a8ab8148aa3a201e3dc57a4, type: 3}
+  clip_impaciente: {fileID: 8300000, guid: d64ef4307ccd04a44a6b881fdd1d70ac, type: 3}
+  reproductorMusica: {fileID: 1122200957}
+  clientesMinimosParaAmbiente: 3
 --- !u!1 &1395715633
 GameObject:
   m_ObjectHideFlags: 0
@@ -19226,6 +19512,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 15458700}
     m_Modifications:
+    - target: {fileID: 369258952908466910, guid: 8488c0868d8df884b8c45bd0dd82dbb5, type: 3}
+      propertyPath: reproductor
+      value: 
+      objectReference: {fileID: 1779881270}
+    - target: {fileID: 369258952908466910, guid: 8488c0868d8df884b8c45bd0dd82dbb5, type: 3}
+      propertyPath: clip_AlMoverDeSuRecipienteBase
+      value: 
+      objectReference: {fileID: 8300000, guid: 1884572c56df5d74d8ba2502b9f3fc83, type: 3}
     - target: {fileID: 1463616336043291404, guid: 8488c0868d8df884b8c45bd0dd82dbb5, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -19744,6 +20038,8 @@ MonoBehaviour:
   anclaECoccion: {fileID: 182092841}
   anclaEnsamblado: {fileID: 1570243294}
   portaComandas: {fileID: 877861332}
+  reproductor: {fileID: 1779881270}
+  clip_trasladarEstacion: {fileID: 8300000, guid: 401d55d3bac69064aa79ffcb7d1b3ffb, type: 3}
 --- !u!4 &1508393247
 Transform:
   m_ObjectHideFlags: 0
@@ -20890,9 +21186,21 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3989626463784542012, guid: 202aa34e48412ae44b99fe3c76a5737b, type: 3}
+      propertyPath: reproductor
+      value: 
+      objectReference: {fileID: 1779881270}
+    - target: {fileID: 3989626463784542012, guid: 202aa34e48412ae44b99fe3c76a5737b, type: 3}
       propertyPath: posicionEntrada
       value: 
       objectReference: {fileID: 979433073}
+    - target: {fileID: 3989626463784542012, guid: 202aa34e48412ae44b99fe3c76a5737b, type: 3}
+      propertyPath: clip_SoltarEntrada
+      value: 
+      objectReference: {fileID: 8300000, guid: ddfc3db7f6ca41d43838f1ae40b1f451, type: 3}
+    - target: {fileID: 3989626463784542012, guid: 202aa34e48412ae44b99fe3c76a5737b, type: 3}
+      propertyPath: clip_SoltarEntradaEnBandeja
+      value: 
+      objectReference: {fileID: 8300000, guid: ddfc3db7f6ca41d43838f1ae40b1f451, type: 3}
     - target: {fileID: 4286905218443630275, guid: 202aa34e48412ae44b99fe3c76a5737b, type: 3}
       propertyPath: m_Name
       value: EV_Ensalada
@@ -21189,6 +21497,14 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -7157061019021216099, guid: 0ce940ab70255614db8755a5b4184874, type: 3}
+    - target: {fileID: 8407086097757462436, guid: 1c2206be68de33f4aa71202036f89fae, type: 3}
+      propertyPath: reproductor
+      value: 
+      objectReference: {fileID: 1779881270}
+    - target: {fileID: 8407086097757462436, guid: 1c2206be68de33f4aa71202036f89fae, type: 3}
+      propertyPath: clip_AlMoverDeSuRecipienteBase
+      value: 
+      objectReference: {fileID: 8300000, guid: 1884572c56df5d74d8ba2502b9f3fc83, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21206,6 +21522,14 @@ PrefabInstance:
       propertyPath: multiplicador
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 2591176572288016577, guid: 744f41b4be2cf5e4abbf7a2532a4c988, type: 3}
+      propertyPath: reproductor
+      value: 
+      objectReference: {fileID: 1779881270}
+    - target: {fileID: 2591176572288016577, guid: 744f41b4be2cf5e4abbf7a2532a4c988, type: 3}
+      propertyPath: clip_AlMoverDeSuRecipienteBase
+      value: 
+      objectReference: {fileID: 8300000, guid: 1884572c56df5d74d8ba2502b9f3fc83, type: 3}
     - target: {fileID: 3649504626134677779, guid: 744f41b4be2cf5e4abbf7a2532a4c988, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -21751,6 +22075,7 @@ MonoBehaviour:
   - {fileID: 377570962}
   reproductor: {fileID: 1779881270}
   clip_rejillaLlena: {fileID: 8300000, guid: cf61ad0607e885b4cac45c8b7975d921, type: 3}
+  clip_soltarEnRejilla: {fileID: 8300000, guid: 092f60e374b6ceb49af8356294bd3ff6, type: 3}
 --- !u!212 &1691931587
 SpriteRenderer:
   serializedVersion: 2
@@ -22993,6 +23318,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1122200957}
+        m_TargetAssemblyTypeName: ReproductorMusica, Assembly-CSharp
+        m_MethodName: ReproducirMusicaMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1745778557
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23286,6 +23623,7 @@ GameObject:
   - component: {fileID: 1779881269}
   - component: {fileID: 1779881272}
   - component: {fileID: 1779881275}
+  - component: {fileID: 1779881276}
   - component: {fileID: 1779881273}
   - component: {fileID: 1779881274}
   m_Layer: 0
@@ -23407,6 +23745,7 @@ MonoBehaviour:
   fuenteSFX_Corto: {fileID: 1779881269}
   fuenteLoop_Olla: {fileID: 1779881272}
   fuenteLoop_Sarten: {fileID: 1779881275}
+  fuenteLoop_Temporizador: {fileID: 1779881276}
   fuenteSFX_UI: {fileID: 1779881273}
   fuenteExclusiva: {fileID: 1779881274}
 --- !u!4 &1779881271
@@ -23724,7 +24063,7 @@ AudioSource:
   m_GameObject: {fileID: 1779881268}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: -3158122675007348319, guid: 70a5cb59cc4076c4b86ebb1f7da19bcf, type: 2}
+  OutputAudioMixerGroup: {fileID: -7756969680743095660, guid: 70a5cb59cc4076c4b86ebb1f7da19bcf, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -23803,6 +24142,103 @@ AudioSource:
     - serializedVersion: 3
       time: 0
       value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!82 &1779881276
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1779881268}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -24676,6 +25112,7 @@ MonoBehaviour:
   clip_tapar: {fileID: 8300000, guid: 7a4523598784fa34db773fc1a16fa0c3, type: 3}
   clip_destapar: {fileID: 8300000, guid: 364f75e263796c241b8f7f2ab95db57a, type: 3}
   clip_comidaLista: {fileID: 8300000, guid: abde421bd041a0448870600778076237, type: 3}
+  clip_comidaSeQuema: {fileID: 8300000, guid: 4620e5932ded65a41894fbd4d5411dff, type: 3}
   clip_echarIngrediente: {fileID: 8300000, guid: 661b3c84c6ff2ea4c9abc995c1ee8f6a, type: 3}
   tiposPermitidos: 040000000500000000000000010000000800000007000000
 --- !u!212 &1827034693
@@ -26706,6 +27143,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9690cd7fa583bb4583d639d5ea0ee6b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  reproductorMusica: {fileID: 1122200957}
+  reproductorSFX: {fileID: 1779881270}
+  clip_derrota: {fileID: 8300000, guid: bd16927e7ce30114e91930d204550b48, type: 3}
+  clip_victoria: {fileID: 8300000, guid: 3f26f39889dd7bc4fbeb7db8c7356c6c, type: 3}
 --- !u!4 &2040595771
 Transform:
   m_ObjectHideFlags: 0
@@ -28591,16 +29032,16 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1508393246}
-        m_TargetAssemblyTypeName: GestorEscenarios, Assembly-CSharp
+        m_TargetAssemblyTypeName: TransicionDeEstaciones, Assembly-CSharp
         m_MethodName: IrAComedor
-        m_Mode: 1
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
-          m_BoolArgument: 0
+          m_BoolArgument: 1
         m_CallState: 2
       - m_Target: {fileID: 1620588130}
         m_TargetAssemblyTypeName: TutorialBridge, Assembly-CSharp

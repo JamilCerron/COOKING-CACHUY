@@ -40,7 +40,6 @@ public class PlatoArmado : MonoBehaviour
         zona = GetComponent<Collider2D>();
         if (mezclador == null) mezclador = FindFirstObjectByType<Mezclador>();
         tapa = GetComponent<TapaPlato>();
-        if (tapa == null) tapa = gameObject.AddComponent<TapaPlato>();
         if (GetComponent<ToqueEnPlato>() == null) gameObject.AddComponent<ToqueEnPlato>();
     }
 

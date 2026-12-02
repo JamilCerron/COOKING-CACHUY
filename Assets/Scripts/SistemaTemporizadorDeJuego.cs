@@ -22,7 +22,15 @@ public class SistemaTemporizadorDeJuego : MonoBehaviour
     public float tiempoRestante;
     public bool ActivarTemporizador = false;
 
+    [Header("AUDIO")]
+    [SerializeField] private ReproductorSFX reproductorSFX;
+    [SerializeField] private AudioClip clip_ultimoCuarto;
+
+    private bool mitadNotificada = false;
+    private bool cuartoNotificado = false;
+
     public event Action OnTiempoAgotado;
+    public event Action OnMitadTiempo;
 
     private void Start()
     {
@@ -47,6 +55,20 @@ public class SistemaTemporizadorDeJuego : MonoBehaviour
 
         tiempoRestante -= Time.deltaTime;
 
+        if (!mitadNotificada && tiempoRestante <= temporiadorALeer / 2f)
+        {
+            mitadNotificada = true;
+            OnMitadTiempo?.Invoke();
+        }
+
+        if (!cuartoNotificado && tiempoRestante <= temporiadorALeer * 0.25f)
+        {
+            cuartoNotificado = true;
+
+            if (reproductorSFX != null)
+                reproductorSFX.ReproducirLoop_Temporizador(clip_ultimoCuarto);
+        }
+
         if (tiempoRestante <= 0)
         {
             ActivarTemporizador = false;
@@ -64,6 +86,8 @@ public class SistemaTemporizadorDeJuego : MonoBehaviour
     public void ReiniciarTemporizadorNivelActual()
     {
         tiempoRestante = temporiadorALeer;
+        mitadNotificada = false;
+        cuartoNotificado = false;
         ActivarTemporizador = true;
     }
 }

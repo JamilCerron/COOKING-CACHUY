@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -10,6 +11,13 @@ public class ComportamientoArrastreIngrediente : MonoBehaviour, IComportamientoA
     private Transform posicionOriginalInventario;
     private Transform padreOriginal;
     private Transform posicionOrigenInicial;
+
+    [Header("AUDIO")]
+    [SerializeField] private ReproductorSFX reproductor;
+    [SerializeField] private AudioClip clip_AlMoverDeSuRecipienteBase;
+
+    private bool enRecipienteBase = true;
+
 
     private void Awake()
     {
@@ -24,6 +32,7 @@ public class ComportamientoArrastreIngrediente : MonoBehaviour, IComportamientoA
     }
     public void AlIniciarArrastre()
     {
+        // Primero se guarda el estado, para que nada dependa del sonido
         posicionInicial = transform.position;
 
         Transform nuevoPadre = transform.parent;
@@ -39,6 +48,12 @@ public class ComportamientoArrastreIngrediente : MonoBehaviour, IComportamientoA
         {
             posicionOriginalInventario = transform.parent;
             inventarioReceptivo.RetirarElemento(transform);
+        }
+
+        // SFX al sacarlo de su recipiente base
+        if (enRecipienteBase && reproductor != null && clip_AlMoverDeSuRecipienteBase != null)
+        {
+            reproductor.ReproducirSFX_Corto(clip_AlMoverDeSuRecipienteBase);
         }
     }
 
@@ -80,8 +95,9 @@ public class ComportamientoArrastreIngrediente : MonoBehaviour, IComportamientoA
             else if (receptor is TablaDePicar || receptor is Cocinador)
             {
                 GestorInventario.Instancia.ReponerIngredienteInfinito(gameObject, padreOriginal, false);
-
             }
+
+            enRecipienteBase = false; // ya salió de su recipiente base
 
             inventarioReceptivo = receptor as InventarioReceptivo;
 

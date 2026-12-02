@@ -88,6 +88,7 @@ public class Cliente : MonoBehaviour
     private AudioClip clip_pedidoEntregado;
     private AudioClip clip_cobrandoPedido;
     private AudioClip clip_tomandoPedido;
+    private AudioClip clip_impaciente;
 
     void Awake()
     {
@@ -102,7 +103,8 @@ public class Cliente : MonoBehaviour
         if (!Autoiniciable) return;
     }
 
-    public void Configurar(Transform mesa, int numero, ReproductorSFX reproductorSFX, AudioClip pedidoEntregado, AudioClip cobrandoPedido, AudioClip tomarPedido)
+    public void Configurar(Transform mesa, int numero, ReproductorSFX reproductorSFX, AudioClip pedidoEntregado, 
+        AudioClip cobrandoPedido, AudioClip tomarPedido, AudioClip impaciente)
     {
         posicionInicial = transform.position;
         mesaObjetivo = mesa;
@@ -111,7 +113,7 @@ public class Cliente : MonoBehaviour
         clip_pedidoEntregado= pedidoEntregado;
         clip_cobrandoPedido = cobrandoPedido;
         clip_tomandoPedido = tomarPedido;
-
+        clip_impaciente = impaciente;
         animacion.ElegirPersonajeAleatorio();
     }
     public void ActivarAutoiniciable()
@@ -245,6 +247,7 @@ public class Cliente : MonoBehaviour
         else if (tiempoRestante <= 30 && estadoEmocionalActual == EstadoEmocional.Feliz)
         {
             estadoEmocionalActual = EstadoEmocional.Impaciente;
+            reproductor.ReproducirSFX_Corto(clip_impaciente);
             animacion.CambiarEmocion(estadoEmocionalActual);
         }
     }
