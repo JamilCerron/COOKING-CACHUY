@@ -201,6 +201,9 @@ public class GestorDePlatillos : MonoBehaviour
 
     public void IntentarAprobarEmplatado(Ticket ticket)
     {
+        if (VentanillaPase.Activa)
+            return;
+
         if (portaComandas == null)
         {
             Debug.LogError("No se ha asignado PortaComandas en GestorDePlatillos.", this);
@@ -287,6 +290,21 @@ public class GestorDePlatillos : MonoBehaviour
             Debug.Log("El ticket no corresponde al platillo emplatado o TE FALTA COLOCAR LA ENTRADA que exige el ticket.");
             Avisar(ticket, !platilloCorrecto ? "El plato no es el del ticket" : "Falta la entrada");
         }
+    }
+
+    public GameObject EntradaFisica => entradaFisicaEnEmplatado;
+
+    public void DespacharBandeja()
+    {
+        platilloEnEmplatado = null;
+
+        if (entradaFisicaEnEmplatado != null)
+            Destroy(entradaFisicaEnEmplatado);
+        entradaFisicaEnEmplatado = null;
+        entradaEnEmplatado = null;
+
+        if (emplatado != null)
+            emplatado.VaciarPlato();
     }
 
     private void Avisar(Ticket ticket, string texto, bool soloEnTutorial = true)

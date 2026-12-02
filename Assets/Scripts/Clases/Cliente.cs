@@ -66,6 +66,11 @@ public class Cliente : MonoBehaviour
 
     private Platillo platilloElegido;
     private Entrada entradaElegida;
+    [HideInInspector] public int ajusteDePago;
+
+    public int NumeroMesa => numeroMesa;
+    public Platillo PlatilloPedido => platilloElegido;
+    public Entrada EntradaPedida => entradaElegida;
 
     private Coroutine corrutinaMovimiento;
     private Coroutine corrutinaSaliendo;
@@ -317,7 +322,7 @@ public class Cliente : MonoBehaviour
             Debug.Log($"¡Excelente! Entregaste {platilloElegido.name} a la mesa {numeroMesa}");
 
             GestorDePlatillos.Instancia.platilloEnMano = null;
-            OnPlatilloEntregado?.Invoke((int)platilloElegido.precio);
+            OnPlatilloEntregado?.Invoke(Mathf.Max(0, (int)platilloElegido.precio + ajusteDePago));
             OnEntregado?.Invoke();
             CambiarEstado(EstadoEspera.Comiendo);
             animacion.EmpezarAComer();

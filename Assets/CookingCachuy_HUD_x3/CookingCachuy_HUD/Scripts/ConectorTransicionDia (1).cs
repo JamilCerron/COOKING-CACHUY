@@ -194,8 +194,13 @@ public class ConectorTransicionDia : MonoBehaviour
         transicion.gameObject.SetActive(false);
     }
 
+    SistemaRecaudacion recaudacion;
+
     int LeerGanancia()
     {
+        if (recaudacion == null) recaudacion = FindFirstObjectByType<SistemaRecaudacion>();
+        if (recaudacion != null) return recaudacion.DineroAcumulado;
+
         if (textoGanancia == null) { Debug.LogWarning("ConectorTransicionDia: falta asignar 'Texto Ganancia'. Se usará 0.", this); return 0; }
         var m = Regex.Match(textoGanancia.text, @"-?\d+");
         return m.Success ? int.Parse(m.Value) : 0;

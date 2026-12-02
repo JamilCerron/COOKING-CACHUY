@@ -307,7 +307,7 @@ public class PedidosUI : MonoBehaviour
         if (pc == null || t == null) return;
 
         if (!pc.EsTicketActivo(t)) { HacerActivo(t); return; }
-        if (!tocarGrandeParaEntregar) return;
+        if (!tocarGrandeParaEntregar || VentanillaPase.Activa) return;
 
         if (GestorDePlatillos.Instancia != null)
             GestorDePlatillos.Instancia.IntentarAprobarEmplatado(t);

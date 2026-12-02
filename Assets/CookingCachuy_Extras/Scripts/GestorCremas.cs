@@ -183,7 +183,30 @@ public class GestorCremas : MonoBehaviour
         if (visuales[i] != null) { Destroy(visuales[i]); visuales[i] = null; }
     }
 
-    void VaciarBandeja()
+    public List<TipoCrema> CremasEnBandeja() => new List<TipoCrema>(enBandeja);
+
+    public Sprite SpritePote(TipoCrema c) => (int)c < spritesPote.Length ? spritesPote[(int)c] : null;
+
+    public List<TipoCrema> TomarPedidoDeMesa(int mesa)
+    {
+        Ticket clave = null;
+        foreach (var t in pedidas.Keys)
+            if (t != null && t.mesaAsignada == mesa) { clave = t; break; }
+        if (clave == null) return new List<TipoCrema>();
+        var lista = pedidas[clave];
+        pedidas.Remove(clave);
+        return lista;
+    }
+
+    public int AjustePorCremas(List<TipoCrema> pedido, List<TipoCrema> servidas)
+    {
+        if (pedido.Count == 0 && servidas.Count == 0) return 0;
+        bool igual = pedido.Count == servidas.Count;
+        if (igual) foreach (var c in pedido) if (!servidas.Contains(c)) { igual = false; break; }
+        return igual ? propinaPorCrema * pedido.Count : -descuentoSiFalla;
+    }
+
+    public void VaciarBandeja()
     {
         enBandeja.Clear();
         for (int i = 0; i < visuales.Length; i++) if (visuales[i] != null) { Destroy(visuales[i]); visuales[i] = null; }
