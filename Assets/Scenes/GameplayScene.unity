@@ -425,41 +425,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31b7c22d68fa07645b09ef9d5d3a3b4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DiaTransicion
-  contenido: {fileID: 0}
-  movil: {fileID: 0}
-  candado: {fileID: 0}
-  cartelInicio: {fileID: 0}
-  cartelFin: {fileID: 0}
-  diaImagen: {fileID: 0}
-  diaSprites: []
-  txtCuotaInicio: {fileID: 0}
-  txtCuotaFin: {fileID: 0}
-  txtRecaudado: {fileID: 0}
-  botonCocinar: {fileID: 0}
-  botonContinuar: {fileID: 0}
-  estrellas: []
-  estrellaOro: {fileID: 0}
-  estrellaGris: {fileID: 0}
-  sfxEstrella: {fileID: 0}
-  tCaidaCartel: 0.55
-  tSubidaCartel: 0.35
-  tAbrir: 0.75
-  tCerrar: 0.45
-  tTemblor: 0.25
-  tConteo: 0.9
-  tEstrella: 0.28
-  recorridoCortina: 411
-  alturaOculto: 700
-  prefijoMoneda: 
-  mostrarInicioAlEmpezar: 1
-  diaDePrueba: 1
-  cuotaDePrueba: 500
-  alAbrirLocal:
-    m_PersistentCalls:
-      m_Calls: []
-  alContinuar:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!114 &39447062
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2376,19 +2341,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_Size.x
-      value: 4.138117
+      value: 0.0001
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_Size.y
-      value: 2.40804
+      value: 0.0001
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_Offset.x
-      value: -0.03147793
+      value: 3.11
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_Offset.y
-      value: 0.015738964
+      value: 2.33
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_SpriteTilingProperty.newSize.x
@@ -2400,11 +2365,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
-      value: 4.07
+      value: 3.11
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.y
-      value: 2.37
+      value: 2.33
       objectReference: {fileID: 0}
     - target: {fileID: 2827588118869441580, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_Size.x
@@ -2417,7 +2382,7 @@ PrefabInstance:
     - target: {fileID: 2827588118869441580, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -3313864604005666179, guid: 7d82b1e113cc30b4aadc34e7e89f2342, type: 3}
+      objectReference: {fileID: 6901031025383818865, guid: 7d82b1e113cc30b4aadc34e7e89f2342, type: 3}
     - target: {fileID: 2827588118869441580, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_SortingOrder
       value: 3
@@ -2657,19 +2622,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_Size.x
-      value: 3.536652
+      value: 0.0001
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_Size.y
-      value: 2.1151805
+      value: 0.0001
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_Offset.x
-      value: 0.0068194866
+      value: 3.11
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_Offset.y
-      value: 0.0068196654
+      value: 2.33
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_SpriteTilingProperty.newSize.x
@@ -2681,11 +2646,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
-      value: 3.45
+      value: 3.11
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.y
-      value: 2.03
+      value: 2.33
       objectReference: {fileID: 0}
     - target: {fileID: 2827588118869441580, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_Size.x
@@ -2698,7 +2663,7 @@ PrefabInstance:
     - target: {fileID: 2827588118869441580, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 7962668346283889229, guid: 7d82b1e113cc30b4aadc34e7e89f2342, type: 3}
+      objectReference: {fileID: 6901031025383818865, guid: 7d82b1e113cc30b4aadc34e7e89f2342, type: 3}
     - target: {fileID: 2827588118869441580, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_SortingOrder
       value: 3
@@ -2992,6 +2957,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 250400620}
+  - component: {fileID: 250400621}
   m_Layer: 0
   m_Name: Comedor
   m_TagString: Untagged
@@ -3024,6 +2990,22 @@ Transform:
   - {fileID: 798047278}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &250400621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 250400619}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3191f395601e07c4a8ef268fcf16564f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OrdenProfundidadComedor
+  ordenInicial: 1
+  ordenTextos: 20
+  distanciaSentado: 0.6
+  pausarEnTutorial: 1
 --- !u!1 &258776252
 GameObject:
   m_ObjectHideFlags: 0
@@ -4560,6 +4542,7 @@ MonoBehaviour:
   tTemblor: 0.25
   tConteo: 0.9
   tEstrella: 0.28
+  permitirSaltarFin: 1
   recorridoCortina: 411
   alturaOculto: 700
   prefijoMoneda: 
@@ -4706,7 +4689,7 @@ PrefabInstance:
     - target: {fileID: 2827588118869441580, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 9179830437134276565, guid: 7d82b1e113cc30b4aadc34e7e89f2342, type: 3}
+      objectReference: {fileID: 6901031025383818865, guid: 7d82b1e113cc30b4aadc34e7e89f2342, type: 3}
     - target: {fileID: 2827588118869441580, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_SortingOrder
       value: 3
@@ -4895,17 +4878,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.020701647, y: 0.025876999}
+  m_Offset: {x: 3.11, y: 2.33}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 3.91, y: 2.32}
+    oldSize: {x: 3.11, y: 2.33}
     newSize: {x: 1.8095238, y: 0.9047619}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.9417953, y: 2.3228264}
+  m_Size: {x: 0.0001, y: 0.0001}
   m_EdgeRadius: 0
 --- !u!1 &358399378
 GameObject:
@@ -6573,6 +6556,7 @@ MonoBehaviour:
   mezclador: {fileID: 2061498388}
   maximo: 6
   escalaEnPlato: 0.35
+  anchoComidaEnPlato: 0.6
   ordenIngredientes: 8
   acomodo:
   - {x: -0.45, y: 0.12}
@@ -11928,41 +11912,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31b7c22d68fa07645b09ef9d5d3a3b4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DiaTransicion
-  contenido: {fileID: 0}
-  movil: {fileID: 0}
-  candado: {fileID: 0}
-  cartelInicio: {fileID: 0}
-  cartelFin: {fileID: 0}
-  diaImagen: {fileID: 0}
-  diaSprites: []
-  txtCuotaInicio: {fileID: 0}
-  txtCuotaFin: {fileID: 0}
-  txtRecaudado: {fileID: 0}
-  botonCocinar: {fileID: 0}
-  botonContinuar: {fileID: 0}
-  estrellas: []
-  estrellaOro: {fileID: 0}
-  estrellaGris: {fileID: 0}
-  sfxEstrella: {fileID: 0}
-  tCaidaCartel: 0.55
-  tSubidaCartel: 0.35
-  tAbrir: 0.75
-  tCerrar: 0.45
-  tTemblor: 0.25
-  tConteo: 0.9
-  tEstrella: 0.28
-  recorridoCortina: 411
-  alturaOculto: 700
-  prefijoMoneda: 
-  mostrarInicioAlEmpezar: 1
-  diaDePrueba: 1
-  cuotaDePrueba: 500
-  alAbrirLocal:
-    m_PersistentCalls:
-      m_Calls: []
-  alContinuar:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!114 &852053598
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12860,7 +12809,7 @@ PrefabInstance:
     - target: {fileID: 2827588118869441580, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 5566778060157200170, guid: 7d82b1e113cc30b4aadc34e7e89f2342, type: 3}
+      objectReference: {fileID: 6901031025383818865, guid: 7d82b1e113cc30b4aadc34e7e89f2342, type: 3}
     - target: {fileID: 2827588118869441580, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_SortingOrder
       value: 3
@@ -13189,7 +13138,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   version: 1
   data:
-    dataString: UEsDBBQAAAgIAACYn+vUG5ueawIAACMFAAALACQAZ3JhcGgwLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQFlVMty2jAU/RVG68LYxEDoriWEdJGECelk442QrrEGWfJIMo9k+PdeyTZ2iTeWz7mPcx/yFxHKlsCcNisj+LPmQH4OiD+TH4OOfIIT3Wm1EZ/Q2nwI7nJvRIPNG3VCIx57N6sLcEawX2onvXGEYKVEpk2x5DtYaOsswhmVFpAy2nlvhdDXgJzwNZx7lzOexjN/+sTTPBpc8MhAOTCdaWs4HI+SZI7Pfdw41PaVYpIWJXAvvnMbj0eTxnMymk2CqcLSGqtoNPY001IK20gj7lyG0jdlDgZ87VxQrDTIiUK8HMQudz5+3/s1yyy4Rqyh5wdhsGV1WPJb130sqN3X+g5UVj7RNAmy6pjP3+hhHOjM6OKpTRtHPoXLBdu/0TOj1vX63IcfOuVx6NKRyj3dSvjIQb3oldGV4kg6U3nXysL4ofu8VrbIge07vJZ6A1bl92m1Q/U1XELxp4UUxTY0MqmBjdSh32EXwOBw/qDgsCm2CYGoV/HXwjvd9VeqIR6FsQ6ppkrl5W11ZbwpWYae+Woqt9BGQYAb0SUoKt15jWHc7QRvuF7aG+aR+svTJG+49k7cuAS4s4+iG2qtj9dh2Vwfn8Hmr5WTQkEn2hMv2KeFVqpesH5PWrdNZTLKem67SvD/V4skdLq9YxnP4m10lyWT4WxKk/uITSnwLOPxnITdEwrrpHJdC23ag1NTXXCFe9b+UwYrQ8uw7NzQ40p8FrrXcqEyvWEGQL3WEa7CwWASvJh8yQU2aAPOCRXmTb5SIjXbA0+vgdJQ6fLkDE27KCkpxUE7j6RkEX4iKfHwdZfXBg4Cjj55G+xCLv8AUEsDBBQAAAgIAACYn+sT/Z3/bQAAAHgAAAAJACQAbWV0YS5qc29uCgAgAAAAAAABABgAAIA+1d6xnQEAgD7V3rGdAQCAPtXesZ0Bq1YqSy0qzszPU7JSMNEz0jM011FQSi9KLMgoBooYgjilmSkgdrSSSaJZknFyWkqaYZKBcZqJqa65WaKJhUGyWWJqSlpaiqGlUixQfUllQapfYm4qRE9AYklGWmZeSmZeup57UWaKO8hopdhaAFBLAQItABQAAAgIAACYn+vUG5ueawIAACMFAAALACQAAAAAAAAAAAAAAAAAAABncmFwaDAuanNvbgoAIAAAAAAAAQAYAACAPtXesZ0BAIA+1d6xnQEAgD7V3rGdAVBLAQItABQAAAgIAACYn+sT/Z3/bQAAAHgAAAAJACQAAAAAAAAAAAAAALgCAABtZXRhLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQFQSwUGAAAAAAIAAgC4AAAAcAMAAAAA
+    dataString: UEsDBBQAAAgIAACYn+tqLdeqaQIAACIFAAALACQAZ3JhcGgwLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQF1VE1z2jAQ/SuMzoUxxJDQW0sI6SEJU9rJxRchrbEGWfLoI0Ay/PeuZBs7ZOqL5d19u+/trvxBhLIVMKfNygj+pDmQ7wMSzuTboHM+wpHutNqId2hjXgV3RQiiMeY3dUKjfRxgVpfgjGA/1E6G4ASNXolcm3LJd7DQ1lk051RaQJfRLqAVmj4G5Iiv4TxATnia3IbTO57myeCMRwbKgelC28DhZJSmc3zuxg2gjveKSVpWwAP5DjaZjKYNcjq6ncZQhdKaqGQ0CW6mpRS2oUbcqYrSN1UBBoJ2LigqjXRC1QLErnAhex/7kucWXEPV0NO9MNiwOin5qesultTua3ZvVPpQZpZGUnXOpy/u4Ti6c6PLx7bsOAklXCHY/jc9MWpdr8t98/1n3l4dqNzTrYTXAtSzXhntFUenMz5AvYXJffd5UbYogO07e031yuirr7NqRxo0nKP440KKchsbn9aGjdSx23ETwOBofiHhuCe2SYHWwOKvhT9011+oxvEgjHXoalSqQG+rvQmhZBl7FtR4t9BGgelnqEBR6U5rzOOuR3jl+z/qgYa701RvfO2VuIJEcxefJFeutT5cpmULfXgCW7x4J4WCrtXB8YyNWmil6g3rS2phG29yynqwnRf8826RlM62Nyzn+Xib3OTpdHg7o+ldwmYUeJ7z8ZzE5RMKdVK5rok27cGxqS65wkVrfymDlaFV3HZu6GEl3kttu0ihcr1hBkC91BkuxMFgEbyXfMkFNmgDzgkVB04+MiI12wPPLomyqHR5dIZmXZaMVOJNu2DJyCL+QzISzJdlXht4E3AIxdtkZ3L+B1BLAwQUAAAICAAAmJ/rE/2d/20AAAB4AAAACQAkAG1ldGEuanNvbgoAIAAAAAAAAQAYAACAPtXesZ0BAIA+1d6xnQEAgD7V3rGdAatWKkstKs7Mz1OyUjDRM9IzNNdRUEovSizIKAaKGII4pZkpIHa0kkmiWZJxclpKmmGSgXGaiamuuVmiiYVBslliakpaWoqhpVIsUH1JZUGqX2JuKkRPQGJJRlpmXkpmXrqee1FmijvIaKXYWgBQSwECLQAUAAAICAAAmJ/rai3XqmkCAAAiBQAACwAkAAAAAAAAAAAAAAAAAAAAZ3JhcGgwLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQFQSwECLQAUAAAICAAAmJ/rE/2d/20AAAB4AAAACQAkAAAAAAAAAAAAAAC2AgAAbWV0YS5qc29uCgAgAAAAAAABABgAAIA+1d6xnQEAgD7V3rGdAQCAPtXesZ0BUEsFBgAAAAACAAIAuAAAAG4DAAAAAA==
     upgradeData: 
     file_cachedStartup: {fileID: 0}
     data_cachedStartup: 
@@ -17447,17 +17396,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.047023773, y: 0.010874569}
+  m_Offset: {x: 3.11, y: 2.33}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4.24, y: 2.32}
+    oldSize: {x: 3.11, y: 2.33}
     newSize: {x: 1.0952381, y: 0.9285714}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 4.369109, y: 2.3458667}
+  m_Size: {x: 0.0001, y: 0.0001}
   m_EdgeRadius: 0
 --- !u!1 &1273690759
 GameObject:
@@ -20507,6 +20456,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 0e613d8676778b0419cc37b2b50bbaa1, type: 3}
   escalaPoteEnBandeja: 0.55
   ordenDibujo: 4
+  lugarLibre: 1
+  ordenDibujoLibre: 56
+  margenBorde: 0.15
+  holguraZona: 0.3
+  radioPote: 0.25
 --- !u!1 &1570296735
 GameObject:
   m_ObjectHideFlags: 0
@@ -21425,7 +21379,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.045876145, y: 0.16056651}
+  m_Offset: {x: 3.11, y: 2.33}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -21435,7 +21389,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.185808, y: 1.9599129}
+  m_Size: {x: 0.0001, y: 0.0001}
   m_EdgeRadius: 0
 --- !u!1001 &1629858320
 PrefabInstance:
@@ -25497,7 +25451,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 199.99994, y: -10}
+  m_AnchoredPosition: {x: 199.99991, y: -10}
   m_SizeDelta: {x: 305, y: 85}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &1848490378
@@ -29723,32 +29677,32 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: c35c30dada1ec8b4496bcfd4673e3f84, type: 3}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_Size.x
-      value: 3.5263734
+      value: 0.0001
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_Size.y
-      value: 1.9772961
+      value: 0.0001
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_Offset.x
-      value: -0.007945299
+      value: 3.11
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_Offset.y
-      value: 0.015889764
+      value: 2.33
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
-      value: 3.46
+      value: 3.11
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.y
-      value: 2.02
+      value: 2.33
       objectReference: {fileID: 0}
     - target: {fileID: 2827588118869441580, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -6176996759257613427, guid: 7d82b1e113cc30b4aadc34e7e89f2342, type: 3}
+      objectReference: {fileID: 6901031025383818865, guid: 7d82b1e113cc30b4aadc34e7e89f2342, type: 3}
     - target: {fileID: 2827588118869441580, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_SortingOrder
       value: 3
