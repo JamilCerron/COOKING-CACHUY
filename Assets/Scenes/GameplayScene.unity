@@ -2341,19 +2341,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_Size.x
-      value: 0.0001
-      objectReference: {fileID: 0}
-    - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
-      propertyPath: m_Size.y
-      value: 0.0001
-      objectReference: {fileID: 0}
-    - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
-      propertyPath: m_Offset.x
       value: 3.11
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
-      propertyPath: m_Offset.y
+      propertyPath: m_Size.y
       value: 2.33
+      objectReference: {fileID: 0}
+    - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
+      propertyPath: m_Offset.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
+      propertyPath: m_Offset.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_SpriteTilingProperty.newSize.x
@@ -2622,19 +2622,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_Size.x
-      value: 0.0001
-      objectReference: {fileID: 0}
-    - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
-      propertyPath: m_Size.y
-      value: 0.0001
-      objectReference: {fileID: 0}
-    - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
-      propertyPath: m_Offset.x
       value: 3.11
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
-      propertyPath: m_Offset.y
+      propertyPath: m_Size.y
       value: 2.33
+      objectReference: {fileID: 0}
+    - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
+      propertyPath: m_Offset.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
+      propertyPath: m_Offset.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_SpriteTilingProperty.newSize.x
@@ -4878,7 +4878,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 3.11, y: 2.33}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -4888,7 +4888,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.0001, y: 0.0001}
+  m_Size: {x: 3.11, y: 2.33}
   m_EdgeRadius: 0
 --- !u!1 &358399378
 GameObject:
@@ -17396,7 +17396,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 3.11, y: 2.33}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -17406,7 +17406,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.0001, y: 0.0001}
+  m_Size: {x: 3.11, y: 2.33}
   m_EdgeRadius: 0
 --- !u!1 &1273690759
 GameObject:
@@ -21379,7 +21379,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 3.11, y: 2.33}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -21389,7 +21389,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.0001, y: 0.0001}
+  m_Size: {x: 3.11, y: 2.33}
   m_EdgeRadius: 0
 --- !u!1001 &1629858320
 PrefabInstance:
@@ -29677,19 +29677,19 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: c35c30dada1ec8b4496bcfd4673e3f84, type: 3}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_Size.x
-      value: 0.0001
-      objectReference: {fileID: 0}
-    - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
-      propertyPath: m_Size.y
-      value: 0.0001
-      objectReference: {fileID: 0}
-    - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
-      propertyPath: m_Offset.x
       value: 3.11
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
-      propertyPath: m_Offset.y
+      propertyPath: m_Size.y
       value: 2.33
+      objectReference: {fileID: 0}
+    - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
+      propertyPath: m_Offset.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
+      propertyPath: m_Offset.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2443679376730356797, guid: a1334c2ae039bf04990fe3780cf0af92, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
