@@ -45,6 +45,8 @@ public class PedidoSobreCliente : MonoBehaviour
         typeof(Cliente).GetField("mesaObjetivo", BindingFlags.Instance | BindingFlags.NonPublic);
     static readonly FieldInfo campoEsperandoPaciencia =
         typeof(PacienciaClientes).GetField("esperando", BindingFlags.Instance | BindingFlags.NonPublic);
+    static readonly FieldInfo campoEmocion =
+        typeof(Cliente).GetField("estadoEmocionalActual", BindingFlags.Instance | BindingFlags.NonPublic);
     static readonly FieldInfo campoTextosMesa =
         typeof(HUD).GetField("mesasTM", BindingFlags.Instance | BindingFlags.NonPublic);
 
@@ -66,6 +68,7 @@ public class PedidoSobreCliente : MonoBehaviour
     readonly Dictionary<Cliente, Vista> vistas = new Dictionary<Cliente, Vista>();
     readonly Dictionary<Platillo, Sprite> spritesPlato = new Dictionary<Platillo, Sprite>();
     readonly List<Cliente> quitar = new List<Cliente>();
+    readonly Dictionary<Cliente, bool> faseAnterior = new Dictionary<Cliente, bool>();
     Cliente[] clientes = new Cliente[0];
     PacienciaClientes paciencia;
     float proximaBusqueda;
@@ -209,6 +212,7 @@ public class PedidoSobreCliente : MonoBehaviour
         v.relleno.sprite = resto > verdeDesde ? barraVerde : (resto > naranjaDesde ? barraNaranja : barraRojo);
         v.relleno.enabled = resto > 0.001f;
         v.relleno.transform.localScale = new Vector3(resto, 1f, 1f);
+        SincronizarCara(c, resto, esperando);
 
         if (sobreLaMesa && v.mesa != null)
         {
@@ -235,6 +239,23 @@ public class PedidoSobreCliente : MonoBehaviour
             pop = k < 0.7f ? Mathf.Lerp(0.3f, 1.12f, k / 0.7f) : Mathf.Lerp(1.12f, 1f, (k - 0.7f) / 0.3f);
         }
         v.raiz.transform.localScale = Vector3.one * escala * pop;
+    }
+
+    void SincronizarCara(Cliente c, float resto, bool esperando)
+    {
+        if (campoEmocion == null) return;
+        Cliente.EstadoEmocional deseada = resto > verdeDesde ? Cliente.EstadoEmocional.Feliz
+            : (resto > naranjaDesde ? Cliente.EstadoEmocional.Impaciente : Cliente.EstadoEmocional.Enojado);
+        Cliente.EstadoEmocional actual = (Cliente.EstadoEmocional)campoEmocion.GetValue(c);
+
+        bool cambioDeFase = !faseAnterior.TryGetValue(c, out bool antes) || antes != esperando;
+        faseAnterior[c] = esperando;
+        if (!cambioDeFase && deseada < actual) deseada = actual;
+        if (deseada == actual && !cambioDeFase) return;
+
+        campoEmocion.SetValue(c, deseada);
+        var anim = c.GetComponent<ClienteAnimacion>();
+        if (anim != null) anim.CambiarEmocion(deseada);
     }
 
     SpriteRenderer RendererMesa(Cliente c)
@@ -310,6 +331,7 @@ public class PedidoSobreCliente : MonoBehaviour
 
     void Quitar(Cliente c)
     {
+        if ((object)c != null) faseAnterior.Remove(c);
         if (c == null)
         {
             List<Cliente> nulos = new List<Cliente>();
