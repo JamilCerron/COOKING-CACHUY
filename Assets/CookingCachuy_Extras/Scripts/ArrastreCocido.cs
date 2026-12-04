@@ -58,6 +58,5 @@ public class ArrastreCocido : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
     public void OnPointerClick(PointerEventData e)
     {
         if (e.dragging || !enPlato) return;
-        if (PlatoArmado.Instancia != null) PlatoArmado.Instancia.Tocar();
     }
 }

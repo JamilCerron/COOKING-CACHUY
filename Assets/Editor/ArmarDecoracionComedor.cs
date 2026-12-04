@@ -57,6 +57,68 @@ public static class ArmarDecoracionComedor
             "\n\nGuarda la escena con Ctrl + S.", "Ok");
     }
 
+    [MenuItem("Tools/Cooking Cachuy/Colocar ventanilla de emplatado")]
+    public static void ColocarVentanillaEmplatado()
+    {
+        Sprite sprite = AssetDatabase.LoadAllAssetsAtPath(RutaDeco).OfType<Sprite>().FirstOrDefault(s => s.name == "Ventanilla_Emplatado");
+        TransicionDeEstaciones transicion = Object.FindFirstObjectByType<TransicionDeEstaciones>();
+        if (sprite == null || transicion == null || transicion.AnclaEnsamblado == null)
+        {
+            EditorUtility.DisplayDialog("Emplatado", "No encontré el sprite Ventanilla_Emplatado o la estación de Emplatado.", "Ok");
+            return;
+        }
+
+        Transform ancla = transicion.AnclaEnsamblado;
+        GameObject go = GameObject.Find("Ventanilla_Emplatado");
+        if (go == null)
+        {
+            go = new GameObject("Ventanilla_Emplatado");
+            Undo.RegisterCreatedObjectUndo(go, "Crear Ventanilla_Emplatado");
+            go.transform.SetParent(ancla.parent != null ? ancla.parent : ancla, true);
+            go.transform.position = new Vector3(ancla.position.x - 6f, ancla.position.y + 3.1f, 0f);
+        }
+
+        SpriteRenderer sr = go.GetComponent<SpriteRenderer>();
+        if (sr == null) sr = Undo.AddComponent<SpriteRenderer>(go);
+        Undo.RecordObject(sr, "Sprite Ventanilla_Emplatado");
+        sr.sprite = sprite;
+        sr.sortingOrder = 40;
+
+        BoxCollider2D col = go.GetComponent<BoxCollider2D>();
+        if (col == null) col = Undo.AddComponent<BoxCollider2D>(go);
+        col.size = sprite.bounds.size;
+        col.offset = Vector2.zero;
+
+        Selection.activeGameObject = go;
+        EditorSceneManager.MarkSceneDirty(go.scene);
+        EditorUtility.DisplayDialog("Emplatado", "Listo: Ventanilla_Emplatado colocada. Muévela si quieres y guarda con Ctrl + S.", "Ok");
+    }
+
+    [MenuItem("Tools/Cooking Cachuy/Agregar burbujas de apuro")]
+    public static void AgregarBurbujas()
+    {
+        GameObject go = GameObject.Find("Ventanilla_Emplatado");
+        if (go == null)
+        {
+            EditorUtility.DisplayDialog("Burbujas", "Primero coloca la ventanilla con 'Colocar ventanilla de emplatado'.", "Ok");
+            return;
+        }
+
+        BurbujasApuro b = go.GetComponent<BurbujasApuro>();
+        if (b == null) b = Undo.AddComponent<BurbujasApuro>(go);
+        Undo.RecordObject(b, "Configurar burbujas");
+
+        Sprite[] sprites = AssetDatabase.LoadAllAssetsAtPath("Assets/Sprites/Comedor/burbujas_apuro.png").OfType<Sprite>().ToArray();
+        b.spriteCuerpo = sprites.FirstOrDefault(x => x.name == "Burbuja_Cuerpo");
+        b.spriteCola = sprites.FirstOrDefault(x => x.name == "Burbuja_Cola");
+        if (b.fuente == null) b.fuente = AssetDatabase.LoadAssetAtPath<TMPro.TMP_FontAsset>("Assets/Fuentes/pixel.asset");
+        b.ancla = go.transform;
+
+        Selection.activeGameObject = go;
+        EditorSceneManager.MarkSceneDirty(go.scene);
+        EditorUtility.DisplayDialog("Burbujas", "Listo: burbujas agregadas a Ventanilla_Emplatado. Los textos se editan en su Inspector. Guarda con Ctrl + S.", "Ok");
+    }
+
     private static Sprite Buscar(Sprite[] sprites, string nombre)
     {
         return sprites.FirstOrDefault(s => s.name == nombre);

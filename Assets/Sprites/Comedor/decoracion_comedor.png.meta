@@ -3,6 +3,9 @@ guid: cfb74a233b2d4778bb49c9e830bd27a6
 TextureImporter:
   internalIDToNameTable:
   - first:
+      213: 7412589630147852369
+    second: Ventanilla_Emplatado
+  - first:
       213: 8842514861359412280
     second: Cartel_Segundos
   - first:
@@ -210,6 +213,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Ventanilla_Emplatado
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 42
+        width: 82
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29fa2c86b44c4c849ec7d9ea4b483e59
+      internalID: 7412589630147852369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -224,6 +249,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      Ventanilla_Emplatado: 7412589630147852369
       Cartel_Segundos: 8842514861359412280
       Ventanilla_Pase: 3741603982383516983
       Cartel_Entradas: 545363681616962640

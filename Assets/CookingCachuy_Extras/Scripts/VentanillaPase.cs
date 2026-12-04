@@ -37,6 +37,12 @@ public class VentanillaPase : MonoBehaviour
     public Vector2 posicionEnComedor = new Vector2(0f, 3.6f);
     public int ordenDibujo = 40;
 
+    [Header("Ventanillas colocadas en la escena")]
+    public string nombreVentanillaEscena = "Ventanilla_Pase";
+    [Range(0f, 1f)] public float alturaRepisa = 0.23f;
+    public string nombreVentanillaEmplatado = "Ventanilla_Emplatado";
+    [Range(0f, 1f)] public float alturaRepisaEmplatado = 0.22f;
+
     [Header("Pedido en la ventanilla")]
     public float anchoPlato = 1.4f;
     public float anchoEntrada = 0.75f;
@@ -77,8 +83,21 @@ public class VentanillaPase : MonoBehaviour
         }
 
         Sprite sprite = spriteVentanilla != null ? spriteVentanilla : CrearSpriteProvisional();
-        ventanaCocina = CrearVentana("Ventanilla_Cocina", sprite, Posicion(transicion.AnclaEnsamblado, posicionEnCocina), true);
-        ventanaComedor = CrearVentana("Ventanilla_Comedor", sprite, Posicion(transicion.AnclaComedor, posicionEnComedor), false);
+        GameObject cocinaEscena = Buscar(nombreVentanillaEmplatado);
+        if (cocinaEscena != null)
+        {
+            ventanaCocina = cocinaEscena.transform;
+            if (cocinaEscena.GetComponent<Collider2D>() == null) cocinaEscena.AddComponent<BoxCollider2D>();
+            var vc = cocinaEscena.GetComponent<VentanillaCocina>();
+            if (vc == null) vc = cocinaEscena.AddComponent<VentanillaCocina>();
+            vc.ventanilla = this;
+        }
+        else ventanaCocina = CrearVentana("Ventanilla_Cocina", sprite, Posicion(transicion.AnclaEnsamblado, posicionEnCocina), true);
+
+        GameObject comedorEscena = Buscar(nombreVentanillaEscena);
+        ventanaComedor = comedorEscena != null
+            ? comedorEscena.transform
+            : CrearVentana("Ventanilla_Comedor", sprite, Posicion(transicion.AnclaComedor, posicionEnComedor), false);
 
         if (GameManager.Instancia != null)
         {
@@ -108,7 +127,7 @@ public class VentanillaPase : MonoBehaviour
         bool alguienLoQuiere = g.platillosActivos.Any(p => p != null && p.idPlatillo == pedido.platillo.idPlatillo);
         if (!alguienLoQuiere)
         {
-            AvisoFlotante.Mostrar("Pedido descartado", ventanaComedor.position + Vector3.down * 0.9f, Rojo);
+            AvisoFlotante.Mostrar("Pedido descartado", PuntoDelPlato(ventanaComedor) + Vector3.up * 0.8f, Rojo);
             Vaciar();
         }
     }
@@ -119,7 +138,7 @@ public class VentanillaPase : MonoBehaviour
 
         if (pedido != null)
         {
-            AvisoFlotante.Mostrar("¡Ventanilla ocupada!", ventanaCocina.position + Vector3.down * 0.9f, Rojo);
+            AvisoFlotante.Mostrar("¡Ventanilla ocupada!", PuntoDelPlato(ventanaCocina) + Vector3.down * 0.6f, Rojo);
             return;
         }
 
@@ -223,7 +242,7 @@ public class VentanillaPase : MonoBehaviour
     GameObject CrearVisual(Transform ventana, bool arrastrable)
     {
         var raiz = new GameObject(arrastrable ? "PedidoListo" : "PedidoListo_Cocina");
-        raiz.transform.position = ventana.position + new Vector3(0f, 0.05f, -0.1f);
+        raiz.transform.position = PuntoDelPlato(ventana);
 
         Sprite plato = SpriteDelPlatillo(pedido.platillo);
         if (plato != null) Parte(raiz.transform, plato, Vector2.zero, anchoPlato, ordenDibujo + 2);
@@ -253,6 +272,23 @@ public class VentanillaPase : MonoBehaviour
             raiz.AddComponent<PedidoEnVentanilla>().ventanilla = this;
         }
         return raiz;
+    }
+
+    static GameObject Buscar(string nombre) => string.IsNullOrEmpty(nombre) ? null : GameObject.Find(nombre);
+
+    Vector3 PuntoDelPlato(Transform ventana)
+    {
+        if (ventana != null && ventana.parent != transform)
+        {
+            var sr = ventana.GetComponent<SpriteRenderer>();
+            if (sr != null && sr.sprite != null)
+            {
+                float altura = ventana == ventanaCocina ? alturaRepisaEmplatado : alturaRepisa;
+                Bounds b = sr.bounds;
+                return new Vector3(b.center.x, b.min.y + b.size.y * altura, ventana.position.z - 0.1f);
+            }
+        }
+        return ventana.position + new Vector3(0f, 0.05f, -0.1f);
     }
 
     static void Parte(Transform padre, Sprite sprite, Vector2 posicion, float ancho, int orden)
