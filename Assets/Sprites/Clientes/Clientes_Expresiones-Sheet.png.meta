@@ -1,0 +1,546 @@
+fileFormatVersion: 2
+guid: df478f8869d746758303dc1a4643639a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2757139058633825680
+    second: Clientes_Expresiones-Sheet_Chico_Feliz
+  - first:
+      213: -1387985960682258887
+    second: Clientes_Expresiones-Sheet_Chico_Serio
+  - first:
+      213: -1138959719448973240
+    second: Clientes_Expresiones-Sheet_Chico_Enojado
+  - first:
+      213: -696744044561215952
+    second: Clientes_Expresiones-Sheet_Senor_Feliz
+  - first:
+      213: -2874876712625317690
+    second: Clientes_Expresiones-Sheet_Senor_Serio
+  - first:
+      213: -995480095813510348
+    second: Clientes_Expresiones-Sheet_Senor_Enojado
+  - first:
+      213: -3010798154820191234
+    second: Clientes_Expresiones-Sheet_Chica_Feliz
+  - first:
+      213: 383699924144162177
+    second: Clientes_Expresiones-Sheet_Chica_Serio
+  - first:
+      213: 2353738329980162509
+    second: Clientes_Expresiones-Sheet_Chica_Enojado
+  - first:
+      213: 2654626084612546773
+    second: Clientes_Expresiones-Sheet_Abuelito_Feliz
+  - first:
+      213: 2541841826701587972
+    second: Clientes_Expresiones-Sheet_Abuelito_Serio
+  - first:
+      213: 1452196998070933210
+    second: Clientes_Expresiones-Sheet_Abuelito_Enojado
+  - first:
+      213: -1079284769876683397
+    second: Clientes_Expresiones-Sheet_Chica2_Feliz
+  - first:
+      213: 4597831636999237114
+    second: Clientes_Expresiones-Sheet_Chica2_Serio
+  - first:
+      213: 2617823297396766024
+    second: Clientes_Expresiones-Sheet_Chica2_Enojado
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 86
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Clientes_Expresiones-Sheet_Chico_Feliz
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 784
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e7c3ac0ecc84cfdb6995a0a0af44297
+      internalID: -2757139058633825680
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Expresiones-Sheet_Chico_Serio
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 784
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a63f906ff8740b09e86a8240bd61023
+      internalID: -1387985960682258887
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Expresiones-Sheet_Chico_Enojado
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 784
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50f1d6c5fe244af18b95f52d0a84e6ed
+      internalID: -1138959719448973240
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Expresiones-Sheet_Senor_Feliz
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 588
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07f0d1d37584468db70ae7becd46c428
+      internalID: -696744044561215952
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Expresiones-Sheet_Senor_Serio
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 588
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ece843d304a43aa88b2eea9ec342969
+      internalID: -2874876712625317690
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Expresiones-Sheet_Senor_Enojado
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 588
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dc7e0acd65a4d14a75370dca15c35b4
+      internalID: -995480095813510348
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Expresiones-Sheet_Chica_Feliz
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 392
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbe0111da43944d5b7178a306a62d456
+      internalID: -3010798154820191234
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Expresiones-Sheet_Chica_Serio
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 392
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4397c41d4ea54cd09d53f9c79c241435
+      internalID: 383699924144162177
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Expresiones-Sheet_Chica_Enojado
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 392
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faed95ada07f4881a82221264d1ab46e
+      internalID: 2353738329980162509
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Expresiones-Sheet_Abuelito_Feliz
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 196
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d179ad35a59498d9a698754cf6b86bd
+      internalID: 2654626084612546773
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Expresiones-Sheet_Abuelito_Serio
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 196
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f98bd24c970a44a181b7b99f8f753e85
+      internalID: 2541841826701587972
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Expresiones-Sheet_Abuelito_Enojado
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 196
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df6306fc3f9e44dd9dde0bb30f04a236
+      internalID: 1452196998070933210
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Expresiones-Sheet_Chica2_Feliz
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c0e1327ee2746ef86b81952e3a50147
+      internalID: -1079284769876683397
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Expresiones-Sheet_Chica2_Serio
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 671d1ddf0e6940d2853f7c83bb31581d
+      internalID: 4597831636999237114
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Expresiones-Sheet_Chica2_Enojado
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45a1c5b4ae804e9f98b09a448f9f74ac
+      internalID: 2617823297396766024
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 6ff921509e2d42c68d9517eebfdc3934
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Clientes_Expresiones-Sheet_Chico_Feliz: -2757139058633825680
+      Clientes_Expresiones-Sheet_Chico_Serio: -1387985960682258887
+      Clientes_Expresiones-Sheet_Chico_Enojado: -1138959719448973240
+      Clientes_Expresiones-Sheet_Senor_Feliz: -696744044561215952
+      Clientes_Expresiones-Sheet_Senor_Serio: -2874876712625317690
+      Clientes_Expresiones-Sheet_Senor_Enojado: -995480095813510348
+      Clientes_Expresiones-Sheet_Chica_Feliz: -3010798154820191234
+      Clientes_Expresiones-Sheet_Chica_Serio: 383699924144162177
+      Clientes_Expresiones-Sheet_Chica_Enojado: 2353738329980162509
+      Clientes_Expresiones-Sheet_Abuelito_Feliz: 2654626084612546773
+      Clientes_Expresiones-Sheet_Abuelito_Serio: 2541841826701587972
+      Clientes_Expresiones-Sheet_Abuelito_Enojado: 1452196998070933210
+      Clientes_Expresiones-Sheet_Chica2_Feliz: -1079284769876683397
+      Clientes_Expresiones-Sheet_Chica2_Serio: 4597831636999237114
+      Clientes_Expresiones-Sheet_Chica2_Enojado: 2617823297396766024
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

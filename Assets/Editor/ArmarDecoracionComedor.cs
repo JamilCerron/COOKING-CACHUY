@@ -119,6 +119,35 @@ public static class ArmarDecoracionComedor
         EditorUtility.DisplayDialog("Burbujas", "Listo: burbujas agregadas a Ventanilla_Emplatado. Los textos se editan en su Inspector. Guarda con Ctrl + S.", "Ok");
     }
 
+    [MenuItem("Tools/Cooking Cachuy/Colocar tacho en emplatado")]
+    public static void ColocarTachoEmplatado()
+    {
+        GameObject estacion = GameObject.Find("Estacion de Emplatado");
+        GameObject original = GameObject.Find("TachoDeBasuraCoccion");
+        GameObject coccion = GameObject.Find("Estacion de Coccion");
+        if (estacion == null || original == null)
+        {
+            EditorUtility.DisplayDialog("Tacho", "No encontré 'Estacion de Emplatado' o 'TachoDeBasuraCoccion' en la escena.", "Ok");
+            return;
+        }
+
+        Transform existente = estacion.transform.Find("TachoDeBasuraEmplatado");
+        GameObject tacho;
+        if (existente != null) tacho = existente.gameObject;
+        else
+        {
+            tacho = Object.Instantiate(original, estacion.transform);
+            tacho.name = "TachoDeBasuraEmplatado";
+            Undo.RegisterCreatedObjectUndo(tacho, "Crear tacho de emplatado");
+            Vector3 relativo = coccion != null ? original.transform.position - coccion.transform.position : new Vector3(-7.55f, -4.13f, 0f);
+            tacho.transform.position = estacion.transform.position + relativo;
+        }
+
+        Selection.activeGameObject = tacho;
+        EditorSceneManager.MarkSceneDirty(tacho.scene);
+        EditorUtility.DisplayDialog("Tacho", "Listo: TachoDeBasuraEmplatado colocado. Muévelo a donde quieras y guarda con Ctrl + S.", "Ok");
+    }
+
     private static Sprite Buscar(Sprite[] sprites, string nombre)
     {
         return sprites.FirstOrDefault(s => s.name == nombre);

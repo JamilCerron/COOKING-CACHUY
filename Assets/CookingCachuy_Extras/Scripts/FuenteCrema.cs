@@ -30,7 +30,7 @@ public class FuenteCrema : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
     {
         Vector3 p = Punto(e);
         if (GestorCremas.Instancia != null && GestorCremas.Instancia.EstaSobreBandeja(p))
-            GestorCremas.Instancia.Agregar(tipo, transform.position);
+            GestorCremas.Instancia.Agregar(tipo, p);
         transform.position = origen;
         if (sr != null) sr.sortingOrder = ordenOriginal;
     }

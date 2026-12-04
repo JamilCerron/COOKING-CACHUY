@@ -27,12 +27,51 @@ public class SpritesPorEstado : MonoBehaviour, IBeginDragHandler, IEndDragHandle
         if (EsCrudo() && sr.sprite != spriteBase && EsDeEstado(sr.sprite)) sr.sprite = spriteBase;
     }
 
-    public void OnBeginDrag(PointerEventData e) { arrastrando = true; }
-    public void OnEndDrag(PointerEventData e) { arrastrando = false; }
+    GameObject sacoQuieto;
+
+    public void OnBeginDrag(PointerEventData e)
+    {
+        arrastrando = true;
+        if (alArrastrar != null && spriteBase != null && EsCrudo() && sr != null) DejarSaco();
+    }
+
+    public void OnEndDrag(PointerEventData e)
+    {
+        arrastrando = false;
+        if (sacoQuieto != null) Destroy(sacoQuieto, 0.05f);
+        sacoQuieto = null;
+    }
+
+    void DejarSaco()
+    {
+        sacoQuieto = new GameObject("SacoQuieto");
+        sacoQuieto.transform.SetParent(transform.parent, false);
+        sacoQuieto.transform.position = transform.position;
+        sacoQuieto.transform.rotation = transform.rotation;
+        Vector3 padre = transform.parent != null ? transform.parent.lossyScale : Vector3.one;
+        Vector3 propia = transform.lossyScale;
+        sacoQuieto.transform.localScale = new Vector3(
+            propia.x / Mathf.Max(0.0001f, padre.x),
+            propia.y / Mathf.Max(0.0001f, padre.y),
+            1f);
+        var r = sacoQuieto.AddComponent<SpriteRenderer>();
+        r.sprite = spriteBase;
+        r.sortingLayerID = sr.sortingLayerID;
+        r.sortingOrder = sr.sortingOrder;
+        r.color = sr.color;
+    }
+
+    void OnDestroy()
+    {
+        if (sacoQuieto != null) Destroy(sacoQuieto);
+    }
 
     void LateUpdate()
     {
         if (sr == null || ingrediente == null) return;
+
+        if (alArrastrar != null && spriteBase != null && EsCrudo() && transform.parent != null && !sr.enabled)
+            sr.enabled = true;
 
         if (cocinado == null) cocinado = GetComponent<ArrastreCocido>();
         if (cocinado != null && cocinado.enPlato)
@@ -69,9 +108,6 @@ public class SpritesPorEstado : MonoBehaviour, IBeginDragHandler, IEndDragHandle
         return s != null && (s == alArrastrar || s == cortado || s == cocido || s == frito || s == quemado || s == faltante);
     }
 
-    // ---------- cuadrito rojo "FALTA" para lo que todavía no tiene dibujo ----------
-    // Busca Resources/CookingCachuy/Faltan/falta_<ingrediente>_<estado> (ej: falta_arroz_frito).
-    // Cuando dibujes el sprite real, ponlo en el campo de arriba (cocido/frito) y deja de salir el rojito.
     Sprite faltante;
     Ingrediente.Estado estadoFaltante;
 
@@ -82,7 +118,6 @@ public class SpritesPorEstado : MonoBehaviour, IBeginDragHandler, IEndDragHandle
         string nombre = "CookingCachuy/Faltan/falta_" + ingrediente.tipoIngrediente.ToString().ToLower() + "_" + estado.ToString().ToLower();
         var tex = Resources.Load<Texture2D>(nombre);
         if (tex == null) return null;
-        // mismo tamaño en pantalla que los otros dibujos del ingrediente
         Sprite refS = quemado != null ? quemado : (cocido != null ? cocido : (frito != null ? frito : spriteBase));
         float ancho = refS != null ? refS.bounds.size.x : 1f;
         tex.filterMode = FilterMode.Point;

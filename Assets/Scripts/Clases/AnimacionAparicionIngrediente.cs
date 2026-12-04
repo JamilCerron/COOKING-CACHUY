@@ -36,9 +36,12 @@ public class AnimacionAparicionIngrediente : MonoBehaviour, IPointerDownHandler
         ingredienteRenderer.enabled = true;
 
         if (animacionEscala != null)
+        {
             StopCoroutine(animacionEscala);
+            animacionEscala = null;
+        }
 
-        animacionEscala = StartCoroutine(AnimarAparicion());
+        transform.localScale = escalaOriginal;
     }
 
     private IEnumerator AnimarAparicion()

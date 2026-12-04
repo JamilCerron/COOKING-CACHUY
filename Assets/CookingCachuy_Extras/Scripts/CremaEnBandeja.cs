@@ -46,8 +46,7 @@ public class CremaEnBandeja : MonoBehaviour, IPointerClickHandler, IBeginDragHan
         var g = GestorCremas.Instancia;
         if (g != null && g.EstaSobreBandeja(Punto(e)))
         {
-            var p = g.AjustarALaBandeja(transform.position); p.z = origen.z;
-            transform.position = p;
+            g.Mover(tipo, Punto(e));
             return;
         }
         if (g != null) g.Quitar(tipo);

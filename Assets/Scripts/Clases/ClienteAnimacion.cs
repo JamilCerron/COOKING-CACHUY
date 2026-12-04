@@ -11,10 +11,24 @@ public class ClienteAnimacion : MonoBehaviour
 {
     private enum ModoSentado { Ninguno, Esperando, Comiendo }
 
+    [System.Serializable]
+    public class ExpresionesPersonaje
+    {
+        public RuntimeAnimatorController personaje;
+        public Sprite feliz;
+        public Sprite serio;
+        public Sprite enojado;
+    }
+
     [Header("PERSONAJES")]
     [SerializeField] private Animator animator;
-    [Tooltip("Se elige uno al azar al aparecer (Chico, Señor, Chica).")]
+    [Tooltip("Se elige uno al azar al aparecer (Chico, Señor, Chica, Abuelito, Chica2).")]
     [SerializeField] private RuntimeAnimatorController[] personajes;
+
+    [Header("EXPRESIONES (sentado)")]
+    [Tooltip("Cambia la cara según la paciencia: feliz, serio (impaciente) o enojado. Comiendo = feliz.")]
+    [SerializeField] private bool usarExpresiones = true;
+    [SerializeField] private ExpresionesPersonaje[] expresiones;
 
     [Header("COLORES POR EMOCIÓN")]
     [SerializeField] private bool colorearPorEmocion = true;
@@ -57,6 +71,7 @@ public class ClienteAnimacion : MonoBehaviour
     private float inicioEfectos;   // los efectos empiezan cuando termina de sentarse
     private float inicioSaltito = -1f;
     private bool temblandoAlIrse;
+    private ExpresionesPersonaje expresionActual;
 
     // Subida a la silla (en píxeles), se interpola durante Sentarse/Levantarse
     private int elevacionSillaPx;
@@ -69,12 +84,14 @@ public class ClienteAnimacion : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         if (animator == null) animator = GetComponent<Animator>();
         colorBase = spriteRenderer.color;
+        expresionActual = BuscarExpresiones(animator.runtimeAnimatorController);
     }
 
     private void LateUpdate()
     {
         if (!sentado) return;
         transform.position = posicionSentado + CalcularDesplazamiento();
+        AplicarExpresion();
     }
 
     #endregion
@@ -85,6 +102,7 @@ public class ClienteAnimacion : MonoBehaviour
     {
         if (personajes == null || personajes.Length == 0) return;
         animator.runtimeAnimatorController = personajes[Random.Range(0, personajes.Length)];
+        expresionActual = BuscarExpresiones(animator.runtimeAnimatorController);
     }
 
     public void Caminar(bool caminando)
@@ -192,6 +210,42 @@ public class ClienteAnimacion : MonoBehaviour
         spriteRenderer.flipX = false;
         animator.SetBool(ParamSentado, false);
         animator.SetBool(ParamCaminando, false);
+    }
+
+    #endregion
+
+    #region EXPRESIONES
+
+    private ExpresionesPersonaje BuscarExpresiones(RuntimeAnimatorController controlador)
+    {
+        if (expresiones == null) return null;
+        foreach (ExpresionesPersonaje e in expresiones)
+        {
+            if (e != null && e.personaje == controlador) return e;
+        }
+        return null;
+    }
+
+    private void AplicarExpresion()
+    {
+        if (!usarExpresiones || expresionActual == null) return;
+        if (modo == ModoSentado.Ninguno && !temblandoAlIrse) return;
+        if (Time.time < inicioEfectos) return;
+
+        Sprite cara = ElegirCara();
+        if (cara != null) spriteRenderer.sprite = cara;
+    }
+
+    private Sprite ElegirCara()
+    {
+        if (modo == ModoSentado.Comiendo) return expresionActual.feliz;
+
+        switch (emocion)
+        {
+            case Cliente.EstadoEmocional.Impaciente: return expresionActual.serio;
+            case Cliente.EstadoEmocional.Enojado: return expresionActual.enojado;
+            default: return expresionActual.feliz;
+        }
     }
 
     #endregion

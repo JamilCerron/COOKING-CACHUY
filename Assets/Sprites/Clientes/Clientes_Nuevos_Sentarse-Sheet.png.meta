@@ -1,0 +1,520 @@
+fileFormatVersion: 2
+guid: a845a33ddd654d18b0a0b6acffeae88f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3467338963642467491
+    second: Clientes_Nuevos_Sentarse-Sheet_Abuelito_0
+  - first:
+      213: -2391103930708563253
+    second: Clientes_Nuevos_Sentarse-Sheet_Abuelito_1
+  - first:
+      213: 4056792360180574404
+    second: Clientes_Nuevos_Sentarse-Sheet_Abuelito_2
+  - first:
+      213: -2113231699484243650
+    second: Clientes_Nuevos_Sentarse-Sheet_Abuelito_3
+  - first:
+      213: 3162893773943891325
+    second: Clientes_Nuevos_Sentarse-Sheet_Abuelito_4
+  - first:
+      213: 1893029935055709322
+    second: Clientes_Nuevos_Sentarse-Sheet_Abuelito_5
+  - first:
+      213: -681558576360588567
+    second: Clientes_Nuevos_Sentarse-Sheet_Abuelito_6
+  - first:
+      213: -222179319861064586
+    second: Clientes_Nuevos_Sentarse-Sheet_Chica2_0
+  - first:
+      213: -1923216923681186569
+    second: Clientes_Nuevos_Sentarse-Sheet_Chica2_1
+  - first:
+      213: 4068856232331838168
+    second: Clientes_Nuevos_Sentarse-Sheet_Chica2_2
+  - first:
+      213: 2019623382435172580
+    second: Clientes_Nuevos_Sentarse-Sheet_Chica2_3
+  - first:
+      213: 3531506893867670264
+    second: Clientes_Nuevos_Sentarse-Sheet_Chica2_4
+  - first:
+      213: -2722438263058447847
+    second: Clientes_Nuevos_Sentarse-Sheet_Chica2_5
+  - first:
+      213: -551992645259163382
+    second: Clientes_Nuevos_Sentarse-Sheet_Chica2_6
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 86
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Clientes_Nuevos_Sentarse-Sheet_Abuelito_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 196
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7899393ad7ca457c9a1752be1f7215c1
+      internalID: 3467338963642467491
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Nuevos_Sentarse-Sheet_Abuelito_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 196
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 681ceee6388a436d84ef89abf73395aa
+      internalID: -2391103930708563253
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Nuevos_Sentarse-Sheet_Abuelito_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 196
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da6b6c50aec245e18f7618fdc0d08ee1
+      internalID: 4056792360180574404
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Nuevos_Sentarse-Sheet_Abuelito_3
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 196
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3b01236cf3c4fcc8afbc4975abf61b4
+      internalID: -2113231699484243650
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Nuevos_Sentarse-Sheet_Abuelito_4
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 196
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da07187c09144d94a457dd73f43cd815
+      internalID: 3162893773943891325
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Nuevos_Sentarse-Sheet_Abuelito_5
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 196
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4743ac3e15b14fd8b882deade78d2026
+      internalID: 1893029935055709322
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Nuevos_Sentarse-Sheet_Abuelito_6
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 196
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60c81ffbbaa54fccb63d2328334ecb6c
+      internalID: -681558576360588567
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Nuevos_Sentarse-Sheet_Chica2_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4740b73d3b4465aa83c2cf7ca3d79fe
+      internalID: -222179319861064586
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Nuevos_Sentarse-Sheet_Chica2_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 332708db57294cb397e10ba00312fce7
+      internalID: -1923216923681186569
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Nuevos_Sentarse-Sheet_Chica2_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56f2f3939d1b4c94b1d4004f498a65d3
+      internalID: 4068856232331838168
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Nuevos_Sentarse-Sheet_Chica2_3
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c57661790c6a428097d7583aef24eb14
+      internalID: 2019623382435172580
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Nuevos_Sentarse-Sheet_Chica2_4
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 649766b1975c45e5a72a1c120d030840
+      internalID: 3531506893867670264
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Nuevos_Sentarse-Sheet_Chica2_5
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deb1c152828b433c8563c696385661e5
+      internalID: -2722438263058447847
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clientes_Nuevos_Sentarse-Sheet_Chica2_6
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 160
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40a3a15a78034a13b7ffb793c5112071
+      internalID: -551992645259163382
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: fdc9614073d74d5785cec6d329c0bf2a
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Clientes_Nuevos_Sentarse-Sheet_Abuelito_0: 3467338963642467491
+      Clientes_Nuevos_Sentarse-Sheet_Abuelito_1: -2391103930708563253
+      Clientes_Nuevos_Sentarse-Sheet_Abuelito_2: 4056792360180574404
+      Clientes_Nuevos_Sentarse-Sheet_Abuelito_3: -2113231699484243650
+      Clientes_Nuevos_Sentarse-Sheet_Abuelito_4: 3162893773943891325
+      Clientes_Nuevos_Sentarse-Sheet_Abuelito_5: 1893029935055709322
+      Clientes_Nuevos_Sentarse-Sheet_Abuelito_6: -681558576360588567
+      Clientes_Nuevos_Sentarse-Sheet_Chica2_0: -222179319861064586
+      Clientes_Nuevos_Sentarse-Sheet_Chica2_1: -1923216923681186569
+      Clientes_Nuevos_Sentarse-Sheet_Chica2_2: 4068856232331838168
+      Clientes_Nuevos_Sentarse-Sheet_Chica2_3: 2019623382435172580
+      Clientes_Nuevos_Sentarse-Sheet_Chica2_4: 3531506893867670264
+      Clientes_Nuevos_Sentarse-Sheet_Chica2_5: -2722438263058447847
+      Clientes_Nuevos_Sentarse-Sheet_Chica2_6: -551992645259163382
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

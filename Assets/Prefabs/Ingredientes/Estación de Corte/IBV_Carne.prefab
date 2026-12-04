@@ -125,7 +125,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpritesPorEstado
   alArrastrar: {fileID: 0}
-  cortado: {fileID: 21300000, guid: 05fb60e341d1cac4ebb626490b1ebbdd, type: 3}
+  cortado: {fileID: 8812345001, guid: 8ce9d4f314144d83a1bf719c0459df17, type: 3}
   cocido: {fileID: 3525080503606983398, guid: d6a245828eb54332a8f0d09b8cc8926c, type: 3}
   frito: {fileID: 1184892067255185169, guid: d6a245828eb54332a8f0d09b8cc8926c, type: 3}
   quemado: {fileID: 1801469302619187644, guid: d6a245828eb54332a8f0d09b8cc8926c, type: 3}
+  spriteBase: {fileID: 0}
