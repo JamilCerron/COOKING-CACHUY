@@ -84,6 +84,9 @@ public class AnimacionCuchillo : MonoBehaviour
         Sprite spriteCortado = srCongelado != null ? srCongelado.sprite : null;
 
         Transform t = ing.transform;
+        Collider2D[] colisiones = ing.GetComponentsInChildren<Collider2D>();
+        var estabanActivas = new System.Collections.Generic.List<bool>();
+        foreach (var col in colisiones) { estabanActivas.Add(col.enabled); col.enabled = false; }
         Vector3 escala = t.localScale;
         Bounds b = srCongelado != null && srCongelado.sprite != null ? srCongelado.bounds : new Bounds(t.position, Vector3.one);
 
@@ -136,6 +139,7 @@ public class AnimacionCuchillo : MonoBehaviour
         if (srCuchillo != null) srCuchillo.enabled = true;
 
         if (srCongelado != null && spriteCortado != null && spriteCortado != spriteCrudo) srCongelado.sprite = spriteCortado;
+        for (int i = 0; i < colisiones.Length; i++) if (colisiones[i] != null) colisiones[i].enabled = estabanActivas[i];
         animando = false;
         spriteCrudo = null;
         srCongelado = null;

@@ -7,6 +7,7 @@ using UnityEngine.SceneManagement;
 
 public class ArrastreComidaCocinador : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
+    private bool bloqueoTutorial;
     public int ordenAlArrastrar = 120;
     public float duracionRegreso = 0.15f;
 
@@ -48,6 +49,8 @@ public class ArrastreComidaCocinador : MonoBehaviour, IBeginDragHandler, IDragHa
 
     public void OnBeginDrag(PointerEventData e)
     {
+        bloqueoTutorial = !(TutorialManager.Permite(TutorialManager.Zona.CocinaRecoger));
+        if (bloqueoTutorial) return;
         arrastrado = Contenido();
         if (arrastrado == null) return;
         if (Cocinando(arrastrado))
@@ -83,6 +86,7 @@ public class ArrastreComidaCocinador : MonoBehaviour, IBeginDragHandler, IDragHa
 
     public void OnDrag(PointerEventData e)
     {
+        if (bloqueoTutorial) return;
         if (fantasma == null) return;
         Vector3 p = Punto(e);
         fantasma.transform.position = p;
@@ -94,6 +98,7 @@ public class ArrastreComidaCocinador : MonoBehaviour, IBeginDragHandler, IDragHa
 
     public void OnEndDrag(PointerEventData e)
     {
+        if (bloqueoTutorial) return;
         if (fantasma == null) return;
         Vector3 p = Punto(e);
         Tacho tacho = TachoEn(p);
@@ -109,6 +114,11 @@ public class ArrastreComidaCocinador : MonoBehaviour, IBeginDragHandler, IDragHa
                 if (anim != null) anim.Botar(s, escala, Color.white, p);
             }
             Destroy(fantasma);
+        }
+        else if (arrastrado != null && arrastrado == Contenido() && ListoParaRecoger(arrastrado) && SobreRejillaCocidos(p))
+        {
+            Destroy(fantasma);
+            cocinador.OnPointerClick(e);
         }
         else
         {
@@ -131,6 +141,26 @@ public class ArrastreComidaCocinador : MonoBehaviour, IBeginDragHandler, IDragHa
             yield return null;
         }
         if (go != null) Destroy(go);
+    }
+
+    bool ListoParaRecoger(Ingrediente ing)
+    {
+        var e = ing.ObtenerEstado();
+        return !Cocinando(ing) && (e == Ingrediente.Estado.Cocido || e == Ingrediente.Estado.Frito || e == Ingrediente.Estado.Quemado);
+    }
+
+    static bool SobreRejillaCocidos(Vector2 punto)
+    {
+        var rejilla = RejillaCocidos.Instancia;
+        if (rejilla == null) return false;
+        foreach (var col in Physics2D.OverlapPointAll(punto))
+            if (col.GetComponentInParent<RejillaCocidos>() != null) return true;
+        if (rejilla.dibujoCoccion != null)
+        {
+            Bounds b = rejilla.dibujoCoccion.bounds;
+            return b.Contains(new Vector3(punto.x, punto.y, b.center.z));
+        }
+        return false;
     }
 
     static Tacho TachoEn(Vector2 punto)

@@ -19,7 +19,6 @@ public class AnimacionAparicionIngrediente : MonoBehaviour, IPointerDownHandler
 
     private void OnDisable()
     {
-        // Si se desactiva a mitad de animación, no dejarlo pequeño.
         if (animacionEscala != null)
         {
             StopCoroutine(animacionEscala);
@@ -30,6 +29,7 @@ public class AnimacionAparicionIngrediente : MonoBehaviour, IPointerDownHandler
 
     public void OnPointerDown(PointerEventData eventData)
     {
+        if (!TutorialManager.Permite(TutorialManager.Zona.Ingrediente)) return;
         if (ingredienteRenderer.enabled)
             return;
 

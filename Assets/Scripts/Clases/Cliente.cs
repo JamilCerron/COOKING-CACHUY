@@ -29,7 +29,6 @@ public class Cliente : MonoBehaviour
     [SerializeField] private Transform mesaObjetivo;
     [SerializeField] private int numeroMesa;
 
-
     [Space(10)]
     [Header("PEDIDOS")]
     [SerializeField] private Platillo[] platillosPedibles;
@@ -41,16 +40,13 @@ public class Cliente : MonoBehaviour
     [SerializeField] private int tiempoEsperaPlatillo;
     [SerializeField] private float penalizacionPedidoEquivocado = 8f;
 
-
     [Space(10)]
     [Header("TUTORIAL")]
     [SerializeField] private bool Autoiniciable = true;
 
-
     [Space(10)]
     [Header("VISUALIZACIÓN")]
     [SerializeField] private List<Sprite> clientesSpr;
-    // Lo visual (personaje, sentarse, emociones...) está en ClienteAnimacion
     private ClienteAnimacion animacion;
 
     [Header("A*")]
@@ -60,7 +56,6 @@ public class Cliente : MonoBehaviour
     [Header("SOLO LECTURA")]
     [SerializeField] private EstadoEspera estadoDeEsperaActual = EstadoEspera.BuscandoAsiento;
     [SerializeField] private EstadoEmocional estadoEmocionalActual = EstadoEmocional.Feliz;
-
 
     private Camera miCamara;
 
@@ -75,7 +70,7 @@ public class Cliente : MonoBehaviour
     private Coroutine corrutinaMovimiento;
     private Coroutine corrutinaSaliendo;
 
-    float tiempoTranscurrido = 0; //DEBERIA IRSE
+    float tiempoTranscurrido = 0;
     public const string TextoMesaDisponible = "Mesa\ndisponible";
 
     public static event Action<int, int?, int> OnSeHaOrdenado;
@@ -83,8 +78,6 @@ public class Cliente : MonoBehaviour
     public static event Action<int> OnPlatilloEntregado;
     public static event Action<GameObject, Transform> OnClienteDestruido;
 
-
-    //TUTORIAL
     public static event Action OnListoParaOrdenar;
     public static event Action OnOrdenado;
     public static event Action OnEntregado;
@@ -149,7 +142,6 @@ public class Cliente : MonoBehaviour
         }
     }
 
-    //ESTADOS
     private IEnumerator BuscarAsiento()
     {
         yield return StartCoroutine(MoverAMesa(mesaObjetivo.position));
@@ -207,7 +199,6 @@ public class Cliente : MonoBehaviour
             transform.position = posicionFinal;
         }
 
-        // Si el A* no llegó exacto (punto dentro de un obstáculo), termina el tramo en línea recta
         float restante = Vector2.Distance(transform.position, destino);
         if (restante > 0.01f)
         {
@@ -223,7 +214,6 @@ public class Cliente : MonoBehaviour
             }
             transform.position = hasta;
         }
-
 
         animacion.Caminar(false);
     }
@@ -259,14 +249,12 @@ public class Cliente : MonoBehaviour
     }
     IEnumerator Salir()
     {
-        // Libera el pedido; si ya nadie pide lo que hay en el emplatado, se descarta
         GestorDePlatillos.Instancia.LiberarPedido(platilloElegido, entradaElegida);
 
         PortaComandas.Instancia.EliminarTicket(numeroMesa);
 
         OnDialogoClienteActualizado?.Invoke(numeroMesa, TextoMesaDisponible);
 
-        // Se levanta (con rabieta si se va enojado) y se voltea hacia la salida
         yield return StartCoroutine(animacion.Levantarse());
         animacion.MirarIzquierda(true);
         yield return StartCoroutine(MoverAMesa(posicionInicial));
@@ -274,7 +262,6 @@ public class Cliente : MonoBehaviour
         Destroy(gameObject);
     }
 
-    //ACCIONES
     T ElegirAleatorio<T>(T[] opciones)
     {
         if (opciones.Length == 0) return default;
@@ -282,7 +269,6 @@ public class Cliente : MonoBehaviour
     }
     public void Ordenar()
     {
-        // Evita pedidos (y tickets) duplicados por doble clic
         if (estadoDeEsperaActual != EstadoEspera.ListoParaOrdenar) return;
 
         reproductor.ReproducirSFX_Corto(clip_tomandoPedido);
@@ -290,6 +276,12 @@ public class Cliente : MonoBehaviour
 
         platilloElegido = ElegirAleatorio(platillosPedibles);
         entradaElegida = ElegirAleatorio(entradasPedibles);
+        if (TutorialManager.Instancia != null && TutorialManager.Instancia.enTutorial)
+        {
+            Entrada entradaTutorial = TutorialManager.Instancia.EntradaTutorial();
+            if (entradaTutorial != null)
+                entradaElegida = entradaTutorial;
+        }
 
         int? idEntrada = entradaElegida != null ? entradaElegida.idEntrada : null;
 

@@ -6,10 +6,10 @@ using UnityEngine.SceneManagement;
 public class VentanillaPase : MonoBehaviour
 {
     public static VentanillaPase Instancia;
+    public static event System.Action OnPedidoEnVentanilla;
 
     public static bool Activa =>
-        Instancia != null && Instancia.isActiveAndEnabled &&
-        !(TutorialManager.Instancia != null && TutorialManager.Instancia.enTutorial);
+        Instancia != null && Instancia.isActiveAndEnabled;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Iniciar()
@@ -163,6 +163,7 @@ public class VentanillaPase : MonoBehaviour
         g.DespacharBandeja();
         pedido = nuevo;
         MostrarPedido();
+        OnPedidoEnVentanilla?.Invoke();
     }
 
     public bool IntentarEntregar(Vector2 punto)

@@ -9,6 +9,7 @@ public class QuitarEntradaServida : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData e)
     {
+        if (!TutorialManager.Permite(TutorialManager.Zona.Entrada)) return;
         if (e.dragging) return;
         var g = GestorDePlatillos.Instancia;
         if (g == null || descartar == null) return;

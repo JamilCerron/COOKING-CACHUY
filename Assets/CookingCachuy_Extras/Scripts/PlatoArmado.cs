@@ -26,6 +26,7 @@ public class PlatoArmado : MonoBehaviour
     Vector3 posicionBase;
 
     public bool Ocupado { get; set; }
+    public event Action<ArrastreCocido> OnItemAgregado;
     public int Cantidad => items.Count;
     public Bounds Limites => zona != null ? zona.bounds : new Bounds(transform.position, Vector3.one);
 
@@ -83,6 +84,7 @@ public class PlatoArmado : MonoBehaviour
         a.enPlato = true; a.lugar = null;
         a.transform.SetParent(transform, true);
         Acomodar();
+        OnItemAgregado?.Invoke(a);
         return true;
     }
 

@@ -71,25 +71,21 @@ public class GameManager : MonoBehaviour
 
     private EstadoJuego estadoPrevio = EstadoJuego.MenuPrincipal;
     private bool forzarCargaNivel = false;
+    private SelectorModoInicio selectorModo;
 
     public ConfiguracionNivel NivelActual => niveles[nivelActual - 1];
 
-    /// <summary>True si hay un nivel guardado (útil para habilitar el botón "Continuar").</summary>
     public static bool HayPartidaGuardada => PlayerPrefs.HasKey(ClaveNivelGuardado);
 
-    // Cada sistema se suscribe a este evento y se configura a sí mismo.
     public event Action<ConfiguracionNivel> OnNivelCargado;
 
-    // Se dispara antes de reiniciar nivel, continuar o volver al menú para limpiar objetos/estados en escena.
     public event Action OnLimpiarPartida;
 
-    // Se mantiene por compatibilidad con quien ya lo escuchaba.
     public event Action OnNivelSuperado;
 
     public int TotalNiveles => niveles.Count;
 
     #endregion
-    /// <summary>Terminó todos los niveles: borra el progreso y vuelve al menú.</summary>
     public void TerminarJuego()
     {
         BorrarProgreso();
@@ -132,7 +128,6 @@ public class GameManager : MonoBehaviour
         CambiarEstadoJuego((EstadoJuego)indice);
     }
 
-    /// <summary>Decide si se entra al tutorial o directo al juego según el progreso guardado.</summary>
     public void VerificarSiPasarEstadoTutorial()
     {
         TutorialManager tutorial = TutorialManager.Instancia;
@@ -146,7 +141,6 @@ public class GameManager : MonoBehaviour
     {
         TutorialManager tutorial = TutorialManager.Instancia;
 
-        // Si el tutorial ya se completó antes, se salta directamente al juego.
         if (estadoJuegoActual == EstadoJuego.Tutorial && tutorial.YaCompletado)
         {
             tutorial.enTutorial = false;
@@ -175,7 +169,6 @@ public class GameManager : MonoBehaviour
                 sistemaTemporizadorDeJuego.ActivarTemporizador = true;
                 navegadorDePaneles.CambiarPanel(NavegadorDePaneles.TipoPanel.HUD);
 
-                // Si solo se reanuda desde la pausa (sin reinicio forzado), no se vuelve a cargar el nivel.
                 if (forzarCargaNivel || estadoPrevio != EstadoJuego.Pausado)
                 {
                     forzarCargaNivel = false;
@@ -222,7 +215,7 @@ public class GameManager : MonoBehaviour
         if (nivelActual >= niveles.Count)
         {
             pasoNivel = false;
-            BorrarProgreso(); // El juego se completó: ya no hay nada que continuar.
+            BorrarProgreso();
             CambiarEstadoJuego(EstadoJuego.Victoria);
             Debug.Log("Se completaron todos los niveles configurados.");
             return;
@@ -239,7 +232,6 @@ public class GameManager : MonoBehaviour
         CargarNivel();
     }
 
-    // Único punto de entrada: avanzar y reiniciar usan el mismo camino.
     private void CargarNivel()
     {
         if (niveles.Count == 0)
@@ -257,19 +249,17 @@ public class GameManager : MonoBehaviour
 
     #region Reinicio, menú y continuación (para OnClick)
 
-    /// <summary>OnClick: empieza de cero el nivel actual sin recargar la escena.</summary>
     public void ReiniciarNivelActual()
     {
         pasoNivel = false;
         sistemaTemporizadorDeJuego.ActivarTemporizador = false;
 
-        OnLimpiarPartida?.Invoke();
+        LimpiarPartidaSegura();
 
         forzarCargaNivel = true;
         VerificarSiPasarEstadoTutorial();
     }
 
-    /// <summary>OnClick: limpia la partida actual y regresa al menú principal sin recargar la escena.</summary>
     public void VolverAlMenuPrincipal()
     {
         pasoNivel = false;
@@ -279,30 +269,52 @@ public class GameManager : MonoBehaviour
         if (TutorialManager.Instancia != null)
             TutorialManager.Instancia.enTutorial = false;
 
-        OnLimpiarPartida?.Invoke();
+        LimpiarPartidaSegura();
         CambiarEstadoJuego(EstadoJuego.MenuPrincipal);
     }
+    public void MostrarSelectorModo()
+    {
+        if (selectorModo == null)
+            selectorModo = new GameObject("SelectorModoInicio").AddComponent<SelectorModoInicio>();
+        selectorModo.Mostrar();
+    }
+
+    private void LimpiarPartidaSegura()
+    {
+        if (OnLimpiarPartida == null)
+            return;
+
+        foreach (Delegate manejador in OnLimpiarPartida.GetInvocationList())
+        {
+            try
+            {
+                ((Action)manejador)();
+            }
+            catch (Exception error)
+            {
+                Debug.LogException(error);
+            }
+        }
+    }
+
     public void IniciarNuevaPartida()
     {
         nivelActual = 1;
         pasoNivel = false;
         sistemaTemporizadorDeJuego.ActivarTemporizador = false;
 
-        OnLimpiarPartida?.Invoke();
+        LimpiarPartidaSegura();
 
         forzarCargaNivel = true;
         VerificarSiPasarEstadoTutorial();
     }
-    /// <summary>
-    /// OnClick: continúa desde el último nivel guardado sin recargar la escena.
-    /// </summary>
     public void ContinuarNivel()
     {
         nivelActual = Mathf.Clamp(PlayerPrefs.GetInt(ClaveNivelGuardado, 1), 1, Mathf.Max(1, niveles.Count));
         pasoNivel = false;
         sistemaTemporizadorDeJuego.ActivarTemporizador = false;
 
-        OnLimpiarPartida?.Invoke();
+        LimpiarPartidaSegura();
 
         forzarCargaNivel = true;
         VerificarSiPasarEstadoTutorial();
@@ -310,7 +322,6 @@ public class GameManager : MonoBehaviour
 
     private void GuardarProgreso()
     {
-        // El nivel 1 no se guarda: así "Continuar" solo está disponible con progreso real.
         if (nivelActual <= 1)
             return;
 
@@ -340,6 +351,30 @@ public class GameManager : MonoBehaviour
     #endregion
 
     #region Botones de estación
+
+    public Transform ObtenerTransformBoton(TipoBoton tipo)
+    {
+        ButtonData data = buttons.Find(b => b.tipoBoton == tipo);
+        return data != null && data.boton != null ? data.boton.transform : null;
+    }
+
+    public void ActivarTodosLosBotones()
+    {
+        foreach (ButtonData data in buttons)
+        {
+            if (data.boton != null)
+                data.boton.interactable = true;
+        }
+    }
+
+    public void DesactivarTodosLosBotones()
+    {
+        foreach (ButtonData data in buttons)
+        {
+            if (data.boton != null)
+                data.boton.interactable = false;
+        }
+    }
 
     public void ActivarBoton(TipoBoton tipoSeleccionado)
     {

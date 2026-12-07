@@ -6,6 +6,7 @@ using UnityEngine.EventSystems;
 public class RejillaCocidos : MonoBehaviour
 {
     public static RejillaCocidos Instancia;
+    public event System.Action OnCocidoRecibido;
 
     public Mezclador mezclador;
     public Transform[] puntos;
@@ -163,6 +164,7 @@ public class RejillaCocidos : MonoBehaviour
     public void Recibir(Transform t)
     {
         Preparar(t);
+        OnCocidoRecibido?.Invoke();
         var libre = PuntoLibre();
         if (libre != null) { Colocar(t, libre); return; }
         foreach (var r in t.GetComponentsInChildren<Renderer>()) r.enabled = false;

@@ -7,6 +7,7 @@ public class ToqueEnPlato : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData e)
     {
+        if (!TutorialManager.Permite(TutorialManager.Zona.Timbre)) return;
         if (e.dragging || !armarAlTocarPlato) return;
         var p = GetComponent<PlatoArmado>();
         if (p != null) p.Tocar();

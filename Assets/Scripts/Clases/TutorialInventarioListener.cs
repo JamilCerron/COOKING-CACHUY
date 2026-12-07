@@ -7,6 +7,7 @@ public class TutorialInventarioListener : MonoBehaviour
     [SerializeField] private InventarioConColocaciones inventario;
 
     public event Action OnInventarioLleno;
+    public event Action OnIngredienteAnadido;
     public event Action<SpriteRenderer, Canvas> OnPrimerTiketAnadido;
     public event Action<SpriteRenderer, Canvas> OnSegundoTiketAnadido;
 
@@ -26,6 +27,8 @@ public class TutorialInventarioListener : MonoBehaviour
 
     private void EvaluarReglasTutorial(Transform objeto)
     {
+        if (objeto != null && objeto.GetComponent<Ingrediente>() != null)
+            OnIngredienteAnadido?.Invoke();
         VerificarIngredientes();
         VerificarTicket(objeto);
     }

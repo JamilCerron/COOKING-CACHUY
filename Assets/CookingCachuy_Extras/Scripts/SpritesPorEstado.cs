@@ -4,6 +4,7 @@ using UnityEngine.EventSystems;
 [RequireComponent(typeof(Ingrediente))]
 public class SpritesPorEstado : MonoBehaviour, IBeginDragHandler, IEndDragHandler
 {
+    private bool bloqueoTutorial;
     public Sprite alArrastrar;
     public Sprite cortado;
     public Sprite cocido;
@@ -31,12 +32,15 @@ public class SpritesPorEstado : MonoBehaviour, IBeginDragHandler, IEndDragHandle
 
     public void OnBeginDrag(PointerEventData e)
     {
+        bloqueoTutorial = !(TutorialManager.Permite(TutorialManager.Zona.Ingrediente));
+        if (bloqueoTutorial) return;
         arrastrando = true;
         if (alArrastrar != null && spriteBase != null && EsCrudo() && sr != null) DejarSaco();
     }
 
     public void OnEndDrag(PointerEventData e)
     {
+        if (bloqueoTutorial) return;
         arrastrando = false;
         if (sacoQuieto != null) Destroy(sacoQuieto, 0.05f);
         sacoQuieto = null;
@@ -89,7 +93,7 @@ public class SpritesPorEstado : MonoBehaviour, IBeginDragHandler, IEndDragHandle
             case Ingrediente.Estado.Cortado: deseado = cortado; break;
         }
         if (deseado == null) deseado = Faltante(ingrediente.ObtenerEstado());
-        if (deseado == null && arrastrando && EsCrudo()) deseado = alArrastrar;
+        if (deseado == null && (arrastrando || EnCocinador()) && EsCrudo()) deseado = alArrastrar;
 
         if (deseado != null)
         {
@@ -124,6 +128,11 @@ public class SpritesPorEstado : MonoBehaviour, IBeginDragHandler, IEndDragHandle
         faltante = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), tex.width / Mathf.Max(0.01f, ancho));
         estadoFaltante = estado;
         return faltante;
+    }
+
+    bool EnCocinador()
+    {
+        return transform.parent != null && GetComponentInParent<Cocinador>() != null;
     }
 
     bool EsCrudo()

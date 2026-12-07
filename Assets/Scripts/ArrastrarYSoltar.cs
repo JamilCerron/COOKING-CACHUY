@@ -8,6 +8,7 @@ public class ArrastrarYSoltar : MonoBehaviour,
     IDragHandler,
     IEndDragHandler
 {
+    private bool bloqueoTutorial;
     private SpriteRenderer spriteRenderer;
     private int sortingOrderInicial;
     [SerializeField] private int prioridadAlArrastrar = 100;
@@ -26,20 +27,25 @@ public class ArrastrarYSoltar : MonoBehaviour,
     [SerializeField] private AudioClip clip_SoltarEntradaEnBandeja;
 
     [SerializeField] private int ordenEntradaServida = 55;
-    public static event Action<Transform, Transform> OnHaCaidoEnCasillaEspecial; //AGREGADO DE MANERA TEMPORAL
+    public static event Action<Transform, Transform> OnHaCaidoEnCasillaEspecial;
 
     private void Awake()
     {
         boxCollider = GetComponent<BoxCollider2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
 
-        //if (spriteRenderer != null)
-        //{
-        //    sortingOrderInicial = spriteRenderer.sortingOrder;
-        //}
     }
+    private bool PermiteTutorial()
+    {
+        if (CompareTag("Entrada")) return TutorialManager.Permite(TutorialManager.Zona.Entrada);
+        if (CompareTag("Ingrediente")) return TutorialManager.Permite(TutorialManager.Zona.Ingrediente);
+        return true;
+    }
+
     public void OnBeginDrag(PointerEventData eventData)
     {
+        bloqueoTutorial = !PermiteTutorial();
+        if (bloqueoTutorial) return;
         if (estadoBloqueoActual == EstadoBloqueado.Bloqueado) return;
         posicionInicial = transform.position;
         padreInicial = transform.parent;
@@ -53,6 +59,7 @@ public class ArrastrarYSoltar : MonoBehaviour,
 
     public void OnDrag(PointerEventData eventData)
     {
+        if (bloqueoTutorial) return;
         if (estadoBloqueoActual == EstadoBloqueado.Bloqueado) return;
         Vector3 posicion = Camera.main.ScreenToWorldPoint(eventData.position);
         posicion.z = transform.position.z;
@@ -60,6 +67,7 @@ public class ArrastrarYSoltar : MonoBehaviour,
     }
     public void OnEndDrag(PointerEventData eventData)
     {
+        if (bloqueoTutorial) return;
         if (estadoBloqueoActual == EstadoBloqueado.Bloqueado) return;
 
         if (spriteRenderer != null)
@@ -67,7 +75,6 @@ public class ArrastrarYSoltar : MonoBehaviour,
             spriteRenderer.sortingOrder = sortingOrderInicial;
         }
 
-        // Se usa la posición del objeto (la misma que usa OverlapPoint), no la del puntero
         Vector2 posPantalla = Camera.main.WorldToScreenPoint(transform.position);
         bool hayBloqueador = ObtenerOrdenBloqueador(posPantalla, out int capaBloq, out int ordenBloq);
 
@@ -79,7 +86,7 @@ public class ArrastrarYSoltar : MonoBehaviour,
             if (objeto.CompareTag("BandejaDeCortar") && gameObject.CompareTag("Ingrediente") && gameObject.GetComponent<Ingrediente>().ObtenerEstado()!=Ingrediente.Estado.Cortado)
             {
                 objeto.gameObject.GetComponent<TablaDePicar>().EvaluarAnadir(transform);
-                return; //CON ESTO EVITAMOS LA LECTURA DE VOLVER A SU POSICION INICIAL SI YA SE HA SOLTADO EN LA BANDEJA DE CORTAR
+                return;
             }
 
             else if (objeto.CompareTag("AguaOlla") && gameObject.CompareTag("Ingrediente"))
@@ -110,7 +117,6 @@ public class ArrastrarYSoltar : MonoBehaviour,
                     return;
                 }
 
-                // Rechazada: vuelve a su posición original.
                 transform.position = posicionInicial;
                 return;
             }
@@ -185,7 +191,6 @@ public class ArrastrarYSoltar : MonoBehaviour,
         CambiarEstadoDeBloqueo(EstadoBloqueado.SinBloqueo);
     }
 
-
     private bool ObtenerOrdenBloqueador(Vector2 posicionPantalla, out int capa, out int orden)
     {
         capa = 0; orden = 0;
@@ -212,10 +217,10 @@ public class ArrastrarYSoltar : MonoBehaviour,
     private bool BloqueadorCubre(Collider2D col, int capaBloq, int ordenBloq)
     {
         SpriteRenderer sr = col.GetComponentInParent<SpriteRenderer>();
-        if (sr == null) return true; // sin sprite no se puede comparar: se considera bloqueado
+        if (sr == null) return true;
 
         int capaSprite = SortingLayer.GetLayerValueFromID(sr.sortingLayerID);
         if (capaSprite != capaBloq) return capaSprite < capaBloq;
-        return sr.sortingOrder <= ordenBloq; // en empate, gana el bloqueador
+        return sr.sortingOrder <= ordenBloq;
     }
 }

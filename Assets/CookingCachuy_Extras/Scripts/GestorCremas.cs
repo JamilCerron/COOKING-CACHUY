@@ -10,12 +10,14 @@ public enum TipoCrema { Ketchup = 0, Mostaza = 1, Mayonesa = 2 }
 public class GestorCremas : MonoBehaviour
 {
     public static GestorCremas Instancia;
+    public event System.Action<TipoCrema> OnCremaAgregada;
 
     [Header("Pedidos")]
     [Range(0f, 1f)] 
     public float probabilidadCremas = 0.4f;
     [Range(1, 3)] public int maxCremasPorPedido = 2;
     public bool sinCremasEnTutorial = true;
+    public TipoCrema cremaTutorial = TipoCrema.Mayonesa;
 
     [Header("Pago")]
     public int propinaPorCrema = 1;
@@ -81,7 +83,13 @@ public class GestorCremas : MonoBehaviour
         revisados.Add(t);
 
         bool tutorial = TutorialManager.Instancia != null && TutorialManager.Instancia.enTutorial;
-        if ((sinCremasEnTutorial && tutorial) || Random.value > probabilidadCremas) return;
+        if (tutorial)
+        {
+            pedidas[t] = new List<TipoCrema> { cremaTutorial };
+            tmp.text += "\n+" + Nombres[(int)cremaTutorial];
+            return;
+        }
+        if (Random.value > probabilidadCremas) return;
 
         var opciones = new List<TipoCrema> { TipoCrema.Ketchup, TipoCrema.Mostaza, TipoCrema.Mayonesa };
         int n = Random.Range(1, maxCremasPorPedido + 1);
@@ -97,6 +105,8 @@ public class GestorCremas : MonoBehaviour
     }
 
     public bool Tiene(TipoCrema c) => enBandeja.Contains(c);
+
+    public static string NombreCrema(TipoCrema c) => Nombres[(int)c];
 
     public bool EstaSobreBandeja(Vector2 puntoMundo) => zonaBandeja != null && zonaBandeja.OverlapPoint(puntoMundo);
 
@@ -197,6 +207,7 @@ public class GestorCremas : MonoBehaviour
         go.AddComponent<BoxCollider2D>();
         go.AddComponent<CremaEnBandeja>().tipo = c;
         visuales[i] = go;
+        OnCremaAgregada?.Invoke(c);
         return true;
     }
 

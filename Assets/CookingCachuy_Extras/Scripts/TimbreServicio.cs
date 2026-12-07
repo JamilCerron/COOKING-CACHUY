@@ -2,9 +2,6 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-/// Timbre de servicio de la zona de emplatado.
-/// Al tocarlo: suena (animación del sprite sheet) y baja la tapa del plato para cocinarlo.
-/// Cómo ponerlo: arrastra el sprite "timbre" a la escena y agrégale este componente.
 [RequireComponent(typeof(SpriteRenderer))]
 [RequireComponent(typeof(BoxCollider2D))]
 public class TimbreServicio : MonoBehaviour, IPointerClickHandler
@@ -22,6 +19,7 @@ public class TimbreServicio : MonoBehaviour, IPointerClickHandler
     SpriteRenderer sr;
     Sprite[] frames;
     bool sonando;
+    public event System.Action OnTimbreTocado;
 
     void Reset()
     {
@@ -38,12 +36,13 @@ public class TimbreServicio : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData e)
     {
+        if (!TutorialManager.Permite(TutorialManager.Zona.Timbre)) return;
         if (e.dragging) return;
         Sonar();
+        OnTimbreTocado?.Invoke();
         if (cocinarAlTocar && PlatoArmado.Instancia != null) PlatoArmado.Instancia.Tocar();
     }
 
-    /// También se puede llamar desde otro script para que suene.
     public void Sonar()
     {
         if (sonando || frames == null || frames.Length == 0) return;

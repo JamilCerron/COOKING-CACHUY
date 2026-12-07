@@ -21358,6 +21358,7 @@ MonoBehaviour:
   probabilidadCremas: 0.4
   maxCremasPorPedido: 2
   sinCremasEnTutorial: 1
+  cremaTutorial: 2
   propinaPorCrema: 1
   descuentoSiFalla: 2
   zonaBandeja: {fileID: 1448579462}
