@@ -175,6 +175,10 @@ public class TutorialManager : MonoBehaviour
     private readonly HashSet<AccionEsperada> accionesPendientes = new();
     private readonly HashSet<Zona> zonasPermitidas = new();
     private Transform ultimoCocinador;
+    private bool clienteListo;
+    private bool introTerminada;
+
+    public bool PermiteClientes => !enTutorial || corrutinaTutorial == null || introTerminada;
     private Entrada entradaTutorial;
 
     public static bool Permite(Zona zona)
@@ -290,6 +294,8 @@ public class TutorialManager : MonoBehaviour
 
     public void VerificarContinuar(AccionEsperada accion)
     {
+        if (accion == AccionEsperada.Cliente_ListoParaOrdenar)
+            clienteListo = true;
         if (!enTutorial || continuar)
             return;
 
@@ -345,8 +351,14 @@ public class TutorialManager : MonoBehaviour
         accionesPendientes.Clear();
         zonasPermitidas.Clear();
         ultimoCocinador = null;
+        OcultarEtiquetasIngredientes();
+        clienteListo = false;
+        introTerminada = false;
+        ReanudarTrasNota();
+        OcultarMarco();
         OcultarCursor();
         siguientePedido = false;
+        OcultarNota();
         if (botonSiguiente != null)
             botonSiguiente.gameObject.SetActive(false);
         if (TMP != null)
@@ -501,24 +513,400 @@ public class TutorialManager : MonoBehaviour
         continuar = false;
     }
 
+    private IEnumerator MostrarYEsperarClickVarios(string mensaje, string texto, params Transform[] objetivos)
+    {
+        MostrarMarco(objetivos[0], texto);
+        marcoObjetivos.Clear();
+        foreach (Transform objetivo in objetivos)
+        {
+            if (objetivo != null)
+                marcoObjetivos.Add(objetivo);
+        }
+        if (marcoObjetivos.Count > 0)
+            marco.gameObject.SetActive(true);
+        yield return MostrarYEsperarClick(mensaje);
+        OcultarMarco();
+    }
+
     private IEnumerator MostrarYEsperarClick(string mensaje, Transform origen, Transform destino, string texto)
     {
-        MostrarCursor(origen, destino, texto);
+        MostrarMarco(destino != null ? destino : origen, texto);
         yield return MostrarYEsperarClick(mensaje);
-        OcultarCursor();
+        OcultarMarco();
+    }
+
+    private RectTransform marco;
+    private RectTransform[] marcoLados;
+    private TextMeshProUGUI marcoTexto;
+    private Transform marcoObjetivo;
+    private readonly List<Transform> marcoObjetivos = new List<Transform>();
+
+    private void CrearMarco()
+    {
+        if (cursor == null)
+            CrearCursor();
+
+        GameObject raiz = new GameObject("MarcoTutorial", typeof(RectTransform));
+        raiz.transform.SetParent(cursor.parent, false);
+        marco = (RectTransform)raiz.transform;
+        marco.anchorMin = Vector2.zero;
+        marco.anchorMax = Vector2.zero;
+        marco.pivot = Vector2.zero;
+
+        marcoLados = new RectTransform[8];
+        for (int i = 0; i < 8; i++)
+        {
+            GameObject lado = new GameObject("Lado", typeof(RectTransform), typeof(Image));
+            lado.transform.SetParent(raiz.transform, false);
+            Image imagen = lado.GetComponent<Image>();
+            imagen.color = i < 4 ? new Color32(58, 31, 92, 255) : new Color32(255, 214, 74, 255);
+            imagen.raycastTarget = false;
+            marcoLados[i] = (RectTransform)lado.transform;
+        }
+
+        GameObject fondo = new GameObject("Etiqueta", typeof(RectTransform), typeof(Image));
+        fondo.transform.SetParent(raiz.transform, false);
+        RectTransform frt = (RectTransform)fondo.transform;
+        frt.anchorMin = new Vector2(0.5f, 0f);
+        frt.anchorMax = new Vector2(0.5f, 0f);
+        frt.pivot = new Vector2(0.5f, 1f);
+        frt.anchoredPosition = new Vector2(0f, -14f);
+        frt.sizeDelta = new Vector2(240f, 48f);
+        Image imagenFondo = fondo.GetComponent<Image>();
+        imagenFondo.color = new Color(0.1f, 0.07f, 0.05f, 0.85f);
+        imagenFondo.raycastTarget = false;
+        marcoTexto = CrearTextoNota(fondo.transform, cursorTexto != null ? cursorTexto.font : null, new Color32(255, 214, 74, 255), 16f, 28f, new Vector2(8f, 4f));
+
+        raiz.SetActive(false);
+    }
+
+    private void MostrarMarco(Transform objetivo, string texto)
+    {
+        if (marco == null)
+            CrearMarco();
+        marcoObjetivo = objetivo;
+        marcoObjetivos.Clear();
+        if (objetivo != null)
+            marcoObjetivos.Add(objetivo);
+        marcoTexto.text = texto;
+        marcoTexto.transform.parent.gameObject.SetActive(!string.IsNullOrEmpty(texto));
+        marco.gameObject.SetActive(objetivo != null);
+    }
+
+    private void OcultarMarco()
+    {
+        marcoObjetivo = null;
+        marcoObjetivos.Clear();
+        if (marco != null)
+            marco.gameObject.SetActive(false);
+    }
+
+    private bool RectEnPantalla(Transform objetivo, out Rect rect)
+    {
+        rect = default;
+        Vector3[] esquinas = new Vector3[4];
+        if (objetivo is RectTransform rectObjetivo)
+        {
+            Canvas canvas = objetivo.GetComponentInParent<Canvas>();
+            if (canvas == null)
+                return false;
+            canvas = canvas.rootCanvas;
+            Camera camaraCanvas = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            rectObjetivo.GetWorldCorners(esquinas);
+            for (int i = 0; i < 4; i++)
+                esquinas[i] = RectTransformUtility.WorldToScreenPoint(camaraCanvas, esquinas[i]);
+        }
+        else
+        {
+            Renderer renderer = objetivo.GetComponentInChildren<Renderer>();
+            Collider2D colision = objetivo.GetComponentInChildren<Collider2D>();
+            Bounds limites;
+            if (renderer != null)
+                limites = renderer.bounds;
+            else if (colision != null)
+                limites = colision.bounds;
+            else
+                return false;
+            Camera camara = Camera.main;
+            if (camara == null)
+                return false;
+            esquinas[0] = camara.WorldToScreenPoint(limites.min);
+            esquinas[1] = camara.WorldToScreenPoint(limites.max);
+            esquinas[2] = esquinas[0];
+            esquinas[3] = esquinas[1];
+        }
+
+        float minX = Mathf.Min(esquinas[0].x, esquinas[1].x, esquinas[2].x, esquinas[3].x);
+        float maxX = Mathf.Max(esquinas[0].x, esquinas[1].x, esquinas[2].x, esquinas[3].x);
+        float minY = Mathf.Min(esquinas[0].y, esquinas[1].y, esquinas[2].y, esquinas[3].y);
+        float maxY = Mathf.Max(esquinas[0].y, esquinas[1].y, esquinas[2].y, esquinas[3].y);
+        rect = Rect.MinMaxRect(minX, minY, maxX, maxY);
+        return true;
+    }
+
+    private void ActualizarMarco(bool pausado)
+    {
+        if (marco == null || !marco.gameObject.activeSelf)
+            return;
+        bool hayRect = false;
+        Rect rect = default;
+        foreach (Transform objetivo in marcoObjetivos)
+        {
+            if (objetivo == null || !RectEnPantalla(objetivo, out Rect parcial))
+                continue;
+            rect = hayRect ? Rect.MinMaxRect(Mathf.Min(rect.xMin, parcial.xMin), Mathf.Min(rect.yMin, parcial.yMin),
+                Mathf.Max(rect.xMax, parcial.xMax), Mathf.Max(rect.yMax, parcial.yMax)) : parcial;
+            hayRect = true;
+        }
+        if (!hayRect || pausado)
+        {
+            marco.localScale = Vector3.zero;
+            return;
+        }
+
+        float escala = cursor.parent.GetComponent<Canvas>().scaleFactor;
+        float pulso = 3f + 3f * Mathf.Abs(Mathf.Sin(Time.unscaledTime * 4f));
+        float margen = pulso * escala;
+        rect = Rect.MinMaxRect(rect.xMin - margen, rect.yMin - margen, rect.xMax + margen, rect.yMax + margen);
+
+        marco.localScale = Vector3.one;
+        marco.position = new Vector3(rect.xMin, rect.yMin, 0f);
+        Vector2 tamano = rect.size / Mathf.Max(0.0001f, escala);
+        marco.sizeDelta = tamano;
+
+        float grueso = 3f;
+        float borde = 1.5f;
+        for (int i = 0; i < 8; i++)
+        {
+            float g = i < 4 ? grueso + borde * 2f : grueso;
+            float desfase = i < 4 ? -borde : 0f;
+            RectTransform lado = marcoLados[i];
+            lado.anchorMin = Vector2.zero;
+            lado.anchorMax = Vector2.zero;
+            lado.pivot = Vector2.zero;
+            switch (i % 4)
+            {
+                case 0:
+                    lado.anchoredPosition = new Vector2(desfase, desfase);
+                    lado.sizeDelta = new Vector2(tamano.x - desfase * 2f, g);
+                    break;
+                case 1:
+                    lado.anchoredPosition = new Vector2(desfase, tamano.y - g - desfase);
+                    lado.sizeDelta = new Vector2(tamano.x - desfase * 2f, g);
+                    break;
+                case 2:
+                    lado.anchoredPosition = new Vector2(desfase, desfase);
+                    lado.sizeDelta = new Vector2(g, tamano.y - desfase * 2f);
+                    break;
+                default:
+                    lado.anchoredPosition = new Vector2(tamano.x - g - desfase, desfase);
+                    lado.sizeDelta = new Vector2(g, tamano.y - desfase * 2f);
+                    break;
+            }
+        }
     }
 
     private IEnumerator MostrarYEsperarClick(string mensaje, string sufijo = SufijoContinuar)
     {
         accionesPendientes.Clear();
-        TMP.text = mensaje;
-        yield return new WaitForSeconds(PausaAntesDeContinuar);
-
-        TMP.text = mensaje + sufijo;
+        MostrarNota(mensaje + sufijo);
         EstablecerAccionesEsperadas(AccionEsperada.PulsarBloqueador);
-        MostrarBotonSiguiente(true);
         yield return EsperarAccion();
-        MostrarBotonSiguiente(false);
+        OcultarNota();
+    }
+
+    [SerializeField] private TMP_FontAsset fuenteNotas;
+    private Canvas canvasNotas;
+    private GameObject nota;
+    private TextMeshProUGUI notaTexto;
+    private GameObject instruccion;
+    private TextMeshProUGUI instruccionTexto;
+    private float notaDesde;
+    private RectTransform notaCaja;
+    private Image notaFondo;
+    private bool notaArriba;
+    private bool pausaPorNota;
+    private float escalaAntesDeNota = 1f;
+
+    private void PausarPorNota()
+    {
+        if (pausaPorNota)
+            return;
+        escalaAntesDeNota = Time.timeScale;
+        Time.timeScale = 0f;
+        pausaPorNota = true;
+    }
+
+    private void ReanudarTrasNota()
+    {
+        if (!pausaPorNota)
+            return;
+        Time.timeScale = escalaAntesDeNota;
+        pausaPorNota = false;
+    }
+
+    private void CrearNotas()
+    {
+        GameObject go = new GameObject("CanvasNotasTutorial", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+        go.transform.SetParent(transform, false);
+        canvasNotas = go.GetComponent<Canvas>();
+        canvasNotas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvasNotas.sortingOrder = 900;
+        CanvasScaler escalador = go.GetComponent<CanvasScaler>();
+        escalador.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        escalador.referenceResolution = new Vector2(1920f, 1080f);
+        escalador.matchWidthOrHeight = 0.5f;
+
+        TMP_FontAsset fuente = fuenteNotas;
+        HUDComedor hud = HudComedor();
+        if (fuente == null && hud != null && hud.textoCuota != null)
+            fuente = hud.textoCuota.font;
+        if (fuente == null && TMP != null)
+            fuente = TMP.font;
+
+        instruccion = new GameObject("Instruccion", typeof(RectTransform), typeof(Image));
+        instruccion.transform.SetParent(go.transform, false);
+        RectTransform irt = (RectTransform)instruccion.transform;
+        irt.anchorMin = new Vector2(0.5f, 1f);
+        irt.anchorMax = new Vector2(0.5f, 1f);
+        irt.pivot = new Vector2(0.5f, 1f);
+        irt.anchoredPosition = new Vector2(0f, -24f);
+        irt.sizeDelta = new Vector2(1000f, 110f);
+        Image fondoInstruccion = instruccion.GetComponent<Image>();
+        fondoInstruccion.color = new Color(0.1f, 0.07f, 0.05f, 0.82f);
+        fondoInstruccion.raycastTarget = false;
+        instruccionTexto = CrearTextoNota(instruccion.transform, fuente, Color.white, 22f, 38f, new Vector2(24f, 10f));
+
+        nota = new GameObject("Nota", typeof(RectTransform), typeof(Image), typeof(Button));
+        nota.transform.SetParent(go.transform, false);
+        RectTransform fondo = (RectTransform)nota.transform;
+        fondo.anchorMin = Vector2.zero;
+        fondo.anchorMax = Vector2.one;
+        fondo.offsetMin = Vector2.zero;
+        fondo.offsetMax = Vector2.zero;
+        nota.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.45f);
+        Button boton = nota.GetComponent<Button>();
+        boton.transition = Selectable.Transition.None;
+        boton.onClick.AddListener(() =>
+        {
+            if (Time.unscaledTime - notaDesde >= 0.35f)
+                VerificarContinuar(AccionEsperada.PulsarBloqueador);
+        });
+
+        GameObject borde = new GameObject("Borde", typeof(RectTransform), typeof(Image));
+        borde.transform.SetParent(nota.transform, false);
+        RectTransform brt = (RectTransform)borde.transform;
+        brt.sizeDelta = new Vector2(920f, 400f);
+        notaCaja = brt;
+        notaFondo = nota.GetComponent<Image>();
+        Image imagenBorde = borde.GetComponent<Image>();
+        imagenBorde.color = new Color(0.35f, 0.22f, 0.12f, 1f);
+        imagenBorde.raycastTarget = false;
+
+        GameObject papel = new GameObject("Papel", typeof(RectTransform), typeof(Image));
+        papel.transform.SetParent(borde.transform, false);
+        RectTransform prt = (RectTransform)papel.transform;
+        prt.anchorMin = Vector2.zero;
+        prt.anchorMax = Vector2.one;
+        prt.offsetMin = new Vector2(8f, 8f);
+        prt.offsetMax = new Vector2(-8f, -8f);
+        Image imagenPapel = papel.GetComponent<Image>();
+        imagenPapel.color = new Color(1f, 0.96f, 0.86f, 1f);
+        imagenPapel.raycastTarget = false;
+
+        notaTexto = CrearTextoNota(papel.transform, fuente, new Color(0.2f, 0.12f, 0.07f), 26f, 46f, new Vector2(48f, 70f));
+        RectTransform nrt = notaTexto.rectTransform;
+        nrt.offsetMin = new Vector2(48f, 80f);
+        nrt.offsetMax = new Vector2(-48f, -36f);
+
+        TextMeshProUGUI pista = CrearTextoNota(papel.transform, fuente, new Color(0.45f, 0.32f, 0.22f), 20f, 28f, Vector2.zero);
+        RectTransform pirt = pista.rectTransform;
+        pirt.anchorMin = new Vector2(0f, 0f);
+        pirt.anchorMax = new Vector2(1f, 0f);
+        pirt.pivot = new Vector2(0.5f, 0f);
+        pirt.offsetMin = new Vector2(24f, 18f);
+        pirt.offsetMax = new Vector2(-24f, 62f);
+        pista.text = "Toque para continuar";
+
+        nota.SetActive(false);
+        instruccion.SetActive(false);
+    }
+
+    private static TextMeshProUGUI CrearTextoNota(Transform padre, TMP_FontAsset fuente, Color color, float minimo, float maximo, Vector2 margen)
+    {
+        GameObject go = new GameObject("Texto", typeof(RectTransform), typeof(TextMeshProUGUI));
+        go.transform.SetParent(padre, false);
+        RectTransform rt = (RectTransform)go.transform;
+        rt.anchorMin = Vector2.zero;
+        rt.anchorMax = Vector2.one;
+        rt.offsetMin = margen;
+        rt.offsetMax = -margen;
+        TextMeshProUGUI texto = go.GetComponent<TextMeshProUGUI>();
+        if (fuente != null)
+            texto.font = fuente;
+        texto.enableAutoSizing = true;
+        texto.fontSizeMin = minimo;
+        texto.fontSizeMax = maximo;
+        texto.alignment = TextAlignmentOptions.Center;
+        texto.color = color;
+        texto.raycastTarget = false;
+        return texto;
+    }
+
+    private void MostrarNota(string mensaje)
+    {
+        if (canvasNotas == null)
+            CrearNotas();
+        notaTexto.text = mensaje;
+        notaDesde = Time.unscaledTime;
+        if (notaArriba)
+        {
+            notaCaja.anchorMin = new Vector2(0.5f, 1f);
+            notaCaja.anchorMax = new Vector2(0.5f, 1f);
+            notaCaja.pivot = new Vector2(0.5f, 1f);
+            notaCaja.anchoredPosition = new Vector2(0f, -20f);
+            notaCaja.sizeDelta = new Vector2(1000f, 230f);
+            notaFondo.color = new Color(0f, 0f, 0f, 0.12f);
+        }
+        else
+        {
+            notaCaja.anchorMin = new Vector2(0.5f, 0.5f);
+            notaCaja.anchorMax = new Vector2(0.5f, 0.5f);
+            notaCaja.pivot = new Vector2(0.5f, 0.5f);
+            notaCaja.anchoredPosition = Vector2.zero;
+            notaCaja.sizeDelta = new Vector2(920f, 400f);
+            notaFondo.color = new Color(0f, 0f, 0f, 0.45f);
+        }
+        nota.SetActive(true);
+        PausarPorNota();
+    }
+
+    private void OcultarNota()
+    {
+        if (nota != null)
+            nota.SetActive(false);
+        ReanudarTrasNota();
+    }
+
+    private void ActualizarNotas(bool pausado)
+    {
+        if (canvasNotas == null)
+        {
+            if (!enTutorial || corrutinaTutorial == null)
+                return;
+            CrearNotas();
+        }
+
+        bool activo = enTutorial && corrutinaTutorial != null && !pausado;
+        canvasNotas.enabled = activo;
+        if (TMP != null && activo)
+            TMP.enabled = false;
+
+        string texto = TMP != null ? TMP.text : "";
+        bool mostrarInstruccion = activo && !nota.activeSelf && !string.IsNullOrEmpty(texto);
+        instruccion.SetActive(mostrarInstruccion);
+        if (mostrarInstruccion && instruccionTexto.text != texto)
+            instruccionTexto.text = texto;
     }
 
     #endregion
@@ -527,6 +915,7 @@ public class TutorialManager : MonoBehaviour
 
     public IEnumerator IniciarTutorial()
     {
+        yield return TutorialInterfaz();
         yield return TutorialAtencionCliente();
         yield return TutorialEstacionCorte();
         yield return TutorialEstacionCoccion();
@@ -535,15 +924,74 @@ public class TutorialManager : MonoBehaviour
         yield return TutorialFinal();
     }
 
+    private IEnumerator TutorialInterfaz()
+    {
+        Permitir();
+        HUDComedor hud = HudComedor();
+        if (hud != null)
+        {
+            for (Transform padre = hud.transform; padre != null; padre = padre.parent)
+            {
+                if (!padre.gameObject.activeSelf)
+                    padre.gameObject.SetActive(true);
+            }
+        }
+
+        yield return MostrarYEsperarClick("¡Bienvenido a Cooking Cachuy!\nAtienda a sus clientes y prepare sus pedidos antes de que se cansen de esperar.");
+        yield return MostrarYEsperarClick("Esta es la Cuota: el dinero que debe juntar en el día.",
+            hud != null && hud.textoCuota != null ? hud.textoCuota.transform : null, null, "Cuota");
+        yield return MostrarYEsperarClick("Aquí ve cuánto lleva ganado. Pedidos completos y rápidos dejan mejor propina.",
+            hud != null && hud.textoGanancia != null ? hud.textoGanancia.transform : null, null, "Ganancia");
+        yield return MostrarYEsperarClick("Este es el tiempo del día. Alcance la Cuota antes de que se acabe.",
+            hud != null && hud.textoTiempo != null ? hud.textoTiempo.transform : null, null, "Tiempo");
+        yield return MostrarYEsperarClickVarios("Con estos botones se mueve entre el Comedor, Corte, Cocción y Emplatado.", "Estaciones",
+            BotonEstacion(GameManager.TipoBoton.BotonIrComedor), BotonEstacion(GameManager.TipoBoton.BotonIrCorte),
+            BotonEstacion(GameManager.TipoBoton.BotonIrCoccion), BotonEstacion(GameManager.TipoBoton.BotonIrEmplatado));
+        GameObject pausa = GameObject.Find("Button_Pausa");
+        yield return MostrarYEsperarClick("Aquí puede pausar el juego y ajustar la música y el sonido.",
+            pausa != null ? pausa.transform : null, null, "Pausa");
+        introTerminada = true;
+    }
+
+    private HUDComedor HudComedor()
+    {
+        return FindFirstObjectByType<HUDComedor>(FindObjectsInactive.Include);
+    }
+
+    private Transform TicketTransform()
+    {
+        foreach (TicketVisual visual in FindObjectsByType<TicketVisual>(FindObjectsSortMode.None))
+        {
+            if (visual != null && visual.isActiveAndEnabled)
+                return visual.transform;
+        }
+        Transform ticket = ObjetivoSprite(TipoSprite.Ticket1);
+        if (ticket != null)
+            return ticket;
+        return portaComandas != null ? portaComandas.transform : null;
+    }
+
+    private Transform ObjetivoGameObject(TipoGameObject tipo)
+    {
+        GameObjectData dato = gameObjects.Find(g => g.tipoGameObject == tipo);
+        return dato != null && dato.objeto != null ? dato.objeto.transform : null;
+    }
+
     private IEnumerator TutorialAtencionCliente()
     {
         Permitir();
         DesactivarGameObject(TipoGameObject.TMP_RecaudacionAcumulado);
         DesactivarGameObject(TipoGameObject.TMP_RecaudacionDiaria);
         DesactivarGameObject(TipoGameObject.TMP_Temporizador);
-        TMP.text = "Espere a que llegue su primer cliente.";
-        EstablecerAccionesEsperadas(AccionEsperada.Cliente_ListoParaOrdenar);
-        yield return EsperarAccion();
+        if (!clienteListo)
+        {
+            TMP.text = "Espere a que llegue su primer cliente.";
+            yield return new WaitUntil(() => clienteListo);
+        }
+
+        Cliente primerCliente = FindFirstObjectByType<Cliente>();
+        yield return MostrarYEsperarClick("¡Llegó un cliente! Los clientes no esperan para siempre: si tarda, se impacientan, luego se enojan y al final se van sin pagar.",
+            primerCliente != null ? primerCliente.transform : null, null, "Cliente");
 
         Permitir(Zona.Mesa);
         TMP.text = "Pulse la mesa para tomar el pedido.";
@@ -562,29 +1010,42 @@ public class TutorialManager : MonoBehaviour
         DesactivarBotones();
 
         Permitir(Zona.Ingrediente);
-        yield return MostrarYEsperarClick("El Ticket dice qué ingredientes usar y si van a la olla o a la sartén.");
+        MostrarEtiquetasIngredientes();
+        notaArriba = true;
+        yield return MostrarYEsperarClick("Estos son los ingredientes de la Estación de Corte.");
+        notaArriba = false;
+        OcultarEtiquetasIngredientes();
 
-        TMP.text = "Mantenga pulsado un ingrediente del Ticket y arrástrelo sobre la Tabla de Picar.";
-        yield return EsperarCondicion(ObjetivoSprite(TipoSprite.RecipienteHigado), TablaTransform(), "Arrastre", TablaConIngrediente);
+        yield return MostrarYEsperarClick("Este es el Ticket del pedido. Dice qué ingredientes usar, si van a la olla o a la sartén, la entrada y la crema.",
+            TicketTransform(), null, "Ticket");
+
+        Ingrediente.TipoIngrediente? primero = PrimerFaltanteCorte();
+        string nombrePrimero = primero.HasValue ? NombreIngrediente(primero.Value) : "ingrediente";
+        TMP.text = "Mantenga pulsado el " + nombrePrimero + " y arrástrelo sobre la Tabla de Picar.";
+        yield return EsperarCondicionGuiada(GuiaCorte, TablaConIngrediente);
 
         TMP.text = "Arrastre el cuchillo sobre el ingrediente para cortarlo.";
-        yield return EsperarCondicion(ObjetivoSprite(TipoSprite.Cuchillo), TablaTransform(), "Arrastre", TablaConIngredienteCortado);
+        yield return EsperarCondicionGuiada(GuiaCorte, TablaConIngredienteCortado);
 
-        yield return MostrarYEsperarClick("Si se equivoca de ingrediente, arrástrelo al Tacho para botarlo.",
-            TablaTransform(), ObjetivoSprite(TipoSprite.TachoCorte), "Arrastre");
-
-        TMP.text = "Ponga un ingrediente cortado en la Rejilla.";
+        TMP.text = "Ponga el ingrediente cortado en la Rejilla.";
         yield return EsperarGuiado(GuiaCorte, AccionEsperada.IngredienteEnRejilla);
 
-        yield return MostrarYEsperarClick("La Rejilla lleva los ingredientes cortados a la Estación de Cocción.");
+        yield return MostrarYEsperarClick("En cada estación hay un Tacho para botar lo que se queme o no sirva.",
+            TachoEn("TachoDeBasuraCorte"), null, "Tacho");
+
+        if (!CorteCompleto())
+        {
+            TMP.text = "Corte el resto del Ticket y póngalo en la Rejilla: " + ListaFaltantesCorte() + ".";
+            yield return EsperarCondicionGuiada(GuiaCorte, CorteCompleto);
+        }
     }
 
     private IEnumerator TutorialEstacionCoccion()
     {
         Permitir(Zona.Ingrediente);
-        TMP.text = "Corte el resto de ingredientes del Ticket. Cuando termine, vaya a la Estación de Cocción.";
+        TMP.text = "¡Todo cortado! Vaya a la Estación de Cocción.";
         ActivarBoton(GameManager.TipoBoton.BotonIrCoccion);
-        yield return Esperar(BotonEstacion(GameManager.TipoBoton.BotonIrCoccion), null, "Cuando termine, pulse", AccionEsperada.PulsarBotonIrCoccion);
+        yield return Esperar(BotonEstacion(GameManager.TipoBoton.BotonIrCoccion), null, "Pulse", AccionEsperada.PulsarBotonIrCoccion);
         DesactivarBotones();
 
         Permitir(Zona.Ingrediente);
@@ -594,17 +1055,16 @@ public class TutorialManager : MonoBehaviour
 
         Permitir(Zona.CocinaPulsar);
         TMP.text = "Pulse la Olla o la Sartén para empezar a cocinar.";
-        yield return Esperar(CocinadorActual(), null, "Pulse", AccionEsperada.PulsarCocinador);
+        yield return EsperarGuiado(GuiaCoccion, AccionEsperada.PulsarCocinador);
 
         Permitir(Zona.Ingrediente, Zona.CocinaPulsar, Zona.CocinaRecoger, Zona.CocinaVaciar, Zona.Plato);
         ActivarBoton(GameManager.TipoBoton.BotonIrCorte);
         ActivarBoton(GameManager.TipoBoton.BotonIrCoccion);
-        yield return MostrarYEsperarClick("La Barra muestra el progreso. Si no recoge la comida a tiempo, se quema. " +
-            "Si se quema, arrastre la Olla o la Sartén al Tacho para botarla y vuelva a Corte por otro ingrediente.",
-            CocinadorActual(), ObjetivoSprite(TipoSprite.TachoCoccion), "Para botar");
+        yield return MostrarYEsperarClick("La Barra muestra el progreso. Si no recoge la comida a tiempo, se quema.\n" +
+            "Si se quema, púlsela para sacarla, arrástrela de la Rejilla de cocidos al Tacho y vuelva a Corte por otro ingrediente.");
 
         TMP.text = "Cuando la Barra se llene, pulse la Olla o la Sartén para pasar la comida a la Rejilla de cocidos.";
-        yield return Esperar(CocinadorActual(), null, "Pulse al estar listo", AccionEsperada.CocidoEnRejilla);
+        yield return EsperarGuiado(GuiaCoccion, AccionEsperada.CocidoEnRejilla);
         DesactivarBotones();
 
         Permitir(Zona.Ingrediente, Zona.CocinaPulsar, Zona.CocinaRecoger, Zona.CocinaVaciar, Zona.Plato);
@@ -619,16 +1079,20 @@ public class TutorialManager : MonoBehaviour
 
     private IEnumerator TutorialEstacionEmplatado()
     {
-        Permitir(Zona.Plato);
-        TMP.text = "Arrastre la comida de la Rejilla de cocidos al plato.";
-        yield return Esperar(RejillaCocidosTransform(), PlatoTransform(), "Arrastre", AccionEsperada.PlatoIngrediente);
-
         Permitir(Zona.Plato, Zona.Timbre, Zona.Ingrediente, Zona.CocinaPulsar, Zona.CocinaRecoger, Zona.CocinaVaciar);
         ActivarBoton(GameManager.TipoBoton.BotonIrCorte);
         ActivarBoton(GameManager.TipoBoton.BotonIrCoccion);
         ActivarBoton(GameManager.TipoBoton.BotonIrEmplatado);
-        TMP.text = "Ponga en el plato todo lo del Ticket y pulse la Campana para servirlo.";
-        yield return EsperarCondicion(TimbreTransform(), null, "Pulse", PlatoListo);
+        while (!PlatoListo())
+        {
+            TMP.text = "Arrastre al plato todo lo del Ticket. Si algo no va, arrástrelo al Tacho.";
+            yield return EsperarCondicionGuiada(GuiaEmplatado, () => PlatoCompleto() || PlatoListo());
+            if (PlatoListo())
+                break;
+
+            TMP.text = "¡Está todo! Pulse la Campana para servir el plato.";
+            yield return EsperarCondicionGuiada(GuiaEmplatado, () => PlatoListo() || !PlatoCompleto());
+        }
         DesactivarBotones();
 
         Permitir(Zona.Entrada);
@@ -659,7 +1123,7 @@ public class TutorialManager : MonoBehaviour
         yield return Esperar(PedidoVentanillaTransform(), ObjetivoSprite(TipoSprite.Mesa1), "Arrastre", AccionEsperada.EntregarPlatillo);
 
         Permitir();
-        yield return MostrarYEsperarClick("¡Pedido entregado! Mientras más completo esté el pedido, mejor será la propina.");
+        yield return MostrarYEsperarClick("¡Pedido entregado! El cliente paga el precio del plato.\nSi le sirve las cremas que pidió, deja propina. Si la entrada o las cremas no son las que pidió, paga menos.");
     }
 
     private IEnumerator TutorialFinal()
@@ -701,14 +1165,324 @@ public class TutorialManager : MonoBehaviour
         OcultarCursor();
     }
 
+    private (Transform, Transform, string) GuiaCoccion()
+    {
+        Cocinador quemado = null;
+        Cocinador listo = null;
+        Cocinador sinEmpezar = null;
+        foreach (Cocinador cocinador in FindObjectsByType<Cocinador>(FindObjectsSortMode.None))
+        {
+            Ingrediente contenido = cocinador.ContenidoActual;
+            if (contenido == null)
+                continue;
+            Ingrediente.Estado estado = contenido.ObtenerEstado();
+            if (estado == Ingrediente.Estado.Quemado)
+                quemado = cocinador;
+            else if (estado == Ingrediente.Estado.Cocido || estado == Ingrediente.Estado.Frito)
+                listo = cocinador;
+            else if (!cocinador.Cocinando)
+                sinEmpezar = cocinador;
+        }
+
+        if (quemado != null)
+            return (quemado.transform, null, "Se quemó: pulse");
+        if (listo != null)
+            return (listo.transform, null, "Listo: pulse");
+        if (sinEmpezar != null)
+            return (sinEmpezar.transform, null, "Pulse para cocinar");
+        return (null, null, "");
+    }
+
     private (Transform, Transform, string) GuiaCorte()
     {
         TablaDePicar tabla = Tabla();
-        if (tabla == null || tabla.Ingrediente == null)
-            return (ObjetivoSprite(TipoSprite.RecipienteHigado), TablaTransform(), "Saque otro");
-        if (tabla.Ingrediente.ObtenerEstado() != Ingrediente.Estado.Cortado)
-            return (ObjetivoSprite(TipoSprite.Cuchillo), TablaTransform(), "Corte");
-        return (TablaTransform(), ObjetivoSprite(TipoSprite.Rejilla), "Arrastre");
+        if (tabla != null && tabla.Ingrediente != null)
+        {
+            if (!IngredientesDeCorte().Contains(tabla.Ingrediente.tipoIngrediente))
+                return (TablaTransform(), TachoEn("TachoDeBasuraCorte"), "No va: bótelo");
+            if (tabla.Ingrediente.ObtenerEstado() != Ingrediente.Estado.Cortado)
+                return (ObjetivoSprite(TipoSprite.Cuchillo), TablaTransform(), "Corte");
+            return (TablaTransform(), ObjetivoSprite(TipoSprite.Rejilla), "Arrastre");
+        }
+
+        Ingrediente.TipoIngrediente? faltante = PrimerFaltanteCorte();
+        if (faltante.HasValue)
+        {
+            Transform fuente = FuenteIngrediente(faltante.Value);
+            return (fuente, TablaTransform(), "Saque " + NombreIngrediente(faltante.Value));
+        }
+        return (null, null, "");
+    }
+
+    private IEnumerator EsperarCondicionGuiada(Func<(Transform, Transform, string)> guia, Func<bool> condicion)
+    {
+        accionesPendientes.Clear();
+        (Transform origen, Transform destino, string texto) = guia();
+        MostrarCursor(origen, destino, texto);
+        guiaDinamica = guia;
+        yield return new WaitUntil(condicion);
+        OcultarCursor();
+    }
+
+    private static readonly Ingrediente.TipoIngrediente[] SinCortar =
+    {
+        Ingrediente.TipoIngrediente.Arroz,
+        Ingrediente.TipoIngrediente.Arverja,
+    };
+
+    private List<PreparacionRequerida> RecetaPedido()
+    {
+        GestorDePlatillos gestor = GestorDePlatillos.Instancia;
+        if (gestor == null || gestor.platillosActivos.Count == 0 || gestor.platillosActivos[0] == null)
+            return new List<PreparacionRequerida>();
+        return gestor.platillosActivos[0].receta;
+    }
+
+    private List<Ingrediente.TipoIngrediente> IngredientesDeCorte()
+    {
+        List<Ingrediente.TipoIngrediente> tipos = new List<Ingrediente.TipoIngrediente>();
+        foreach (PreparacionRequerida paso in RecetaPedido())
+        {
+            if (Array.IndexOf(SinCortar, paso.ingredienteRequerido) < 0 && !tipos.Contains(paso.ingredienteRequerido))
+                tipos.Add(paso.ingredienteRequerido);
+        }
+        return tipos;
+    }
+
+    private bool CortadoEnRejilla(Ingrediente.TipoIngrediente tipo)
+    {
+        foreach (Rejilla rejilla in FindObjectsByType<Rejilla>(FindObjectsSortMode.None))
+        {
+            foreach (Transform elemento in rejilla.ElementosAlmacenados)
+            {
+                if (elemento == null)
+                    continue;
+                Ingrediente ingrediente = elemento.GetComponent<Ingrediente>();
+                if (ingrediente != null && ingrediente.tipoIngrediente == tipo && ingrediente.ObtenerEstado() == Ingrediente.Estado.Cortado)
+                    return true;
+            }
+        }
+        return false;
+    }
+
+    private Ingrediente.TipoIngrediente? PrimerFaltanteCorte()
+    {
+        foreach (Ingrediente.TipoIngrediente tipo in IngredientesDeCorte())
+        {
+            if (!CortadoEnRejilla(tipo))
+                return tipo;
+        }
+        return null;
+    }
+
+    private bool CorteCompleto()
+    {
+        return IngredientesDeCorte().Count > 0 && !PrimerFaltanteCorte().HasValue;
+    }
+
+    private string ListaFaltantesCorte()
+    {
+        List<string> nombres = new List<string>();
+        foreach (Ingrediente.TipoIngrediente tipo in IngredientesDeCorte())
+        {
+            if (!CortadoEnRejilla(tipo))
+                nombres.Add(NombreIngrediente(tipo));
+        }
+        return string.Join(", ", nombres);
+    }
+
+    private static string NombreIngrediente(Ingrediente.TipoIngrediente tipo)
+    {
+        switch (tipo)
+        {
+            case Ingrediente.TipoIngrediente.Higado: return "Hígado";
+            case Ingrediente.TipoIngrediente.Arverja: return "Alverja";
+            default: return tipo.ToString();
+        }
+    }
+
+    private List<Ingrediente> IngredientesEnterosVisibles()
+    {
+        List<Ingrediente> lista = new List<Ingrediente>();
+        TablaDePicar tabla = Tabla();
+        foreach (Ingrediente ingrediente in FindObjectsByType<Ingrediente>(FindObjectsSortMode.None))
+        {
+            Ingrediente.Estado estado = ingrediente.ObtenerEstado();
+            if (estado != Ingrediente.Estado.Entero && estado != Ingrediente.Estado.Crudo)
+                continue;
+            if (tabla != null && tabla.Ingrediente == ingrediente)
+                continue;
+            SpriteRenderer render = ingrediente.GetComponentInChildren<SpriteRenderer>();
+            if (render == null || !render.enabled)
+                continue;
+            if (!EnVista(ingrediente.transform))
+                continue;
+            lista.Add(ingrediente);
+        }
+        return lista;
+    }
+
+    private Transform FuenteIngrediente(Ingrediente.TipoIngrediente tipo)
+    {
+        foreach (Ingrediente ingrediente in IngredientesEnterosVisibles())
+        {
+            if (ingrediente.tipoIngrediente == tipo)
+                return ingrediente.transform;
+        }
+        switch (tipo)
+        {
+            case Ingrediente.TipoIngrediente.Higado: return ObjetivoSprite(TipoSprite.RecipienteHigado);
+            case Ingrediente.TipoIngrediente.Carne: return ObjetivoSprite(TipoSprite.RecipienteCarne);
+            case Ingrediente.TipoIngrediente.Pollo: return ObjetivoSprite(TipoSprite.RecipientePollo);
+            case Ingrediente.TipoIngrediente.Papa: return ObjetivoSprite(TipoSprite.Papa);
+            default: return null;
+        }
+    }
+
+    private static bool EnVista(Transform objetivo)
+    {
+        if (objetivo == null)
+            return false;
+        if (objetivo is RectTransform)
+            return true;
+        Camera camara = Camera.main;
+        if (camara == null)
+            return true;
+        Vector3 vista = camara.WorldToViewportPoint(objetivo.position);
+        return vista.x >= 0f && vista.x <= 1f && vista.y >= 0f && vista.y <= 1f;
+    }
+
+    private static Transform TachoEn(string nombre)
+    {
+        GameObject go = GameObject.Find(nombre);
+        return go != null ? go.transform : null;
+    }
+
+    private bool CoincideConReceta(Ingrediente ingrediente)
+    {
+        foreach (PreparacionRequerida paso in RecetaPedido())
+        {
+            if (paso.ingredienteRequerido == ingrediente.tipoIngrediente && paso.estadoRequerido == ingrediente.ObtenerEstado())
+                return true;
+        }
+        return false;
+    }
+
+    private bool PlatoCompleto()
+    {
+        PlatoArmado plato = PlatoArmado.Instancia;
+        List<PreparacionRequerida> receta = RecetaPedido();
+        if (plato == null || receta.Count == 0 || plato.Items.Count != receta.Count)
+            return false;
+        List<PreparacionRequerida> pendientes = new List<PreparacionRequerida>(receta);
+        foreach (ArrastreCocido item in plato.Items)
+        {
+            Ingrediente ingrediente = item != null ? item.GetComponent<Ingrediente>() : null;
+            if (ingrediente == null)
+                return false;
+            PreparacionRequerida encontrado = pendientes.Find(p => p.ingredienteRequerido == ingrediente.tipoIngrediente && p.estadoRequerido == ingrediente.ObtenerEstado());
+            if (encontrado == null)
+                return false;
+            pendientes.Remove(encontrado);
+        }
+        return pendientes.Count == 0;
+    }
+
+    private (Transform, Transform, string) GuiaEmplatado()
+    {
+        PlatoArmado plato = PlatoArmado.Instancia;
+        if (plato != null)
+        {
+            foreach (ArrastreCocido item in plato.Items)
+            {
+                Ingrediente ingrediente = item != null ? item.GetComponent<Ingrediente>() : null;
+                if (ingrediente != null && !CoincideConReceta(ingrediente))
+                    return (item.transform, TachoEn("TachoDeBasuraEmplatado"), "No va: bótelo");
+            }
+        }
+
+        if (PlatoCompleto())
+            return (TimbreTransform(), null, "Pulse");
+
+        foreach (ArrastreCocido cocido in FindObjectsByType<ArrastreCocido>(FindObjectsSortMode.None))
+        {
+            if (cocido.enPlato)
+                continue;
+            Ingrediente ingrediente = cocido.GetComponent<Ingrediente>();
+            if (ingrediente == null)
+                continue;
+            if (!CoincideConReceta(ingrediente))
+                return (cocido.transform, TachoEn("TachoDeBasuraEmplatado"), "No va: bótelo");
+            return (cocido.transform, PlatoTransform(), "Arrastre");
+        }
+        return (null, null, "");
+    }
+
+    private readonly List<(RectTransform etiqueta, Transform objetivo)> etiquetasIngredientes = new List<(RectTransform, Transform)>();
+
+    private void MostrarEtiquetasIngredientes()
+    {
+        OcultarEtiquetasIngredientes();
+        if (cursor == null)
+            CrearCursor();
+        Camera camara = Camera.main;
+        List<Ingrediente.TipoIngrediente> vistos = new List<Ingrediente.TipoIngrediente>();
+        foreach (Ingrediente ingrediente in IngredientesEnterosVisibles())
+        {
+            if (vistos.Contains(ingrediente.tipoIngrediente))
+                continue;
+            vistos.Add(ingrediente.tipoIngrediente);
+            AgregarEtiqueta(ingrediente.transform, NombreIngrediente(ingrediente.tipoIngrediente));
+        }
+
+        if (!vistos.Contains(Ingrediente.TipoIngrediente.Carne))
+            AgregarEtiqueta(ObjetivoSprite(TipoSprite.RecipienteCarne), "Carne");
+        if (!vistos.Contains(Ingrediente.TipoIngrediente.Pollo))
+            AgregarEtiqueta(ObjetivoSprite(TipoSprite.RecipientePollo), "Pollo");
+        if (!vistos.Contains(Ingrediente.TipoIngrediente.Higado))
+            AgregarEtiqueta(ObjetivoSprite(TipoSprite.RecipienteHigado), "Hígado");
+    }
+
+    private void AgregarEtiqueta(Transform objetivo, string nombre)
+    {
+        if (objetivo == null)
+            return;
+        GameObject fondo = new GameObject("EtiquetaIngrediente", typeof(RectTransform), typeof(Image));
+        fondo.transform.SetParent(cursor.parent, false);
+        RectTransform rt = (RectTransform)fondo.transform;
+        rt.anchorMin = Vector2.zero;
+        rt.anchorMax = Vector2.zero;
+        rt.pivot = new Vector2(0.5f, 0f);
+        rt.sizeDelta = new Vector2(170f, 40f);
+        Image imagen = fondo.GetComponent<Image>();
+        imagen.color = new Color(0.1f, 0.07f, 0.05f, 0.85f);
+        imagen.raycastTarget = false;
+        TextMeshProUGUI texto = CrearTextoNota(fondo.transform, cursorTexto != null ? cursorTexto.font : null, new Color32(255, 214, 74, 255), 14f, 24f, new Vector2(6f, 3f));
+        texto.text = nombre;
+        etiquetasIngredientes.Add((rt, objetivo));
+    }
+
+    private void OcultarEtiquetasIngredientes()
+    {
+        foreach ((RectTransform etiqueta, Transform _) in etiquetasIngredientes)
+        {
+            if (etiqueta != null)
+                Destroy(etiqueta.gameObject);
+        }
+        etiquetasIngredientes.Clear();
+    }
+
+    private void ActualizarEtiquetasIngredientes(bool pausado)
+    {
+        foreach ((RectTransform etiqueta, Transform objetivo) in etiquetasIngredientes)
+        {
+            if (etiqueta == null)
+                continue;
+            bool visible = !pausado && objetivo != null && RectEnPantalla(objetivo, out Rect rect);
+            etiqueta.gameObject.SetActive(visible);
+            if (visible && RectEnPantalla(objetivo, out Rect zona))
+                etiqueta.position = new Vector3(zona.center.x, zona.yMax + 6f, 0f);
+        }
     }
 
     private IEnumerator EsperarCondicion(Transform origen, Transform destino, string texto, Func<bool> condicion)
@@ -847,6 +1621,48 @@ public class TutorialManager : MonoBehaviour
     private Transform cursorDestino;
     private float cursorTiempo;
     private float cursorOcultoHasta;
+    private RectTransform cursorAnillo;
+    private Image cursorAnilloImagen;
+
+    private static Sprite CrearSpriteAnillo()
+    {
+        const int lado = 16;
+        Texture2D tex = new Texture2D(lado, lado, TextureFormat.RGBA32, false);
+        tex.filterMode = FilterMode.Point;
+        tex.wrapMode = TextureWrapMode.Clamp;
+        Color amarillo = new Color32(255, 214, 74, 255);
+        Color oscuro = new Color32(76, 27, 2, 255);
+        Vector2 centro = new Vector2(7.5f, 7.5f);
+        for (int x = 0; x < lado; x++)
+        {
+            for (int y = 0; y < lado; y++)
+            {
+                float distancia = Vector2.Distance(new Vector2(x, y), centro);
+                Color color = Color.clear;
+                if (distancia >= 5.5f && distancia < 6.6f)
+                    color = amarillo;
+                else if ((distancia >= 4.6f && distancia < 5.5f) || (distancia >= 6.6f && distancia < 7.5f))
+                    color = oscuro;
+                tex.SetPixel(x, y, color);
+            }
+        }
+        tex.Apply();
+        return Sprite.Create(tex, new Rect(0, 0, lado, lado), new Vector2(0.5f, 0.5f), 100f);
+    }
+
+    private void ActualizarAnillo(float progreso)
+    {
+        if (cursorAnillo == null)
+            return;
+        bool visible = progreso >= 0f && progreso <= 1f;
+        cursorAnillo.gameObject.SetActive(visible);
+        if (!visible)
+            return;
+        cursorAnillo.localScale = Vector3.one * Mathf.Lerp(0.4f, 1.6f, progreso);
+        Color color = cursorAnilloImagen.color;
+        color.a = 1f - progreso;
+        cursorAnilloImagen.color = color;
+    }
     private CanvasGroup cursorGrupo;
     private Func<(Transform, Transform, string)> guiaDinamica;
     private bool siguientePedido;
@@ -868,15 +1684,30 @@ public class TutorialManager : MonoBehaviour
         cursorGrupo.blocksRaycasts = false;
         cursorGrupo.interactable = false;
 
-        Sprite sprite = CrearSpriteMano(out Vector2 punta);
+        Sprite sprite = Resources.Load<Sprite>("Tutorial/ManoTutorial");
+        Vector2 punta;
+        if (sprite != null)
+            punta = new Vector2(9.5f / 57f, 1f - 1.5f / 59f);
+        else
+            sprite = CrearSpriteMano(out punta);
         GameObject mano = new GameObject("Mano", typeof(RectTransform), typeof(Image));
         mano.transform.SetParent(raiz.transform, false);
         cursorMano = (RectTransform)mano.transform;
         cursorMano.pivot = punta;
-        cursorMano.sizeDelta = new Vector2(80f, 104f);
+        cursorMano.sizeDelta = new Vector2(86f, 89f);
         Image imagen = mano.GetComponent<Image>();
         imagen.sprite = sprite;
         imagen.raycastTarget = false;
+
+        GameObject anillo = new GameObject("Anillo", typeof(RectTransform), typeof(Image));
+        anillo.transform.SetParent(raiz.transform, false);
+        anillo.transform.SetAsFirstSibling();
+        cursorAnillo = (RectTransform)anillo.transform;
+        cursorAnillo.sizeDelta = new Vector2(48f, 48f);
+        cursorAnilloImagen = anillo.GetComponent<Image>();
+        cursorAnilloImagen.sprite = CrearSpriteAnillo();
+        cursorAnilloImagen.raycastTarget = false;
+        anillo.SetActive(false);
 
         GameObject fondo = new GameObject("Etiqueta", typeof(RectTransform), typeof(Image));
         fondo.transform.SetParent(raiz.transform, false);
@@ -895,6 +1726,10 @@ public class TutorialManager : MonoBehaviour
         trt.offsetMin = new Vector2(8f, 4f);
         trt.offsetMax = new Vector2(-8f, -4f);
         cursorTexto = texto.GetComponent<TextMeshProUGUI>();
+        HUDComedor hudCursor = HudComedor();
+        TMP_FontAsset fuenteCursor = fuenteNotas != null ? fuenteNotas : (hudCursor != null && hudCursor.textoCuota != null ? hudCursor.textoCuota.font : null);
+        if (fuenteCursor != null)
+            cursorTexto.font = fuenteCursor;
         cursorTexto.enableAutoSizing = true;
         cursorTexto.fontSizeMin = 16;
         cursorTexto.fontSizeMax = 30;
@@ -907,68 +1742,79 @@ public class TutorialManager : MonoBehaviour
 
     private static Sprite CrearSpriteMano(out Vector2 punta)
     {
-        const int ancho = 20;
-        const int alto = 26;
-        bool[,] relleno = new bool[ancho, alto];
-
-        void Pintar(int x0, int y0, int x1, int y1)
+        string[] dibujo =
         {
-            for (int x = x0; x <= x1; x++)
-                for (int y = y0; y <= y1; y++)
-                    relleno[x, y] = true;
+            "....ww...........",
+            "...wwww..........",
+            "...wwws..........",
+            "...wwws..........",
+            "...wwws..........",
+            "...wwws..........",
+            "...wwwwoww.......",
+            "...wwwwwwwoww....",
+            ".wwwwwwwwwwwwwo..",
+            "wwwwowwwwwwwwwss.",
+            "wwwwowwwwwwwwwss.",
+            ".wwwowwwwwwwwwss.",
+            "..wwwwwwwwwwwwss.",
+            "...wwwwwwwwwwss..",
+            "....wwwwwwwwss...",
+            "....ccccccccccc..",
+            "....cdddddddddc..",
+            "....ccccccccccc..",
+        };
+
+        int altoDibujo = dibujo.Length;
+        int anchoDibujo = dibujo[0].Length;
+        int ancho = anchoDibujo + 2;
+        int alto = altoDibujo + 2;
+        char[,] celdas = new char[ancho, alto];
+        for (int fila = 0; fila < altoDibujo; fila++)
+        {
+            for (int columna = 0; columna < anchoDibujo; columna++)
+                celdas[columna + 1, alto - 2 - fila] = dibujo[fila][columna];
         }
 
-        Pintar(7, 12, 10, 23);
-        Pintar(4, 2, 15, 13);
-        Pintar(11, 10, 16, 15);
-        Pintar(1, 7, 4, 11);
-        Pintar(5, 1, 14, 1);
-        relleno[7, 23] = false;
-        relleno[10, 23] = false;
-        relleno[16, 15] = false;
-        relleno[16, 10] = false;
-        relleno[1, 11] = false;
-        relleno[1, 7] = false;
-        relleno[4, 2] = false;
-        relleno[15, 2] = false;
+        Color borde = new Color32(58, 31, 92, 255);
+        Color blanco = Color.white;
+        Color sombra = new Color32(206, 194, 238, 255);
+        Color puno = new Color32(232, 226, 250, 255);
+        Color punoOscuro = new Color32(160, 146, 214, 255);
 
-        Color borde = new Color(0.12f, 0.08f, 0.06f, 1f);
-        Color piel = Color.white;
-        Color sombra = new Color(0.82f, 0.84f, 0.9f, 1f);
+        bool Lleno(int x, int y)
+        {
+            if (x < 0 || y < 0 || x >= ancho || y >= alto)
+                return false;
+            char c = celdas[x, y];
+            return c != '\0' && c != '.';
+        }
+
         Texture2D tex = new Texture2D(ancho, alto, TextureFormat.RGBA32, false);
         tex.filterMode = FilterMode.Point;
         tex.wrapMode = TextureWrapMode.Clamp;
-
         for (int x = 0; x < ancho; x++)
         {
             for (int y = 0; y < alto; y++)
             {
                 Color color = Color.clear;
-                if (relleno[x, y])
+                switch (celdas[x, y])
                 {
-                    color = x >= 13 || y <= 3 ? sombra : piel;
-                }
-                else
-                {
-                    bool vecino =
-                        (x > 0 && relleno[x - 1, y]) || (x < ancho - 1 && relleno[x + 1, y]) ||
-                        (y > 0 && relleno[x, y - 1]) || (y < alto - 1 && relleno[x, y + 1]);
-                    if (vecino)
-                        color = borde;
+                    case 'w': color = blanco; break;
+                    case 's': color = sombra; break;
+                    case 'c': color = puno; break;
+                    case 'd': color = punoOscuro; break;
+                    case 'o': color = borde; break;
+                    default:
+                        if (Lleno(x - 1, y) || Lleno(x + 1, y) || Lleno(x, y - 1) || Lleno(x, y + 1))
+                            color = borde;
+                        break;
                 }
                 tex.SetPixel(x, y, color);
             }
         }
 
-        for (int y = 11; y <= 14; y++)
-            tex.SetPixel(11, y, borde);
-        for (int y = 12; y <= 15; y++)
-            tex.SetPixel(13, y, borde);
-        for (int y = 8; y <= 10; y++)
-            tex.SetPixel(5, y, borde);
-
         tex.Apply();
-        punta = new Vector2(8.5f / ancho, 24.5f / alto);
+        punta = new Vector2(6f / ancho, (alto - 1.5f) / alto);
         return Sprite.Create(tex, new Rect(0, 0, ancho, alto), punta, 100f);
     }
 
@@ -980,7 +1826,7 @@ public class TutorialManager : MonoBehaviour
         cursorOrigen = origen;
         cursorDestino = destino;
         cursorTexto.text = texto;
-        cursorTexto.transform.parent.gameObject.SetActive(!string.IsNullOrEmpty(texto));
+        cursorTexto.transform.parent.gameObject.SetActive(false);
         cursorTiempo = 0f;
         cursorOcultoHasta = 0f;
         cursorGrupo.alpha = 1f;
@@ -1022,8 +1868,9 @@ public class TutorialManager : MonoBehaviour
     private void Update()
     {
         bool pausado = GameManager.Instancia != null && GameManager.Instancia.estadoJuegoActual == GameManager.EstadoJuego.Pausado;
-        if (TMP != null && enTutorial && corrutinaTutorial != null)
-            TMP.enabled = !pausado;
+        ActualizarNotas(pausado);
+        ActualizarMarco(pausado);
+        ActualizarEtiquetasIngredientes(pausado);
         if (botonSiguiente != null)
             botonSiguiente.gameObject.SetActive(siguientePedido && !pausado);
 
@@ -1041,7 +1888,7 @@ public class TutorialManager : MonoBehaviour
         if (cursor == null || !cursor.gameObject.activeSelf)
             return;
 
-        if (pausado)
+        if (pausado || !EnVista(cursorOrigen) || (cursorDestino != null && !EnVista(cursorDestino)))
         {
             cursorGrupo.alpha = 0f;
             return;
@@ -1095,14 +1942,24 @@ public class TutorialManager : MonoBehaviour
             cursor.position = punto;
             cursorMano.localScale = Vector3.one * escala;
             cursorMano.anchoredPosition = Vector2.zero;
+            ActualizarAnillo(-1f);
         }
         else
         {
-            float golpe = Mathf.Abs(Mathf.Sin(cursorTiempo * 4f));
+            float ciclo = (cursorTiempo * 0.9f) % 1f;
+            float acercar = ciclo < 0.3f ? 1f - ciclo / 0.3f : (ciclo < 0.55f ? 0f : (ciclo - 0.55f) / 0.45f);
+            bool presionado = ciclo >= 0.3f && ciclo < 0.55f;
             cursor.position = inicio;
-            cursorMano.anchoredPosition = new Vector2(0f, -12f * (1f - golpe));
-            cursorMano.localScale = Vector3.one * Mathf.Lerp(0.88f, 1f, golpe);
+            cursorMano.anchoredPosition = new Vector2(14f, -14f) * acercar;
+            cursorMano.localScale = Vector3.one * (presionado ? 0.9f : 1f);
+            ActualizarAnillo(ciclo >= 0.3f ? (ciclo - 0.3f) / 0.5f : -1f);
         }
+
+        bool invertir = cursor.position.y < Screen.height * 0.3f;
+        cursorMano.localRotation = invertir ? Quaternion.Euler(0f, 0f, 180f) : Quaternion.identity;
+        if (invertir)
+            cursorMano.anchoredPosition = -cursorMano.anchoredPosition;
+        ((RectTransform)cursorTexto.transform.parent).anchoredPosition = new Vector2(0f, invertir ? 150f : -130f);
     }
 
     private Button botonSiguiente;
@@ -1154,6 +2011,12 @@ public class TutorialManager : MonoBehaviour
 
         go.SetActive(false);
         return boton;
+    }
+
+    public void MarcarComoPendiente()
+    {
+        PlayerPrefs.DeleteKey(ClaveTutorialCompletado);
+        PlayerPrefs.Save();
     }
 
     public void MarcarComoCompletado()

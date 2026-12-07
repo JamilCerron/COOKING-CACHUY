@@ -11219,7 +11219,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -16.000244, y: 59}
+  m_AnchoredPosition: {x: -16.000305, y: 59}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &795469742
@@ -19833,6 +19833,7 @@ MonoBehaviour:
   mesaAsignadaTutorial: 2
   enTutorial: 1
   continuar: 0
+  fuenteNotas: {fileID: 0}
 --- !u!1001 &1434823373
 PrefabInstance:
   m_ObjectHideFlags: 0

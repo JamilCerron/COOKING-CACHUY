@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -5,9 +6,13 @@ using UnityEngine.UI;
 public class SelectorModoInicio : MonoBehaviour
 {
     private Canvas canvas;
+    private readonly Dictionary<string, Sprite> sprites = new Dictionary<string, Sprite>();
 
     private void Awake()
     {
+        foreach (Sprite sprite in Resources.LoadAll<Sprite>("Tutorial/botones_tutorial_sheet"))
+            sprites[sprite.name] = sprite;
+
         GameObject go = new GameObject("SelectorModoCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
         go.transform.SetParent(transform, false);
         canvas = go.GetComponent<Canvas>();
@@ -16,13 +21,22 @@ public class SelectorModoInicio : MonoBehaviour
         CanvasScaler escalador = go.GetComponent<CanvasScaler>();
         escalador.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         escalador.referenceResolution = new Vector2(1920f, 1080f);
+        escalador.matchWidthOrHeight = 0.5f;
 
-        GameObject fondo = CrearPanel("Fondo", go.transform, new Color(0f, 0f, 0f, 0.7f), Vector2.zero, new Vector2(2400f, 1400f));
-        GameObject panel = CrearPanel("Panel", fondo.transform, new Color(0.15f, 0.1f, 0.08f), Vector2.zero, new Vector2(900f, 640f));
-        CrearTexto("Titulo", panel.transform, "¿Cómo quieres empezar?", new Vector2(0f, 220f), new Vector2(800f, 120f), 56);
-        CrearBoton(panel.transform, "Jugar tutorial", new Vector2(0f, 50f), () => Elegir(false));
-        CrearBoton(panel.transform, "Saltar tutorial", new Vector2(0f, -80f), () => Elegir(true));
-        CrearBoton(panel.transform, "Volver", new Vector2(0f, -210f), () => Ocultar());
+        GameObject fondo = CrearImagen("Fondo", go.transform, null, new Color(0f, 0f, 0f, 0.6f));
+        RectTransform frt = (RectTransform)fondo.transform;
+        frt.anchorMin = Vector2.zero;
+        frt.anchorMax = Vector2.one;
+        frt.offsetMin = Vector2.zero;
+        frt.offsetMax = Vector2.zero;
+
+        Sprite spritePanel = Resources.Load<Sprite>("Tutorial/panel_empezar");
+        GameObject panel = CrearImagen("Panel", fondo.transform, spritePanel, spritePanel != null ? Color.white : new Color(0.55f, 0.38f, 0.24f));
+        ((RectTransform)panel.transform).sizeDelta = new Vector2(540f, 654f) * 0.85f;
+
+        CrearBoton(panel.transform, "jugar_tutorial", "Jugar tutorial", new Vector2(0f, 80f), () => Elegir(false));
+        CrearBoton(panel.transform, "saltar_tutorial", "Saltar tutorial", new Vector2(0f, -15f), () => Elegir(true));
+        CrearBoton(panel.transform, "menu", "Menu", new Vector2(0f, -110f), Ocultar);
 
         canvas.gameObject.SetActive(false);
     }
@@ -40,42 +54,63 @@ public class SelectorModoInicio : MonoBehaviour
     private void Elegir(bool saltar)
     {
         Ocultar();
-        if (saltar && TutorialManager.Instancia != null)
-            TutorialManager.Instancia.MarcarComoCompletado();
-        GameManager.Instancia.IniciarNuevaPartida();
+        if (TutorialManager.Instancia != null)
+        {
+            if (saltar)
+                TutorialManager.Instancia.MarcarComoCompletado();
+            else
+                TutorialManager.Instancia.MarcarComoPendiente();
+        }
+        GameManager.Instancia.IniciarConModoElegido();
     }
 
-    private static GameObject CrearPanel(string nombre, Transform padre, Color color, Vector2 posicion, Vector2 tamano)
+    private static GameObject CrearImagen(string nombre, Transform padre, Sprite sprite, Color color)
     {
         GameObject go = new GameObject(nombre, typeof(RectTransform), typeof(Image));
         go.transform.SetParent(padre, false);
-        RectTransform rt = (RectTransform)go.transform;
-        rt.anchoredPosition = posicion;
-        rt.sizeDelta = tamano;
-        go.GetComponent<Image>().color = color;
+        Image imagen = go.GetComponent<Image>();
+        imagen.sprite = sprite;
+        imagen.color = color;
         return go;
     }
 
-    private static GameObject CrearTexto(string nombre, Transform padre, string texto, Vector2 posicion, Vector2 tamano, float tamanoFuente)
+    private void CrearBoton(Transform padre, string clave, string textoRespaldo, Vector2 posicion, System.Action accion)
     {
-        GameObject go = new GameObject(nombre, typeof(RectTransform), typeof(TextMeshProUGUI));
-        go.transform.SetParent(padre, false);
+        sprites.TryGetValue("btn_" + clave + "_normal", out Sprite normal);
+        sprites.TryGetValue("btn_" + clave + "_hover", out Sprite hover);
+        sprites.TryGetValue("btn_" + clave + "_presionado", out Sprite presionado);
+
+        GameObject go = CrearImagen(clave, padre, normal, normal != null ? Color.white : new Color(1f, 0.85f, 0.4f));
         RectTransform rt = (RectTransform)go.transform;
         rt.anchoredPosition = posicion;
-        rt.sizeDelta = tamano;
-        TextMeshProUGUI tmp = go.GetComponent<TextMeshProUGUI>();
-        tmp.text = texto;
-        tmp.fontSize = tamanoFuente;
-        tmp.alignment = TextAlignmentOptions.Center;
-        tmp.color = Color.white;
-        return go;
-    }
+        rt.sizeDelta = normal != null ? normal.rect.size * 2.4f : new Vector2(340f, 60f);
 
-    private static void CrearBoton(Transform padre, string texto, Vector2 posicion, System.Action accion)
-    {
-        GameObject go = CrearPanel(texto, padre, new Color(1f, 0.85f, 0.4f), posicion, new Vector2(560f, 110f));
-        go.AddComponent<Button>().onClick.AddListener(() => accion());
-        GameObject etiqueta = CrearTexto("Texto", go.transform, texto, Vector2.zero, new Vector2(560f, 110f), 44);
-        etiqueta.GetComponent<TextMeshProUGUI>().color = Color.black;
+        Button boton = go.AddComponent<Button>();
+        boton.onClick.AddListener(() => accion());
+        if (normal != null)
+        {
+            boton.transition = Selectable.Transition.SpriteSwap;
+            SpriteState estado = new SpriteState
+            {
+                highlightedSprite = hover,
+                selectedSprite = normal,
+                pressedSprite = presionado
+            };
+            boton.spriteState = estado;
+            return;
+        }
+
+        GameObject etiqueta = new GameObject("Texto", typeof(RectTransform), typeof(TextMeshProUGUI));
+        etiqueta.transform.SetParent(go.transform, false);
+        RectTransform ert = (RectTransform)etiqueta.transform;
+        ert.anchorMin = Vector2.zero;
+        ert.anchorMax = Vector2.one;
+        ert.offsetMin = Vector2.zero;
+        ert.offsetMax = Vector2.zero;
+        TextMeshProUGUI texto = etiqueta.GetComponent<TextMeshProUGUI>();
+        texto.text = textoRespaldo;
+        texto.fontSize = 30;
+        texto.alignment = TextAlignmentOptions.Center;
+        texto.color = Color.black;
     }
 }

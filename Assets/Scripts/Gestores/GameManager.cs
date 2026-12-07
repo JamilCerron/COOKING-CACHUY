@@ -297,8 +297,22 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private bool modoElegido;
+
+    public void IniciarConModoElegido()
+    {
+        modoElegido = true;
+        IniciarNuevaPartida();
+    }
+
     public void IniciarNuevaPartida()
     {
+        if (!modoElegido)
+        {
+            MostrarSelectorModo();
+            return;
+        }
+        modoElegido = false;
         nivelActual = 1;
         pasoNivel = false;
         sistemaTemporizadorDeJuego.ActivarTemporizador = false;

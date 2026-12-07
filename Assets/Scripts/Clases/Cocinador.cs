@@ -23,6 +23,8 @@ public abstract class Cocinador : Inventario<Ingrediente>
     private SpriteRenderer ingredienteRenderer;
 
     public event Action OnIngredienteAnadido;
+    public Ingrediente ContenidoActual => elementosAlmacenados.Count > 0 ? elementosAlmacenados[0] : null;
+    public bool Cocinando => temporizador != null;
     public event Action OnCocinadorPresionado;
     public event Action OnIngredienteQuemado;
 

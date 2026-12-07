@@ -28,6 +28,7 @@ public class PlatoArmado : MonoBehaviour
     public bool Ocupado { get; set; }
     public event Action<ArrastreCocido> OnItemAgregado;
     public int Cantidad => items.Count;
+    public IReadOnlyList<ArrastreCocido> Items => items;
     public Bounds Limites => zona != null ? zona.bounds : new Bounds(transform.position, Vector3.one);
 
     void Awake()

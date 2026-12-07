@@ -74,7 +74,7 @@ public class SpritesPorEstado : MonoBehaviour, IBeginDragHandler, IEndDragHandle
     {
         if (sr == null || ingrediente == null) return;
 
-        if (alArrastrar != null && spriteBase != null && EsCrudo() && transform.parent != null && !sr.enabled)
+        if (alArrastrar != null && spriteBase != null && EsCrudo() && transform.parent != null && !sr.enabled && !GuardadoEnCocinador())
             sr.enabled = true;
 
         if (cocinado == null) cocinado = GetComponent<ArrastreCocido>();
@@ -128,6 +128,12 @@ public class SpritesPorEstado : MonoBehaviour, IBeginDragHandler, IEndDragHandle
         faltante = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), tex.width / Mathf.Max(0.01f, ancho));
         estadoFaltante = estado;
         return faltante;
+    }
+
+    bool GuardadoEnCocinador()
+    {
+        Collider2D colision = GetComponent<Collider2D>();
+        return colision != null && !colision.enabled;
     }
 
     bool EnCocinador()

@@ -136,10 +136,7 @@ public class ConectorTransicionDia : MonoBehaviour
 
         recaudadoHoy = gananciaEsAcumulada ? Mathf.Max(0, fotoGanancia - gananciaAlEmpezarDia) : fotoGanancia;
 
-        int estrellas = 0;
-        if (recaudadoHoy >= fotoCuota * unaEstrella) estrellas = 1;
-        if (recaudadoHoy >= fotoCuota * dosEstrellas) estrellas = 2;
-        if (recaudadoHoy >= fotoCuota * tresEstrellas) estrellas = 3;
+        int estrellas = recaudadoHoy >= fotoCuota ? 3 : 0;
 
         mostrandoFin = true;
         esperandoCortina = true;

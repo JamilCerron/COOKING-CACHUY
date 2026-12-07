@@ -77,7 +77,7 @@ public class PacienciaClientes : MonoBehaviour
     void PonerEmocion(Cliente c, Cliente.EstadoEmocional e)
     {
         if (campoEmocion == null) return;
-        if ((Cliente.EstadoEmocional)campoEmocion.GetValue(c) != e)
+        if ((int)(Cliente.EstadoEmocional)campoEmocion.GetValue(c) < (int)e)
         {
             campoEmocion.SetValue(c, e);
             if (e == Cliente.EstadoEmocional.Impaciente && reproductor != null && clip_impaciente != null)
