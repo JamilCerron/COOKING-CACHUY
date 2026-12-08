@@ -1,34 +1,14 @@
 using System.Collections;
 using UnityEngine;
-
-/// <summary>
-/// Todo lo visual del cliente: personaje, caminar, sentarse, levantarse,
-/// colores por emoción y pequeños movimientos mientras espera o come.
-/// Cliente.cs solo le avisa qué está pasando; aquí se decide cómo se ve.
-/// </summary>
 [RequireComponent(typeof(SpriteRenderer))]
 public class ClienteAnimacion : MonoBehaviour
 {
     private enum ModoSentado { Ninguno, Esperando, Comiendo }
 
-    [System.Serializable]
-    public class ExpresionesPersonaje
-    {
-        public RuntimeAnimatorController personaje;
-        public Sprite feliz;
-        public Sprite serio;
-        public Sprite enojado;
-    }
-
     [Header("PERSONAJES")]
     [SerializeField] private Animator animator;
     [Tooltip("Se elige uno al azar al aparecer (Chico, Señor, Chica, Abuelito, Chica2).")]
     [SerializeField] private RuntimeAnimatorController[] personajes;
-
-    [Header("EXPRESIONES (sentado)")]
-    [Tooltip("Cambia la cara según la paciencia: feliz, serio (impaciente) o enojado. Comiendo = feliz.")]
-    [SerializeField] private bool usarExpresiones = true;
-    [SerializeField] private ExpresionesPersonaje[] expresiones;
 
     [Header("COLORES POR EMOCIÓN")]
     [SerializeField] private bool colorearPorEmocion = true;
@@ -68,12 +48,9 @@ public class ClienteAnimacion : MonoBehaviour
     private Cliente.EstadoEmocional emocion = Cliente.EstadoEmocional.Feliz;
     private bool sentado;
     private Vector3 posicionSentado;
-    private float inicioEfectos;   // los efectos empiezan cuando termina de sentarse
+    private float inicioEfectos;
     private float inicioSaltito = -1f;
     private bool temblandoAlIrse;
-    private ExpresionesPersonaje expresionActual;
-
-    // Subida a la silla (en píxeles), se interpola durante Sentarse/Levantarse
     private int elevacionSillaPx;
     private float elevDesde, elevHasta, elevInicio, elevDuracion;
 
@@ -84,14 +61,12 @@ public class ClienteAnimacion : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         if (animator == null) animator = GetComponent<Animator>();
         colorBase = spriteRenderer.color;
-        expresionActual = BuscarExpresiones(animator.runtimeAnimatorController);
     }
 
     private void LateUpdate()
     {
         if (!sentado) return;
         transform.position = posicionSentado + CalcularDesplazamiento();
-        AplicarExpresion();
     }
 
     #endregion
@@ -102,29 +77,21 @@ public class ClienteAnimacion : MonoBehaviour
     {
         if (personajes == null || personajes.Length == 0) return;
         animator.runtimeAnimatorController = personajes[Random.Range(0, personajes.Length)];
-        expresionActual = BuscarExpresiones(animator.runtimeAnimatorController);
     }
 
     public void Caminar(bool caminando)
     {
         animator.SetBool(ParamCaminando, caminando);
     }
-
-    /// <summary>Los sprites miran a la derecha; true = mirar a la izquierda.</summary>
     public void MirarIzquierda(bool izquierda)
     {
         spriteRenderer.flipX = izquierda;
     }
-
-    /// <summary>Llegó a la mesa: Sentarse -> Sentado (sobre la silla), y empieza a esperar.</summary>
     public void Sentarse(Transform puntoDeAsiento)
     {
-        // La silla (si la mesa tiene) dice cuánto subir y hacia dónde mirar
         SillaMesa silla = puntoDeAsiento != null ? puntoDeAsiento.GetComponentInParent<SillaMesa>() : null;
         elevacionSillaPx = silla != null ? silla.ElevacionAsientoPx : 0;
         spriteRenderer.flipX = silla != null && silla.MiraIzquierda;
-
-        // Queda exacto en su silla (con su escala real); si no hay silla, en su punto
         Vector3? destino = null;
         if (silla != null && silla.TieneSilla) destino = silla.CalcularPuntoDePies(transform.lossyScale.y);
         else if (puntoDeAsiento != null) destino = puntoDeAsiento.position;
@@ -141,8 +108,6 @@ public class ClienteAnimacion : MonoBehaviour
         inicioEfectos = Time.time + duracion;
         EmpezarElevacion(0, elevacionSillaPx, duracion);
     }
-
-    /// <summary>La paciencia cambió: color y forma de moverse en la silla.</summary>
     public void CambiarEmocion(Cliente.EstadoEmocional nuevaEmocion)
     {
         emocion = nuevaEmocion;
@@ -155,8 +120,6 @@ public class ClienteAnimacion : MonoBehaviour
             case Cliente.EstadoEmocional.Enojado: spriteRenderer.color = colorEnojado; break;
         }
     }
-
-    /// <summary>Recibió su plato: saltito de alegría y luego "mastica".</summary>
     public void EmpezarAComer()
     {
         emocion = Cliente.EstadoEmocional.Feliz;
@@ -164,8 +127,6 @@ public class ClienteAnimacion : MonoBehaviour
         modo = ModoSentado.Comiendo;
         inicioSaltito = Time.time;
     }
-
-    /// <summary>Se levanta (y si está enojado, primero hace una rabieta). Espera a que termine.</summary>
     public IEnumerator Levantarse()
     {
         if (!sentado)
@@ -180,20 +141,14 @@ public class ClienteAnimacion : MonoBehaviour
             yield return new WaitForSeconds(rabietaAlIrse);
             temblandoAlIrse = false;
         }
-
-        // Se levanta y baja de la silla a la vez
         modo = ModoSentado.Ninguno;
         float duracion = DuracionClip("Levantarse");
         animator.SetBool(ParamSentado, false);
         EmpezarElevacion(elevacionSillaPx, 0, duracion);
         yield return new WaitForSeconds(duracion);
-
-        // Vuelve a su sitio exacto antes de moverse por la ruta
         sentado = false;
         transform.position = posicionSentado;
     }
-
-    /// <summary>Cambio de nivel: todo vuelve a como apareció.</summary>
     public void Reiniciar()
     {
         if (sentado) transform.position = posicionSentado;
@@ -214,42 +169,6 @@ public class ClienteAnimacion : MonoBehaviour
 
     #endregion
 
-    #region EXPRESIONES
-
-    private ExpresionesPersonaje BuscarExpresiones(RuntimeAnimatorController controlador)
-    {
-        if (expresiones == null) return null;
-        foreach (ExpresionesPersonaje e in expresiones)
-        {
-            if (e != null && e.personaje == controlador) return e;
-        }
-        return null;
-    }
-
-    private void AplicarExpresion()
-    {
-        if (!usarExpresiones || expresionActual == null) return;
-        if (modo == ModoSentado.Ninguno && !temblandoAlIrse) return;
-        if (Time.time < inicioEfectos) return;
-
-        Sprite cara = ElegirCara();
-        if (cara != null) spriteRenderer.sprite = cara;
-    }
-
-    private Sprite ElegirCara()
-    {
-        if (modo == ModoSentado.Comiendo) return expresionActual.feliz;
-
-        switch (emocion)
-        {
-            case Cliente.EstadoEmocional.Impaciente: return expresionActual.serio;
-            case Cliente.EstadoEmocional.Enojado: return expresionActual.enojado;
-            default: return expresionActual.feliz;
-        }
-    }
-
-    #endregion
-
     #region EFECTOS
 
     private Vector3 CalcularDesplazamiento()
@@ -264,8 +183,6 @@ public class ClienteAnimacion : MonoBehaviour
             x = Alternar(t, temblorEnojado) ? pixel : -pixel;
             return new Vector3(x, elevacion, 0f);
         }
-
-        // Mientras corre la animación de sentarse solo sube a la silla
         if (t < inicioEfectos || modo == ModoSentado.Ninguno) return new Vector3(0f, elevacion, 0f);
 
         if (modo == ModoSentado.Esperando)
@@ -292,7 +209,7 @@ public class ClienteAnimacion : MonoBehaviour
             {
                 float p = (t - inicioSaltito) / duracionSaltito;
                 if (p < 1f)
-                    y = Mathf.Round(Mathf.Sin(p * Mathf.PI) * alturaSaltito) * pixel; // en píxeles enteros
+                    y = Mathf.Round(Mathf.Sin(p * Mathf.PI) * alturaSaltito) * pixel;
                 else
                     inicioSaltito = -1f;
             }
@@ -308,8 +225,6 @@ public class ClienteAnimacion : MonoBehaviour
         elevInicio = Time.time;
         elevDuracion = duracion;
     }
-
-    // En píxeles enteros para que no se vea borroso
     private float ElevacionActualPx()
     {
         float p = elevDuracion > 0f ? Mathf.Clamp01((Time.time - elevInicio) / elevDuracion) : 1f;
@@ -321,8 +236,6 @@ public class ClienteAnimacion : MonoBehaviour
         if (intervalo <= 0f) return false;
         return Mathf.FloorToInt(tiempo / intervalo) % 2 == 1;
     }
-
-    // Duración real del clip del personaje actual (respeta los override controllers)
     private float DuracionClip(string prefijo)
     {
         RuntimeAnimatorController controlador = animator.runtimeAnimatorController;

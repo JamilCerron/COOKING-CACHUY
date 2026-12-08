@@ -238,6 +238,13 @@ public class GestorCremas : MonoBehaviour
 
     public Sprite SpritePote(TipoCrema c) => (int)c < spritesPote.Length ? spritesPote[(int)c] : null;
 
+    public void CremasDeMesa(int mesa, List<TipoCrema> destino)
+    {
+        destino.Clear();
+        foreach (var par in pedidas)
+            if (par.Key != null && par.Key.mesaAsignada == mesa) { destino.AddRange(par.Value); return; }
+    }
+
     public List<TipoCrema> TomarPedidoDeMesa(int mesa)
     {
         Ticket clave = null;

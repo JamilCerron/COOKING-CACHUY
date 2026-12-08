@@ -425,6 +425,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31b7c22d68fa07645b09ef9d5d3a3b4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DiaTransicion
+  contenido: {fileID: 0}
+  movil: {fileID: 0}
+  candado: {fileID: 0}
+  cartelInicio: {fileID: 0}
+  cartelFin: {fileID: 0}
+  diaImagen: {fileID: 0}
+  diaSprites: []
+  txtCuotaInicio: {fileID: 0}
+  txtCuotaFin: {fileID: 0}
+  txtRecaudado: {fileID: 0}
+  botonCocinar: {fileID: 0}
+  botonContinuar: {fileID: 0}
+  estrellas: []
+  estrellaOro: {fileID: 0}
+  estrellaGris: {fileID: 0}
+  sfxEstrella: {fileID: 0}
+  tCaidaCartel: 0.55
+  tSubidaCartel: 0.35
+  tAbrir: 0.75
+  tCerrar: 0.45
+  tTemblor: 0.25
+  tConteo: 0.9
+  tEstrella: 0.28
+  permitirSaltarFin: 1
+  recorridoCortina: 411
+  alturaOculto: 700
+  prefijoMoneda: 
+  mostrarInicioAlEmpezar: 1
+  diaDePrueba: 1
+  cuotaDePrueba: 500
+  alAbrirLocal:
+    m_PersistentCalls:
+      m_Calls: []
+  alContinuar:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &39447062
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5826,7 +5862,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.25019658, y: 0.09546}
   m_AnchorMax: {x: 0.7498034, y: 0.90454}
-  m_AnchoredPosition: {x: -16.000336, y: 59}
+  m_AnchoredPosition: {x: -16.000427, y: 59}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &395593651
@@ -7958,7 +7994,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.25019658, y: 0.09546}
   m_AnchorMax: {x: 0.7498034, y: 0.90454}
-  m_AnchoredPosition: {x: -16.000336, y: 59}
+  m_AnchoredPosition: {x: -16.000427, y: 59}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &519420028
@@ -10011,7 +10047,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -16.000488, y: 59}
+  m_AnchoredPosition: {x: -16.00061, y: 59}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &670103464
@@ -10492,7 +10528,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 6878794250542324522, guid: 0ce940ab70255614db8755a5b4184874, type: 3}
+  m_Sprite: {fileID: -1557743990, guid: 19262788e47451043843a36342220cf7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -10678,6 +10714,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1948732814}
     m_Modifications:
+    - target: {fileID: 1683771105159794713, guid: ee225608d3ad5bf42851a4bd57b194b1, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 2.57
+      objectReference: {fileID: 0}
+    - target: {fileID: 1683771105159794713, guid: ee225608d3ad5bf42851a4bd57b194b1, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 1.8
+      objectReference: {fileID: 0}
     - target: {fileID: 3304158358877402729, guid: ee225608d3ad5bf42851a4bd57b194b1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -10725,7 +10769,7 @@ PrefabInstance:
     - target: {fileID: 8982247276791852027, guid: ee225608d3ad5bf42851a4bd57b194b1, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -637178251205422216, guid: 0ce940ab70255614db8755a5b4184874, type: 3}
+      objectReference: {fileID: 1046536465, guid: 19262788e47451043843a36342220cf7, type: 3}
     - target: {fileID: 8982247276791852027, guid: ee225608d3ad5bf42851a4bd57b194b1, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -11684,7 +11728,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -16.000488, y: 59}
+  m_AnchoredPosition: {x: -16.00061, y: 59}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &795469742
@@ -11909,7 +11953,7 @@ PrefabInstance:
     - target: {fileID: 8408146730222884428, guid: b06856678a46b2a40a13e259b7327a3e, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -4674826997698681380, guid: 0ce940ab70255614db8755a5b4184874, type: 3}
+      objectReference: {fileID: -220630585, guid: 19262788e47451043843a36342220cf7, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12561,6 +12605,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31b7c22d68fa07645b09ef9d5d3a3b4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DiaTransicion
+  contenido: {fileID: 0}
+  movil: {fileID: 0}
+  candado: {fileID: 0}
+  cartelInicio: {fileID: 0}
+  cartelFin: {fileID: 0}
+  diaImagen: {fileID: 0}
+  diaSprites: []
+  txtCuotaInicio: {fileID: 0}
+  txtCuotaFin: {fileID: 0}
+  txtRecaudado: {fileID: 0}
+  botonCocinar: {fileID: 0}
+  botonContinuar: {fileID: 0}
+  estrellas: []
+  estrellaOro: {fileID: 0}
+  estrellaGris: {fileID: 0}
+  sfxEstrella: {fileID: 0}
+  tCaidaCartel: 0.55
+  tSubidaCartel: 0.35
+  tAbrir: 0.75
+  tCerrar: 0.45
+  tTemblor: 0.25
+  tConteo: 0.9
+  tEstrella: 0.28
+  permitirSaltarFin: 1
+  recorridoCortina: 411
+  alturaOculto: 700
+  prefijoMoneda: 
+  mostrarInicioAlEmpezar: 1
+  diaDePrueba: 1
+  cuotaDePrueba: 500
+  alAbrirLocal:
+    m_PersistentCalls:
+      m_Calls: []
+  alContinuar:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &852053598
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14607,7 +14687,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 9135207819270886030, guid: 0ce940ab70255614db8755a5b4184874, type: 3}
+  m_Sprite: {fileID: 2070097930, guid: 19262788e47451043843a36342220cf7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -20109,7 +20189,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.25019658, y: 0.09546}
   m_AnchorMax: {x: 0.7498034, y: 0.90454}
-  m_AnchoredPosition: {x: -16.000336, y: 59}
+  m_AnchoredPosition: {x: -16.000427, y: 59}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1376528441
@@ -20704,7 +20784,7 @@ PrefabInstance:
     - target: {fileID: 2724783003428838184, guid: 26b39d655fcd0384ea8f3bff23623533, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -2266597034603711748, guid: 0ce940ab70255614db8755a5b4184874, type: 3}
+      objectReference: {fileID: -2136870521, guid: 19262788e47451043843a36342220cf7, type: 3}
     - target: {fileID: 2724783003428838184, guid: 26b39d655fcd0384ea8f3bff23623533, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -20712,6 +20792,14 @@ PrefabInstance:
     - target: {fileID: 2724783003428838184, guid: 26b39d655fcd0384ea8f3bff23623533, type: 3}
       propertyPath: m_SortingOrder
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5632579387726356682, guid: 26b39d655fcd0384ea8f3bff23623533, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 1.95
+      objectReference: {fileID: 0}
+    - target: {fileID: 5632579387726356682, guid: 26b39d655fcd0384ea8f3bff23623533, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 1.16
       objectReference: {fileID: 0}
     - target: {fileID: 7453889536339930097, guid: 26b39d655fcd0384ea8f3bff23623533, type: 3}
       propertyPath: m_Name
@@ -21245,7 +21333,7 @@ PrefabInstance:
     - target: {fileID: 1463616336043291404, guid: 8488c0868d8df884b8c45bd0dd82dbb5, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -3980653799554515289, guid: 0ce940ab70255614db8755a5b4184874, type: 3}
+      objectReference: {fileID: -1980416921, guid: 19262788e47451043843a36342220cf7, type: 3}
     - target: {fileID: 4986099990329962142, guid: 8488c0868d8df884b8c45bd0dd82dbb5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -23382,7 +23470,7 @@ PrefabInstance:
     - target: {fileID: 7348722309581571702, guid: 1c2206be68de33f4aa71202036f89fae, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -7157061019021216099, guid: 0ce940ab70255614db8755a5b4184874, type: 3}
+      objectReference: {fileID: 998486503, guid: 19262788e47451043843a36342220cf7, type: 3}
     - target: {fileID: 8407086097757462436, guid: 1c2206be68de33f4aa71202036f89fae, type: 3}
       propertyPath: reproductor
       value: 
@@ -23419,7 +23507,7 @@ PrefabInstance:
     - target: {fileID: 3649504626134677779, guid: 744f41b4be2cf5e4abbf7a2532a4c988, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 1349844464059248004, guid: 0ce940ab70255614db8755a5b4184874, type: 3}
+      objectReference: {fileID: 1330598445, guid: 19262788e47451043843a36342220cf7, type: 3}
     - target: {fileID: 7194577184135406721, guid: 744f41b4be2cf5e4abbf7a2532a4c988, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -25032,7 +25120,7 @@ PrefabInstance:
     - target: {fileID: 4180809523434340284, guid: 2f11a2801fb26f448a606f65cffe6226, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -1340678378972280933, guid: 0ce940ab70255614db8755a5b4184874, type: 3}
+      objectReference: {fileID: 126572279, guid: 19262788e47451043843a36342220cf7, type: 3}
     - target: {fileID: 4180809523434340284, guid: 2f11a2801fb26f448a606f65cffe6226, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -25040,6 +25128,14 @@ PrefabInstance:
     - target: {fileID: 4180809523434340284, guid: 2f11a2801fb26f448a606f65cffe6226, type: 3}
       propertyPath: m_SortingOrder
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5908606938423723102, guid: 2f11a2801fb26f448a606f65cffe6226, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 2.06
+      objectReference: {fileID: 0}
+    - target: {fileID: 5908606938423723102, guid: 2f11a2801fb26f448a606f65cffe6226, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 1.3
       objectReference: {fileID: 0}
     - target: {fileID: 7744177980728681006, guid: 2f11a2801fb26f448a606f65cffe6226, type: 3}
       propertyPath: m_LocalPosition.x
@@ -28290,7 +28386,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4427041725004860304, guid: 0ce940ab70255614db8755a5b4184874, type: 3}
+  m_Sprite: {fileID: 1223542236, guid: 19262788e47451043843a36342220cf7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -28904,7 +29000,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2024629265
 RectTransform:
   m_ObjectHideFlags: 0
@@ -31336,7 +31432,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -16.000488, y: 59}
+  m_AnchoredPosition: {x: -16.00061, y: 59}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2117638526

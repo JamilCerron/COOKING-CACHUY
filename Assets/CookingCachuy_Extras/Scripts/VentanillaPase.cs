@@ -48,6 +48,12 @@ public class VentanillaPase : MonoBehaviour
     public float anchoEntrada = 0.75f;
     public float anchoCrema = 0.3f;
 
+    [Header("Bandeja (vacío = la del emplatado)")]
+    public Sprite spriteBandeja;
+    public string nombreSpriteBandeja = "emp_bandeja";
+    public float margenBandeja = 0.25f;
+    [Range(0f, 1f)] public float apoyoEnBandeja = 0.3f;
+
     [Header("Pago")]
     public int descuentoEntrada = 3;
 
@@ -259,6 +265,8 @@ public class VentanillaPase : MonoBehaviour
             Parte(raiz.transform, pote, new Vector2(anchoPlato * 0.6f + i * anchoCrema * 1.1f, -0.15f), anchoCrema, ordenDibujo + 3);
         }
 
+        PonerBandeja(raiz.transform);
+
         if (arrastrable)
         {
             var renderers = raiz.GetComponentsInChildren<SpriteRenderer>();
@@ -273,6 +281,41 @@ public class VentanillaPase : MonoBehaviour
             raiz.AddComponent<PedidoEnVentanilla>().ventanilla = this;
         }
         return raiz;
+    }
+
+    void PonerBandeja(Transform raiz)
+    {
+        Sprite bandeja = SpriteBandeja();
+        if (bandeja == null) return;
+        var partes = raiz.GetComponentsInChildren<SpriteRenderer>();
+        if (partes.Length == 0) return;
+
+        Bounds b = partes[0].bounds;
+        foreach (var r in partes) b.Encapsulate(r.bounds);
+
+        float ancho = b.size.x + margenBandeja * 2f;
+        float k = ancho / Mathf.Max(0.0001f, bandeja.bounds.size.x);
+        float alto = bandeja.bounds.size.y * k;
+
+        var go = new GameObject("Bandeja");
+        go.transform.SetParent(raiz, false);
+        go.transform.localScale = Vector3.one * k;
+        Vector3 centro = new Vector3(b.center.x, b.min.y + alto * (0.5f - apoyoEnBandeja), raiz.position.z);
+        go.transform.position = centro - Vector3.Scale(bandeja.bounds.center, go.transform.lossyScale);
+        var sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = bandeja;
+        sr.sortingOrder = ordenDibujo + 1;
+    }
+
+    Sprite SpriteBandeja()
+    {
+        if (spriteBandeja != null) return spriteBandeja;
+        if (string.IsNullOrEmpty(nombreSpriteBandeja)) return null;
+        foreach (var sr in FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            if (sr.sprite != null && sr.sprite.name.StartsWith(nombreSpriteBandeja)) { spriteBandeja = sr.sprite; return spriteBandeja; }
+        foreach (var sp in Resources.FindObjectsOfTypeAll<Sprite>())
+            if (sp != null && sp.name.StartsWith(nombreSpriteBandeja)) { spriteBandeja = sp; return spriteBandeja; }
+        return null;
     }
 
     static GameObject Buscar(string nombre) => string.IsNullOrEmpty(nombre) ? null : GameObject.Find(nombre);
