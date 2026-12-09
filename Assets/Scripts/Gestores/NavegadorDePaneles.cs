@@ -62,6 +62,21 @@ public class NavegadorDePaneles : MonoBehaviour
         transicion = StartCoroutine(RealizarTransicion(tipoSeleccionado));
     }
 
+    public bool TienePanel(TipoPanel tipo)
+    {
+        foreach (PanelData panel in paneles)
+            if (panel.tipoPanel == tipo && panel.objetoPanel != null)
+                return true;
+        return false;
+    }
+
+    public void RegistrarPanel(TipoPanel tipo, GameObject objeto)
+    {
+        if (objeto == null || TienePanel(tipo)) return;
+        paneles.Add(new PanelData { tipoPanel = tipo, objetoPanel = objeto });
+        objeto.SetActive(panelActual == tipo);
+    }
+
     public void CambiarPanel(int indice)
     {
         CambiarPanel((TipoPanel)indice);
