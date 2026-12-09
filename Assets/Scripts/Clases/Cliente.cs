@@ -115,6 +115,11 @@ public class Cliente : MonoBehaviour
         clip_impaciente = impaciente;
         animacion.ElegirPersonajeAleatorio();
     }
+    public void EstablecerEsperaPlatillo(float segundos)
+    {
+        if (segundos > 0f) tiempoEsperaPlatillo = Mathf.RoundToInt(segundos);
+    }
+
     public void ActivarAutoiniciable()
     {
         Autoiniciable = true;

@@ -51,6 +51,7 @@ public class ClienteSpwan : MonoBehaviour
         if (GameManager.Instancia != null)
         {
             prefabClienteNivel = GameManager.Instancia.NivelActual.prefabCliente;
+            AplicarPaciencia(GameManager.Instancia.NivelActual);
             GameManager.Instancia.OnNivelCargado += AplicarNivel;
             GameManager.Instancia.OnLimpiarPartida += LimpiarPartida;
         }
@@ -82,10 +83,17 @@ public class ClienteSpwan : MonoBehaviour
     private void AplicarNivel(ConfiguracionNivel nivel)
     {
         prefabClienteNivel = nivel.prefabCliente;
+        AplicarPaciencia(nivel);
 
         CancelarSpawn();
         EliminarTodosLosClientes();
         EmpezarNivelActual();
+    }
+
+    private void AplicarPaciencia(ConfiguracionNivel nivel)
+    {
+        PacienciaClientes paciencia = FindFirstObjectByType<PacienciaClientes>();
+        if (paciencia != null && nivel != null) paciencia.UsarEsperaDelNivel(nivel.esperaParaPedir);
     }
 
     private void EliminarTodosLosClientes()
@@ -165,6 +173,8 @@ public class ClienteSpwan : MonoBehaviour
                 : prefabClienteNivel;
 
             GameObject cliente = Instantiate(prefabAInstanciar, spawn.position, spawn.rotation);
+            if (!esTutorial && GameManager.Instancia != null && GameManager.Instancia.TotalNiveles > 0)
+                cliente.GetComponent<Cliente>().EstablecerEsperaPlatillo(GameManager.Instancia.NivelActual.esperaComida);
             cliente.GetComponent<Cliente>().Configurar(mesaTrf, numeroMesa, reproductor, clip_pedidoEntregado,
                 clip_cobrandoPedido, clip_tomandoPedido, clip_impaciente);
 

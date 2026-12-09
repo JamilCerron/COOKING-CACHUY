@@ -14,11 +14,11 @@ public class PlatoArmado : MonoBehaviour
     public float escalaEnPlato = 0.35f;
     [Range(0.2f, 1f)] public float anchoComidaEnPlato = 0.6f;
     public int ordenIngredientes = 8;
-    public Vector2[] acomodoRelativo =
-    {
-        new Vector2(0f, 0.03f), new Vector2(-0.17f, 0.06f), new Vector2(0.17f, 0.06f),
-        new Vector2(-0.09f, -0.1f), new Vector2(0.09f, -0.1f), new Vector2(0f, 0.15f),
-    };
+    [Range(0.2f, 1f)] public float anchoUtilPlato = 0.7f;
+    [Range(0.5f, 1.2f)] public float juntarComida = 0.85f;
+    public float ajusteVertical = 0.02f;
+    public int porFila = 3;
+    public float separacionFilas = 0.18f;
 
     readonly List<ArrastreCocido> items = new List<ArrastreCocido>();
     Collider2D zona;
@@ -114,12 +114,49 @@ public class PlatoArmado : MonoBehaviour
         for (int i = 0; i < items.Count; i++)
         {
             var t = items[i].transform;
-            Vector2 o = acomodoRelativo[i % acomodoRelativo.Length];
-            t.position = new Vector3(b.center.x + o.x * b.size.x, b.center.y + o.y * b.size.y, t.position.z);
             bool suelto = PonerSpriteSuelto(items[i]);
             t.localScale = suelto ? EscalaSegunPlato(items[i]) : items[i].escalaOriginal * escalaEnPlato;
             foreach (var r in t.GetComponentsInChildren<SpriteRenderer>()) r.sortingOrder = ordenIngredientes + i;
         }
+
+        int filas = Mathf.Max(1, Mathf.CeilToInt(items.Count / (float)Mathf.Max(1, porFila)));
+        for (int f = 0; f < filas; f++)
+        {
+            int desde = f * Mathf.Max(1, porFila);
+            int hasta = Mathf.Min(items.Count, desde + Mathf.Max(1, porFila));
+            float y = b.center.y + b.size.y * (ajusteVertical + (filas - 1) * separacionFilas * 0.5f - f * separacionFilas);
+
+            float total = 0f;
+            for (int i = desde; i < hasta; i++) total += AnchoVisible(items[i]) * juntarComida;
+            float maximoAncho = b.size.x * anchoUtilPlato;
+            float apretar = total > maximoAncho && total > 0f ? maximoAncho / total : 1f;
+
+            float x = b.center.x - total * apretar * 0.5f;
+            for (int i = desde; i < hasta; i++)
+            {
+                float w = AnchoVisible(items[i]) * juntarComida * apretar;
+                Centrar(items[i].transform, new Vector2(x + w * 0.5f, y));
+                x += w;
+            }
+        }
+    }
+
+    static Bounds LimitesVisibles(Transform t)
+    {
+        var rs = t.GetComponentsInChildren<SpriteRenderer>();
+        if (rs.Length == 0) return new Bounds(t.position, Vector3.zero);
+        Bounds b = rs[0].bounds;
+        for (int i = 1; i < rs.Length; i++) b.Encapsulate(rs[i].bounds);
+        return b;
+    }
+
+    static float AnchoVisible(ArrastreCocido a) => LimitesVisibles(a.transform).size.x;
+
+    static void Centrar(Transform t, Vector2 destino)
+    {
+        Bounds b = LimitesVisibles(t);
+        Vector3 desfase = t.position - b.center;
+        t.position = new Vector3(destino.x + desfase.x, destino.y + desfase.y, t.position.z);
     }
 
     bool PonerSpriteSuelto(ArrastreCocido a)
