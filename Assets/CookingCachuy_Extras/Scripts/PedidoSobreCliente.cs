@@ -408,7 +408,16 @@ public class PedidoSobreCliente : MonoBehaviour
         if (spritesEntrada.TryGetValue(e, out Sprite s)) return s;
         SpriteRenderer sr = e.GetComponentInChildren<SpriteRenderer>(true);
         s = sr != null ? sr.sprite : null;
-        spritesEntrada[e] = s;
+        if (s == null)
+        {
+            foreach (Entrada otra in FindObjectsByType<Entrada>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (otra == e || otra.idEntrada != e.idEntrada) continue;
+                SpriteRenderer osr = otra.GetComponentInChildren<SpriteRenderer>(true);
+                if (osr != null && osr.sprite != null) { s = osr.sprite; break; }
+            }
+        }
+        if (s != null) spritesEntrada[e] = s;
         return s;
     }
 

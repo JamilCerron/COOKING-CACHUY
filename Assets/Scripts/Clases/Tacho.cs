@@ -23,9 +23,8 @@ public class Tacho : MonoBehaviour, IReceptorArrastre
 
     public static bool PuedeBotar(Transform objeto)
     {
-        Ingrediente ingrediente = objeto != null ? objeto.GetComponent<Ingrediente>() : null;
-        if (ingrediente == null) return true;
-        Ingrediente.Estado estado = ingrediente.ObtenerEstado();
-        return estado != Ingrediente.Estado.Entero && estado != Ingrediente.Estado.Crudo;
+        if (objeto == null) return false;
+        if (objeto.GetComponentInParent<Cuchillo>() != null) return false;
+        return true;
     }
 }

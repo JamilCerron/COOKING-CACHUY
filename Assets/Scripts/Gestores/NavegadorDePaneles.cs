@@ -36,14 +36,7 @@ public class NavegadorDePaneles : MonoBehaviour
         pantallaNegra.blocksRaycasts = false;
         pantallaNegra.interactable = false;
 
-        foreach (PanelData panel in paneles)
-        {
-            if (panel.objetoPanel.activeSelf)
-            {
-                panelActual = panel.tipoPanel;
-                break;
-            }
-        }
+        AplicarCambio(TipoPanel.Principal);
     }
 
     public void CambiarPanel(TipoPanel tipoSeleccionado)

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Reflection;
 using TMPro;
 using UnityEngine.UI;
 using UnityEngine;
@@ -1020,9 +1021,11 @@ public class TutorialManager : MonoBehaviour
             TicketTransform(), null, "Ticket");
 
         Ingrediente.TipoIngrediente? primero = PrimerFaltanteCorte();
-        string nombrePrimero = primero.HasValue ? NombreIngrediente(primero.Value) : "ingrediente";
-        TMP.text = "Mantenga pulsado el " + nombrePrimero + " y arrástrelo sobre la Tabla de Picar.";
-        yield return EsperarCondicionGuiada(GuiaCorte, TablaConIngrediente);
+        string nombrePrimero = primero.HasValue ? ConArticulo(primero.Value) : "el ingrediente";
+        ingredienteGuiado = primero;
+        TMP.text = "Mantenga pulsado " + nombrePrimero + " y arrástrelo sobre la Tabla de Picar.";
+        yield return EsperarCondicionGuiada(GuiaPrimerCorte, TablaConIngredienteGuiado);
+        ingredienteGuiado = null;
 
         TMP.text = "Arrastre el cuchillo sobre el ingrediente para cortarlo.";
         yield return EsperarCondicionGuiada(GuiaCorte, TablaConIngredienteCortado);
@@ -1035,7 +1038,7 @@ public class TutorialManager : MonoBehaviour
 
         if (!CorteCompleto())
         {
-            TMP.text = "Corte el resto del Ticket y póngalo en la Rejilla: " + ListaFaltantesCorte() + ".";
+            TMP.text = "Corte el resto de ingredientes del Ticket que encuentre aquí y muévalos a la Rejilla: " + ListaFaltantesCorte() + ".";
             yield return EsperarCondicionGuiada(GuiaCorte, CorteCompleto);
         }
     }
@@ -1049,7 +1052,7 @@ public class TutorialManager : MonoBehaviour
         DesactivarBotones();
 
         Permitir(Zona.Ingrediente);
-        TMP.text = "Arrastre un ingrediente a la Olla o a la Sartén, según el Ticket.";
+        TMP.text = "Arrastre un ingrediente a la Olla o Sartén según su tipo de cocción en el Ticket.";
         yield return Esperar(ObjetivoSprite(TipoSprite.Rejilla), ObjetivoSprite(TipoSprite.Olla), "Arrastre",
             AccionEsperada.ColocarIngredienteEnCocinador);
 
@@ -1060,8 +1063,11 @@ public class TutorialManager : MonoBehaviour
         Permitir(Zona.Ingrediente, Zona.CocinaPulsar, Zona.CocinaRecoger, Zona.CocinaVaciar, Zona.Plato);
         ActivarBoton(GameManager.TipoBoton.BotonIrCorte);
         ActivarBoton(GameManager.TipoBoton.BotonIrCoccion);
+        ActivarBoton(GameManager.TipoBoton.BotonIrComedor);
         yield return MostrarYEsperarClick("La Barra muestra el progreso. Si no recoge la comida a tiempo, se quema.\n" +
-            "Si se quema, púlsela para sacarla, arrástrela de la Rejilla de cocidos al Tacho y vuelva a Corte por otro ingrediente.");
+            "Si se quema, púlsela para sacarla.");
+        if (vigiaQuemados == null)
+            vigiaQuemados = StartCoroutine(VigilarQuemados());
 
         TMP.text = "Cuando la Barra se llene, pulse la Olla o la Sartén para pasar la comida a la Rejilla de cocidos.";
         yield return EsperarGuiado(GuiaCoccion, AccionEsperada.CocidoEnRejilla);
@@ -1070,8 +1076,9 @@ public class TutorialManager : MonoBehaviour
         Permitir(Zona.Ingrediente, Zona.CocinaPulsar, Zona.CocinaRecoger, Zona.CocinaVaciar, Zona.Plato);
         ActivarBoton(GameManager.TipoBoton.BotonIrCorte);
         ActivarBoton(GameManager.TipoBoton.BotonIrCoccion);
+        ActivarBoton(GameManager.TipoBoton.BotonIrComedor);
         ActivarBoton(GameManager.TipoBoton.BotonIrEmplatado);
-        TMP.text = "Cocine todo lo del Ticket. Si le falta algo, vuelva a Corte. Cuando termine, vaya a Emplatado.";
+        TMP.text = "Cocine todos los ingredientes del Ticket. Si le falta algo, vuelva a Corte. Cuando termine, vaya a Emplatado.";
         yield return Esperar(BotonEstacion(GameManager.TipoBoton.BotonIrEmplatado), null, "Cuando termine, pulse",
             AccionEsperada.PulsarBotonIrEmplatado);
         DesactivarBotones();
@@ -1079,13 +1086,21 @@ public class TutorialManager : MonoBehaviour
 
     private IEnumerator TutorialEstacionEmplatado()
     {
+        if (vigiaQuemados != null)
+        {
+            StopCoroutine(vigiaQuemados);
+            vigiaQuemados = null;
+            if (TMP != null && TMP.text == TextoQuemado)
+                TMP.text = "";
+        }
         Permitir(Zona.Plato, Zona.Timbre, Zona.Ingrediente, Zona.CocinaPulsar, Zona.CocinaRecoger, Zona.CocinaVaciar);
         ActivarBoton(GameManager.TipoBoton.BotonIrCorte);
         ActivarBoton(GameManager.TipoBoton.BotonIrCoccion);
+        ActivarBoton(GameManager.TipoBoton.BotonIrComedor);
         ActivarBoton(GameManager.TipoBoton.BotonIrEmplatado);
         while (!PlatoListo())
         {
-            TMP.text = "Arrastre al plato todo lo del Ticket. Si algo no va, arrástrelo al Tacho.";
+            TMP.text = "Arrastre al plato los ingredientes del Ticket. Si algo no va, arrástrelo al Tacho.";
             yield return EsperarCondicionGuiada(GuiaEmplatado, () => PlatoCompleto() || PlatoListo());
             if (PlatoListo())
                 break;
@@ -1097,12 +1112,12 @@ public class TutorialManager : MonoBehaviour
 
         Permitir(Zona.Entrada);
         TMP.text = "Ahora la entrada: arrástrela a la bandeja. Si se equivoca, púlsela para quitarla.";
-        yield return EsperarCondicion(EntradaEnEstante(), BandejaFinalTransform(), "Arrastre", EntradaCorrectaServida);
+        yield return EsperarCondicion(EntradaEnEstante(), PuntoEntradaTransform(), "Arrastre", EntradaCorrectaServida);
 
         TipoCrema crema = GestorCremas.Instancia != null ? GestorCremas.Instancia.cremaTutorial : TipoCrema.Mayonesa;
         Permitir(Zona.Crema);
         TMP.text = "El cliente también pidió " + GestorCremas.NombreCrema(crema) + ". Arrástrela a la bandeja.";
-        yield return EsperarCondicion(FuenteCremaTransform(crema), ZonaBandejaTransform(), "Arrastre",
+        yield return EsperarCondicion(FuenteCremaTransform(crema), PuntoCremaTransform(), "Arrastre",
             () => GestorCremas.Instancia == null || GestorCremas.Instancia.Tiene(crema));
 
         Permitir(Zona.Ventanilla);
@@ -1165,7 +1180,7 @@ public class TutorialManager : MonoBehaviour
         OcultarCursor();
     }
 
-    private (Transform, Transform, string) GuiaCoccion()
+    private (Transform, Transform, string) GuiaCoccionCocinadores()
     {
         Cocinador quemado = null;
         Cocinador listo = null;
@@ -1191,6 +1206,82 @@ public class TutorialManager : MonoBehaviour
         if (sinEmpezar != null)
             return (sinEmpezar.transform, null, "Pulse para cocinar");
         return (null, null, "");
+    }
+
+    private Ingrediente.TipoIngrediente? ingredienteGuiado;
+    private Coroutine vigiaQuemados;
+    private const string TextoQuemado = "Se quemó: arrástrelo de la Rejilla de cocidos al Tacho y vuelva a Corte por otro ingrediente.";
+
+    private (Transform, Transform, string) GuiaPrimerCorte()
+    {
+        if (!ingredienteGuiado.HasValue)
+            return GuiaCorte();
+        TablaDePicar tabla = Tabla();
+        if (tabla != null && tabla.Ingrediente != null && tabla.Ingrediente.tipoIngrediente != ingredienteGuiado.Value)
+            return (TablaTransform(), TachoEn("TachoDeBasuraCorte"), "Ese no es: bótelo");
+        return (FuenteIngrediente(ingredienteGuiado.Value), TablaTransform(), "Saque " + ConArticulo(ingredienteGuiado.Value));
+    }
+
+    private ArrastreCocido QuemadoEnRejilla()
+    {
+        foreach (ArrastreCocido cocido in FindObjectsByType<ArrastreCocido>(FindObjectsSortMode.None))
+        {
+            if (cocido.enPlato)
+                continue;
+            Ingrediente ingrediente = cocido.GetComponent<Ingrediente>();
+            if (ingrediente != null && ingrediente.ObtenerEstado() == Ingrediente.Estado.Quemado)
+                return cocido;
+        }
+        return null;
+    }
+
+    private IEnumerator VigilarQuemados()
+    {
+        while (enTutorial)
+        {
+            if (QuemadoEnRejilla() == null || TMP == null)
+            {
+                yield return null;
+                continue;
+            }
+
+            string anterior = TMP.text;
+            TMP.text = TextoQuemado;
+            while (enTutorial && QuemadoEnRejilla() != null)
+            {
+                if (TMP.text != TextoQuemado)
+                {
+                    anterior = TMP.text;
+                    TMP.text = TextoQuemado;
+                }
+                yield return null;
+            }
+            if (TMP != null && TMP.text == TextoQuemado)
+                TMP.text = anterior;
+        }
+        vigiaQuemados = null;
+    }
+
+    private static string ConArticulo(Ingrediente.TipoIngrediente tipo)
+    {
+        switch (tipo)
+        {
+            case Ingrediente.TipoIngrediente.Papa:
+            case Ingrediente.TipoIngrediente.Cebolla:
+            case Ingrediente.TipoIngrediente.Carne:
+            case Ingrediente.TipoIngrediente.Arverja:
+                return "la " + NombreIngrediente(tipo);
+            default:
+                return "el " + NombreIngrediente(tipo);
+        }
+    }
+
+    private (Transform, Transform, string) GuiaCoccion()
+    {
+        ArrastreCocido quemadoFuera = QuemadoEnRejilla();
+        if (quemadoFuera != null)
+            return (quemadoFuera.transform, TachoEn("TachoDeBasuraCoccion"), "Al Tacho");
+        return GuiaCoccionCocinadores();
     }
 
     private (Transform, Transform, string) GuiaCorte()
@@ -1536,6 +1627,14 @@ public class TutorialManager : MonoBehaviour
         return tabla != null && tabla.Ingrediente != null;
     }
 
+    private bool TablaConIngredienteGuiado()
+    {
+        TablaDePicar tabla = Tabla();
+        if (tabla == null || tabla.Ingrediente == null)
+            return false;
+        return !ingredienteGuiado.HasValue || tabla.Ingrediente.tipoIngrediente == ingredienteGuiado.Value;
+    }
+
     private bool TablaConIngredienteCortado()
     {
         TablaDePicar tabla = Tabla();
@@ -1568,6 +1667,35 @@ public class TutorialManager : MonoBehaviour
         return GestorCremas.Instancia != null && GestorCremas.Instancia.zonaBandeja != null
             ? GestorCremas.Instancia.zonaBandeja.transform
             : BandejaFinalTransform();
+    }
+
+    private Transform PuntoEntradaTransform()
+    {
+        FieldInfo campo = typeof(SistemaColocarIngredientesOEntradas).GetField("puntoColocacionBandejaFinal", BindingFlags.Instance | BindingFlags.NonPublic);
+        if (campo != null)
+        {
+            foreach (SistemaColocarIngredientesOEntradas sistema in FindObjectsByType<SistemaColocarIngredientesOEntradas>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                Transform punto = campo.GetValue(sistema) as Transform;
+                if (punto != null)
+                    return punto;
+            }
+        }
+        return BandejaFinalTransform();
+    }
+
+    private Transform PuntoCremaTransform()
+    {
+        GestorCremas gestor = GestorCremas.Instancia;
+        if (gestor != null && gestor.puntosBandeja != null)
+        {
+            for (int i = 0; i < gestor.puntosBandeja.Length; i++)
+            {
+                if (gestor.puntosBandeja[i] != null && !gestor.SlotOcupado(i))
+                    return gestor.puntosBandeja[i];
+            }
+        }
+        return ZonaBandejaTransform();
     }
 
     private Transform BandejaFinalTransform()

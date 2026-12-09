@@ -45,6 +45,7 @@ public class HUDComedor : MonoBehaviour
 
     private int ganancia;
     private float gananciaMostrada;
+    private int generacion;
     private bool cuotaCumplida;
     private bool visibleManual = true;
     private float visible = 1f;
@@ -101,9 +102,11 @@ public class HUDComedor : MonoBehaviour
 
     public void ReiniciarGanancia()
     {
+        generacion++;
         ganancia = 0;
         gananciaMostrada = 0;
         cuotaCumplida = false;
+        ActualizarTextos(true);
     }
 
     private void AlCargarNivel(ConfiguracionNivel nivel)
@@ -128,6 +131,7 @@ public class HUDComedor : MonoBehaviour
 
     private IEnumerator VueloMoneda(Vector2 pantallaInicio, int precio)
     {
+        int miGeneracion = generacion;
         if (spriteMoneda == null || destinoMoneda == null || canvas == null)
         {
             SumarGanancia(precio);
@@ -171,6 +175,7 @@ public class HUDComedor : MonoBehaviour
         }
 
         Destroy(moneda.gameObject);
+        if (miGeneracion != generacion) yield break;
         SumarGanancia(precio);
         StartCoroutine(Rebote(destinoMoneda));
         if (textoGanancia != null) StartCoroutine(Rebote(textoGanancia.rectTransform));
