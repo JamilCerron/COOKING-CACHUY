@@ -59,6 +59,23 @@ public class GestorCremas : MonoBehaviour
         if (Instancia == null) Instancia = this; else { Destroy(this); return; }
     }
 
+    void Start()
+    {
+        if (GameManager.Instancia != null) GameManager.Instancia.OnLimpiarPartida += LimpiarAlReiniciar;
+    }
+
+    void OnDestroy()
+    {
+        if (GameManager.Instancia != null) GameManager.Instancia.OnLimpiarPartida -= LimpiarAlReiniciar;
+    }
+
+    void LimpiarAlReiniciar()
+    {
+        pedidas.Clear();
+        ajustesPendientes.Clear();
+        VaciarBandeja();
+    }
+
     void OnEnable() { Cliente.OnPlatilloEntregado += AplicarAjuste; }
     void OnDisable() { Cliente.OnPlatilloEntregado -= AplicarAjuste; }
 

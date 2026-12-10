@@ -62,14 +62,22 @@ public class GestorDePlatillos : MonoBehaviour
     private void Start()
     {
         if (GameManager.Instancia != null)
+        {
             GameManager.Instancia.OnNivelCargado += ReiniciarPorNivel;
+            GameManager.Instancia.OnLimpiarPartida += VaciarAlReiniciar;
+        }
     }
 
     private void OnDestroy()
     {
         if (GameManager.Instancia != null)
+        {
             GameManager.Instancia.OnNivelCargado -= ReiniciarPorNivel;
+            GameManager.Instancia.OnLimpiarPartida -= VaciarAlReiniciar;
+        }
     }
+
+    private void VaciarAlReiniciar() => ReiniciarPorNivel(null);
 
     private void ReiniciarPorNivel(ConfiguracionNivel nivel)
     {

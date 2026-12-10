@@ -18,16 +18,24 @@ public abstract class InventarioConColocaciones : Inventario<Transform>
     protected virtual void Start()
     {
         if (GameManager.Instancia != null)
+        {
             GameManager.Instancia.OnNivelCargado += ReiniciarPorNivel;
+            GameManager.Instancia.OnLimpiarPartida += VaciarAlReiniciar;
+        }
     }
 
     protected virtual void OnDestroy()
     {
         if (GameManager.Instancia != null)
+        {
             GameManager.Instancia.OnNivelCargado -= ReiniciarPorNivel;
+            GameManager.Instancia.OnLimpiarPartida -= VaciarAlReiniciar;
+        }
     }
 
     protected virtual void ReiniciarPorNivel(ConfiguracionNivel nivel) => VaciarYDestruir();
+
+    private void VaciarAlReiniciar() => ReiniciarPorNivel(null);
 
     public virtual void VaciarYDestruir()
     {

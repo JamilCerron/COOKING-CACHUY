@@ -44,6 +44,8 @@ public class Ingrediente : MonoBehaviour
     private void Awake()
     {
         spriteRendererActual = GetComponent<SpriteRenderer>();
+        if (tipoIngrediente == TipoIngrediente.Papa && name.ToLowerInvariant().Contains("cebolla"))
+            tipoIngrediente = TipoIngrediente.Cebolla;
     }
     private void Start()
     {        

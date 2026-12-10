@@ -21,13 +21,15 @@ public class ControladorVolumen : MonoBehaviour
     private float nivelMusica = 1f;
     private float nivelSFX = 1f;
 
-    public float NivelMusica => nivelMusica;
-    public float NivelSFX => nivelSFX;
+    public float NivelMusica => musicaActiva ? nivelMusica : 0f;
+    public float NivelSFX => sfxActivo ? nivelSFX : 0f;
 
     private void Awake()
     {
         nivelMusica = PlayerPrefs.GetFloat(ClaveMusica, 1f);
         nivelSFX = PlayerPrefs.GetFloat(ClaveSFX, 1f);
+        musicaActiva = nivelMusica > 0.001f;
+        sfxActivo = nivelSFX > 0.001f;
     }
 
     private void Start()
@@ -41,6 +43,9 @@ public class ControladorVolumen : MonoBehaviour
     public void AlternarMusica()
     {
         musicaActiva = !musicaActiva;
+        if (musicaActiva && nivelMusica <= 0.001f)
+            nivelMusica = 1f;
+        PlayerPrefs.SetFloat(ClaveMusica, musicaActiva ? nivelMusica : 0f);
         ActualizarMusica();
         OnMusicaCambiada.Invoke(musicaActiva);
     }
@@ -48,6 +53,9 @@ public class ControladorVolumen : MonoBehaviour
     public void AlternarSFX()
     {
         sfxActivo = !sfxActivo;
+        if (sfxActivo && nivelSFX <= 0.001f)
+            nivelSFX = 1f;
+        PlayerPrefs.SetFloat(ClaveSFX, sfxActivo ? nivelSFX : 0f);
         ActualizarSFX();
         OnSFXCambiado.Invoke(sfxActivo);
     }
