@@ -3,6 +3,7 @@ using UnityEngine.EventSystems;
 
 public class ArrastreCocido : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
+    private bool bloqueoTutorial;
     [HideInInspector] public Vector3 escalaOriginal = Vector3.one;
     [HideInInspector] public Transform lugar;
     [HideInInspector] public bool enPlato;
@@ -11,6 +12,8 @@ public class ArrastreCocido : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
 
     public void OnBeginDrag(PointerEventData e)
     {
+        bloqueoTutorial = !(TutorialManager.Permite(TutorialManager.Zona.Plato));
+        if (bloqueoTutorial) return;
         var plato = PlatoArmado.Instancia;
         if (enPlato)
         {
@@ -26,6 +29,7 @@ public class ArrastreCocido : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
 
     public void OnDrag(PointerEventData e)
     {
+        if (bloqueoTutorial) return;
         if (!arrastrando) return;
         var p = Camera.main.ScreenToWorldPoint(e.position); p.z = 0;
         transform.position = p;
@@ -33,6 +37,7 @@ public class ArrastreCocido : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
 
     public void OnEndDrag(PointerEventData e)
     {
+        if (bloqueoTutorial) return;
         if (!arrastrando) return;
         arrastrando = false;
         var p = Camera.main.ScreenToWorldPoint(e.position);
@@ -58,6 +63,5 @@ public class ArrastreCocido : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
     public void OnPointerClick(PointerEventData e)
     {
         if (e.dragging || !enPlato) return;
-        if (PlatoArmado.Instancia != null) PlatoArmado.Instancia.Tocar();
     }
 }

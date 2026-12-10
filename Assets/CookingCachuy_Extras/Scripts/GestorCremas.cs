@@ -10,12 +10,14 @@ public enum TipoCrema { Ketchup = 0, Mostaza = 1, Mayonesa = 2 }
 public class GestorCremas : MonoBehaviour
 {
     public static GestorCremas Instancia;
+    public event System.Action<TipoCrema> OnCremaAgregada;
 
     [Header("Pedidos")]
     [Range(0f, 1f)] 
     public float probabilidadCremas = 0.4f;
     [Range(1, 3)] public int maxCremasPorPedido = 2;
     public bool sinCremasEnTutorial = true;
+    public TipoCrema cremaTutorial = TipoCrema.Mayonesa;
 
     [Header("Pago")]
     public int propinaPorCrema = 1;
@@ -39,6 +41,7 @@ public class GestorCremas : MonoBehaviour
     readonly HashSet<Ticket> revisados = new HashSet<Ticket>();
     readonly List<TipoCrema> enBandeja = new List<TipoCrema>();
     readonly GameObject[] visuales = new GameObject[3];
+    readonly int[] slotDeCrema = { -1, -1, -1 };
     readonly Queue<int> ajustesPendientes = new Queue<int>();
     SistemaRecaudacion recaudacion;
     static readonly FieldInfo campoEntradaFisica =
@@ -80,7 +83,13 @@ public class GestorCremas : MonoBehaviour
         revisados.Add(t);
 
         bool tutorial = TutorialManager.Instancia != null && TutorialManager.Instancia.enTutorial;
-        if ((sinCremasEnTutorial && tutorial) || Random.value > probabilidadCremas) return;
+        if (tutorial)
+        {
+            pedidas[t] = new List<TipoCrema> { cremaTutorial };
+            tmp.text += "\n+" + Nombres[(int)cremaTutorial];
+            return;
+        }
+        if (Random.value > probabilidadCremas) return;
 
         var opciones = new List<TipoCrema> { TipoCrema.Ketchup, TipoCrema.Mostaza, TipoCrema.Mayonesa };
         int n = Random.Range(1, maxCremasPorPedido + 1);
@@ -96,6 +105,8 @@ public class GestorCremas : MonoBehaviour
     }
 
     public bool Tiene(TipoCrema c) => enBandeja.Contains(c);
+
+    public static string NombreCrema(TipoCrema c) => Nombres[(int)c];
 
     public bool EstaSobreBandeja(Vector2 puntoMundo) => zonaBandeja != null && zonaBandeja.OverlapPoint(puntoMundo);
 
@@ -151,41 +162,88 @@ public class GestorCremas : MonoBehaviour
         Gizmos.DrawWireCube(z.center, z.size);
     }
 
+    public bool SlotOcupado(int slot) => System.Array.IndexOf(slotDeCrema, slot) >= 0;
+
+    int SlotMasCercano(Vector3 p, int propio)
+    {
+        int mejor = -1;
+        float dist = float.MaxValue;
+        for (int i = 0; i < puntosBandeja.Length; i++)
+        {
+            if (puntosBandeja[i] == null) continue;
+            if (i != propio && SlotOcupado(i)) continue;
+            float d = Vector2.Distance(p, puntosBandeja[i].position);
+            if (d < dist) { dist = d; mejor = i; }
+        }
+        return mejor;
+    }
+
     public bool Agregar(TipoCrema c, Vector3? posicion)
     {
         if (enBandeja.Contains(c)) return false;
-        enBandeja.Add(c);
         int i = (int)c;
-        if (i < puntosBandeja.Length && puntosBandeja[i] != null && i < spritesPote.Length && spritesPote[i] != null)
+        if (i >= spritesPote.Length || spritesPote[i] == null) return false;
+
+        int slot;
+        if (lugarLibre && posicion.HasValue) slot = SlotMasCercano(posicion.Value, -1);
+        else slot = (i < puntosBandeja.Length && puntosBandeja[i] != null && !SlotOcupado(i)) ? i : -1;
+
+        if (slot < 0)
         {
-            var go = new GameObject("Crema_" + Nombres[i]);
-            go.transform.SetParent(puntosBandeja[i], false);
-            go.transform.localScale = Vector3.one * escalaPoteEnBandeja;
-            var sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = spritesPote[i]; sr.sortingOrder = lugarLibre ? ordenDibujoLibre : ordenDibujo;
-            go.AddComponent<BoxCollider2D>();
-            go.AddComponent<CremaEnBandeja>().tipo = c;
-            if (lugarLibre && posicion.HasValue)
-            {
-                Vector3 p = AjustarALaBandeja(posicion.Value);
-                p.z = go.transform.position.z;
-                go.transform.position = p;
-            }
-            visuales[i] = go;
+            MostrarAviso("Sin espacio", false);
+            return false;
         }
+
+        enBandeja.Add(c);
+        slotDeCrema[i] = slot;
+
+        var go = new GameObject("Crema_" + Nombres[i]);
+        go.transform.SetParent(puntosBandeja[slot], false);
+        go.transform.localPosition = Vector3.zero;
+        go.transform.localScale = Vector3.one * escalaPoteEnBandeja;
+        var sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = spritesPote[i];
+        sr.sortingOrder = lugarLibre ? ordenDibujoLibre : ordenDibujo;
+        go.AddComponent<BoxCollider2D>();
+        go.AddComponent<CremaEnBandeja>().tipo = c;
+        visuales[i] = go;
+        OnCremaAgregada?.Invoke(c);
         return true;
+    }
+
+    public void Mover(TipoCrema c, Vector3 posicion)
+    {
+        int i = (int)c;
+        if (visuales[i] == null) return;
+        int actual = slotDeCrema[i];
+        int nuevo = lugarLibre ? SlotMasCercano(posicion, actual) : actual;
+        if (nuevo < 0) nuevo = actual;
+        if (nuevo >= 0 && puntosBandeja[nuevo] != null)
+        {
+            slotDeCrema[i] = nuevo;
+            visuales[i].transform.SetParent(puntosBandeja[nuevo], false);
+            visuales[i].transform.localPosition = Vector3.zero;
+        }
     }
 
     public void Quitar(TipoCrema c)
     {
         enBandeja.Remove(c);
         int i = (int)c;
+        slotDeCrema[i] = -1;
         if (visuales[i] != null) { Destroy(visuales[i]); visuales[i] = null; }
     }
 
     public List<TipoCrema> CremasEnBandeja() => new List<TipoCrema>(enBandeja);
 
     public Sprite SpritePote(TipoCrema c) => (int)c < spritesPote.Length ? spritesPote[(int)c] : null;
+
+    public void CremasDeMesa(int mesa, List<TipoCrema> destino)
+    {
+        destino.Clear();
+        foreach (var par in pedidas)
+            if (par.Key != null && par.Key.mesaAsignada == mesa) { destino.AddRange(par.Value); return; }
+    }
 
     public List<TipoCrema> TomarPedidoDeMesa(int mesa)
     {
@@ -209,6 +267,7 @@ public class GestorCremas : MonoBehaviour
     public void VaciarBandeja()
     {
         enBandeja.Clear();
+        for (int i = 0; i < slotDeCrema.Length; i++) slotDeCrema[i] = -1;
         for (int i = 0; i < visuales.Length; i++) if (visuales[i] != null) { Destroy(visuales[i]); visuales[i] = null; }
     }
 

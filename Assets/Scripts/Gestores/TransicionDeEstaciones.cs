@@ -25,13 +25,24 @@ public class TransicionDeEstaciones : MonoBehaviour
         camara = Camera.main.transform;
 
         if (GameManager.Instancia != null)
+        {
             GameManager.Instancia.OnNivelCargado += VolverAlComedor;
+            GameManager.Instancia.OnLimpiarPartida += VolverAlComedorAlLimpiar;
+        }
     }
 
     private void OnDestroy()
     {
         if (GameManager.Instancia != null)
+        {
             GameManager.Instancia.OnNivelCargado -= VolverAlComedor;
+            GameManager.Instancia.OnLimpiarPartida -= VolverAlComedorAlLimpiar;
+        }
+    }
+
+    private void VolverAlComedorAlLimpiar()
+    {
+        IrAComedor(false);
     }
 
     private void VolverAlComedor(ConfiguracionNivel nivel)

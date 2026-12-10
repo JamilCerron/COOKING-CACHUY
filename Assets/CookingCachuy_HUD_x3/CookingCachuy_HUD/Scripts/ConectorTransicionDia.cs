@@ -22,6 +22,8 @@ public class ConectorTransicionDia : MonoBehaviour
     public float unaEstrella = 1f;
     public float dosEstrellas = 1.25f;
     public float tresEstrellas = 1.5f;
+    [Range(0f, 1f)] public float parteParaUnaEstrella = 0.5f;
+    [Range(0f, 1f)] public float parteParaDosEstrellas = 0.75f;
 
     [Header("SOLO LECTURA")]
     [SerializeField] private bool esperandoCortina;
@@ -136,10 +138,7 @@ public class ConectorTransicionDia : MonoBehaviour
 
         recaudadoHoy = gananciaEsAcumulada ? Mathf.Max(0, fotoGanancia - gananciaAlEmpezarDia) : fotoGanancia;
 
-        int estrellas = 0;
-        if (recaudadoHoy >= fotoCuota * unaEstrella) estrellas = 1;
-        if (recaudadoHoy >= fotoCuota * dosEstrellas) estrellas = 2;
-        if (recaudadoHoy >= fotoCuota * tresEstrellas) estrellas = 3;
+        int estrellas = CalcularEstrellas(recaudadoHoy, fotoCuota);
 
         mostrandoFin = true;
         esperandoCortina = true;
@@ -147,6 +146,15 @@ public class ConectorTransicionDia : MonoBehaviour
         transicion.gameObject.SetActive(true);
         transicion.MostrarFin(fotoNivel, fotoCuota, recaudadoHoy, estrellas);
         Debug.Log($"[Conector] Fin del día {fotoNivel}: cuota {fotoCuota}, recaudado {recaudadoHoy}, estrellas {estrellas}");
+    }
+
+    int CalcularEstrellas(int recaudado, int cuota)
+    {
+        if (cuota <= 0 || recaudado >= cuota) return 3;
+        float parte = (float)recaudado / cuota;
+        if (parte >= parteParaDosEstrellas) return 2;
+        if (parte >= parteParaUnaEstrella) return 1;
+        return 0;
     }
 
     void AlContinuar() => StartCoroutine(SiguienteDia());

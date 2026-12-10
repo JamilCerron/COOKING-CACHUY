@@ -17,7 +17,6 @@ public class SistemaTemporizadorDeJuego : MonoBehaviour
         }
     }
 
-    // Tiempo total del nivel actual (lo asigna ConfiguracionNivel).
     [HideInInspector] public float temporiadorALeer;
     public float tiempoRestante;
     public bool ActivarTemporizador = false;
@@ -35,13 +34,25 @@ public class SistemaTemporizadorDeJuego : MonoBehaviour
     private void Start()
     {
         if (GameManager.Instancia != null)
+        {
             GameManager.Instancia.OnNivelCargado += AplicarNivel;
+            GameManager.Instancia.OnLimpiarPartida += DetenerSonidos;
+        }
     }
 
     private void OnDestroy()
     {
         if (GameManager.Instancia != null)
+        {
             GameManager.Instancia.OnNivelCargado -= AplicarNivel;
+            GameManager.Instancia.OnLimpiarPartida -= DetenerSonidos;
+        }
+    }
+
+    private void DetenerSonidos()
+    {
+        if (reproductorSFX != null)
+            reproductorSFX.DetenerTodosLosSFX();
     }
 
     private void Update()
@@ -85,6 +96,8 @@ public class SistemaTemporizadorDeJuego : MonoBehaviour
 
     public void ReiniciarTemporizadorNivelActual()
     {
+        if (reproductorSFX != null)
+            reproductorSFX.DetenerLoop_Temporizador();
         tiempoRestante = temporiadorALeer;
         mitadNotificada = false;
         cuartoNotificado = false;

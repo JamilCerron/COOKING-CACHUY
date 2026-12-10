@@ -11,7 +11,7 @@ PrefabInstance:
     - target: {fileID: 1590852814831277856, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -5676642665140678688, guid: cf4eafb45609e55448447765905f6a6b, type: 3}
+      objectReference: {fileID: 1046536465, guid: 19262788e47451043843a36342220cf7, type: 3}
     - target: {fileID: 1590852814831277856, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -78,11 +78,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9072913337004256450, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
-      value: 2.57
+      value: 2.4027605
       objectReference: {fileID: 0}
     - target: {fileID: 9072913337004256450, guid: e9bc8f468c737724b827e56e67501f3c, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.y
-      value: 1.8
+      value: 1.6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -125,7 +125,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpritesPorEstado
   alArrastrar: {fileID: 0}
-  cortado: {fileID: 21300000, guid: 06fc752cc064fed4daf2415b32ec91d8, type: 3}
+  cortado: {fileID: 8812345002, guid: 8ce9d4f314144d83a1bf719c0459df17, type: 3}
   cocido: {fileID: 4443901822933087423, guid: d6a245828eb54332a8f0d09b8cc8926c, type: 3}
   frito: {fileID: 4432507918585680993, guid: d6a245828eb54332a8f0d09b8cc8926c, type: 3}
   quemado: {fileID: 1801469302619187644, guid: d6a245828eb54332a8f0d09b8cc8926c, type: 3}
+  spriteBase: {fileID: 1046536465, guid: 19262788e47451043843a36342220cf7, type: 3}

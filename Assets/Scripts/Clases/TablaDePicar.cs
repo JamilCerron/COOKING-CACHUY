@@ -22,11 +22,16 @@ public class TablaDePicar : InventarioReceptivo
         base.Anadir(objeto);
         ingrediente = objeto.GetComponent<Ingrediente>();
     }
+    public override void RetirarElemento(Transform objeto)
+    {
+        base.RetirarElemento(objeto);
+        if (ingrediente != null && objeto == ingrediente.transform)
+            ingrediente = null;
+    }
     public void Cortar()
     {
         if (ingrediente == null) return;
         ingrediente.CambiarEstado(Ingrediente.Estado.Cortado);
-        //Debug.Log($"Ingrediente {ingrediente.name} cortado");
     }
     public override void Limpiar()
     {

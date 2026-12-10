@@ -17,7 +17,6 @@ public class ClienteSpwan : MonoBehaviour
     [SerializeField] private List<Transform> mesasObjetivo;
     private List<Transform> mesasAsignadas = new List<Transform>();
 
-    // Lo asigna ConfiguracionNivel (GameManager.niveles).
     private GameObject prefabClienteNivel;
 
     private Coroutine corrutinaSpawn;
@@ -38,7 +37,7 @@ public class ClienteSpwan : MonoBehaviour
 
     [Header("AMBIENTE")]
     [SerializeField] private ReproductorMusica reproductorMusica;
-    [SerializeField] private int clientesMinimosParaAmbiente = 3; // más de 2 clientes
+    [SerializeField] private int clientesMinimosParaAmbiente = 3;
 
     #region CICLO DE VIDA
 
@@ -52,6 +51,7 @@ public class ClienteSpwan : MonoBehaviour
         if (GameManager.Instancia != null)
         {
             prefabClienteNivel = GameManager.Instancia.NivelActual.prefabCliente;
+            AplicarPaciencia(GameManager.Instancia.NivelActual);
             GameManager.Instancia.OnNivelCargado += AplicarNivel;
             GameManager.Instancia.OnLimpiarPartida += LimpiarPartida;
         }
@@ -80,14 +80,20 @@ public class ClienteSpwan : MonoBehaviour
 
     #region NIVELES
 
-    // Se llama cada vez que el GameManager carga un nivel (siguiente, reinicio o fin de tutorial).
     private void AplicarNivel(ConfiguracionNivel nivel)
     {
         prefabClienteNivel = nivel.prefabCliente;
+        AplicarPaciencia(nivel);
 
         CancelarSpawn();
         EliminarTodosLosClientes();
         EmpezarNivelActual();
+    }
+
+    private void AplicarPaciencia(ConfiguracionNivel nivel)
+    {
+        PacienciaClientes paciencia = FindFirstObjectByType<PacienciaClientes>();
+        if (paciencia != null && nivel != null) paciencia.UsarEsperaDelNivel(nivel.esperaParaPedir);
     }
 
     private void EliminarTodosLosClientes()
@@ -138,12 +144,12 @@ public class ClienteSpwan : MonoBehaviour
             yield return new WaitUntil(() =>
                 activos.Count < cantidadMaxima &&
                 mesasAsignadas.Count < mesasObjetivo.Count &&
-                (!TutorialManager.Instancia.enTutorial || !clienteTutorialSpawneado)
+                (!TutorialManager.Instancia.enTutorial || !clienteTutorialSpawneado) &&
+                TutorialManager.Instancia.PermiteClientes
             );
 
             yield return new WaitForSeconds(UnityEngine.Random.Range(intervaloMinimo, intervaloMaximo + 1));
 
-            // Verificación extra tras la espera por si el estado cambió
             if (TutorialManager.Instancia.enTutorial && clienteTutorialSpawneado)
                 continue;
 
@@ -161,13 +167,14 @@ public class ClienteSpwan : MonoBehaviour
 
             Transform spawn = spawnsTrf[UnityEngine.Random.Range(0, spawnsTrf.Count)];
 
-            // Elegir prefab según si está en tutorial o en juego normal
             bool esTutorial = TutorialManager.Instancia.enTutorial;
             GameObject prefabAInstanciar = (esTutorial && clienteTutorialPrefab != null)
                 ? clienteTutorialPrefab
                 : prefabClienteNivel;
 
             GameObject cliente = Instantiate(prefabAInstanciar, spawn.position, spawn.rotation);
+            if (!esTutorial && GameManager.Instancia != null && GameManager.Instancia.TotalNiveles > 0)
+                cliente.GetComponent<Cliente>().EstablecerEsperaPlatillo(GameManager.Instancia.NivelActual.esperaComida);
             cliente.GetComponent<Cliente>().Configurar(mesaTrf, numeroMesa, reproductor, clip_pedidoEntregado,
                 clip_cobrandoPedido, clip_tomandoPedido, clip_impaciente);
 
@@ -179,7 +186,6 @@ public class ClienteSpwan : MonoBehaviour
             Mesa mesa = mesaObject.GetComponent<Mesa>();
             mesa.cliente = cliente.GetComponent<Cliente>();
 
-            // TUTORIAL (solo para el único cliente del tutorial)
             if (esTutorial && !clienteTutorialSpawneado)
             {
                 clienteTutorialSpawneado = true;

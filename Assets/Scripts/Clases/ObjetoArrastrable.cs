@@ -8,6 +8,7 @@ public class ObjetoArrastrable : MonoBehaviour,
     IEndDragHandler,
     IPointerUpHandler
 {
+    private bool bloqueoTutorial;
     [SerializeField] private int prioridadAlArrastrar = 100;
 
     private SpriteRenderer spriteRenderer;
@@ -22,7 +23,6 @@ public class ObjetoArrastrable : MonoBehaviour,
 
     private IComportamientoArrastre comportamiento;
 
-    //TUTORIAL
     public event Action OnSeHaPulsado;
     public  event Action OnSeHaSoltado;
     private void Awake()
@@ -43,6 +43,8 @@ public class ObjetoArrastrable : MonoBehaviour,
 
     public void OnBeginDrag(PointerEventData eventData)
     {
+        bloqueoTutorial = !(TutorialManager.Permite(GetComponent<Cocinador>() != null ? TutorialManager.Zona.CocinaVaciar : TutorialManager.Zona.Ingrediente));
+        if (bloqueoTutorial) return;
         if (!puedeArrastrarse) return;
 
         arrastreIniciado = true;
@@ -56,6 +58,7 @@ public class ObjetoArrastrable : MonoBehaviour,
 
     public void OnDrag(PointerEventData eventData)
     {
+        if (bloqueoTutorial) return;
         if (!puedeArrastrarse) return;
 
         Vector3 posicion = Camera.main.ScreenToWorldPoint(eventData.position);
@@ -67,6 +70,7 @@ public class ObjetoArrastrable : MonoBehaviour,
 
     public void OnEndDrag(PointerEventData eventData)
     {
+        if (bloqueoTutorial) return;
         if (!puedeArrastrarse) return;
 
         spriteRenderer.sortingOrder = sortingOrderInicial;
@@ -75,13 +79,10 @@ public class ObjetoArrastrable : MonoBehaviour,
 
         comportamiento?.AlSoltar(receptor);
 
-        // Si ya está cortado, no ocultarlo.
         if (ingrediente != null &&
             ingrediente.ObtenerEstado() == Ingrediente.Estado.Cortado)
             return;
 
-        // Si ya pertenece al inventario de la bandeja,
-        // no ocultarlo aunque termine fuera de ella.
         if (estaEnTablaDePicar)
             return;
 

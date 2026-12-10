@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -45,6 +46,17 @@ public class HUDComedor : MonoBehaviour
 
     private int ganancia;
     private float gananciaMostrada;
+    private int generacion;
+
+    private class Vuelo
+    {
+        public GameObject objeto;
+        public int precio;
+        public int generacion;
+    }
+
+    private readonly List<Vuelo> enVuelo = new List<Vuelo>();
+    private readonly List<GameObject> temporales = new List<GameObject>();
     private bool cuotaCumplida;
     private bool visibleManual = true;
     private float visible = 1f;
@@ -65,7 +77,27 @@ public class HUDComedor : MonoBehaviour
     }
 
     private void OnEnable()  { Cliente.OnPlatilloEntregado += AlCobrar; }
-    private void OnDisable() { Cliente.OnPlatilloEntregado -= AlCobrar; }
+    private void OnDisable()
+    {
+        Cliente.OnPlatilloEntregado -= AlCobrar;
+        TerminarAnimaciones();
+    }
+
+    private void TerminarAnimaciones()
+    {
+        StopAllCoroutines();
+        foreach (Vuelo v in enVuelo)
+        {
+            if (v.objeto != null) Destroy(v.objeto);
+            if (v.generacion == generacion) SumarGanancia(v.precio);
+        }
+        enVuelo.Clear();
+        foreach (GameObject go in temporales)
+            if (go != null) Destroy(go);
+        temporales.Clear();
+        if (destinoMoneda != null) destinoMoneda.localScale = Vector3.one;
+        if (textoGanancia != null) textoGanancia.rectTransform.localScale = Vector3.one;
+    }
 
     private void Start()
     {
@@ -101,9 +133,12 @@ public class HUDComedor : MonoBehaviour
 
     public void ReiniciarGanancia()
     {
+        generacion++;
+        TerminarAnimaciones();
         ganancia = 0;
         gananciaMostrada = 0;
         cuotaCumplida = false;
+        ActualizarTextos(true);
     }
 
     private void AlCargarNivel(ConfiguracionNivel nivel)
@@ -128,6 +163,7 @@ public class HUDComedor : MonoBehaviour
 
     private IEnumerator VueloMoneda(Vector2 pantallaInicio, int precio)
     {
+        int miGeneracion = generacion;
         if (spriteMoneda == null || destinoMoneda == null || canvas == null)
         {
             SumarGanancia(precio);
@@ -142,11 +178,13 @@ public class HUDComedor : MonoBehaviour
             StartCoroutine(Billete(raiz, inicio + new Vector2(-28f, 0f)));
 
         RectTransform moneda = CrearImagen("MonedaVolando", raiz, spriteMoneda, tamanoMoneda);
+        Vuelo vuelo = new Vuelo { objeto = moneda.gameObject, precio = precio, generacion = miGeneracion };
+        enVuelo.Add(vuelo);
 
         float t = 0f, duracionSalto = 0.18f;
         while (t < duracionSalto)
         {
-            t += Time.deltaTime;
+            t += Time.unscaledDeltaTime;
             float k = 1f - Mathf.Pow(1f - Mathf.Clamp01(t / duracionSalto), 3f);
             moneda.anchoredPosition = inicio + Vector2.up * 30f * k;
             Girar(moneda, 1f);
@@ -157,7 +195,7 @@ public class HUDComedor : MonoBehaviour
         t = 0f;
         while (t < duracionVuelo)
         {
-            t += Time.deltaTime;
+            t += Time.unscaledDeltaTime;
             float q = Mathf.Clamp01(t / duracionVuelo);
             q = q < 0.5f ? 4f * q * q * q : 1f - Mathf.Pow(-2f * q + 2f, 3f) / 2f;
 
@@ -170,7 +208,9 @@ public class HUDComedor : MonoBehaviour
             yield return null;
         }
 
+        enVuelo.Remove(vuelo);
         Destroy(moneda.gameObject);
+        if (miGeneracion != generacion) yield break;
         SumarGanancia(precio);
         StartCoroutine(Rebote(destinoMoneda));
         if (textoGanancia != null) StartCoroutine(Rebote(textoGanancia.rectTransform));
@@ -180,16 +220,18 @@ public class HUDComedor : MonoBehaviour
     {
         float alto = tamanoMoneda * 0.75f;
         RectTransform b = CrearImagen("Billete", raiz, spriteBillete, alto);
+        temporales.Add(b.gameObject);
         Image img = b.GetComponent<Image>();
         float t = 0f, dur = 1.3f;
         while (t < dur)
         {
-            t += Time.deltaTime;
+            t += Time.unscaledDeltaTime;
             float k = Mathf.Clamp01(t / dur);
             b.anchoredPosition = pos + Vector2.up * 40f * (1f - Mathf.Pow(1f - k, 3f));
             img.color = new Color(1f, 1f, 1f, 1f - Mathf.Clamp01((k - 0.5f) / 0.5f));
             yield return null;
         }
+        temporales.Remove(b.gameObject);
         Destroy(b.gameObject);
     }
 
@@ -200,7 +242,7 @@ public class HUDComedor : MonoBehaviour
         float t = 0f, dur = 0.25f;
         while (t < dur)
         {
-            t += Time.deltaTime;
+            t += Time.unscaledDeltaTime;
             float s = 1f + Mathf.Sin(Mathf.Clamp01(t / dur) * Mathf.PI) * 0.25f;
             objetivo.localScale = escala * s;
             yield return null;

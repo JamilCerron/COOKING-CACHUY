@@ -24,6 +24,33 @@ public class PacienciaClientes : MonoBehaviour
     [SerializeField] private ReproductorSFX reproductor;
     [SerializeField] private AudioClip clip_impaciente;
 
+    float tiempoMaximoBase, impacienteBase, enojadoBase;
+    bool basesGuardadas;
+
+    public void UsarEsperaDelNivel(float segundos)
+    {
+        if (!basesGuardadas)
+        {
+            tiempoMaximoBase = tiempoMaximo;
+            impacienteBase = impacienteDesde;
+            enojadoBase = enojadoDesde;
+            basesGuardadas = true;
+        }
+
+        if (segundos <= 0f || tiempoMaximoBase <= 0f)
+        {
+            tiempoMaximo = tiempoMaximoBase;
+            impacienteDesde = impacienteBase;
+            enojadoDesde = enojadoBase;
+            return;
+        }
+
+        float k = segundos / tiempoMaximoBase;
+        tiempoMaximo = segundos;
+        impacienteDesde = impacienteBase * k;
+        enojadoDesde = enojadoBase * k;
+    }
+
     void Awake()
     {
         if (campoEmocion == null || metodoCambiarEstado == null)
@@ -77,7 +104,7 @@ public class PacienciaClientes : MonoBehaviour
     void PonerEmocion(Cliente c, Cliente.EstadoEmocional e)
     {
         if (campoEmocion == null) return;
-        if ((Cliente.EstadoEmocional)campoEmocion.GetValue(c) != e)
+        if ((int)(Cliente.EstadoEmocional)campoEmocion.GetValue(c) < (int)e)
         {
             campoEmocion.SetValue(c, e);
             if (e == Cliente.EstadoEmocional.Impaciente && reproductor != null && clip_impaciente != null)

@@ -4,11 +4,6 @@ using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
 
-/// El plato de la bandeja donde se arma el platillo.
-/// 1) Arrastras los ingredientes cocinados aquí.
-/// 2) Tocas el plato: baja la tapa (TapaPlato), se cocina y, si coincide con un pedido, sale el platillo terminado.
-/// Para sacar un ingrediente del plato, arrástralo fuera (vuelve a la rejilla).
-/// NO modifica los scripts del equipo: usa los mismos eventos del Mezclador.
 [RequireComponent(typeof(Collider2D))]
 public class PlatoArmado : MonoBehaviour
 {
@@ -19,21 +14,21 @@ public class PlatoArmado : MonoBehaviour
     public float escalaEnPlato = 0.35f;
     [Range(0.2f, 1f)] public float anchoComidaEnPlato = 0.6f;
     public int ordenIngredientes = 8;
-    [Tooltip("Dónde se acomoda cada ingrediente sobre el plato.")]
-    public Vector2[] acomodo =
-    {
-        new Vector2(-0.45f, 0.12f), new Vector2(0.45f, 0.12f), new Vector2(0f, -0.2f),
-        new Vector2(-0.55f, -0.3f), new Vector2(0.55f, -0.3f), new Vector2(0f, 0.3f),
-    };
+    [Range(0.2f, 1f)] public float anchoUtilPlato = 0.7f;
+    [Range(0.5f, 1.2f)] public float juntarComida = 0.85f;
+    public float ajusteVertical = 0.02f;
+    public int porFila = 3;
+    public float separacionFilas = 0.18f;
 
     readonly List<ArrastreCocido> items = new List<ArrastreCocido>();
     Collider2D zona;
     TapaPlato tapa;
     Vector3 posicionBase;
 
-    /// Mientras la tapa está abajo no se puede poner ni sacar nada.
     public bool Ocupado { get; set; }
+    public event Action<ArrastreCocido> OnItemAgregado;
     public int Cantidad => items.Count;
+    public IReadOnlyList<ArrastreCocido> Items => items;
     public Bounds Limites => zona != null ? zona.bounds : new Bounds(transform.position, Vector3.one);
 
     void Awake()
@@ -90,10 +85,10 @@ public class PlatoArmado : MonoBehaviour
         a.enPlato = true; a.lugar = null;
         a.transform.SetParent(transform, true);
         Acomodar();
+        OnItemAgregado?.Invoke(a);
         return true;
     }
 
-    /// Saca un ingrediente del plato sin devolverlo (lo está arrastrando el jugador).
     public void Sacar(ArrastreCocido a)
     {
         if (!items.Remove(a)) return;
@@ -102,7 +97,6 @@ public class PlatoArmado : MonoBehaviour
         Acomodar();
     }
 
-    /// Saca un ingrediente y lo devuelve a la rejilla.
     public void Quitar(ArrastreCocido a)
     {
         if (Ocupado || !items.Remove(a)) return;
@@ -115,15 +109,54 @@ public class PlatoArmado : MonoBehaviour
 
     void Acomodar()
     {
+        var visual = tapa != null ? tapa.platoVisual : null;
+        Bounds b = visual != null ? visual.bounds : Limites;
         for (int i = 0; i < items.Count; i++)
         {
             var t = items[i].transform;
-            Vector2 o = acomodo[i % acomodo.Length];
-            t.position = transform.position + new Vector3(o.x, o.y, 0f);
             bool suelto = PonerSpriteSuelto(items[i]);
             t.localScale = suelto ? EscalaSegunPlato(items[i]) : items[i].escalaOriginal * escalaEnPlato;
             foreach (var r in t.GetComponentsInChildren<SpriteRenderer>()) r.sortingOrder = ordenIngredientes + i;
         }
+
+        int filas = Mathf.Max(1, Mathf.CeilToInt(items.Count / (float)Mathf.Max(1, porFila)));
+        for (int f = 0; f < filas; f++)
+        {
+            int desde = f * Mathf.Max(1, porFila);
+            int hasta = Mathf.Min(items.Count, desde + Mathf.Max(1, porFila));
+            float y = b.center.y + b.size.y * (ajusteVertical + (filas - 1) * separacionFilas * 0.5f - f * separacionFilas);
+
+            float total = 0f;
+            for (int i = desde; i < hasta; i++) total += AnchoVisible(items[i]) * juntarComida;
+            float maximoAncho = b.size.x * anchoUtilPlato;
+            float apretar = total > maximoAncho && total > 0f ? maximoAncho / total : 1f;
+
+            float x = b.center.x - total * apretar * 0.5f;
+            for (int i = desde; i < hasta; i++)
+            {
+                float w = AnchoVisible(items[i]) * juntarComida * apretar;
+                Centrar(items[i].transform, new Vector2(x + w * 0.5f, y));
+                x += w;
+            }
+        }
+    }
+
+    static Bounds LimitesVisibles(Transform t)
+    {
+        var rs = t.GetComponentsInChildren<SpriteRenderer>();
+        if (rs.Length == 0) return new Bounds(t.position, Vector3.zero);
+        Bounds b = rs[0].bounds;
+        for (int i = 1; i < rs.Length; i++) b.Encapsulate(rs[i].bounds);
+        return b;
+    }
+
+    static float AnchoVisible(ArrastreCocido a) => LimitesVisibles(a.transform).size.x;
+
+    static void Centrar(Transform t, Vector2 destino)
+    {
+        Bounds b = LimitesVisibles(t);
+        Vector3 desfase = t.position - b.center;
+        t.position = new Vector3(destino.x + desfase.x, destino.y + desfase.y, t.position.z);
     }
 
     bool PonerSpriteSuelto(ArrastreCocido a)
@@ -174,7 +207,6 @@ public class PlatoArmado : MonoBehaviour
         return a.spriteAntesDelPlato != null ? a.spriteAntesDelPlato : sr.sprite;
     }
 
-    // ---------- tocar el plato = tapar y cocinar ----------
     public void Tocar()
     {
         if (Ocupado) return;
@@ -184,10 +216,8 @@ public class PlatoArmado : MonoBehaviour
         tapa.Tapar(this);
     }
 
-    /// Por compatibilidad con el botón MEZCLAR.
     public bool Mezclar() { Tocar(); return true; }
 
-    /// ¿Lo que hay en el plato coincide con algún pedido? (misma regla que el mezclador)
     public Platillo BuscarReceta()
     {
         var g = GestorDePlatillos.Instancia;
@@ -212,12 +242,10 @@ public class PlatoArmado : MonoBehaviour
         return null;
     }
 
-    /// Cambia los ingredientes por el platillo terminado. Devuelve el plato físico que creó Emplatado.
     public Transform Completar(Platillo platillo)
     {
         foreach (var it in items) if (it != null) Destroy(it.gameObject);
         items.Clear();
-        // los mismos avisos que mandaba el mezclador: Emplatado crea el plato y GestorDePlatillos lo registra
         Disparar("OnPlatilloPreparado", platillo);
         Disparar("OnMezclaAprobada");
 

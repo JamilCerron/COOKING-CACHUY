@@ -9,7 +9,6 @@ public abstract class Cocinador : Inventario<Ingrediente>
     , IReceptorArrastre
     , IComportamientoArrastre
 {
-    //COCINADOR
     [SerializeField] private List<Sprite> sprites;
     [SerializeField] private BarraDeCoccion barraDeCoccion;
     [SerializeField] private Mezclador mezclador;
@@ -20,12 +19,12 @@ public abstract class Cocinador : Inventario<Ingrediente>
     private bool estaArrastrando;
     protected abstract Ingrediente.Estado ObtenerEstadoFinal();
 
-    //INGREDIENTE
     private BoxCollider2D ingredienteBox;
     private SpriteRenderer ingredienteRenderer;
 
-    //TUTORIAL 
     public event Action OnIngredienteAnadido;
+    public Ingrediente ContenidoActual => elementosAlmacenados.Count > 0 ? elementosAlmacenados[0] : null;
+    public bool Cocinando => temporizador != null;
     public event Action OnCocinadorPresionado;
     public event Action OnIngredienteQuemado;
 
@@ -61,11 +60,11 @@ public abstract class Cocinador : Inventario<Ingrediente>
                 Destroy(ingrediente.gameObject);
         }
 
-        // Destapa, quita colores, detiene la cocción y vacía la lista.
         Limpiar();
     }
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (!TutorialManager.Permite(TutorialManager.Zona.CocinaPulsar)) return;
         if (estaArrastrando) return;
 
         if (elementosAlmacenados.Count == 0) return;

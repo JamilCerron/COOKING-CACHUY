@@ -233,6 +233,8 @@ MonoBehaviour:
   - {fileID: 9100000, guid: f3eda73ad60140b9a74563625151c5ec, type: 2}
   - {fileID: 22100000, guid: 9a2f9b2d17254c9ca5c8047a8dc0e011, type: 2}
   - {fileID: 22100000, guid: cd0bbf8693354717982f62649c1a8c8e, type: 2}
+  - {fileID: 22100000, guid: 09ef140fb3fb4f619ddfc0aed9322fdd, type: 2}
+  - {fileID: 22100000, guid: a4937244f9a24f86b034be1fba6e8afd, type: 2}
   colorearPorEmocion: 1
   colorImpaciente: {r: 1, g: 0.27, b: 0, a: 1}
   colorEnojado: {r: 1, g: 0, b: 0, a: 1}
@@ -245,6 +247,28 @@ MonoBehaviour:
   duracionSaltito: 0.25
   rabietaAlIrse: 0.4
   duracionRespaldo: 0.7
+  usarExpresiones: 1
+  expresiones:
+  - personaje: {fileID: 9100000, guid: f3eda73ad60140b9a74563625151c5ec, type: 2}
+    feliz: {fileID: -2757139058633825680, guid: df478f8869d746758303dc1a4643639a, type: 3}
+    serio: {fileID: -1387985960682258887, guid: df478f8869d746758303dc1a4643639a, type: 3}
+    enojado: {fileID: -1138959719448973240, guid: df478f8869d746758303dc1a4643639a, type: 3}
+  - personaje: {fileID: 22100000, guid: 9a2f9b2d17254c9ca5c8047a8dc0e011, type: 2}
+    feliz: {fileID: -696744044561215952, guid: df478f8869d746758303dc1a4643639a, type: 3}
+    serio: {fileID: -2874876712625317690, guid: df478f8869d746758303dc1a4643639a, type: 3}
+    enojado: {fileID: -995480095813510348, guid: df478f8869d746758303dc1a4643639a, type: 3}
+  - personaje: {fileID: 22100000, guid: cd0bbf8693354717982f62649c1a8c8e, type: 2}
+    feliz: {fileID: -3010798154820191234, guid: df478f8869d746758303dc1a4643639a, type: 3}
+    serio: {fileID: 383699924144162177, guid: df478f8869d746758303dc1a4643639a, type: 3}
+    enojado: {fileID: 2353738329980162509, guid: df478f8869d746758303dc1a4643639a, type: 3}
+  - personaje: {fileID: 22100000, guid: 09ef140fb3fb4f619ddfc0aed9322fdd, type: 2}
+    feliz: {fileID: 2654626084612546773, guid: df478f8869d746758303dc1a4643639a, type: 3}
+    serio: {fileID: 2541841826701587972, guid: df478f8869d746758303dc1a4643639a, type: 3}
+    enojado: {fileID: 1452196998070933210, guid: df478f8869d746758303dc1a4643639a, type: 3}
+  - personaje: {fileID: 22100000, guid: a4937244f9a24f86b034be1fba6e8afd, type: 2}
+    feliz: {fileID: -1079284769876683397, guid: df478f8869d746758303dc1a4643639a, type: 3}
+    serio: {fileID: 4597831636999237114, guid: df478f8869d746758303dc1a4643639a, type: 3}
+    enojado: {fileID: 2617823297396766024, guid: df478f8869d746758303dc1a4643639a, type: 3}
 --- !u!1 &3074072247364879647
 GameObject:
   m_ObjectHideFlags: 0

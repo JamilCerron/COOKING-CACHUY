@@ -8,6 +8,7 @@ public class Mesa : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (!TutorialManager.Permite(TutorialManager.Zona.Mesa)) return;
         if (cliente == null) return;
         switch (cliente.ObtenerEstadoEspera())
         {

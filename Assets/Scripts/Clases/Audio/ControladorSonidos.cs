@@ -18,7 +18,12 @@ public class ReproductorSFX : MonoBehaviour
     [SerializeField] private AudioSource fuenteExclusiva;
 
 
-    // GAMEPLAY
+    private void Awake()
+    {
+        if (fuenteSFX_UI != null) fuenteSFX_UI.ignoreListenerPause = true;
+        if (fuenteExclusiva != null) fuenteExclusiva.ignoreListenerPause = true;
+    }
+
     public void ReproducirSFX_Corto(AudioClip clip)
     {
         if (fuenteSFX_Corto == null || clip == null)
@@ -28,7 +33,6 @@ public class ReproductorSFX : MonoBehaviour
     }
 
 
-    // LOOPS
     public void ReproducirLoop_Sarten(AudioClip clip)
     {
         if (fuenteLoop_Sarten == null || clip == null)
@@ -96,7 +100,6 @@ public class ReproductorSFX : MonoBehaviour
     }
 
 
-    // UI
     public void ReproducirSFX_UI(AudioClip clip)
     {
         if (fuenteSFX_UI == null || clip == null)
@@ -106,7 +109,6 @@ public class ReproductorSFX : MonoBehaviour
     }
 
 
-    // FUENTE EXCLUSIVA
     public void ReproducirSFX_CasoExclusivo(AudioClip clip)
     {
         if (fuenteExclusiva == null || clip == null)
@@ -116,8 +118,6 @@ public class ReproductorSFX : MonoBehaviour
     }
 
 
-    // CANCELAR TODO
-    // Corta los SFX de gameplay (cortos y loops). No toca UI ni la fuente exclusiva.
     public void DetenerTodosLosSFX()
     {
         if (fuenteSFX_Corto != null)

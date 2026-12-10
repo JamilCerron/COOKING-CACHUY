@@ -7,6 +7,7 @@ public class VentanillaCocina : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData e)
     {
+        if (!TutorialManager.Permite(TutorialManager.Zona.Ventanilla)) return;
         if (e.dragging || ventanilla == null) return;
         ventanilla.ClickCocina();
     }

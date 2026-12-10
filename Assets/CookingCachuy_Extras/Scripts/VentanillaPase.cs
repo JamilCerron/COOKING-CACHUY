@@ -6,10 +6,10 @@ using UnityEngine.SceneManagement;
 public class VentanillaPase : MonoBehaviour
 {
     public static VentanillaPase Instancia;
+    public static event System.Action OnPedidoEnVentanilla;
 
     public static bool Activa =>
-        Instancia != null && Instancia.isActiveAndEnabled &&
-        !(TutorialManager.Instancia != null && TutorialManager.Instancia.enTutorial);
+        Instancia != null && Instancia.isActiveAndEnabled;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Iniciar()
@@ -37,10 +37,22 @@ public class VentanillaPase : MonoBehaviour
     public Vector2 posicionEnComedor = new Vector2(0f, 3.6f);
     public int ordenDibujo = 40;
 
+    [Header("Ventanillas colocadas en la escena")]
+    public string nombreVentanillaEscena = "Ventanilla_Pase";
+    [Range(0f, 1f)] public float alturaRepisa = 0.23f;
+    public string nombreVentanillaEmplatado = "Ventanilla_Emplatado";
+    [Range(0f, 1f)] public float alturaRepisaEmplatado = 0.22f;
+
     [Header("Pedido en la ventanilla")]
     public float anchoPlato = 1.4f;
     public float anchoEntrada = 0.75f;
     public float anchoCrema = 0.3f;
+
+    [Header("Bandeja (vacío = la del emplatado)")]
+    public Sprite spriteBandeja;
+    public string nombreSpriteBandeja = "emp_bandeja";
+    public float margenBandeja = 0.25f;
+    [Range(0f, 1f)] public float apoyoEnBandeja = 0.3f;
 
     [Header("Pago")]
     public int descuentoEntrada = 3;
@@ -77,8 +89,21 @@ public class VentanillaPase : MonoBehaviour
         }
 
         Sprite sprite = spriteVentanilla != null ? spriteVentanilla : CrearSpriteProvisional();
-        ventanaCocina = CrearVentana("Ventanilla_Cocina", sprite, Posicion(transicion.AnclaEnsamblado, posicionEnCocina), true);
-        ventanaComedor = CrearVentana("Ventanilla_Comedor", sprite, Posicion(transicion.AnclaComedor, posicionEnComedor), false);
+        GameObject cocinaEscena = Buscar(nombreVentanillaEmplatado);
+        if (cocinaEscena != null)
+        {
+            ventanaCocina = cocinaEscena.transform;
+            if (cocinaEscena.GetComponent<Collider2D>() == null) cocinaEscena.AddComponent<BoxCollider2D>();
+            var vc = cocinaEscena.GetComponent<VentanillaCocina>();
+            if (vc == null) vc = cocinaEscena.AddComponent<VentanillaCocina>();
+            vc.ventanilla = this;
+        }
+        else ventanaCocina = CrearVentana("Ventanilla_Cocina", sprite, Posicion(transicion.AnclaEnsamblado, posicionEnCocina), true);
+
+        GameObject comedorEscena = Buscar(nombreVentanillaEscena);
+        ventanaComedor = comedorEscena != null
+            ? comedorEscena.transform
+            : CrearVentana("Ventanilla_Comedor", sprite, Posicion(transicion.AnclaComedor, posicionEnComedor), false);
 
         if (GameManager.Instancia != null)
         {
@@ -108,7 +133,7 @@ public class VentanillaPase : MonoBehaviour
         bool alguienLoQuiere = g.platillosActivos.Any(p => p != null && p.idPlatillo == pedido.platillo.idPlatillo);
         if (!alguienLoQuiere)
         {
-            AvisoFlotante.Mostrar("Pedido descartado", ventanaComedor.position + Vector3.down * 0.9f, Rojo);
+            AvisoFlotante.Mostrar("Pedido descartado", PuntoDelPlato(ventanaComedor) + Vector3.up * 0.8f, Rojo);
             Vaciar();
         }
     }
@@ -119,7 +144,7 @@ public class VentanillaPase : MonoBehaviour
 
         if (pedido != null)
         {
-            AvisoFlotante.Mostrar("¡Ventanilla ocupada!", ventanaCocina.position + Vector3.down * 0.9f, Rojo);
+            AvisoFlotante.Mostrar("¡Ventanilla ocupada!", PuntoDelPlato(ventanaCocina) + Vector3.down * 0.6f, Rojo);
             return;
         }
 
@@ -144,6 +169,7 @@ public class VentanillaPase : MonoBehaviour
         g.DespacharBandeja();
         pedido = nuevo;
         MostrarPedido();
+        OnPedidoEnVentanilla?.Invoke();
     }
 
     public bool IntentarEntregar(Vector2 punto)
@@ -223,7 +249,7 @@ public class VentanillaPase : MonoBehaviour
     GameObject CrearVisual(Transform ventana, bool arrastrable)
     {
         var raiz = new GameObject(arrastrable ? "PedidoListo" : "PedidoListo_Cocina");
-        raiz.transform.position = ventana.position + new Vector3(0f, 0.05f, -0.1f);
+        raiz.transform.position = PuntoDelPlato(ventana);
 
         Sprite plato = SpriteDelPlatillo(pedido.platillo);
         if (plato != null) Parte(raiz.transform, plato, Vector2.zero, anchoPlato, ordenDibujo + 2);
@@ -239,6 +265,8 @@ public class VentanillaPase : MonoBehaviour
             Parte(raiz.transform, pote, new Vector2(anchoPlato * 0.6f + i * anchoCrema * 1.1f, -0.15f), anchoCrema, ordenDibujo + 3);
         }
 
+        PonerBandeja(raiz.transform);
+
         if (arrastrable)
         {
             var renderers = raiz.GetComponentsInChildren<SpriteRenderer>();
@@ -253,6 +281,58 @@ public class VentanillaPase : MonoBehaviour
             raiz.AddComponent<PedidoEnVentanilla>().ventanilla = this;
         }
         return raiz;
+    }
+
+    void PonerBandeja(Transform raiz)
+    {
+        Sprite bandeja = SpriteBandeja();
+        if (bandeja == null) return;
+        var partes = raiz.GetComponentsInChildren<SpriteRenderer>();
+        if (partes.Length == 0) return;
+
+        Bounds b = partes[0].bounds;
+        foreach (var r in partes) b.Encapsulate(r.bounds);
+
+        float ancho = b.size.x + margenBandeja * 2f;
+        float k = ancho / Mathf.Max(0.0001f, bandeja.bounds.size.x);
+        float alto = bandeja.bounds.size.y * k;
+
+        var go = new GameObject("Bandeja");
+        go.transform.SetParent(raiz, false);
+        go.transform.localScale = Vector3.one * k;
+        Vector3 centro = new Vector3(b.center.x, b.min.y + alto * (0.5f - apoyoEnBandeja), raiz.position.z);
+        go.transform.position = centro - Vector3.Scale(bandeja.bounds.center, go.transform.lossyScale);
+        var sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = bandeja;
+        sr.sortingOrder = ordenDibujo + 1;
+    }
+
+    Sprite SpriteBandeja()
+    {
+        if (spriteBandeja != null) return spriteBandeja;
+        if (string.IsNullOrEmpty(nombreSpriteBandeja)) return null;
+        foreach (var sr in FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            if (sr.sprite != null && sr.sprite.name.StartsWith(nombreSpriteBandeja)) { spriteBandeja = sr.sprite; return spriteBandeja; }
+        foreach (var sp in Resources.FindObjectsOfTypeAll<Sprite>())
+            if (sp != null && sp.name.StartsWith(nombreSpriteBandeja)) { spriteBandeja = sp; return spriteBandeja; }
+        return null;
+    }
+
+    static GameObject Buscar(string nombre) => string.IsNullOrEmpty(nombre) ? null : GameObject.Find(nombre);
+
+    Vector3 PuntoDelPlato(Transform ventana)
+    {
+        if (ventana != null && ventana.parent != transform)
+        {
+            var sr = ventana.GetComponent<SpriteRenderer>();
+            if (sr != null && sr.sprite != null)
+            {
+                float altura = ventana == ventanaCocina ? alturaRepisaEmplatado : alturaRepisa;
+                Bounds b = sr.bounds;
+                return new Vector3(b.center.x, b.min.y + b.size.y * altura, ventana.position.z - 0.1f);
+            }
+        }
+        return ventana.position + new Vector3(0f, 0.05f, -0.1f);
     }
 
     static void Parte(Transform padre, Sprite sprite, Vector2 posicion, float ancho, int orden)

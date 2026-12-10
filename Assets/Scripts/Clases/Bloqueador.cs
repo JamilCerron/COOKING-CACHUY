@@ -7,6 +7,5 @@ public class Bloqueador : MonoBehaviour, IPointerDownHandler
     public event Action OnSeHaPulsado;
     public void OnPointerDown(PointerEventData eventData)
     {
-        OnSeHaPulsado?.Invoke();
     }
 }

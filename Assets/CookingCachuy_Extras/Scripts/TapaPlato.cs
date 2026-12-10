@@ -1,33 +1,21 @@
 using System.Collections;
 using UnityEngine;
 
-/// Animación de la tapa metálica (cloche) del plato de emplatado.
-/// Baja la tapa → se sacude con vapor → se levanta con un "puff":
-///   - si coincide con un pedido, aparece el platillo terminado con chispitas;
-///   - si no, sale humo gris y los ingredientes se quedan en el plato.
-/// Se agrega solo al plato (PlatoArmado). Los sprites salen de Resources/CookingCachuy
-/// (tapa, puff y el sprite sheet chispa_sheet); puedes poner los tuyos en los campos de abajo.
 public class TapaPlato : MonoBehaviour
 {
     [Header("Sprites (vacío = los de Resources/CookingCachuy)")]
     public Sprite spriteTapa;
     public Sprite spritePuff;
     public Sprite spriteChispa;
-    [Tooltip("Sprite sheet de la chispita (frames cuadrados en fila). Vacío = Resources/CookingCachuy/chispa_sheet.")]
     public Texture2D hojaChispa;
     Sprite[] framesChispa;
     public float duracionChispa = 0.45f;
 
     [Header("Tamaño y posición")]
-    [Tooltip("El dibujo del plato que la tapa debe cubrir. Vacío = busca el objeto \"Plato\".")]
     public SpriteRenderer platoVisual;
-    [Tooltip("Ancho de la tapa comparado con el ancho del plato.")]
     public float anchoRelativo = 1.06f;
-    [Tooltip("Altura del borde de la tapa sobre el plato (0 = borde de abajo del plato, 0.5 = centro).")]
     [Range(0f, 0.6f)] public float alturaBorde = 0.1f;
-    [Tooltip("Ajuste fino de dónde se apoya la tapa (en unidades).")]
     public Vector2 ajusteTapa = Vector2.zero;
-    [Tooltip("Pone el platillo terminado encima de este plato.")]
     public bool platilloEnElPlato = true;
     public Vector2 ajustePlatillo = Vector2.zero;
     public int ordenDibujo = 60;
@@ -43,7 +31,7 @@ public class TapaPlato : MonoBehaviour
     public AudioClip sonidoListo;
     public AudioClip sonidoError;
 
-    int capa; // misma capa de dibujo que los ingredientes del plato
+    int capa;
     static readonly Color Gris = new Color(0.55f, 0.55f, 0.58f, 1f);
     readonly System.Collections.Generic.List<GameObject> creados = new System.Collections.Generic.List<GameObject>();
 
@@ -81,7 +69,6 @@ public class TapaPlato : MonoBehaviour
         capa = ref_ != null ? ref_.sortingLayerID : 0;
         float z = transform.position.z - 0.5f;
 
-        // ---- crear la tapa ----
         var go = Crear("Tapa (cloche)");
         var sr = go.AddComponent<SpriteRenderer>();
         sr.sprite = spriteTapa;
@@ -94,7 +81,6 @@ public class TapaPlato : MonoBehaviour
         Vector3 abajo = new Vector3(b.center.x, b.min.y + b.size.y * alturaBorde + alto * 0.5f, z) + (Vector3)ajusteTapa;
         Vector3 arriba = abajo + Vector3.up * 3f;
 
-        // ---- 1. baja ----
         for (float t = 0; t < tiempoBajar; t += Time.deltaTime)
         {
             float k = t / tiempoBajar;
@@ -106,7 +92,6 @@ public class TapaPlato : MonoBehaviour
         Sonar(sonidoTapa);
         Puff(abajo + new Vector3(-b.extents.x, -alto * 0.4f), 0.5f, Color.white, new Vector2(-1f, 0.2f));
         Puff(abajo + new Vector3(b.extents.x, -alto * 0.4f), 0.5f, Color.white, new Vector2(1f, 0.2f));
-        // aplastón al caer
         for (float t = 0; t < 0.12f; t += Time.deltaTime)
         {
             float k = t / 0.12f;
@@ -116,7 +101,6 @@ public class TapaPlato : MonoBehaviour
         }
         go.transform.localScale = esc;
 
-        // ---- 2. se cocina: sacudida y vapor ----
         float sigVapor = 0f;
         for (float t = 0; t < tiempoCocinar; t += Time.deltaTime)
         {
@@ -134,7 +118,6 @@ public class TapaPlato : MonoBehaviour
         go.transform.rotation = Quaternion.identity;
         go.transform.position = abajo;
 
-        // ---- 3. ¿salió bien? ----
         Platillo receta = plato.BuscarReceta();
         Transform platillo = null;
         if (receta != null)
@@ -144,15 +127,22 @@ public class TapaPlato : MonoBehaviour
             {
                 if (platilloEnElPlato)
                 {
-                    Vector3 p = plato.transform.position + (Vector3)ajustePlatillo;
-                    p.z = platillo.position.z;
-                    platillo.position = p;
+                    Vector3 destino = new Vector3(b.center.x + ajustePlatillo.x, b.center.y + ajustePlatillo.y, platillo.position.z);
+                    platillo.position = destino;
+                    var rs = platillo.GetComponentsInChildren<Renderer>(true);
+                    if (rs.Length > 0)
+                    {
+                        Bounds rb = rs[0].bounds;
+                        foreach (var r in rs) rb.Encapsulate(r.bounds);
+                        Vector3 d = destino - rb.center;
+                        d.z = 0f;
+                        platillo.position += d;
+                    }
                 }
                 foreach (var r in platillo.GetComponentsInChildren<Renderer>()) r.enabled = false;
             }
         }
 
-        // ---- 4. sube con puff ----
         bool ok = receta != null;
         Color humo = ok ? Color.white : Gris;
         Sonar(sonidoPuff);
@@ -205,7 +195,6 @@ public class TapaPlato : MonoBehaviour
         if (platillo != null) platillo.localScale = e;
     }
 
-    // ---------- efectos ----------
     void Puff(Vector3 pos, float tam, Color color, Vector2 dir) => StartCoroutine(PuffRutina(pos, tam, color, dir));
 
     IEnumerator PuffRutina(Vector3 pos, float tam, Color color, Vector2 dir)
@@ -249,7 +238,6 @@ public class TapaPlato : MonoBehaviour
         Destroy(go);
     }
 
-    // el dibujo del plato: un objeto "Plato" con sprite encima de este punto, o el sprite más grande que lo contenga
     SpriteRenderer BuscarPlatoVisual()
     {
         Vector3 p = transform.position;

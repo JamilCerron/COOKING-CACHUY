@@ -18,12 +18,44 @@ public class TutorialBridge : MonoBehaviour
     [SerializeField] private Sarten sarten;
     [SerializeField] private Tacho tacho;
 
-    // Lista para desuscribir dinámicamente sin crear 20 métodos
     private readonly List<Action> desuscripciones = new();
+    private readonly List<Action> desuscripcionesExtra = new();
+    private Action alAnadirOlla;
+    private Action alAnadirSarten;
+
+    private void Start()
+    {
+        alAnadirOlla = () => { if (TutorialManager.Instancia != null) TutorialManager.Instancia.RegistrarCocinador(olla.transform); };
+        alAnadirSarten = () => { if (TutorialManager.Instancia != null) TutorialManager.Instancia.RegistrarCocinador(sarten.transform); };
+        if (olla != null)
+            olla.OnIngredienteAnadido += alAnadirOlla;
+        if (sarten != null)
+            sarten.OnIngredienteAnadido += alAnadirSarten;
+        desuscripcionesExtra.Add(() => { if (olla != null) olla.OnIngredienteAnadido -= alAnadirOlla; });
+        desuscripcionesExtra.Add(() => { if (sarten != null) sarten.OnIngredienteAnadido -= alAnadirSarten; });
+
+        if (RejillaCocidos.Instancia != null)
+        {
+            RejillaCocidos rejilla = RejillaCocidos.Instancia;
+            Action alRecibir = () => Notificar(AccionEsperada.CocidoEnRejilla);
+            rejilla.OnCocidoRecibido += alRecibir;
+            desuscripcionesExtra.Add(() => { if (rejilla != null) rejilla.OnCocidoRecibido -= alRecibir; });
+        }
+
+        ConectarPlato();
+        ConectarTimbre();
+        ConectarCremas();
+    }
+
+    private void OnDestroy()
+    {
+        foreach (Action desuscribir in desuscripcionesExtra)
+            desuscribir?.Invoke();
+        desuscripcionesExtra.Clear();
+    }
 
     private void OnEnable()
     {
-        // 1. Conexiones directas Accion -> TutorialManager (1 línea por evento)
         Conectar(h => Cliente.OnListoParaOrdenar += h, h => Cliente.OnListoParaOrdenar -= h, AccionEsperada.Cliente_ListoParaOrdenar);
         Conectar(h => Cliente.OnOrdenado += h, h => Cliente.OnOrdenado -= h, AccionEsperada.RegistrarPedido);
         Conectar(h => Cliente.OnEntregado += h, h => Cliente.OnEntregado -= h, AccionEsperada.EntregarPlatillo);
@@ -51,12 +83,21 @@ public class TutorialBridge : MonoBehaviour
         Conectar(h => GestorDePlatillos.Instancia.OnMezclaAprobada += h, h => GestorDePlatillos.Instancia.OnMezclaAprobada -= h, AccionEsperada.AprobarMezcla);
         Conectar(h => GestorDePlatillos.Instancia.OnTiketAprobado += h, h => GestorDePlatillos.Instancia.OnTiketAprobado -= h, AccionEsperada.ColocarTiketActivo);
 
-        // 2. Eventos que además pasan referencias (se mantienen con métodos dedicados)
-        clienteSpwan.OnPrimeraMesaActiva += AsignarMesa1;
-        portaComandasListener.OnPrimerTiketAnadido += AsignarTicket1;
-        portaComandasListener.OnSegundoTiketAnadido += AsignarTicket2;
-        GestorInventario.Instancia.OnPapaRepuesta += AsignarPapa;
-        GestorInventario.Instancia.OnHigadoRespuesto += AsignarHigado;
+        Conectar(h => rejillaListener.OnIngredienteAnadido += h, h => rejillaListener.OnIngredienteAnadido -= h, AccionEsperada.IngredienteEnRejilla);
+        Conectar(h => VentanillaPase.OnPedidoEnVentanilla += h, h => VentanillaPase.OnPedidoEnVentanilla -= h, AccionEsperada.EnviarVentanilla);
+
+        if (clienteSpwan != null)
+            clienteSpwan.OnPrimeraMesaActiva += AsignarMesa1;
+        if (portaComandasListener != null)
+        {
+            portaComandasListener.OnPrimerTiketAnadido += AsignarTicket1;
+            portaComandasListener.OnSegundoTiketAnadido += AsignarTicket2;
+        }
+        if (GestorInventario.Instancia != null)
+        {
+            GestorInventario.Instancia.OnPapaRepuesta += AsignarPapa;
+            GestorInventario.Instancia.OnHigadoRespuesto += AsignarHigado;
+        }
     }
 
     private void OnDisable()
@@ -65,42 +106,94 @@ public class TutorialBridge : MonoBehaviour
             desuscribir?.Invoke();
         desuscripciones.Clear();
 
-        clienteSpwan.OnPrimeraMesaActiva -= AsignarMesa1;
-        portaComandasListener.OnPrimerTiketAnadido -= AsignarTicket1;
-        portaComandasListener.OnSegundoTiketAnadido -= AsignarTicket2;
-        GestorInventario.Instancia.OnPapaRepuesta -= AsignarPapa;
-        GestorInventario.Instancia.OnHigadoRespuesto -= AsignarHigado;
+        if (clienteSpwan != null)
+            clienteSpwan.OnPrimeraMesaActiva -= AsignarMesa1;
+        if (portaComandasListener != null)
+        {
+            portaComandasListener.OnPrimerTiketAnadido -= AsignarTicket1;
+            portaComandasListener.OnSegundoTiketAnadido -= AsignarTicket2;
+        }
+        if (GestorInventario.Instancia != null)
+        {
+            GestorInventario.Instancia.OnPapaRepuesta -= AsignarPapa;
+            GestorInventario.Instancia.OnHigadoRespuesto -= AsignarHigado;
+        }
+    }
+
+    private void ConectarPlato()
+    {
+        if (PlatoArmado.Instancia == null) return;
+        Action<ArrastreCocido> alAgregar = _ => Notificar(AccionEsperada.PlatoIngrediente);
+        PlatoArmado plato = PlatoArmado.Instancia;
+        plato.OnItemAgregado += alAgregar;
+        desuscripcionesExtra.Add(() => { if (plato != null) plato.OnItemAgregado -= alAgregar; });
+    }
+
+    private void ConectarTimbre()
+    {
+        TimbreServicio timbre = FindFirstObjectByType<TimbreServicio>(FindObjectsInactive.Include);
+        if (timbre == null) return;
+        Action alTocar = () => Notificar(AccionEsperada.TocarTimbre);
+        timbre.OnTimbreTocado += alTocar;
+        desuscripcionesExtra.Add(() => { if (timbre != null) timbre.OnTimbreTocado -= alTocar; });
+    }
+
+    private void ConectarCremas()
+    {
+        if (GestorCremas.Instancia == null) return;
+        Action<TipoCrema> alAgregar = _ => Notificar(AccionEsperada.CremaEnBandeja);
+        GestorCremas cremas = GestorCremas.Instancia;
+        cremas.OnCremaAgregada += alAgregar;
+        desuscripcionesExtra.Add(() => { if (cremas != null) cremas.OnCremaAgregada -= alAgregar; });
     }
 
     private void Conectar(Action<Action> suscribir, Action<Action> desuscribir, AccionEsperada accion)
     {
-        Action handler = () => TutorialManager.Instancia.VerificarContinuar(accion);
-        suscribir(handler);
-        desuscripciones.Add(() => desuscribir(handler));
+        Action handler = () => Notificar(accion);
+        try
+        {
+            suscribir(handler);
+        }
+        catch (NullReferenceException)
+        {
+            Debug.LogWarning("TutorialBridge: falta una referencia para " + accion + ". Revisa el Inspector de TutorialBridge.", this);
+            return;
+        }
+        desuscripciones.Add(() =>
+        {
+            try { desuscribir(handler); }
+            catch (NullReferenceException) { }
+        });
     }
 
-    // Métodos públicos para botones UI (OnClick en el Inspector)
-    public void NotificarBotonCorte() => TutorialManager.Instancia.VerificarContinuar(AccionEsperada.PulsarBotonIrCorte);
-    public void NotificarBotonCoccion() => TutorialManager.Instancia.VerificarContinuar(AccionEsperada.PulsarBotonIrCoccion);
-    public void NotificarBotonEmplatado() => TutorialManager.Instancia.VerificarContinuar(AccionEsperada.PulsarBotonIrEmplatado);
-    public void NotificarBotonComedor() => TutorialManager.Instancia.VerificarContinuar(AccionEsperada.PulsarBotonIrComedor);
+    private static void Notificar(AccionEsperada accion)
+    {
+        if (TutorialManager.Instancia != null)
+            TutorialManager.Instancia.VerificarContinuar(accion);
+    }
+
+    public void NotificarBotonCorte() => Notificar(AccionEsperada.PulsarBotonIrCorte);
+    public void NotificarBotonCoccion() => Notificar(AccionEsperada.PulsarBotonIrCoccion);
+    public void NotificarBotonEmplatado() => Notificar(AccionEsperada.PulsarBotonIrEmplatado);
+    public void NotificarBotonComedor() => Notificar(AccionEsperada.PulsarBotonIrComedor);
     
-    // Métodos con datos
-    private void AsignarMesa1(SpriteRenderer mesa) => TutorialManager.Instancia.AsignarSprite(TipoSprite.Mesa1, mesa);
-    private void AsignarPapa(SpriteRenderer papa) => TutorialManager.Instancia.AsignarSprite(TipoSprite.Papa, papa);
-    private void AsignarHigado(SpriteRenderer higado) => TutorialManager.Instancia.AsignarSprite(TipoSprite.Higado, higado);
+    private void AsignarMesa1(SpriteRenderer mesa) { if (TutorialManager.Instancia != null) TutorialManager.Instancia.AsignarSprite(TipoSprite.Mesa1, mesa); }
+    private void AsignarPapa(SpriteRenderer papa) { if (TutorialManager.Instancia != null) TutorialManager.Instancia.AsignarSprite(TipoSprite.Papa, papa); }
+    private void AsignarHigado(SpriteRenderer higado) { if (TutorialManager.Instancia != null) TutorialManager.Instancia.AsignarSprite(TipoSprite.Higado, higado); }
 
     private void AsignarTicket1(SpriteRenderer tiket, Canvas canvas)
     {
+        if (TutorialManager.Instancia == null) return;
         TutorialManager.Instancia.AsignarSprite(TipoSprite.Ticket1, tiket);
         TutorialManager.Instancia.AsignarCanvas(TipoCanvas.TextoTicket1, canvas);
-        TutorialManager.Instancia.VerificarContinuar(AccionEsperada.TiketAnadido);
+        Notificar(AccionEsperada.TiketAnadido);
     }
 
     private void AsignarTicket2(SpriteRenderer tiket, Canvas canvas)
     {
+        if (TutorialManager.Instancia == null) return;
         TutorialManager.Instancia.AsignarSprite(TipoSprite.Tiket2, tiket);
         TutorialManager.Instancia.AsignarCanvas(TipoCanvas.TextoTiket2, canvas);
-        TutorialManager.Instancia.VerificarContinuar(AccionEsperada.TiketAnadido);
+        Notificar(AccionEsperada.TiketAnadido);
     }
 }
