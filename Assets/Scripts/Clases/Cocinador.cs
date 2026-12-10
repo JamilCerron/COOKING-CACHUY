@@ -18,6 +18,7 @@ public abstract class Cocinador : Inventario<Ingrediente>
     private Vector3 posicionInicial;
     private bool estaArrastrando;
     protected abstract Ingrediente.Estado ObtenerEstadoFinal();
+    protected virtual float ReduccionTiempoCoccion => 0f;
 
     private BoxCollider2D ingredienteBox;
     private SpriteRenderer ingredienteRenderer;
@@ -207,7 +208,7 @@ public abstract class Cocinador : Inventario<Ingrediente>
     {
         if(clip_cocinar!=null) reproductor.ReproducirLoop_Sarten(clip_cocinar);
 
-        float tiempoCoccion = ingrediente.TiempoParaCocinarse;
+        float tiempoCoccion = Mathf.Max(0.5f, ingrediente.TiempoParaCocinarse - ReduccionTiempoCoccion);
         float tiempoTranscurrido = 0f;
 
         barraDeCoccion.ReiniciarProgreso();
@@ -226,7 +227,7 @@ public abstract class Cocinador : Inventario<Ingrediente>
         IndicadorComidaCocidaFrita();
         ingrediente.CambiarEstado(ObtenerEstadoFinal());
 
-        float tiempoRestante = Mathf.Max(0f, ingrediente.TiempoParaQuemarse - tiempoCoccion);
+        float tiempoRestante = Mathf.Max(0f, ingrediente.TiempoParaQuemarse - ingrediente.TiempoParaCocinarse);
 
         float tiempoEnEspera = 0f;
         while (tiempoEnEspera < tiempoRestante)

@@ -362,6 +362,7 @@ public class TutorialManager : MonoBehaviour
         ReanudarTrasNota();
         OcultarMarco();
         OcultarCursor();
+        ApagarFoco();
         siguientePedido = false;
         OcultarNota();
         if (botonSiguiente != null)
@@ -543,6 +544,8 @@ public class TutorialManager : MonoBehaviour
     }
 
     private RectTransform marco;
+    private bool hayRectMarco;
+    private Rect rectMarco;
     private RectTransform[] marcoLados;
     private TextMeshProUGUI marcoTexto;
     private Transform marcoObjetivo;
@@ -602,6 +605,7 @@ public class TutorialManager : MonoBehaviour
 
     private void OcultarMarco()
     {
+        hayRectMarco = false;
         marcoObjetivo = null;
         marcoObjetivos.Clear();
         if (marco != null)
@@ -625,15 +629,36 @@ public class TutorialManager : MonoBehaviour
         }
         else
         {
-            Renderer renderer = objetivo.GetComponentInChildren<Renderer>();
-            Collider2D colision = objetivo.GetComponentInChildren<Collider2D>();
-            Bounds limites;
-            if (renderer != null)
-                limites = renderer.bounds;
-            else if (colision != null)
-                limites = colision.bounds;
-            else
+            if (!objetivo.gameObject.activeInHierarchy)
                 return false;
+            Bounds limites = default;
+            bool hayLimites = false;
+            Renderer propio = objetivo.GetComponent<Renderer>();
+            if (propio != null && propio.enabled)
+            {
+                limites = propio.bounds;
+                hayLimites = true;
+            }
+            else
+            {
+                foreach (Renderer hijo in objetivo.GetComponentsInChildren<Renderer>())
+                {
+                    if (!hijo.enabled || hijo is ParticleSystemRenderer)
+                        continue;
+                    if (hayLimites)
+                        limites.Encapsulate(hijo.bounds);
+                    else
+                        limites = hijo.bounds;
+                    hayLimites = true;
+                }
+            }
+            if (!hayLimites)
+            {
+                Collider2D colision = objetivo.GetComponentInChildren<Collider2D>();
+                if (colision == null)
+                    return false;
+                limites = colision.bounds;
+            }
             Camera camara = Camera.main;
             if (camara == null)
                 return false;
@@ -665,6 +690,8 @@ public class TutorialManager : MonoBehaviour
                 Mathf.Max(rect.xMax, parcial.xMax), Mathf.Max(rect.yMax, parcial.yMax)) : parcial;
             hayRect = true;
         }
+        hayRectMarco = hayRect && !pausado;
+        rectMarco = rect;
         if (!hayRect || pausado)
         {
             marco.localScale = Vector3.zero;
@@ -680,6 +707,20 @@ public class TutorialManager : MonoBehaviour
         marco.position = new Vector3(rect.xMin, rect.yMin, 0f);
         Vector2 tamano = rect.size / Mathf.Max(0.0001f, escala);
         marco.sizeDelta = tamano;
+
+        RectTransform etiqueta = (RectTransform)marcoTexto.transform.parent;
+        bool etiquetaArriba = rect.yMin - (etiqueta.sizeDelta.y + 20f) * escala < 0f;
+        etiqueta.anchorMin = new Vector2(0.5f, etiquetaArriba ? 1f : 0f);
+        etiqueta.anchorMax = etiqueta.anchorMin;
+        etiqueta.pivot = new Vector2(0.5f, etiquetaArriba ? 0f : 1f);
+        float medioAncho = etiqueta.sizeDelta.x * 0.5f * escala;
+        float centroX = rect.center.x;
+        float corrimiento = 0f;
+        if (centroX - medioAncho < 8f)
+            corrimiento = 8f - (centroX - medioAncho);
+        else if (centroX + medioAncho > Screen.width - 8f)
+            corrimiento = Screen.width - 8f - (centroX + medioAncho);
+        etiqueta.anchoredPosition = new Vector2(corrimiento / Mathf.Max(0.0001f, escala), etiquetaArriba ? 14f : -14f);
 
         float grueso = 3f;
         float borde = 1.5f;
@@ -886,6 +927,144 @@ public class TutorialManager : MonoBehaviour
         }
         nota.SetActive(true);
         PausarPorNota();
+        PosicionarNota();
+    }
+
+    private void PosicionarNota()
+    {
+        if (nota == null || !nota.activeSelf)
+            return;
+
+        bool conFoco = focoVisible;
+        if (hayRectMarco && !notaArriba)
+        {
+            float escalaNotas = Mathf.Max(0.0001f, canvasNotas.scaleFactor);
+            float espacioArriba = (Screen.height - rectMarco.yMax) / escalaNotas;
+            float espacioAbajo = rectMarco.yMin / escalaNotas;
+            bool abajo = espacioAbajo > espacioArriba;
+            float espacio = Mathf.Max(espacioArriba, espacioAbajo);
+            float alto = Mathf.Clamp(espacio - 40f, 220f, 360f);
+            notaCaja.anchorMin = new Vector2(0.5f, abajo ? 0f : 1f);
+            notaCaja.anchorMax = notaCaja.anchorMin;
+            notaCaja.pivot = notaCaja.anchorMin;
+            notaCaja.anchoredPosition = new Vector2(0f, abajo ? 20f : -20f);
+            notaCaja.sizeDelta = new Vector2(960f, alto);
+        }
+
+        if (conFoco)
+            notaFondo.color = Color.clear;
+        else
+            notaFondo.color = notaArriba ? new Color(0f, 0f, 0f, 0.12f) : new Color(0f, 0f, 0f, 0.45f);
+    }
+
+    private Canvas canvasFoco;
+    private FocoTutorial foco;
+    private bool focoVisible;
+    private readonly List<Rect> huecosFoco = new List<Rect>();
+    private readonly List<Rect> huecosLocales = new List<Rect>();
+    private const float AlfaFocoMarco = 0.8f;
+    private const float AlfaFocoGuia = 0.62f;
+
+    private void CrearFoco()
+    {
+        GameObject go = new GameObject("CanvasFocoTutorial", typeof(Canvas), typeof(CanvasScaler));
+        go.transform.SetParent(transform, false);
+        canvasFoco = go.GetComponent<Canvas>();
+        canvasFoco.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvasFoco.sortingOrder = 850;
+
+        GameObject capa = new GameObject("Foco", typeof(RectTransform));
+        capa.transform.SetParent(go.transform, false);
+        RectTransform rt = (RectTransform)capa.transform;
+        rt.anchorMin = Vector2.zero;
+        rt.anchorMax = Vector2.one;
+        rt.offsetMin = Vector2.zero;
+        rt.offsetMax = Vector2.zero;
+        foco = capa.AddComponent<FocoTutorial>();
+        foco.raycastTarget = false;
+        foco.color = new Color(0f, 0f, 0f, 0f);
+    }
+
+    private void AgregarHueco(Transform objetivo, float margen)
+    {
+        if (objetivo == null || !EnVista(objetivo) || !RectEnPantalla(objetivo, out Rect rect))
+            return;
+        AgregarHueco(rect, margen);
+    }
+
+    private void AgregarHueco(Rect rect, float margen)
+    {
+        rect = Rect.MinMaxRect(rect.xMin - margen, rect.yMin - margen, rect.xMax + margen, rect.yMax + margen);
+        if (rect.xMax < 0f || rect.yMax < 0f || rect.xMin > Screen.width || rect.yMin > Screen.height)
+            return;
+        huecosFoco.Add(rect);
+    }
+
+    private void ActualizarFoco(bool pausado)
+    {
+        bool activo = enTutorial && corrutinaTutorial != null && !pausado;
+        huecosFoco.Clear();
+        float alfa = 0f;
+
+        if (activo)
+        {
+            float margen = Mathf.Max(10f, Screen.height * 0.012f);
+            if (marco != null && marco.gameObject.activeSelf && hayRectMarco)
+            {
+                AgregarHueco(rectMarco, margen);
+                alfa = AlfaFocoMarco;
+            }
+            else if (etiquetasIngredientes.Count > 0)
+            {
+                foreach ((RectTransform _, Transform objetivo) in etiquetasIngredientes)
+                    AgregarHueco(objetivo, margen);
+                alfa = AlfaFocoMarco;
+            }
+            else if (cursor != null && cursor.gameObject.activeSelf && cursorOrigen != null)
+            {
+                AgregarHueco(cursorOrigen, margen);
+                AgregarHueco(cursorDestino, margen);
+                alfa = AlfaFocoGuia;
+            }
+            if (huecosFoco.Count == 0)
+                alfa = 0f;
+        }
+
+        if (canvasFoco == null)
+        {
+            if (alfa <= 0f)
+            {
+                focoVisible = false;
+                return;
+            }
+            CrearFoco();
+        }
+
+        RectTransform rt = foco.rectTransform;
+        huecosLocales.Clear();
+        foreach (Rect hueco in huecosFoco)
+        {
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(rt, hueco.min, null, out Vector2 minimo);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(rt, hueco.max, null, out Vector2 maximo);
+            huecosLocales.Add(Rect.MinMaxRect(minimo.x, minimo.y, maximo.x, maximo.y));
+        }
+        if (alfa > 0f)
+            foco.Definir(huecosLocales);
+
+        Color color = foco.color;
+        color.a = Mathf.MoveTowards(color.a, alfa, Time.unscaledDeltaTime * 4f);
+        foco.color = color;
+        focoVisible = color.a > 0.01f && alfa > 0f;
+        canvasFoco.enabled = color.a > 0.001f;
+    }
+
+    private void ApagarFoco()
+    {
+        focoVisible = false;
+        if (foco != null)
+            foco.color = new Color(0f, 0f, 0f, 0f);
+        if (canvasFoco != null)
+            canvasFoco.enabled = false;
     }
 
     private void OcultarNota()
@@ -967,6 +1146,13 @@ public class TutorialManager : MonoBehaviour
 
     private Transform TicketTransform()
     {
+        PedidosUI pedidos = FindFirstObjectByType<PedidosUI>();
+        if (pedidos != null && portaComandas != null)
+        {
+            RectTransform tarjeta = pedidos.TarjetaDe(portaComandas.TicketActivo);
+            if (tarjeta != null)
+                return tarjeta;
+        }
         foreach (TicketVisual visual in FindObjectsByType<TicketVisual>(FindObjectsSortMode.None))
         {
             if (visual != null && visual.isActiveAndEnabled)
@@ -1023,7 +1209,7 @@ public class TutorialManager : MonoBehaviour
         notaArriba = false;
         OcultarEtiquetasIngredientes();
 
-        yield return MostrarYEsperarClick("Este es el Ticket del pedido. Dice qué ingredientes usar, si van a la olla o a la sartén, la entrada y la crema.",
+        yield return MostrarYEsperarClick("Este es el Ticket del pedido. Dice qué ingredientes usar, si van a la Olla o a la Sartén, la entrada y la crema.",
             TicketTransform(), null, "Ticket");
 
         Ingrediente.TipoIngrediente? primero = PrimerFaltanteCorte();
@@ -2005,6 +2191,8 @@ public class TutorialManager : MonoBehaviour
         ActualizarNotas(pausado);
         ActualizarMarco(pausado);
         ActualizarEtiquetasIngredientes(pausado);
+        ActualizarFoco(pausado);
+        PosicionarNota();
         if (botonSiguiente != null)
             botonSiguiente.gameObject.SetActive(siguientePedido && !pausado);
 

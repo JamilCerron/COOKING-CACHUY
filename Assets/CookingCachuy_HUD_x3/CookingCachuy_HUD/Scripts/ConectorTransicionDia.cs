@@ -144,7 +144,7 @@ public class ConectorTransicionDia : MonoBehaviour
         esperandoCortina = true;
         Time.timeScale = 0;
         transicion.gameObject.SetActive(true);
-        transicion.MostrarFin(fotoNivel, fotoCuota, recaudadoHoy, estrellas);
+        transicion.MostrarFin(fotoNivel, fotoCuota, recaudadoHoy, estrellas, recaudadoHoy < fotoCuota && siNoCumple == AccionSiNoCumple.IrAlMenu);
         Debug.Log($"[Conector] Fin del día {fotoNivel}: cuota {fotoCuota}, recaudado {recaudadoHoy}, estrellas {estrellas}");
     }
 

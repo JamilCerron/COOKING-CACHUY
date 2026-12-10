@@ -9,6 +9,12 @@ public class Olla : Cocinador
     [Header("AUDIO EXCLUSIVO")]
     [SerializeField] private AudioClip clip_echarIngrediente;
 
+    [Header("BALANCE")]
+    [Tooltip("Segundos que se le quitan al tiempo de cocción de cada ingrediente en la olla.")]
+    [SerializeField] private float reduccionTiempoCoccion = 1.25f;
+
+    protected override float ReduccionTiempoCoccion => reduccionTiempoCoccion;
+
     [Header("QUÉ SE PUEDE HERVIR (🍲)")]
     [SerializeField]
     private List<Ingrediente.TipoIngrediente> tiposPermitidos = new List<Ingrediente.TipoIngrediente>

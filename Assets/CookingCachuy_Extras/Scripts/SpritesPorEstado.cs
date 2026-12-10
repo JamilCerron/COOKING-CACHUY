@@ -77,6 +77,12 @@ public class SpritesPorEstado : MonoBehaviour, IBeginDragHandler, IEndDragHandle
         if (alArrastrar != null && spriteBase != null && EsCrudo() && transform.parent != null && !sr.enabled && !GuardadoEnCocinador())
             sr.enabled = true;
 
+        if (!EsCrudo() && sacoQuieto != null && !arrastrando)
+        {
+            Destroy(sacoQuieto);
+            sacoQuieto = null;
+        }
+
         if (cocinado == null) cocinado = GetComponent<ArrastreCocido>();
         if (cocinado != null && cocinado.enPlato)
         {

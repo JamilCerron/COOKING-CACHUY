@@ -7,7 +7,6 @@ public class OrdenProfundidadComedor : MonoBehaviour
     [SerializeField] private int ordenInicial = 1;
     [SerializeField] private int ordenTextos = 20;
     [SerializeField] private float distanciaSentado = 0.6f;
-    [SerializeField] private bool pausarEnTutorial = true;
 
     private struct Elemento
     {
@@ -67,9 +66,6 @@ public class OrdenProfundidadComedor : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (pausarEnTutorial && TutorialManager.Instancia != null && TutorialManager.Instancia.enTutorial)
-            return;
-
         elementos.Clear();
 
         foreach (Mesa mesa in mesas)

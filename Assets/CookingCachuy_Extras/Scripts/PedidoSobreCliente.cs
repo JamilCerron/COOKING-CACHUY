@@ -405,17 +405,18 @@ public class PedidoSobreCliente : MonoBehaviour
     Sprite SpriteEntrada(Entrada e)
     {
         if (e == null) return null;
-        if (spritesEntrada.TryGetValue(e, out Sprite s)) return s;
-        SpriteRenderer sr = e.GetComponentInChildren<SpriteRenderer>(true);
-        s = sr != null ? sr.sprite : null;
+        if (spritesEntrada.TryGetValue(e, out Sprite s) && s != null) return s;
+        s = null;
+        foreach (Entrada otra in FindObjectsByType<Entrada>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (otra == e || otra.idEntrada != e.idEntrada || !otra.gameObject.scene.IsValid()) continue;
+            SpriteRenderer osr = otra.GetComponentInChildren<SpriteRenderer>(true);
+            if (osr != null && osr.sprite != null) { s = osr.sprite; break; }
+        }
         if (s == null)
         {
-            foreach (Entrada otra in FindObjectsByType<Entrada>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-            {
-                if (otra == e || otra.idEntrada != e.idEntrada) continue;
-                SpriteRenderer osr = otra.GetComponentInChildren<SpriteRenderer>(true);
-                if (osr != null && osr.sprite != null) { s = osr.sprite; break; }
-            }
+            SpriteRenderer sr = e.GetComponentInChildren<SpriteRenderer>(true);
+            s = sr != null ? sr.sprite : null;
         }
         if (s != null) spritesEntrada[e] = s;
         return s;

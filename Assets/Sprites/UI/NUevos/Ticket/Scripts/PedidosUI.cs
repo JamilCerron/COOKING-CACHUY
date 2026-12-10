@@ -249,7 +249,7 @@ public class PedidosUI : MonoBehaviour
         {
             var p = piezas[i];
             Poner(rt, p, 0, y);
-            if (metodos.TryGetValue(i, out var ic) && ic != null) Poner(rt, ic, pPosMetodo.x, y + pPosMetodo.y);
+            if (metodos.TryGetValue(i, out var ic) && ic != null) Poner(rt, ic, pPosMetodo.x, y + Mathf.Round((p.rect.height - ic.rect.height) / 2f));
             y += p.rect.height;
         }
         int mesa = t.mesaAsignada;
@@ -257,6 +257,12 @@ public class PedidosUI : MonoBehaviour
             Poner(rt, pMesas[mesa - 1], pPosMesa.x, pPosMesa.y);
 
         return new Tarjeta { rt = rt, mini = mini, texto = texto, mesa = mesa, tamano = new Vector2(ancho, alto) };
+    }
+
+    public RectTransform TarjetaDe(Ticket t)
+    {
+        if (t == null || !tarjetas.TryGetValue(t, out var tj) || tj == null || tj.rt == null) return null;
+        return tj.rt;
     }
 
     static void Poner(RectTransform padre, Sprite sp, float x, float y)

@@ -26,6 +26,14 @@ public class DiaTransicion : MonoBehaviour
     public Image[] estrellas;
     public Sprite estrellaOro, estrellaGris;
 
+    [Header("Botón del cartel final")]
+    public Sprite continuarNormal;
+    public Sprite continuarHover;
+    public Sprite continuarPresionado;
+    public Sprite menuNormal;
+    public Sprite menuHover;
+    public Sprite menuPresionado;
+
     [Header("Audio")]
     [SerializeField] private AudioClip sfxEstrella;
 
@@ -112,8 +120,68 @@ public class DiaTransicion : MonoBehaviour
 
     public void MostrarFin(int dia, int cuota, int recaudado, int estrellasGanadas)
     {
-        Reiniciar(); actual = StartCoroutine(Fin(dia, cuota, recaudado, estrellasGanadas));
+        MostrarFin(dia, cuota, recaudado, estrellasGanadas, recaudado < cuota);
     }
+
+    public void MostrarFin(int dia, int cuota, int recaudado, int estrellasGanadas, bool irAlMenu)
+    {
+        Reiniciar();
+        PrepararBotonFin(irAlMenu);
+        actual = StartCoroutine(Fin(dia, cuota, recaudado, estrellasGanadas));
+    }
+
+    void PrepararBotonFin(bool irAlMenu)
+    {
+        if (botonContinuar == null) return;
+        Sprite normal = irAlMenu ? menuNormal : continuarNormal;
+        if (normal == null) return;
+        Sprite hover = irAlMenu ? menuHover : continuarHover;
+        Sprite presionado = irAlMenu ? menuPresionado : continuarPresionado;
+        if (botonContinuar.image != null) botonContinuar.image.sprite = normal;
+        var estados = botonContinuar.spriteState;
+        estados.highlightedSprite = hover != null ? hover : normal;
+        estados.pressedSprite = presionado != null ? presionado : normal;
+        estados.selectedSprite = normal;
+        estados.disabledSprite = normal;
+        botonContinuar.spriteState = estados;
+    }
+
+    Sprite[] diasExtra;
+
+    Sprite SpriteDia(int dia)
+    {
+        if (diaSprites != null && dia >= 1 && dia <= diaSprites.Length && diaSprites[dia - 1] != null)
+            return diaSprites[dia - 1];
+        if (diasExtra == null) diasExtra = Resources.LoadAll<Sprite>("Dias/dias");
+        string nombre = "dia_" + dia;
+        foreach (Sprite extra in diasExtra)
+            if (extra != null && extra.name == nombre) return extra;
+        if (diaSprites == null || diaSprites.Length == 0) return null;
+        return diaSprites[Mathf.Clamp(dia - 1, 0, diaSprites.Length - 1)];
+    }
+
+#if UNITY_EDITOR
+    void OnValidate()
+    {
+        if (continuarNormal != null && menuNormal != null) return;
+        string ruta = "Assets/Sprites/UI/NUevos/Menu/botones_spritesheet_3x6.png";
+        bool cambio = false;
+        foreach (UnityEngine.Object o in UnityEditor.AssetDatabase.LoadAllAssetsAtPath(ruta))
+        {
+            if (!(o is Sprite sp)) continue;
+            switch (sp.name)
+            {
+                case "boton_continuar_normal": if (continuarNormal == null) { continuarNormal = sp; cambio = true; } break;
+                case "boton_continuar_hover": if (continuarHover == null) { continuarHover = sp; cambio = true; } break;
+                case "boton_continuar_pressed": if (continuarPresionado == null) { continuarPresionado = sp; cambio = true; } break;
+                case "boton_menu_normal": if (menuNormal == null) { menuNormal = sp; cambio = true; } break;
+                case "boton_menu_hover": if (menuHover == null) { menuHover = sp; cambio = true; } break;
+                case "boton_menu_pressed": if (menuPresionado == null) { menuPresionado = sp; cambio = true; } break;
+            }
+        }
+        if (cambio) UnityEditor.EditorUtility.SetDirty(this);
+    }
+#endif
 
     [ContextMenu("Probar inicio (Play Mode)")] void ProbarInicio() => MostrarInicio(1, 500);
     [ContextMenu("Probar fin (Play Mode)")] void ProbarFin() => MostrarFin(1, 500, 532, 2);
@@ -135,10 +203,8 @@ public class DiaTransicion : MonoBehaviour
         if (clip_candado != null)
             reproductor.ReproducirSFX_Corto(clip_candado);
 
-        if (diaSprites != null && diaSprites.Length > 0)
-        {
-            diaImagen.sprite = diaSprites[Mathf.Clamp(dia - 1, 0, diaSprites.Length - 1)];
-        }
+        Sprite spriteDia = SpriteDia(dia);
+        if (spriteDia != null) diaImagen.sprite = spriteDia;
         txtCuotaInicio.text = prefijoMoneda + cuota;
 
         cartelInicio.gameObject.SetActive(true);
@@ -201,7 +267,10 @@ public class DiaTransicion : MonoBehaviour
             estrellas[i].sprite = i < ganadas ? estrellaOro : estrellaGris;
 
             if (i < ganadas && sfxEstrella != null)
-                AudioSource.PlayClipAtPoint(sfxEstrella, Camera.main.transform.position);
+            {
+                if (reproductor != null) reproductor.ReproducirSFX_UI(sfxEstrella);
+                else if (Camera.main != null) AudioSource.PlayClipAtPoint(sfxEstrella, Camera.main.transform.position);
+            }
 
             var rt = estrellas[i].rectTransform;
 

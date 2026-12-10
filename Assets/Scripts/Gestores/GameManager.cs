@@ -372,29 +372,34 @@ public class GameManager : MonoBehaviour
         return data != null && data.boton != null ? data.boton.transform : null;
     }
 
+    private static readonly Color ColorBotonBloqueado = new Color(0.45f, 0.45f, 0.45f, 1f);
+
+    private static void PintarBoton(Button boton, bool activo)
+    {
+        if (boton == null)
+            return;
+        boton.interactable = activo;
+        foreach (Graphic grafico in boton.GetComponentsInChildren<Graphic>(true))
+            grafico.canvasRenderer.SetColor(activo ? Color.white : ColorBotonBloqueado);
+    }
+
     public void ActivarTodosLosBotones()
     {
         foreach (ButtonData data in buttons)
-        {
-            if (data.boton != null)
-                data.boton.interactable = true;
-        }
+            PintarBoton(data.boton, true);
     }
 
     public void DesactivarTodosLosBotones()
     {
         foreach (ButtonData data in buttons)
-        {
-            if (data.boton != null)
-                data.boton.interactable = false;
-        }
+            PintarBoton(data.boton, false);
     }
 
     public void ActivarBoton(TipoBoton tipoSeleccionado)
     {
         ButtonData data = buttons.Find(b => b.tipoBoton == tipoSeleccionado);
         if (data != null)
-            data.boton.interactable = true;
+            PintarBoton(data.boton, true);
     }
 
     #endregion

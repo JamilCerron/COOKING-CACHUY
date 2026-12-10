@@ -146,12 +146,16 @@ public class ClienteSpwan : MonoBehaviour
                 activos.Count < cantidadMaxima &&
                 mesasAsignadas.Count < mesasObjetivo.Count &&
                 (!TutorialManager.Instancia.enTutorial || !clienteTutorialSpawneado) &&
-                TutorialManager.Instancia.PermiteClientes
+                TutorialManager.Instancia.PermiteClientes &&
+                LocalAbierto()
             );
 
             yield return new WaitForSeconds(UnityEngine.Random.Range(intervaloMinimo, intervaloMaximo + 1));
 
             if (TutorialManager.Instancia.enTutorial && clienteTutorialSpawneado)
+                continue;
+
+            if (!LocalAbierto() || activos.Count >= cantidadMaxima || mesasAsignadas.Count >= mesasObjetivo.Count)
                 continue;
 
             List<Transform> mesasDisponibles = new List<Transform>(mesasObjetivo);
@@ -198,6 +202,14 @@ public class ClienteSpwan : MonoBehaviour
                 OnPrimeraMesaActiva?.Invoke(mesaSpr);
             }
         }
+    }
+
+    private static bool LocalAbierto()
+    {
+        if (TutorialManager.Instancia != null && TutorialManager.Instancia.enTutorial)
+            return true;
+        SistemaTemporizadorDeJuego temporizador = SistemaTemporizadorDeJuego.Instancia;
+        return temporizador == null || temporizador.ActivarTemporizador;
     }
 
     private void RemoverCliente(GameObject cliente, Transform mesa)
