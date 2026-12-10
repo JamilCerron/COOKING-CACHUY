@@ -15,7 +15,7 @@ public class Eventos : MonoBehaviour
         sistemaRecaudacion.OnCuotaActualizada += hud.ActualizarUIRecaudacionDiaria;
 
         // EVENTOS ECONOMÍA Y TIEMPO
-        Cliente.OnPlatilloEntregado += sistemaRecaudacion.RecogerDinero;
+        Cliente.OnPlatilloEntregado += sistemaRecaudacion.EmpezarARecogerDinero;
         temporizador.OnTiempoAgotado += sistemaRecaudacion.CobrarCuotaDiaria;
     }
 
@@ -27,7 +27,7 @@ public class Eventos : MonoBehaviour
         sistemaRecaudacion.OnCuotaActualizada -= hud.ActualizarUIRecaudacionDiaria;
 
         // EVENTOS ECONOMÍA Y TIEMPO
-        Cliente.OnPlatilloEntregado -= sistemaRecaudacion.RecogerDinero;
+        Cliente.OnPlatilloEntregado -= sistemaRecaudacion.EmpezarARecogerDinero;
         temporizador.OnTiempoAgotado -= sistemaRecaudacion.CobrarCuotaDiaria;
     }
 }

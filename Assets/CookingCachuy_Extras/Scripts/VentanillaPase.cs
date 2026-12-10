@@ -90,15 +90,37 @@ public class VentanillaPase : MonoBehaviour
 
         Sprite sprite = spriteVentanilla != null ? spriteVentanilla : CrearSpriteProvisional();
         GameObject cocinaEscena = Buscar(nombreVentanillaEmplatado);
+
         if (cocinaEscena != null)
         {
             ventanaCocina = cocinaEscena.transform;
-            if (cocinaEscena.GetComponent<Collider2D>() == null) cocinaEscena.AddComponent<BoxCollider2D>();
-            var vc = cocinaEscena.GetComponent<VentanillaCocina>();
-            if (vc == null) vc = cocinaEscena.AddComponent<VentanillaCocina>();
-            vc.ventanilla = this;
+
+            if (cocinaEscena.GetComponent<Collider2D>() == null)
+                cocinaEscena.AddComponent<BoxCollider2D>();
         }
-        else ventanaCocina = CrearVentana("Ventanilla_Cocina", sprite, Posicion(transicion.AnclaEnsamblado, posicionEnCocina), true);
+        else
+        {
+            ventanaCocina = CrearVentana(
+                "Ventanilla_Cocina",
+                sprite,
+                Posicion(transicion.AnclaEnsamblado, posicionEnCocina),
+                true
+            );
+        }
+
+        // Obtener o agregar el detector de clicks
+        var vc = ventanaCocina.GetComponent<VentanillaCocina>();
+
+        if (vc == null)
+            vc = ventanaCocina.gameObject.AddComponent<VentanillaCocina>();
+
+        vc.ventanilla = this;
+
+        // Configurar audio
+        var gc = GestorCremas.Instancia;
+
+        if (gc != null)
+            vc.ConfigurarAudio(gc.reproductor, gc.clip_TocarVentanilla);
 
         GameObject comedorEscena = Buscar(nombreVentanillaEscena);
         ventanaComedor = comedorEscena != null
@@ -387,18 +409,18 @@ public class VentanillaPase : MonoBehaviour
         Color barra = new Color32(70, 74, 80, 255);
 
         for (int y = 0; y < h; y++)
-        for (int x = 0; x < w; x++)
-        {
-            Color c;
-            if (x < 2 || x >= w - 2 || y < 2 || y >= h - 2) c = borde;
-            else if (y == h - 3) c = luz;
-            else if (x < 5 || x >= w - 5 || y >= h - 5) c = marco;
-            else if (y < 6) c = y == 5 ? luz : repisa;
-            else if (y == 6) c = borde;
-            else if ((x - 5) % 8 == 0) c = barra;
-            else c = fondo;
-            tex.SetPixel(x, y, c);
-        }
+            for (int x = 0; x < w; x++)
+            {
+                Color c;
+                if (x < 2 || x >= w - 2 || y < 2 || y >= h - 2) c = borde;
+                else if (y == h - 3) c = luz;
+                else if (x < 5 || x >= w - 5 || y >= h - 5) c = marco;
+                else if (y < 6) c = y == 5 ? luz : repisa;
+                else if (y == 6) c = borde;
+                else if ((x - 5) % 8 == 0) c = barra;
+                else c = fondo;
+                tex.SetPixel(x, y, c);
+            }
         tex.Apply();
         return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 20f);
     }
