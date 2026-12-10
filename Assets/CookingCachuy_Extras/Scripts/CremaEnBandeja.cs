@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using System.Collections;
 
 public class CremaEnBandeja : MonoBehaviour, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
@@ -12,6 +13,8 @@ public class CremaEnBandeja : MonoBehaviour, IPointerClickHandler, IBeginDragHan
     int ordenOriginal;
     bool arrastrando;
     SpriteRenderer sr;
+
+    public void ReproducirSonidoColocarYEchar() => StartCoroutine(ColocarYEcharCrema());
 
     void Awake() { sr = GetComponent<SpriteRenderer>(); }
 
@@ -53,6 +56,7 @@ public class CremaEnBandeja : MonoBehaviour, IPointerClickHandler, IBeginDragHan
         if (g != null && g.EstaSobreBandeja(Punto(e)))
         {
             g.Mover(tipo, Punto(e));
+            g.reproductor.ReproducirSFX_Corto(g.clipColocarBotella);
             return;
         }
         if (g != null) g.Quitar(tipo);
@@ -61,5 +65,15 @@ public class CremaEnBandeja : MonoBehaviour, IPointerClickHandler, IBeginDragHan
     static Vector3 Punto(PointerEventData e)
     {
         var p = Camera.main.ScreenToWorldPoint(e.position); p.z = 0; return p;
+    }
+    private IEnumerator ColocarYEcharCrema()
+    {
+        var g = GestorCremas.Instancia;
+        if (g == null || g.reproductor == null || g.clipColocarBotella == null) yield break;
+
+        g.reproductor.ReproducirSFX_Corto(g.clipColocarBotella);
+        yield return new WaitForSecondsRealtime(g.clipColocarBotella.length);
+
+        if (g.clipEcharCrema != null) g.reproductor.ReproducirSFX_Corto(g.clipEcharCrema);
     }
 }

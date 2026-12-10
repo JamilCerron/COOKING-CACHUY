@@ -88,6 +88,7 @@ public class Cliente : MonoBehaviour
     private AudioClip clip_cobrandoPedido;
     private AudioClip clip_tomandoPedido;
     private AudioClip clip_impaciente;
+    private AudioClip clip_globoPedido;
 
     void Awake()
     {
@@ -102,17 +103,18 @@ public class Cliente : MonoBehaviour
         if (!Autoiniciable) return;
     }
 
-    public void Configurar(Transform mesa, int numero, ReproductorSFX reproductorSFX, AudioClip pedidoEntregado, 
-        AudioClip cobrandoPedido, AudioClip tomarPedido, AudioClip impaciente)
+    public void Configurar(Transform mesa, int numero, ReproductorSFX reproductorSFX, AudioClip pedidoEntregado,
+        AudioClip cobrandoPedido, AudioClip tomarPedido, AudioClip impaciente, AudioClip globoPedido)
     {
         posicionInicial = transform.position;
         mesaObjetivo = mesa;
         numeroMesa = numero;
         reproductor = reproductorSFX;
-        clip_pedidoEntregado= pedidoEntregado;
+        clip_pedidoEntregado = pedidoEntregado;
         clip_cobrandoPedido = cobrandoPedido;
         clip_tomandoPedido = tomarPedido;
         clip_impaciente = impaciente;
+        clip_globoPedido = globoPedido;
         animacion.ElegirPersonajeAleatorio();
     }
     public void EstablecerEsperaPlatillo(float segundos)
@@ -231,7 +233,6 @@ public class Cliente : MonoBehaviour
     void EsperarPlatillo()
     {
         tiempoTranscurrido += Time.deltaTime;
-
         float tiempoRestante = tiempoEsperaPlatillo - tiempoTranscurrido;
 
         if (tiempoRestante <= 0)
@@ -397,6 +398,10 @@ public class Cliente : MonoBehaviour
         if (nuevoEstado == EstadoEspera.BuscandoAsiento)
         {
             return;
+        }
+        if (nuevoEstado == EstadoEspera.EsperandoPlatillo)
+        {
+            reproductor.ReproducirSFX_Corto(clip_globoPedido);
         }
     }
 

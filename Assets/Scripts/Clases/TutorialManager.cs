@@ -163,6 +163,10 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private int idEntradaTutorial;
     [SerializeField] private int mesaAsignadaTutorial;
 
+    [Header("AUDIO")]
+    [SerializeField] protected ReproductorSFX reproductor;
+    [SerializeField] private AudioClip clip_pasarTexto;
+
     #endregion
 
     #region Estado
@@ -526,6 +530,7 @@ public class TutorialManager : MonoBehaviour
         if (marcoObjetivos.Count > 0)
             marco.gameObject.SetActive(true);
         yield return MostrarYEsperarClick(mensaje);
+        reproductor.ReproducirSFX_Corto(clip_pasarTexto);
         OcultarMarco();
     }
 
@@ -533,6 +538,7 @@ public class TutorialManager : MonoBehaviour
     {
         MostrarMarco(destino != null ? destino : origen, texto);
         yield return MostrarYEsperarClick(mensaje);
+        reproductor.ReproducirSFX_Corto(clip_pasarTexto);
         OcultarMarco();
     }
 

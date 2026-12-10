@@ -55,11 +55,18 @@ public class DiaTransicion : MonoBehaviour
     public UnityEvent alAbrirLocal;
     public UnityEvent alContinuar;
 
+    [Header("AUDIO")]
+    [SerializeField] protected ReproductorSFX reproductor;
+    [SerializeField] private AudioClip clip_abrir;
+    [SerializeField] private AudioClip clip_candado;
+    [SerializeField] private AudioClip clip_cerrar;
+
     float yInicio, yFin;
     bool presionado;
     Coroutine actual;
     bool animandoFin;
     bool saltar;
+
 
     void Awake()
     {
@@ -124,6 +131,9 @@ public class DiaTransicion : MonoBehaviour
         gameObject.SetActive(true);
         cartelFin.gameObject.SetActive(false);
         SetCortina(0f); candado.SetActive(true);
+        
+        if (clip_candado != null)
+            reproductor.ReproducirSFX_Corto(clip_candado);
 
         if (diaSprites != null && diaSprites.Length > 0)
         {
@@ -144,6 +154,12 @@ public class DiaTransicion : MonoBehaviour
         cartelInicio.gameObject.SetActive(false);
 
         candado.SetActive(false);
+        if (clip_abrir != null)
+        {
+            Debug.Log("Reproduciendo abriendo local");
+            reproductor.ReproducirSFX_Corto(clip_abrir);
+        }
+
         yield return Temblor(0.15f, 6f);
         yield return Anim(tAbrir, t => SetCortina(EaseInOut(t)));
         alAbrirLocal?.Invoke();
@@ -157,8 +173,15 @@ public class DiaTransicion : MonoBehaviour
         candado.SetActive(false);
         SetCortina(1f);
 
+        if (clip_cerrar != null)
+            reproductor.ReproducirSFX_Corto(clip_cerrar);
+
         yield return Anim(tCerrar, t => SetCortina(1f - EaseIn(t)));
         candado.SetActive(true);
+        
+        if (clip_candado != null)
+            reproductor.ReproducirSFX_Corto(clip_candado);
+
         yield return Temblor(tTemblor, 9f);
 
         txtCuotaFin.text = prefijoMoneda + cuota;

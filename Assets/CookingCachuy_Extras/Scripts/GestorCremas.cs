@@ -47,6 +47,13 @@ public class GestorCremas : MonoBehaviour
     static readonly FieldInfo campoEntradaFisica =
         typeof(GestorDePlatillos).GetField("entradaFisicaEnEmplatado", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
 
+    [Header("Audio")]
+    public ReproductorSFX reproductor;
+    public AudioClip clipColocarBotella;
+    public AudioClip clipEcharCrema;
+    public AudioClip clip_TocarVentanilla;
+
+
     void Awake()
     {
         if (Instancia == null) Instancia = this; else { Destroy(this); return; }
@@ -205,8 +212,10 @@ public class GestorCremas : MonoBehaviour
         sr.sprite = spritesPote[i];
         sr.sortingOrder = lugarLibre ? ordenDibujoLibre : ordenDibujo;
         go.AddComponent<BoxCollider2D>();
-        go.AddComponent<CremaEnBandeja>().tipo = c;
+        var crema = go.AddComponent<CremaEnBandeja>();
+        crema.tipo = c;
         visuales[i] = go;
+        crema.ReproducirSonidoColocarYEchar();
         OnCremaAgregada?.Invoke(c);
         return true;
     }
@@ -232,6 +241,7 @@ public class GestorCremas : MonoBehaviour
         int i = (int)c;
         slotDeCrema[i] = -1;
         if (visuales[i] != null) { Destroy(visuales[i]); visuales[i] = null; }
+        reproductor.ReproducirSFX_Corto(clipColocarBotella);
     }
 
     public List<TipoCrema> CremasEnBandeja() => new List<TipoCrema>(enBandeja);
@@ -294,7 +304,7 @@ public class GestorCremas : MonoBehaviour
         if (ajustesPendientes.Count == 0) return;
         int ajuste = ajustesPendientes.Dequeue();
         if (ajuste < 0) ajuste = Mathf.Max(ajuste, -precio);
-        if (ajuste != 0 && recaudacion != null) recaudacion.RecogerDinero(ajuste);
+        if (ajuste != 0 && recaudacion != null) recaudacion.EmpezarARecogerDinero(ajuste);
     }
 
     void MostrarAviso(string texto, bool bien)

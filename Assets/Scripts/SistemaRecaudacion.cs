@@ -1,6 +1,6 @@
 using System;
 using UnityEngine;
-
+using System.Collections;
 public class SistemaRecaudacion : MonoBehaviour
 {
     [Header("AUDIO")]
@@ -8,6 +8,7 @@ public class SistemaRecaudacion : MonoBehaviour
     [SerializeField] private ReproductorSFX reproductorSFX;
     [SerializeField] private AudioClip clip_derrota;
     [SerializeField] private AudioClip clip_victoria;
+    [SerializeField] private AudioClip clip_contadorDinero;
 
     private int cuotaDiaria = 50;
     private int dineroAcumulado = 0;
@@ -22,10 +23,17 @@ public class SistemaRecaudacion : MonoBehaviour
         OnRecaudacionActualizada?.Invoke(dineroAcumulado);
     }
 
-    public void RecogerDinero(int cantidadRecogida)
+    public void EmpezarARecogerDinero(int cantidadRecogida)
     {
-        dineroAcumulado += cantidadRecogida;
+        StartCoroutine(RecogerDinero(cantidadRecogida));
+    }
+    private IEnumerator RecogerDinero(int cantidad)
+    {
+        dineroAcumulado += cantidad;
         OnRecaudacionActualizada?.Invoke(dineroAcumulado);
+
+        yield return new WaitForSeconds(1);
+        reproductorSFX.ReproducirSFX_Corto(clip_contadorDinero);
     }
 
     public void ActualizarCuotaDiaria(int nuevaCuota)

@@ -34,6 +34,7 @@ public class ClienteSpwan : MonoBehaviour
     [SerializeField] private AudioClip clip_cobrandoPedido;
     [SerializeField] private AudioClip clip_tomandoPedido;
     [SerializeField] private AudioClip clip_impaciente;
+    [SerializeField] private AudioClip clip_globoPedido;
 
     [Header("AMBIENTE")]
     [SerializeField] private ReproductorMusica reproductorMusica;
@@ -176,7 +177,7 @@ public class ClienteSpwan : MonoBehaviour
             if (!esTutorial && GameManager.Instancia != null && GameManager.Instancia.TotalNiveles > 0)
                 cliente.GetComponent<Cliente>().EstablecerEsperaPlatillo(GameManager.Instancia.NivelActual.esperaComida);
             cliente.GetComponent<Cliente>().Configurar(mesaTrf, numeroMesa, reproductor, clip_pedidoEntregado,
-                clip_cobrandoPedido, clip_tomandoPedido, clip_impaciente);
+                clip_cobrandoPedido, clip_tomandoPedido, clip_impaciente,clip_globoPedido);
 
             mesasAsignadas.Add(mesaTrf);
             activos.Add(cliente);

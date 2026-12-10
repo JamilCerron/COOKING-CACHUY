@@ -463,6 +463,10 @@ MonoBehaviour:
   alContinuar:
     m_PersistentCalls:
       m_Calls: []
+  reproductor: {fileID: 0}
+  clip_abrir: {fileID: 0}
+  clip_candado: {fileID: 0}
+  clip_cerrar: {fileID: 0}
 --- !u!114 &39447062
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4731,6 +4735,10 @@ MonoBehaviour:
   alContinuar:
     m_PersistentCalls:
       m_Calls: []
+  reproductor: {fileID: 1779881270}
+  clip_abrir: {fileID: 8300000, guid: 93057ff0a2674b24691eb7e8df42ee67, type: 3}
+  clip_candado: {fileID: 8300000, guid: d779cfa807bfb7e45994158811c71fbe, type: 3}
+  clip_cerrar: {fileID: 8300000, guid: 4a0f92348de79d149b9e1fc601fe6c59, type: 3}
 --- !u!114 &333102794
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6861,9 +6869,9 @@ MonoBehaviour:
   tiempoBajar: 0.3
   tiempoCocinar: 0.7
   tiempoSubir: 0.35
-  sonidoTapa: {fileID: 0}
+  sonidoTapa: {fileID: 8300000, guid: 5bf6045d182103d42b6a63f3c98c0eb3, type: 3}
   sonidoPuff: {fileID: 0}
-  sonidoListo: {fileID: 0}
+  sonidoListo: {fileID: 8300000, guid: 34f85d60580dd97448e65e4163ba29b8, type: 3}
   sonidoError: {fileID: 8300000, guid: 3b7300fd6b32cd141ba370ed1c256332, type: 3}
 --- !u!1 &440742721
 GameObject:
@@ -12618,6 +12626,10 @@ MonoBehaviour:
   alContinuar:
     m_PersistentCalls:
       m_Calls: []
+  reproductor: {fileID: 0}
+  clip_abrir: {fileID: 0}
+  clip_candado: {fileID: 0}
+  clip_cerrar: {fileID: 0}
 --- !u!114 &852053598
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20686,7 +20698,8 @@ MonoBehaviour:
   clip_pedidoEntregado: {fileID: 8300000, guid: 98e0a8ca833e3354aaa63df073090b66, type: 3}
   clip_cobrandoPedido: {fileID: 8300000, guid: 3c9182e65aada954e923b9e2666aef7d, type: 3}
   clip_tomandoPedido: {fileID: 8300000, guid: f514530f9a8ab8148aa3a201e3dc57a4, type: 3}
-  clip_impaciente: {fileID: 8300000, guid: d64ef4307ccd04a44a6b881fdd1d70ac, type: 3}
+  clip_impaciente: {fileID: 0}
+  clip_globoPedido: {fileID: 8300000, guid: dbda7c3c19ae6d744b2b49977d45db57, type: 3}
   reproductorMusica: {fileID: 1122200957}
   clientesMinimosParaAmbiente: 3
 --- !u!1 &1395715633
@@ -21067,6 +21080,8 @@ MonoBehaviour:
   idPlatilloTutorial: 4
   idEntradaTutorial: 0
   mesaAsignadaTutorial: 2
+  reproductor: {fileID: 1779881270}
+  clip_pasarTexto: {fileID: 8300000, guid: 14dc5d9037ad02d49a7f48c9a170f995, type: 3}
   enTutorial: 1
   continuar: 0
   fuenteNotas: {fileID: 0}
@@ -22759,6 +22774,10 @@ MonoBehaviour:
   margenBorde: 0.15
   holguraZona: 0.3
   radioPote: 0.25
+  reproductor: {fileID: 1779881270}
+  clipColocarBotella: {fileID: 8300000, guid: 34f88cca27e71af4db75570b6955143f, type: 3}
+  clipEcharCrema: {fileID: 8300000, guid: f70949d9616da3c439eeb45ffc6e7cf1, type: 3}
+  clip_TocarVentanilla: {fileID: 8300000, guid: a337c409e39b9ca40a25c6e2ce722def, type: 3}
 --- !u!1 &1570296735
 GameObject:
   m_ObjectHideFlags: 0
@@ -27774,7 +27793,7 @@ MonoBehaviour:
   mezclador: {fileID: 2061498388}
   tachoCoccion: {fileID: 0}
   reproductor: {fileID: 1779881270}
-  clip_cocinar: {fileID: 0}
+  clip_cocinar: {fileID: 8300000, guid: c170a85bbbd3527478812af8a1f5be34, type: 3}
   clip_tapar: {fileID: 8300000, guid: 7a4523598784fa34db773fc1a16fa0c3, type: 3}
   clip_destapar: {fileID: 8300000, guid: 364f75e263796c241b8f7f2ab95db57a, type: 3}
   clip_comidaLista: {fileID: 8300000, guid: abde421bd041a0448870600778076237, type: 3}
@@ -28163,7 +28182,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 200.00003, y: -10}
+  m_AnchoredPosition: {x: 200.00006, y: -10}
   m_SizeDelta: {x: 305, y: 85}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &1848490378
@@ -30021,6 +30040,7 @@ MonoBehaviour:
   reproductorSFX: {fileID: 1779881270}
   clip_derrota: {fileID: 8300000, guid: bd16927e7ce30114e91930d204550b48, type: 3}
   clip_victoria: {fileID: 8300000, guid: 3f26f39889dd7bc4fbeb7db8c7356c6c, type: 3}
+  clip_contadorDinero: {fileID: 8300000, guid: fa5c5cc3e2af847439d37e9059e06353, type: 3}
 --- !u!4 &2040595771
 Transform:
   m_ObjectHideFlags: 0
